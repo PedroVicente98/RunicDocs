@@ -38,11 +38,11 @@ modified: "2026-12-01"
     - Run orchestration: compile what changed, cook, start the local server and one or more development clients with a development ticket; development checkpoint on stop
     - **Done when:** Run from the editor starts a server and two clients connected as test characters
     - **Needs:** [[Slice 6 · Editor shell|GDT-2]], NET-2
-- [ ] **NET-7** · Diagnostics layer · [RunicEngine#116](https://github.com/PedroVicente98/RunicEngine/issues/116) · not started
+- [ ] **NET-7** · Diagnostics layer, development attach · [RunicEngine#116](https://github.com/PedroVicente98/RunicEngine/issues/116) · not started
     - Diagnostics layer, development part: network and replication metrics recorded in the Core metrics registry; the RunicEditor attach channel over a local development socket inside Network, which lists the process’s inspection providers and debug streams, sends their records, debug shapes and metrics, and receives development commands (compiled only into development and staging builds; development builds accept local connections only)
     - **Done when:** The RunicEditor attaches to a local development server and to a client, lists what each offers and sees the server’s shapes; an edit reaches the server as a development command; a production build has no attach endpoint
     - **Needs:** [[Slice 12 · Transport|NET-1]], [[Slice 3 · Fixed-step clock|CORE-2]], [[Slice 11b · Live inspection and editing|CORE-9]], [[Slice 11b · Live inspection and editing|SIM-9]]
-- [ ] **GDT-13** · Live attach docks to development and staging servers · [RunicEngine#115](https://github.com/PedroVicente98/RunicEngine/issues/115) · not started
+- [ ] **GDT-13** · Development attach docks · [RunicEngine#115](https://github.com/PedroVicente98/RunicEngine/issues/115) · not started
     - Development attach docks: a source picker (the editor’s local world, a development server, a client), docks opened for the providers the process lists, the server’s debug shapes in the viewport, edits sent as development commands
     - **Done when:** Run starts a server and two clients, and the editor inspects and edits each of them live
     - **Needs:** [[Slice 6 · Editor shell|GDT-2]], NET-7, [[Slice 11b · Live inspection and editing|GDT-18]]
