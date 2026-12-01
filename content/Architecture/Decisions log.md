@@ -12,6 +12,7 @@ modified: "2026-12-01"
 | Area | Decision |
 | :---- | :---- |
 | Ownership | Engine provides generic mechanisms, Game provides rules, content and executables, Platform provides shared services, SDK and infrastructure |
+| Scope | The Engine is for online games in general (MMOs, RPGs and other large-scale online games), close to Unreal in performance and versatility; the Platform is for any large-scale online simulation or program, games being one use; neither holds one game’s rules, and RunicGame is the first project that proves them (1 December 2026) |
 | Mechanism and policy | An Engine API must let a game come close to another game’s system; anything that fixes one game’s rule is Game: attributes such as Health and Stamina, status stacking and immunity, crowd control, factions, PvP visibility, flight zones (12 November 2026) |
 | Executables | GameClient and GameServer belong to RunicGame; the Engine owns the entry point, the ApplicationHost (Run and RunFrame), the RunicEditor, the RunicBot and its own game-agnostic RunicServer and RunicClient, where Engine slices show their results (12 November 2026) |
 | Application | Layers with events top-down and updates bottom-up; changes at safe points; loop policy per executable |

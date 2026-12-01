@@ -5,10 +5,10 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-01"
 ---
 
-The Platform supplies the services every MMORPG needs, an SDK for building more, and the infrastructure that places one multi-core simulation per region; game-specific services live in RunicGame on that SDK.
+The Platform supplies the services every MMORPG needs, an SDK for building more, and the infrastructure that places one multi-core simulation per region; game-specific services live in RunicGame on that SDK. Its mechanisms (the transport and connect tickets, accounts, the spatial coordinator, ledgers and wallets, time-boxed directives, admission) serve any large-scale online simulation or program, games being one use (decided 1 December 2026); the game words in these notes, such as players and characters, are examples of sessions and participants.
 
 ### Services
 
