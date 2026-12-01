@@ -11,25 +11,25 @@ status: "Not started"
 owners: "Engine, Platform, Game"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/182"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
 **Slice:** 39 · **Status:** Not started · **Packages done:** 0 of 9 · **Owners:** Engine, Platform, Game · **Issue:** [RunicEngine#182](https://github.com/PedroVicente98/RunicEngine/issues/182)
 
 ← [[Slice 38 · Battle scale]] · [[RunicGame — Development|All slices]] · [[Slice 40 · Water bodies]] →
 
-**Runnable result:** Fleets on Agones, the Grafana panel, RunicEditor live attach
+**Runnable result:** Fleets on Agones, the Grafana panel, RunicEditor attach to staging servers
 
-**Proves:** Diagnostics layer, lifecycle layer, metrics export, infrastructure
+**Proves:** Staging attach, lifecycle layer, metrics export, infrastructure
 
-**Godot:** Live attach docks
+**Godot:** Staging attach docks
 
 ### Packages
 
-- [ ] **NET-7** · Diagnostics layer · [RunicEngine#116](https://github.com/PedroVicente98/RunicEngine/issues/116) · not started
-    - Diagnostics layer: network and replication metrics recorded in the Core metrics registry; RunicEditor attach channel over a development socket transport inside Network, streaming debug shapes and the traces modules publish in Core’s debug-stream registry (compiled only into development and staging builds)
-    - **Done when:** The RunicEditor attaches to a development server and sees its shapes; a production build has no attach endpoint
-    - **Needs:** [[Slice 12 · Transport|NET-1]], [[Slice 3 · Fixed-step clock|CORE-2]]
+- [ ] **NET-11** · Staging attach: the attach channel authenticated for staging servers (credentials, encryption, a record of who did what) and a list of many servers to pick from; never compiled into production · no issue · not started
+    - Staging attach: the attach channel authenticated for staging servers (credentials, encryption, a record of who did what) and a list of many servers to pick from; never compiled into production
+    - **Done when:** Attaching to a staging server succeeds with credentials and fails without them; a production build has no endpoint
+    - **Needs:** [[Slice 13 · Replication|NET-7]]
 - [ ] **PBND-2** · LifecycleLayer · [RunicPlatform#20](https://github.com/PedroVicente98/RunicPlatform/issues/20) · not started
     - LifecycleLayer: Agones SDK ready, health and shutdown, plus a local stub mode for development without Agones
     - **Done when:** Against the Agones local SDK server the layer reports Ready, sends health pings and drains on shutdown; the stub mode runs with no Agones
@@ -42,10 +42,10 @@ modified: "2026-11-03"
     - Agones fleets, Kubernetes manifests, Prometheus and Grafana dashboards
     - **Done when:** A fleet runs in a development cluster, servers report Ready, and Grafana shows time per tick domain
     - **Needs:** PBND-2, PBND-3
-- [ ] **GDT-13** · Live attach docks to development and staging servers · [RunicEngine#115](https://github.com/PedroVicente98/RunicEngine/issues/115) · not started
-    - Live attach docks to development and staging servers
-    - **Done when:** Entity inspector and debug shapes come from a remote server
-    - **Needs:** [[Slice 6 · Editor shell|GDT-2]], NET-7
+- [ ] **GDT-19** · Staging attach docks: credentials and a server picker over many staging servers · no issue · not started
+    - Staging attach docks: credentials and a server picker over many staging servers
+    - **Done when:** The editor attaches to a staging server with credentials and is refused without them
+    - **Needs:** [[Slice 13 · Replication|GDT-13]], NET-11
 - [ ] **SIM-7** · Behavior counters flushed through the service port · [RunicEngine#191](https://github.com/PedroVicente98/RunicEngine/issues/191) · not started
     - Behavior counters: modules and the project register small per-player counters (histograms, counts, route fingerprints). The Simulation keeps them in fixed memory and flushes one compact summary per player per interval through the service port. Enqueue only; when the queue is full the oldest summaries are dropped and counted.
     - **Done when:** Summaries flush on the interval with no measurable tick cost, and a RunicBot session shows in them

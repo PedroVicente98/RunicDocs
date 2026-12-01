@@ -45,7 +45,7 @@ tools/                                        the split script, the move tool, t
 | `Vision/` | 32 |
 | `Architecture/` | 35 |
 | `Ideias/` | 109 |
-| `Development/` | 55 |
+| `Development/` | 58 |
 | `Visualizations/` | 6 |
 | `Archive/` | 8 |
 | `Lore/`, `Quest Design/` | 1 each |

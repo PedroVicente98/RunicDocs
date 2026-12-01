@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 How the game can be attacked (the client, the protocol, bots, the economy, accounts, services, DDoS and the supply chain) and the defenses adopted for each, with the owning repository. Merged from [[RunicEngine — Appendix Security|RunicEngine — Appendix: Security]] (22 October 2026); the rules players see are in [[Overview]] (Fair play). Items are labeled Decision, Proposal or Open, numbers are examples for tuning, and the packages are in the work-package tables (slices 39 and 44+).
@@ -126,7 +126,7 @@ Most stolen accounts come from reused passwords (credential stuffing), phishing 
 * **Two public doors only:** the login and API gateway, and the simulations (PINF-2). Services, databases, NATS, Prometheus (PBND-3), Grafana and Agones SDK ports stay private.
 * **Between services:** mTLS, request limits, an audit log for privileged calls and secrets from a store (PSDK-1); parameterized queries and per-service database users (PSDK-2); network policies that deny by default (PINF-2).
 * **Ticket signing keys** in a secret store and rotated (PCS-1).
-* **Editor attach** is development-only and authenticated to staging, never on production (NET-7, GDT-13).
+* **Editor attach** accepts only local connections in development builds (NET-7, GDT-13), is authenticated to staging servers (NET-11, GDT-19) and never exists on production.
 * **Simulation links** are authenticated by the Platform, and a client can never open one (PTR-3).
 
 ### DDoS
@@ -183,7 +183,7 @@ Most stolen accounts come from reused passwords (credential stuffing), phishing 
 | Behavior detection | Counters, combat samples (SIM-7, CMB-9) | Publishing (PBND-5) | Scoring (GSVC-11) |
 | Economy | Adversarial handoff tests (DSIM-3) | Supply counts, audit, compensation (PBB-1, PBB-2) | Supply alerts, rollback, holds (GSVC-2, GSVC-4) |
 | Accounts |  | Login security (PCS-1) | New-device holds, young-account limits (GSVC-4) |
-| Services | Development-only attach (NET-7, GDT-13); development tickets for RunicBot (CLI-9) | mTLS, limits, audit, private services (PSDK-1, PSDK-2, PBND-3, PINF-2) |  |
+| Services | Development-only attach (NET-7, GDT-13; staging: NET-11, GDT-19); development tickets for RunicBot (CLI-9) | mTLS, limits, audit, private services (PSDK-1, PSDK-2, PBND-3, PINF-2) |  |
 | DDoS |  | Edge, hidden origins, filters (PINF-3); admission (PCS-6) |  |
 | Moderation |  | Chat limits (PCS-5) | Reports, sanctions, moderation (GSRV-9, GSVC-12) |
 | Supply chain | CI hardening for all three repositories (BUILD-1) |  |  |

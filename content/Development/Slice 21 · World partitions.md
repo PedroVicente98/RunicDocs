@@ -11,16 +11,16 @@ status: "Not started"
 owners: "Engine"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/164"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
-**Slice:** 21 · **Status:** Not started · **Packages done:** 0 of 6 · **Owners:** Engine · **Issue:** [RunicEngine#164](https://github.com/PedroVicente98/RunicEngine/issues/164)
+**Slice:** 21 · **Status:** Not started · **Packages done:** 0 of 7 · **Owners:** Engine · **Issue:** [RunicEngine#164](https://github.com/PedroVicente98/RunicEngine/issues/164)
 
 ← [[Slice 20a · Arena prototype]] · [[RunicGame — Development|All slices]] · [[Slice 22 · World rendering]] →
 
 **Runnable result:** Walk across regions authored as scenes, down into a cave volume and up a cliff with activation-volume streaming
 
-**Proves:** World cooking from region scenes, packages, activation volumes, region tools, marker nodes, GDScript locks
+**Proves:** World cooking from region scenes, packages, activation streaming, region tools, marker nodes, GDScript locks
 
 **Godot:** Region scenes, marker nodes and spawn areas cooked into cells; GDScript enabled in the editor with its locks
 
@@ -31,9 +31,13 @@ modified: "2026-11-03"
     - **Done when:** Walking back and forth on an edge never thrashes loads; a cell far above or below the player stays unloaded until approached
     - **Needs:** [[Slice 11 · Spatial index|WORLD-2]]
 - [ ] **ASSET-2** · Random-access packages and manifests with Zstandard decompression,… · [RunicEngine#59](https://github.com/PedroVicente98/RunicEngine/issues/59) · not started
-    - Random-access packages and manifests with Zstandard decompression, client and server package selection, asynchronous streaming
+    - Random-access packages and manifests with Zstandard decompression, client and server package selection, asynchronous reads on I/O threads for Runic::Streaming
     - **Done when:** Cells load from a package without stalling a tick or a frame
-    - **Needs:** [[Slice 9 · First cooker proof|ASSET-1]], WORLD-3
+    - **Needs:** [[Slice 9 · First cooker proof|ASSET-1]]
+- [ ] **STREAM-2** · Activation streaming: load and unload requests from WORLD-3’s activation volumes, packages read asynchronously through ASSET-2, cells applied at safe ticks within a per-tick budget, server and client content · no issue · not started
+    - Activation streaming: load and unload requests from WORLD-3’s activation volumes, packages read asynchronously through ASSET-2, cells applied at safe ticks within a per-tick budget, server and client content
+    - **Done when:** Walking across cells loads and unloads them without stalling a tick; a burst of cells spreads over several ticks within the budget
+    - **Needs:** [[Slice 11c · Cells in the simulation|STREAM-1]], WORLD-3, ASSET-2
 - [ ] **COOK-3** · World cooking from scenes · [RunicEngine#60](https://github.com/PedroVicente98/RunicEngine/issues/60) · not started
     - World cooking from scenes: regions, sectors, sparse 3D cells, authored volumes, spawn areas, manifests, packages, Zstandard; client cell visual lists
     - **Done when:** Two region scenes and a cave volume cook into random-access packages

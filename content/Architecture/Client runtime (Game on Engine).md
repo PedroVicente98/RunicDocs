@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-01"
 ---
 
 GameClient is its own implementation on the Engine: it predicts with the shared game code, presents an interpolated world through Godot, and runs the player UI the server never has. The v3 layer stack stays; only presentation changes backend, and the GodotLayer at the top replaces the GLFW window, the bgfx renderer, RmlUi and the audio backend at once.
@@ -33,7 +33,9 @@ GameClient — your main, your loop
 
 * **Precision:** 64-bit positions become 32-bit relative to the camera in the RenderFrame; inside Godot they are relative to the presenter’s own origin, rebased about every 4 km. Godot stays in single precision. The Game’s camera stays close to the character with no distant zoom; Proposal: a photo mode only out of combat.
 
-* **Streaming:** cells inside the client’s activation volume, with levels of detail and simplified proxies at distance; cell visual lists come from the client cook, meshes and textures from the project (development) or the .pck (shipping).
+* **Streaming:** cells inside the client’s activation volume, with levels of detail and simplified proxies at distance; cell visual lists come from the client cook, meshes and textures from the project (development) or the .pck (shipping). Runic::Streaming puts the client’s cells in (visual lists for the presenter, nearby collision for prediction) through the same content handlers as the server.
+
+* **Input:** bindings map keys and buttons to the Game’s actions with chords, modifiers and the standard interactions (press, release, hold, hold and release with the time held, tap, N taps, pulse, combo; CLI-2, CLI-10); their parameters live in the Game’s presets, and Lua reads the same actions.
 
 * **Light:** rendered from the same emitters and ambient profiles the server uses, so what the server treats as lit matches what the player sees.
 
@@ -41,11 +43,11 @@ GameClient — your main, your loop
 
 * **Audio (client only):** sound effects play through semantic audio events on Godot’s AudioServer, and players customize only the soundtrack (see [[Audio (Engine, Game)|Audio]]).
 
-* **Development builds:** a Godot UI overlay shows metrics, layer toggles and debug views; it replaces the v3 ImGui overlay and never ships.
+* **Development builds:** a Godot UI overlay shows layer toggles and debug views, a metrics page, an input page and a command console (GDB-2, GDB-14, GDB-15); it replaces the v3 ImGui overlay and never ships. The editor attaches to a client the way it attaches to a server (see [[Tools (Engine)#Inspection and live editing|Inspection and live editing]]).
 
 ```cpp
 // Illustrative contract, not a frozen API.
-class GodotLayer final : public Runic::Layer {
+class GodotLayer final : public Runic::Application::Layer {
 public:
     void OnAttach() override               { m_Godot = StartGodot(m_Args, &RegisterRunicClasses); } // create the instance, start()
     void OnUpdate(const FrameTime&) override { m_Presenter.Apply(m_Frames.Front()); }                // RenderFrame → RenderingServer

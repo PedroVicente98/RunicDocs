@@ -11,16 +11,16 @@ status: "Not started"
 owners: "Engine, Game"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/163"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
-**Slice:** 20 · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine, Game · **Issue:** [RunicEngine#163](https://github.com/PedroVicente98/RunicEngine/issues/163)
+**Slice:** 20 · **Status:** Not started · **Packages done:** 0 of 6 · **Owners:** Engine, Game · **Issue:** [RunicEngine#163](https://github.com/PedroVicente98/RunicEngine/issues/163)
 
 ← [[Slice 19 · Combat prototype]] · [[RunicGame — Development|All slices]] · [[Slice 20a · Arena prototype]] →
 
 **Runnable result:** Skills, items and effects as data with live reload; one custom behavior
 
-**Proves:** Registries, schemas, Cooker validation, schema inspectors in the editor, assistants
+**Proves:** Registries, schemas, Cooker validation, schema inspectors in the editor, assistants, the editor extension interface
 
 **Godot:** Runic data edited through schema inspectors; assistants and IDE bridge
 
@@ -42,6 +42,10 @@ modified: "2026-11-03"
     - Assistants: New Flecs system, New behavior, New quest condition or action, New AI node, New data type, New marker node, New Go service
     - **Done when:** Each assistant writes compiling files, registers them and opens them in the IDE
     - **Needs:** GDT-6
+- [ ] **GDT-20** · Editor extension interface: the narrow, versioned C interface project editor libraries use (marker kinds and how they cook, docks, inspection reads, development commands), shipped as the header-only Runic::EditorExtension target with a thin C++ wrapper; what a library registered is removed when it unloads · no issue · not started
+    - Editor extension interface: the narrow, versioned C interface project editor libraries use (marker kinds and how they cook, docks, inspection reads, development commands), shipped as the header-only Runic::EditorExtension target with a thin C++ wrapper; what a library registered is removed when it unloads
+    - **Done when:** A test library registers a marker kind and a dock through the interface and links no Engine library; reloading it leaves nothing behind
+    - **Needs:** [[Slice 6 · Editor shell|GDT-2]]
 - [ ] **GCNT-1** · Skills, items and effects as data · [RunicGame#14](https://github.com/PedroVicente98/RunicGame/issues/14) · not started
     - Skills, items and effects as data; one custom behavior
     - **Done when:** A skill changes through data with live reload

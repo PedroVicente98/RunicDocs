@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-10"
+modified: "2026-12-01"
 ---
 
 Geometry answers spatial questions; Flecs answers what entities are, how they relate and which rules apply.
@@ -51,7 +51,7 @@ A state is declared once, and its category picks how Flecs stores it, so whoever
 
 Besides its category, a declaration carries four fields:
 
-* **Owner:** the one system that writes the state. Mounted belongs to the mount system; everyone else reads it or requests the owner’s action.
+* **Owner:** the one system that writes the state. Mounted belongs to the mount system; everyone else reads it or requests the owner’s action. The one exception is a development command (SIM-9, development builds only), which is logged as one.
 
 * **Observable:** whether changes emit StateEntered and StateExited facts. Only observable states can be triggers; any state can be a condition.
 

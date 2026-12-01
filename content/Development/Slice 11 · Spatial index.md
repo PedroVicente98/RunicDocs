@@ -11,12 +11,12 @@ status: "Not started"
 owners: "Engine"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/154"
 created: "2026-11-03"
-modified: "2026-11-10"
+modified: "2026-12-01"
 ---
 
 **Slice:** 11 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#154](https://github.com/PedroVicente98/RunicEngine/issues/154)
 
-← [[Slice 10 · Worker pool]] · [[RunicGame — Development|All slices]] · [[Slice 12 · Transport]] →
+← [[Slice 10 · Worker pool]] · [[RunicGame — Development|All slices]] · [[Slice 11a · Test project and scenarios]] →
 
 **Runnable result:** 3D cells, volumes and membership drawn; queries visualized
 

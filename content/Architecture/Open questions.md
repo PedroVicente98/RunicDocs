@@ -4,7 +4,7 @@ tags:
   - "architecture"
 source: "RunicEngine — Technical Architecture"
 created: "2026-11-13"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals.
@@ -15,7 +15,8 @@ These questions were collected on 13 November 2026 from the repositories' former
 
 | Question | Decided in |
 | :---- | :---- |
-| Who performs the loads that World’s activation volumes request for streamed cells (the Client or the server runtime), and why ASSET-2 needs WORLD-3. Proposal: no World → Assets edge; WORLD-3 emits what to load and a consumer above both performs the load | ASSET-2 contract session (slice 21), with NAV-1 for nav tiles |
+| Inspection providers (CORE-9, SIM-10) were adopted provisionally on 1 December 2026: the owner confirms the design after reading the code | Owner, before CORE-9’s contract session (slice 11b) |
+| Whether a project tool will ever need Engine code inside the editor, which only a modular build (the Engine as shared libraries) would allow, and how such a tool would move from the editor extension interface to it | Owner, with GDT-20 (slice 20) |
 | GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay’s catalog row allows only Simulation and Environment: confirm that they arrive through Simulation’s public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
 | The MoveTo and MoveGoal contract between Navigation and AI | NAV-1 contract session, with AI-2 |
 | How development builds turn on Jolt’s debug renderer, which the build configures off | PHYS-3 contract session (slice 8) |
@@ -51,7 +52,6 @@ RunicGame::Shared and RunicGame::Server list some contents without an area (see 
 | :---- | :---- |
 | How the client registers the Shared prediction set, since GameCore is server-only. Proposal: Shared exports one registration function that GameCore and the client both call | GAME-0 or GSH-1 contract session |
 | How a feature package adds its registration call while writing inside one area. Proposal: each area exports one Register function, and the package adds its one-line call in GameCore as an approved exception | GAME-0 contract session |
-| Which package creates the three library targets: GAME-0, or the first package that writes into each one | GAME-0 contract session |
 
 ### Game: combat, builds and content
 

@@ -3,7 +3,7 @@ title: "Development overview"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 Every slice of [[RunicGame — Development]], shown in full in its own box, in roadmap order.
@@ -31,6 +31,12 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 ![[Slice 10 · Worker pool]]
 
 ![[Slice 11 · Spatial index]]
+
+![[Slice 11a · Test project and scenarios]]
+
+![[Slice 11b · Live inspection and editing]]
+
+![[Slice 11c · Cells in the simulation]]
 
 ![[Slice 12 · Transport]]
 

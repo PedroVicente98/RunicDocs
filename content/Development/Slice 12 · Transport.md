@@ -11,12 +11,12 @@ status: "Not started"
 owners: "Engine, Platform"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/155"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
 **Slice:** 12 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#155](https://github.com/PedroVicente98/RunicEngine/issues/155)
 
-← [[Slice 11 · Spatial index]] · [[RunicGame — Development|All slices]] · [[Slice 13 · Replication]] →
+← [[Slice 11c · Cells in the simulation]] · [[RunicGame — Development|All slices]] · [[Slice 13 · Replication]] →
 
 **Runnable result:** A client connects to a local server with a test-signed ticket; ping and echo
 

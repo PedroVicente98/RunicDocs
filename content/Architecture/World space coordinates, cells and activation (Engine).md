@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-13"
+modified: "2026-12-01"
 ---
 
 Positions are 64-bit doubles with a real Y axis, the world is indexed by sparse 3D cells, and activation volumes around players decide what loads and simulates. There are no spatial layers.
@@ -188,6 +188,8 @@ The world is presented as seamless places but authored, cooked, streamed and sim
 * **Client streaming:** cells inside the client’s activation volume, with LOD, HLOD and world proxies at distance. Detailed cell assets include meshes, textures, vegetation, collision needed for local prediction, audio and presentation data; a world or continent proxy covers very distant geography.
 
 * **Server streaming:** cells inside the union of activation volumes: static collision, gameplay and world metadata, nav tiles where active, spawn, routine and state definitions and spatial indices — never textures, vegetation shaders or other presentation data.
+
+* **Who does what (decided 1 December 2026):** World decides which cells should be loaded (activation volumes, WORLD-3); Assets reads them (ASSET-1, asynchronously with ASSET-2); Runic::Streaming puts them into the simulation and takes them out at safe ticks, within a per-tick budget, through content handlers that each module registers for its own cooked data: static collision and volumes in Streaming, nav tiles in Navigation, water fragments in Water, spawn areas in Gameplay, and on the client the visual lists and the collision prediction needs (STREAM-1, STREAM-2). The Cooker only writes cooked data and never ships.
 
 * **Ownership:** spatial boundaries never encode server identity. A simulation may own many quiet cells or regions; a busy area can later move or split without changing world coordinates or authored assets. Seamless handoff uses overlap, ghosting and a single authority epoch, so players never see a loading screen or an explicit reconnect.
 

@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 Oct 14, 2026 · Pedro
@@ -260,6 +260,8 @@ Oct 14, 2026 · Pedro
   - [[Audio (Engine, Game)#Acceptance tests|Acceptance tests]]
 - [[Tools (Engine)]]
   - [[Tools (Engine)#RunicEditor|RunicEditor]]
+  - [[Tools (Engine)#Inspection and live editing|Inspection and live editing]]
+  - [[Tools (Engine)#Engine test project|Engine test project]]
   - [[Tools (Engine)#Authoring path for every system|Authoring path for every system]]
   - [[Tools (Engine)#Cooker|Cooker]]
   - [[Tools (Engine)#Debug drawing|Debug drawing]]

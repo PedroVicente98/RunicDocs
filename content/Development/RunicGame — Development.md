@@ -3,12 +3,12 @@ title: "RunicGame — Development"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
 
-**Progress:** 1 of 53 slices done · 3 of 218 packages done (Engine 3 of 145, Game 0 of 42, Platform 0 of 26, no issue 0 of 5) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
+**Progress:** 1 of 56 slices done · 3 of 232 packages done (Engine 3 of 145, Game 0 of 42, no issue 0 of 19, Platform 0 of 26) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
 
 **Slices**
 
@@ -24,17 +24,20 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 9 · First cooker proof]] · 0/4 packages · Engine
 - [ ] [[Slice 10 · Worker pool]] · 0/2 packages · Engine
 - [ ] [[Slice 11 · Spatial index]] · 0/1 packages · Engine
+- [ ] [[Slice 11a · Test project and scenarios]] · 0/3 packages · Engine
+- [ ] [[Slice 11b · Live inspection and editing]] · 0/6 packages · Engine
+- [ ] [[Slice 11c · Cells in the simulation]] · 0/1 packages · Engine
 - [ ] [[Slice 12 · Transport]] · 0/4 packages · Engine, Platform
-- [ ] [[Slice 13 · Replication]] · 0/3 packages · Engine
+- [ ] [[Slice 13 · Replication]] · 0/5 packages · Engine
 - [ ] [[Slice 14 · Prediction]] · 0/5 packages · Engine, Game
 - [ ] [[Slice 15 · Character state]] · 0/3 packages · Engine, Game
 - [ ] [[Slice 16 · Ability toolkit]] · 0/4 packages · Engine, Game
 - [ ] [[Slice 17 · Statuses and rules]] · 0/4 packages · Engine, Game
 - [ ] [[Slice 18 · Defense]] · 0/3 packages · Engine, Game
 - [ ] [[Slice 19 · Combat prototype]] · 0/5 packages · Engine, Game
-- [ ] [[Slice 20 · Data-driven content]] · 0/5 packages · Engine, Game
+- [ ] [[Slice 20 · Data-driven content]] · 0/6 packages · Engine, Game
 - [ ] [[Slice 20a · Arena prototype]] · 0/1 packages · Game
-- [ ] [[Slice 21 · World partitions]] · 0/6 packages · Engine
+- [ ] [[Slice 21 · World partitions]] · 0/7 packages · Engine
 - [ ] [[Slice 22 · World rendering]] · 0/4 packages · Engine
 - [ ] [[Slice 23 · Animated characters]] · 0/4 packages · Engine
 - [ ] [[Slice 23a · World UI]] · 0/3 packages · Engine, Game

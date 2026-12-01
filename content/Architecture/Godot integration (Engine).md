@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 Godot enters the Engine as a library (LibGodot) in two roles: renderer, window, input, audio and player UI inside the client, and the authoring editor inside the RunicEditor. The simulation, networking, world, Platform and services of v3 do not change, the server never links Godot, and the RenderFrame is the only door from the Runic client into Godot.
@@ -170,7 +170,7 @@ An empty .gdignore file keeps a folder out of Godot’s importer, so code and bi
 
 3. **Open** loads an existing project. The project manager opens a project by relaunching its own executable with –path; with LibGodot that executable is the RunicEditor, so its main passes the arguments to Godot unchanged.
 
-**The game’s editor library.** A distributed RunicEditor cannot have a game’s C++ compiled in. The game’s marker nodes and docks (Source/Editor) become a library of the project, loaded by the editor through Godot’s GDExtension mechanism, which reloads it with the editor open. The Engine lives inside the RunicEditor; the game enters through this library, the same model as Unreal’s generic editor plus project module.
+**The game’s editor library.** A distributed RunicEditor cannot have a game’s C++ compiled in. The game’s marker nodes and docks (Source/Editor) become a library of the project, loaded by the editor through Godot’s GDExtension mechanism, which reloads it with the editor open. The Engine lives inside the RunicEditor; the game enters through this library. The library links no Engine library, because a second, static copy of the Engine in the same process would keep its own logs, worker pool and component numbering. It reaches the editor through the editor extension interface (GDT-20): a narrow, versioned C interface, shipped as the header-only Runic::EditorExtension target with a thin C++ wrapper, the way a GDExtension reaches Godot (decided 1 December 2026). It extends the editor mostly through data (field descriptions, schemas, marker kinds and the registries the game’s build exports); the game’s rules never run inside the editor, which inspects them in the real GameServer and GameClient through the attach. If a tool ever needs Engine code inside the editor, the answer is a modular build with the Engine as shared libraries, never static copies (see [[Open questions]]). The Engine test project uses the same mechanism for its Run this scene item (see [[Tools (Engine)#Engine test project|Engine test project]]).
 
 ; game\_editor.gdextension, at the project root  
 \[configuration\]  

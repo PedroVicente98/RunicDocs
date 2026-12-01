@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
 The C++ simulation is the single authority for the world, and every other choice in this document serves two goals: hold a 500-player battle in one region, and never block the 30 Hz tick.
@@ -29,6 +29,10 @@ The C++ simulation is the single authority for the world, and every other choice
 8. Performance is measured, not assumed: every clock domain and major system reports its cost per tick.
 
 9. Godot is presentation and tooling only: it renders, plays audio, owns the window, input and player UI, and hosts the editor; it never runs a game rule, and the server never links it.
+
+10. Quality before speed; tools before content. The Engine, its APIs and its development tools (inspectors, live editing, scripting, metrics) come first, and game slices exercise them until they are solid, because iterating on the game is the slowest part of the work. Development time never buys a shortcut in quality; adding slices is acceptable.
+
+11. Fix it when you find it. A conflict, a gap or a missing prerequisite found at any moment is fixed before the work continues, so nothing is left to break later.
 
 ### Targets
 
