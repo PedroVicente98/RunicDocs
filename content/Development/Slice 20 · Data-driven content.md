@@ -29,7 +29,7 @@ modified: "2026-12-01"
 - [ ] **CNT-2** · Versioned schemas, validation, loading, live-reload hooks · [RunicEngine#55](https://github.com/PedroVicente98/RunicEngine/issues/55) · not started
     - Versioned schemas, validation, loading, live-reload hooks
     - **Done when:** A changed definition reloads without a restart
-    - **Needs:** [[Slice 9 · First cooker proof|CNT-1]]
+    - **Needs:** [[Slice 9 · First cooker proof|CNT-1]], [[Slice 11b · Live inspection and editing|CORE-9]]
 - [ ] **COOK-2** · Validation of data-driven definitions · [RunicEngine#56](https://github.com/PedroVicente98/RunicEngine/issues/56) · not started
     - Validation of data-driven definitions
     - **Done when:** Invalid definitions fail the cook with clear errors

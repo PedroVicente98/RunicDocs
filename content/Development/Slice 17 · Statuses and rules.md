@@ -11,7 +11,7 @@ status: "Not started"
 owners: "Engine, Game"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/160"
 created: "2026-11-03"
-modified: "2026-11-13"
+modified: "2026-12-01"
 ---
 
 **Slice:** 17 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine, Game · **Issue:** [RunicEngine#160](https://github.com/PedroVicente98/RunicEngine/issues/160)
@@ -35,9 +35,9 @@ modified: "2026-11-13"
     - **Done when:** A test rule and a test behavior run in order; a value with a base and a contextual variant resolves by the hit context; the Engine holds no game rule
     - **Needs:** CMB-3
 - [ ] **GDT-5** · Resolver debugger dock · [RunicEngine#49](https://github.com/PedroVicente98/RunicEngine/issues/49) · not started
-    - Resolver debugger dock
+    - Resolver debugger dock, reading the resolver’s inspection provider in the local world or through the attach
     - **Done when:** It shows which rules applied to a hit and why
-    - **Needs:** [[Slice 6 · Editor shell|GDT-2]], CMB-4
+    - **Needs:** [[Slice 6 · Editor shell|GDT-2]], CMB-4, [[Slice 13 · Replication|GDT-13]]
 - [ ] **GSH-3** · Damage types, resolver order, Bleed, Stagger and one interaction · [RunicGame#10](https://github.com/PedroVicente98/RunicGame/issues/10) · not started
     - Damage types, resolver order, status application policies (build-up and stacking), Bleed, Stagger and one interaction
     - **Done when:** A Stagger on an already staggered target becomes Trip

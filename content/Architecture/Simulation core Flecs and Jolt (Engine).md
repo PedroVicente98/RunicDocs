@@ -121,7 +121,7 @@ ctx.Has(player, Mounted);           // a toggle test
 
 * Structural changes are batched at the 30 Hz boundary (AddBodiesPrepare and AddBodiesFinalize).
 
-* Characters are discovered through the Runic cell grid and tested exactly with CharacterVirtual::GetTransformedShape. The same test with a past transform serves capped-rewind skills.
+* Characters are discovered through the runtime spatial index (SIM-12) and tested exactly with CharacterVirtual::GetTransformedShape. The same test with a past transform serves capped-rewind skills.
 
 * Jolt results (BodyID, contact, fraction) are facts; Runic decides what they mean.
 

@@ -11,7 +11,7 @@ status: "Not started"
 owners: "Engine"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/183"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
 **Slice:** 40 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#183](https://github.com/PedroVicente98/RunicEngine/issues/183)
@@ -29,7 +29,7 @@ modified: "2026-11-03"
 - [ ] **WATER-1** · WaterSystem registry, planar water, WaterSample, cell fragments · [RunicEngine#119](https://github.com/PedroVicente98/RunicEngine/issues/119) · not started
     - WaterSystem registry, planar water, WaterSample, cell fragments
     - **Done when:** Height and flow can be sampled anywhere; fragments load with cells
-    - **Needs:** [[Slice 21 · World partitions|WORLD-3]], [[Slice 7 · Physics|PHYS-1]]
+    - **Needs:** [[Slice 21 · World partitions|WORLD-3]], [[Slice 7 · Physics|PHYS-1]], [[Slice 21 · World partitions|STREAM-2]]
 - [ ] **WATER-2** · Spline rivers, flow, connections and routes · [RunicEngine#120](https://github.com/PedroVicente98/RunicEngine/issues/120) · not started
     - Spline rivers, flow, connections and routes
     - **Done when:** A descending river crosses two cells without a seam

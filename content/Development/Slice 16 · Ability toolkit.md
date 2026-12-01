@@ -31,7 +31,7 @@ modified: "2026-12-01"
 - [ ] **CMB-2** · Targeting, combat volumes and hit detection · [RunicEngine#46](https://github.com/PedroVicente98/RunicEngine/issues/46) · not started
     - Targeting: target slots the Game names, selection helpers (under the aim ray, nearest in a cone, cycling a filtered list), targets in the command payload checked for range, line of sight and relation, aim-assist and homing hooks; combat volumes and hit detection over Physics queries: every hit ordered along the hit timeline with deterministic tie-breaking, filters, and per-ability hit limits the Game sets (stop at the first hit, the third or never), with each hit target’s relation
     - **Done when:** A melee arc and a projectile each hit a dummy exactly once; a target out of range or out of sight is rejected
-    - **Needs:** CMB-1, [[Slice 11d · Volumes and queries|PHYS-5]]
+    - **Needs:** CMB-1, [[Slice 11d · Volumes and queries|PHYS-5]], [[Slice 11d · Volumes and queries|SIM-12]]
 - [ ] **GSH-2** · First skills on the ability toolkit · [RunicGame#9](https://github.com/PedroVicente98/RunicGame/issues/9) · not started
     - First skills on the ability toolkit: one melee, one projectile
     - **Done when:** Both hit a dummy with Game timings

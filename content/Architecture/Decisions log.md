@@ -19,7 +19,7 @@ modified: "2026-12-01"
 | Scale | 5,000 players per world; 100 vs 100 must feel perfect; 500 in one region supported |
 | Coordinates | 64-bit double positions with a real Y axis and a 1 cm minimum unit; Jolt double precision; camera-relative rendering; network positions quantized relative to the cell |
 | World | One main world in continuous coordinates (surface, floating islands, underground spaces); separate persistent maps such as the Game’s sky world are their own WorldId; 51.2 × 51.2 km per map to start (about 2,621 km², about 600 km² of it land); expandable live; continent-scale capable |
-| Clock | 60 Hz master; 30/20/10 Hz domains; combat and physics at 30 Hz |
+| Clock | 60 Hz master; 30/20/10 Hz domains; combat and physics at 30 Hz. These are the Engine’s defaults and RunicGame’s rates: a project sets its own master and domain rates, and domains are named by role (SIM-13, 1 December 2026) |
 | Threading | Every simulation is multi-threaded with fixed phases and barriers |
 | Placement | One region per pod by default; quiet neighbors may share a pod or a process; grow by in-place resize or move by handoff; the World Coordinator places by load, memory and inter-simulation traffic over Agones and co-locates high-traffic pairs up to a per-node cap; busy areas get their own simulation through authority partitions |
 | Networking stack | Engine transport interface; Platform GameNetworkingSockets transport; gRPC with answers; Protobuf service contracts; Engine-encoded realtime messages; NATS publish/subscribe; Go services; Agones and Kubernetes |

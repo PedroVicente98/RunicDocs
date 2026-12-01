@@ -11,7 +11,7 @@ status: "Not started"
 owners: "Engine, Game"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/189"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-01"
 ---
 
 **Slice:** 43a · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Game · **Issue:** [RunicEngine#189](https://github.com/PedroVicente98/RunicEngine/issues/189)
@@ -31,7 +31,7 @@ modified: "2026-11-03"
 - [ ] **GPL-8** · Routine spawning · [RunicEngine#134](https://github.com/PedroVicente98/RunicEngine/issues/134) · not started
     - Routine spawning: when a cell activates, routine entities (escorts, caravans, ships, mob routines) spawn where their routine puts them; stored exceptions override the routine and fade back into it
     - **Done when:** A caravan appears at the right point of its route when a player arrives; a delayed escort rejoins its routine over time
-    - **Needs:** [[Slice 31 · Navigation and spawning|GPL-6]], ENV-6, [[Slice 21 · World partitions|WORLD-3]]
+    - **Needs:** [[Slice 31 · Navigation and spawning|GPL-6]], ENV-6, [[Slice 21 · World partitions|WORLD-3]], [[Slice 21 · World partitions|STREAM-2]]
 - [ ] **GSVC-9** · World routines service · [RunicGame#31](https://github.com/PedroVicente98/RunicGame/issues/31) · not started
     - World routines service: stores player-caused exceptions to routines and how they fade back
     - **Done when:** A delayed escort stays delayed across a simulation restart and rejoins its routine on schedule

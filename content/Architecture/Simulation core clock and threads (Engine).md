@@ -7,10 +7,10 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
-The simulation advances in fixed steps on a 60 Hz master clock with 30, 20 and 10 Hz domains, and every step runs its work across a pool of worker threads.
+The simulation advances in fixed steps on a 60 Hz master clock with 30, 20 and 10 Hz domains, and every step runs its work across a pool of worker threads. Those rates are the Engine’s defaults and RunicGame’s: from SIM-13 a project sets its own master and domain rates (a shooter’s 64 Hz realtime, a slow simulation’s 10 Hz), and the domains are named by their role (realtime, perception, slow) rather than their rate.
 
 ### Multi-rate fixed-step scheduler
 

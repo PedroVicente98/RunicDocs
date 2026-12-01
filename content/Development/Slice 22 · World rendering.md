@@ -11,7 +11,7 @@ status: "Not started"
 owners: "Engine"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/165"
 created: "2026-11-03"
-modified: "2026-11-13"
+modified: "2026-12-01"
 ---
 
 **Slice:** 22 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#165](https://github.com/PedroVicente98/RunicEngine/issues/165)
@@ -33,7 +33,7 @@ modified: "2026-11-13"
 - [ ] **CLI-4** · Mesh-instance extractor with interpolation, camera-relative conversion… · [RunicEngine#65](https://github.com/PedroVicente98/RunicEngine/issues/65) · not started
     - Mesh-instance extractor with interpolation, camera-relative conversion and a stable RenderInstanceId
     - **Done when:** Cooked meshes appear at their entities’ positions far from the origin
-    - **Needs:** [[Slice 5 · Moving entities|CLI-1]], CORE-4
+    - **Needs:** [[Slice 5 · Moving entities|CLI-1]], CORE-4, [[Slice 21 · World partitions|STREAM-2]]
 - [ ] **GDB-5** · Mesh instances from cooked cells and entities, repeated meshes as… · [RunicEngine#68](https://github.com/PedroVicente98/RunicEngine/issues/68) · not started
     - Mesh instances from cooked cells and entities, repeated meshes as MultiMesh, assets from the project or the .pck
     - **Done when:** Cooked meshes draw correctly far from the origin

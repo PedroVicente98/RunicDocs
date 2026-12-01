@@ -8,7 +8,7 @@ modified: "2026-12-01"
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
 
-**Progress:** 1 of 57 slices done · 3 of 241 packages done (Engine 3 of 145, Game 0 of 42, no issue 0 of 28, Platform 0 of 26) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
+**Progress:** 1 of 57 slices done · 3 of 243 packages done (Engine 3 of 145, Game 0 of 42, no issue 0 of 30, Platform 0 of 26) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
 
 **Slices**
 
@@ -25,7 +25,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 10 · Worker pool]] · 0/2 packages · Engine
 - [ ] [[Slice 11 · Spatial index]] · 0/1 packages · Engine
 - [ ] [[Slice 11a · Test project and scenarios]] · 0/4 packages · Engine
-- [ ] [[Slice 11b · Live inspection and editing]] · 0/6 packages · Engine
+- [ ] [[Slice 11b · Live inspection and editing]] · 0/7 packages · Engine
 - [ ] [[Slice 11c · Cells in the simulation]] · 0/3 packages · Engine
 - [ ] [[Slice 11d · Volumes and queries]] · 0/5 packages · Engine
 - [ ] [[Slice 11e · Lua scripting]] · 0/3 packages · Engine
@@ -59,7 +59,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 35 · AI editor]] · 0/2 packages · Engine
 - [ ] [[Slice 36 · Multiple simulations]] · 0/6 packages · Engine, Platform
 - [ ] [[Slice 37 · Cross-border combat]] · 0/4 packages · Engine
-- [ ] [[Slice 38 · Battle scale]] · 0/4 packages · Engine
+- [ ] [[Slice 38 · Battle scale]] · 0/5 packages · Engine
 - [ ] [[Slice 39 · Operations]] · 0/9 packages · Engine, Platform, Game
 - [ ] [[Slice 40 · Water bodies]] · 0/4 packages · Engine
 - [ ] [[Slice 41 · Floating and swimming]] · 0/2 packages · Engine

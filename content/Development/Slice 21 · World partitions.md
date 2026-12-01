@@ -36,16 +36,16 @@ modified: "2026-12-01"
     - **Needs:** [[Slice 9 · First cooker proof|ASSET-1]]
 - [ ] **STREAM-2** · Activation streaming: load and unload requests from WORLD-3’s activation volumes, packages read asynchronously through ASSET-2, cells applied at safe ticks within a per-tick budget, server and client content · no issue · not started
     - Activation streaming: load and unload requests from WORLD-3’s activation volumes, packages read asynchronously through ASSET-2, cells applied at safe ticks within a per-tick budget, server and client content
-    - **Done when:** Walking across cells loads and unloads them without stalling a tick; a burst of cells spreads over several ticks within the budget
+    - **Done when:** Walking across cells loads and unloads them without stalling a tick; a burst of cells spreads over several ticks within the budget; a re-cooked cell replaces its loaded version in a running server at a safe tick
     - **Needs:** [[Slice 11c · Cells in the simulation|STREAM-1]], WORLD-3, ASSET-2
 - [ ] **COOK-3** · World cooking from scenes · [RunicEngine#60](https://github.com/PedroVicente98/RunicEngine/issues/60) · not started
     - World cooking from scenes: regions, sectors, sparse 3D cells, authored volumes, spawn areas, manifests, packages, Zstandard; client cell visual lists
     - **Done when:** Two region scenes and a cave volume cook into random-access packages
     - **Needs:** [[Slice 9 · First cooker proof|COOK-1]], [[Slice 11 · Spatial index|WORLD-2]]
 - [ ] **GDT-7** · Marker nodes and world cooking from scenes · [RunicEngine#62](https://github.com/PedroVicente98/RunicEngine/issues/62) · not started
-    - Marker nodes and world cooking from scenes: RunicVolume3D, RunicSpawnArea3D, RunicInteractable3D, RunicRoute3D, RunicCollider3D; incremental cooking of the touched cells; spawn-area preview of candidate points
+    - Marker nodes and world cooking from scenes: volume markers by category (trigger, blocking, rule area, presentation) with their authored IDs, RunicSpawnArea3D, RunicInteractable3D, RunicRoute3D, RunicCollider3D; incremental cooking of the touched cells; spawn-area preview of candidate points
     - **Done when:** A region scene with a cave volume and a spawn area cooks into cells; moving a rock re-cooks only its cells
-    - **Needs:** [[Slice 9 · First cooker proof|GDT-4]], COOK-3
+    - **Needs:** [[Slice 9 · First cooker proof|GDT-4]], COOK-3, [[Slice 11d · Volumes and queries|WORLD-4]]
 - [ ] **GDT-8** · Region tools · [RunicEngine#63](https://github.com/PedroVicente98/RunicEngine/issues/63) · not started
     - Region tools: World.tscn with RunicRegion3D proxies, New region from layout, read-only neighbor proxies with a border band, 64-bit region origins
     - **Done when:** Opening a 100 km² world loads only proxies; a region opens with its neighbors as proxies
