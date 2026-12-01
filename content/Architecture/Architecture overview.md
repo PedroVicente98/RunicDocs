@@ -34,7 +34,7 @@ Read it as build dependencies: each band links only the bands below it, and noth
 | Simulation | Scheduler, threads, Flecs, Jolt, world space, cell streaming | Which systems run and their rules | — |
 | Skills and combat | GameplayAPI group (Gameplay and Combat modules): ability toolkit, input buffer, targeting, hit timing, tags, attribute API and pools, lifecycle, relation hook, status storage, rule pipeline, hit resolution, control primitives | Skill definitions, attributes (Health, Stamina, Mana…) and the death rule, status policies, crowd control, Stagger, Resolve and Tolerance, damage types and formula, resolver order, relations and factions | — |
 | Defense and threat | Invulnerability restrictions, hit-resolution stages, threat table | Evasion charges, Guard modes, armor effects, taunt, Challenge | — |
-| Custom code | Behavior registries, hooks, context and output buffers; the Lua runtime and its bindings (Runic::Scripting, slice 37a) | The behaviors, in C++ or Lua | — |
+| Custom code | Behavior registries, hooks, context and output buffers; the Lua runtime and its bindings (Runic::Scripting, from slice 11e) | The behaviors, in C++ or Lua | — |
 | Movement | CharacterVirtual, movement modes (walk, sprint, glide, flight, climbing, mount), mode permission, prediction, validation | Speeds, dashes, mount, glider and wing stats; flight zones and the altitude ceiling | — |
 | Light, perception, AI | The APIs, computation, behavior-tree framework and editor | Values, mob profiles, trees, custom nodes | — |
 | Items and inventory | Runtime item and container mirrors | Item definitions, grades, upgrade rules; Inventory service rules (stacking, binding, trade limits) | Item ledger and currency wallets as mechanisms, with no game rules |

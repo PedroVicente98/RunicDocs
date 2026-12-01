@@ -114,7 +114,8 @@ ctx.Has(player, Mounted);           // a toggle test
 | Melee volumes, AoEs | Shape used in CollideShape |
 | Projectiles | Shape used in CastShape, one cast per tick segment |
 | Triggers that move with an entity (a ship’s deck, a boss aura) | Sensor Body |
-| Static rule areas (quest areas, nodes, Overhear zones, spawn areas) | None: authored volumes in the Runic spatial index |
+| Static rule areas and triggers (quest areas, nodes, Overhear zones, spawn areas, event volumes) | None: authored volumes in the Runic spatial index; a static trigger’s entries and exits come from the runtime spatial index (SIM-11, SIM-12) |
+| Invisible walls and other blocking volumes | Static Body |
 
 * Shapes are immutable and shared through a registry: many skills reuse one SwordArcSmall.
 

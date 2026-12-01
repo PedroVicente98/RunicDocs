@@ -8,7 +8,7 @@ modified: "2026-12-01"
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
 
-**Progress:** 1 of 56 slices done · 3 of 232 packages done (Engine 3 of 145, Game 0 of 42, no issue 0 of 19, Platform 0 of 26) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
+**Progress:** 1 of 57 slices done · 3 of 241 packages done (Engine 3 of 145, Game 0 of 42, no issue 0 of 28, Platform 0 of 26) · 4 packages ready to start: CORE-1, APP-1, GDB-1, GAME-0.
 
 **Slices**
 
@@ -24,20 +24,22 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 9 · First cooker proof]] · 0/4 packages · Engine
 - [ ] [[Slice 10 · Worker pool]] · 0/2 packages · Engine
 - [ ] [[Slice 11 · Spatial index]] · 0/1 packages · Engine
-- [ ] [[Slice 11a · Test project and scenarios]] · 0/3 packages · Engine
+- [ ] [[Slice 11a · Test project and scenarios]] · 0/4 packages · Engine
 - [ ] [[Slice 11b · Live inspection and editing]] · 0/6 packages · Engine
-- [ ] [[Slice 11c · Cells in the simulation]] · 0/1 packages · Engine
+- [ ] [[Slice 11c · Cells in the simulation]] · 0/3 packages · Engine
+- [ ] [[Slice 11d · Volumes and queries]] · 0/5 packages · Engine
+- [ ] [[Slice 11e · Lua scripting]] · 0/3 packages · Engine
 - [ ] [[Slice 12 · Transport]] · 0/4 packages · Engine, Platform
 - [ ] [[Slice 13 · Replication]] · 0/5 packages · Engine
 - [ ] [[Slice 14 · Prediction]] · 0/5 packages · Engine, Game
-- [ ] [[Slice 15 · Character state]] · 0/3 packages · Engine, Game
+- [ ] [[Slice 15 · Character state]] · 0/2 packages · Engine, Game
 - [ ] [[Slice 16 · Ability toolkit]] · 0/4 packages · Engine, Game
 - [ ] [[Slice 17 · Statuses and rules]] · 0/4 packages · Engine, Game
 - [ ] [[Slice 18 · Defense]] · 0/3 packages · Engine, Game
 - [ ] [[Slice 19 · Combat prototype]] · 0/5 packages · Engine, Game
-- [ ] [[Slice 20 · Data-driven content]] · 0/6 packages · Engine, Game
+- [ ] [[Slice 20 · Data-driven content]] · 0/7 packages · Engine, Game
 - [ ] [[Slice 20a · Arena prototype]] · 0/1 packages · Game
-- [ ] [[Slice 21 · World partitions]] · 0/7 packages · Engine
+- [ ] [[Slice 21 · World partitions]] · 0/8 packages · Engine
 - [ ] [[Slice 22 · World rendering]] · 0/4 packages · Engine
 - [ ] [[Slice 23 · Animated characters]] · 0/4 packages · Engine
 - [ ] [[Slice 23a · World UI]] · 0/3 packages · Engine, Game
@@ -48,7 +50,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 27 · Accounts and characters]] · 0/4 packages · Platform, Game
 - [ ] [[Slice 28 · Persistence]] · 0/4 packages · Engine, Platform, Game
 - [ ] [[Slice 29 · Scripted sequences]] · 0/4 packages · Engine, Game
-- [ ] [[Slice 30 · Quests]] · 0/6 packages · Engine, Platform, Game
+- [ ] [[Slice 30 · Quests]] · 0/7 packages · Engine, Platform, Game
 - [ ] [[Slice 31 · Navigation and spawning]] · 0/3 packages · Engine
 - [ ] [[Slice 32 · AI brains]] · 0/2 packages · Engine
 - [ ] [[Slice 33 · Perception at night]] · 0/3 packages · Engine, Game
@@ -57,7 +59,6 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 35 · AI editor]] · 0/2 packages · Engine
 - [ ] [[Slice 36 · Multiple simulations]] · 0/6 packages · Engine, Platform
 - [ ] [[Slice 37 · Cross-border combat]] · 0/4 packages · Engine
-- [ ] [[Slice 37a · Lua scripting]] · 0/4 packages · Engine
 - [ ] [[Slice 38 · Battle scale]] · 0/4 packages · Engine
 - [ ] [[Slice 39 · Operations]] · 0/9 packages · Engine, Platform, Game
 - [ ] [[Slice 40 · Water bodies]] · 0/4 packages · Engine

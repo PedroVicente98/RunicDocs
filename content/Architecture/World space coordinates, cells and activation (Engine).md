@@ -135,6 +135,8 @@ On MSVC, C4244 also catches lossy integer conversions, so the first build will r
 
 * Underground spaces live in the main world beneath the surface, in the same coordinates; nothing in the Engine knows Surface, Sky or Underground. Weather, wind and skylight read volume flags (a cave volume is sheltered and dark).
 
+* **Categories and authored IDs (WORLD-4).** Each kind belongs to a category that decides what the Engine does with it and which marker node the editor shows: a trigger reports entries and exits as facts, a blocking volume is solid collision, a rule area is asked by point (a cave, a flight zone), a spawn area holds spawn rules, a presentation volume carries light, fog or sound for the client. The Game names its kinds inside each category. Each placed volume has a stable authored ID that data and scripts refer to (a quest objective “enter this cave”, a script bound to one event volume).
+
 * **Indivisible volumes** (an island, a castle, a docked ship) are flagged so that no ownership boundary ever cuts them: the whole volume always belongs to one simulation.
 
 ```cpp

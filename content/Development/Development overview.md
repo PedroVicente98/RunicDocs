@@ -38,6 +38,10 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 
 ![[Slice 11c · Cells in the simulation]]
 
+![[Slice 11d · Volumes and queries]]
+
+![[Slice 11e · Lua scripting]]
+
 ![[Slice 12 · Transport]]
 
 ![[Slice 13 · Replication]]
@@ -97,8 +101,6 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 ![[Slice 36 · Multiple simulations]]
 
 ![[Slice 37 · Cross-border combat]]
-
-![[Slice 37a · Lua scripting]]
 
 ![[Slice 38 · Battle scale]]
 

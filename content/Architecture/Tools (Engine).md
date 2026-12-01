@@ -49,11 +49,12 @@ Decided on 1 December 2026, so that the tools exist before the systems they insp
 | Debug streams and the server’s debug shapes | Streams dock and viewport | The attach | NET-7, GDT-13, slice 13 |
 | Network (connections, bandwidth, snapshot sizes, loss) | Network dock and client overlay | Servers and clients | Network’s provider, slice 13 |
 | Prediction (corrections, predicted against authoritative) | Client overlay and dock | The client | The Client’s provider, slice 14 |
+| Volumes and who is inside them | World dock and debug layer | Servers and clients | SIM-11, slice 11d |
 | Streamed cells (loaded, loading, activation volumes) | Dock and debug layer | Servers and clients | Streaming’s provider, slices 11c and 21 |
 | Resolver debugger | Dock | Servers, through the attach | GDT-5, slice 17 |
 | Runic data (inspectors generated from schemas) | Godot’s inspector | Data/ files | GDT-6, slice 20 |
-| Scripts on nodes (RunicScript and its parameters) | Godot’s inspector | The scene | GDT-17 |
-| Live scripting (VMs, memory, budgets, errors with file and line, reloads) | Scripting dock | The attach | Scripting’s provider |
+| Scripts on nodes (RunicScript and its parameters) | Godot’s inspector | The scene | GDT-17, slice 21 |
+| Live scripting (VMs, memory, budgets, errors with file and line, reloads) | Scripting dock | The local world and the attach | SCR-3, slice 11e |
 | AI (live tree, memory, intents) | AI dock | The attach | AI-5, GDT-12, slices 34 and 35 |
 | Operations across many servers | Grafana | Prometheus | PBND-3, PINF-2, slice 39 |
 

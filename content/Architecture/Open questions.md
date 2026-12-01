@@ -15,14 +15,17 @@ These questions were collected on 13 November 2026 from the repositories' former
 
 | Question | Decided in |
 | :---- | :---- |
+| The layering and naming of World, Physics and Simulation (analysis of 1 December 2026). Physics links only Core today, although its catalog row allows World, so the row reads as if World sat below Physics. Proposal: Physics depends on Core only; World (the world’s space: coordinates, cells, the spatial index, volumes as data) and Physics are sibling services; Simulation is the running world that composes them, as Unreal’s UWorld owns its physics scene and Godot’s World3D its physics space; volume bodies are made there (SIM-11). Optionally rename Runic::World to a name that says space rather than the running world | Owner, before slice 11d’s kickoff |
+| Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 11e), the editor’s palettes and the Cooker can use them before GameplayFlow (slice 29). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 11e) |
+| Stable authored IDs for marker nodes: slice 9 derives a mesh’s AssetId from its file’s Godot UID and node path, so renaming a node changes its ID, while volumes, spawn areas and interactables need IDs that data and scripts can refer to across renames. Proposal: an explicit content ID property on Runic marker nodes, unique per world and checked by the Cooker | WORLD-4 contract session (slice 11d) |
 | Inspection providers (CORE-9, SIM-10) were adopted provisionally on 1 December 2026: the owner confirms the design after reading the code | Owner, before CORE-9’s contract session (slice 11b) |
 | Whether a project tool will ever need Engine code inside the editor, which only a modular build (the Engine as shared libraries) would allow, and how such a tool would move from the editor extension interface to it | Owner, with GDT-20 (slice 20) |
 | GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay’s catalog row allows only Simulation and Environment: confirm that they arrive through Simulation’s public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
 | The MoveTo and MoveGoal contract between Navigation and AI | NAV-1 contract session, with AI-2 |
 | How development builds turn on Jolt’s debug renderer, which the build configures off | PHYS-3 contract session (slice 8) |
 | The shape of the override operation ENV-5 receives through the service port’s inbox | PBND-4 (slice 30) and PCS-3 (slice 43) |
-| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 37a) |
-| Whether a predicted script hook may also run on the client (the same bytecode on both sides, kept simple, corrected by the server), or scripts stay server-only | SCR-4, when the expansion slices are planned |
+| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 11e) |
+| Whether a predicted script hook may also run on the client (the same bytecode on both sides, kept simple, corrected by the server), or scripts stay server-only | SCR-6, when the expansion slices are planned |
 
 ### Platform
 

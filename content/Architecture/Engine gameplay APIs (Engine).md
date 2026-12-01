@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-01"
 ---
 
 The Engine provides generic, thread-safe building blocks for gameplay, grouped under the GameplayAPI umbrella: Runic::Gameplay (character state, movement, restrictions, interactions, items), Runic::Combat (abilities, targeting, hit detection, statuses, rules, hit resolution, threat), Runic::GameplayFlow (scripted sequences) and Runic::Quest (the quest runtime). Each is its own module with its own boundary and tests. The Engine knows timelines, tags, statuses, rules, threat and perception, but not Health, Stagger, Guard, factions or any other concrete rule.
@@ -69,7 +69,7 @@ Common policies are not Engine code. The new-project assistant in the RunicEdito
 
 ### Content scripting (Lua)
 
-Lua (slice 37a) writes content logic: what belongs to one named piece of content and runs when something happens. Systemic logic, what applies to every entity of a kind on every tick, stays in C++ systems configured by data. A Lua script is never compiled to C++: the Cooker turns it into bytecode and the Lua VM, a small C library linked into the simulation, runs it; when a script calls the API, the call enters the same C++ that Game code calls.
+Lua (from slice 11e) writes content logic: what belongs to one named piece of content and runs when something happens. Systemic logic, what applies to every entity of a kind on every tick, stays in C++ systems configured by data. A Lua script is never compiled to C++: the Cooker turns it into bytecode and the Lua VM, a small C library linked into the simulation, runs it; when a script calls the API, the call enters the same C++ that Game code calls.
 
 | In Lua | In C++ (systems) and data |
 | :---- | :---- |
@@ -82,7 +82,7 @@ Lua (slice 37a) writes content logic: what belongs to one named piece of content
 
 **Runtime rules.**
 
-* **One VM per simulation, on the simulation thread.** In this slice Lua entries plug only into the registries that run there (GameplayFlow, Quest, interactions); C++ systems stay on the worker pool.
+* **One VM per simulation, on the simulation thread.** Slice 11e binds the core of the Runic API (entities, component fields, states, facts, commands, timers) for development commands, scripted test scenarios and reactions to facts; Lua entries plug into the GameplayFlow, Quest and interaction registries when those exist (SCR-5, slice 30). C++ systems stay on the worker pool.
 * **Event-driven.** A script runs on a fact, on a phase change or at a low rate, never per entity per tick. A script call costs about 0.4 µs over the same logic in C++, about 5 to 12% of a typical interaction whose real work is the C++ it calls (estimate).
 * **Sandboxed and budgeted.** No io, os, load, debug or package; a memory cap per VM; an instruction budget per call. A runaway script is stopped and logged; the tick completes.
 * **Handles, never raw values.** Entity, GlobalEntity and WorldPosition are opaque handles with their C++ type rules; Flecs and Jolt are never reachable.

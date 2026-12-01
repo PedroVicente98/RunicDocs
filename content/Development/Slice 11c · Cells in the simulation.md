@@ -13,18 +13,26 @@ created: "2026-12-01"
 modified: "2026-12-01"
 ---
 
-**Slice:** 11c · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 11c · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
 
-← [[Slice 11b · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 12 · Transport]] →
+← [[Slice 11b · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 11d · Volumes and queries]] →
 
 **Runnable result:** The client walks a cooked folder drawn as grey shaded collision; RunicServer, the editor and the client load cooked cells through one streaming path
 
-**Proves:** Cell streaming through content handlers
+**Proves:** Cell streaming through content handlers, component lifecycle hooks, the Engine’s physics-geometry extractor
 
 **Godot:** Cooked collision drawn shaded in the client
 
 ### Packages
 
+- [ ] **ECS-4** · Component lifecycle hooks behind the Runic API: on add and on remove of a component, for the systems that keep something per entity (the physics bridge, streaming, volume membership); a Relation whose target is destroyed exits with its fact · no issue · not started
+    - Component lifecycle hooks behind the Runic API: on add and on remove of a component, for the systems that keep something per entity (the physics bridge, streaming, volume membership); a Relation whose target is destroyed exits with its fact
+    - **Done when:** Removing a component or destroying its entity calls the hook once; an observable Relation whose target is destroyed emits StateExited
+    - **Needs:** [[Slice 4 · ECS and world coordinates|ECS-2]]
+- [ ] **CLI-11** · The Engine’s physics-geometry extractor: Physics’ debug geometry into the RenderFrame from a Client extractor any client program reuses (RunicClient holds it today) · no issue · not started
+    - The Engine’s physics-geometry extractor: Physics’ debug geometry into the RenderFrame from a Client extractor any client program reuses (RunicClient holds it today)
+    - **Done when:** RunicClient and the cooked-folder scenario draw collision through the Client extractor
+    - **Needs:** [[Slice 5 · Moving entities|CLI-1]], [[Slice 8 · Physics view|PHYS-3]]
 - [ ] **STREAM-1** · Cell streaming, first version: a cooked folder put into a simulation through content handlers that modules register (static collision as bodies; volumes into World), and taken out again; RunicServer, the editor’s local world and the Cooker’s test use it instead of their own copies; a client scenario walks the folder with its collision drawn as shaded surfaces · no issue · not started
     - Cell streaming, first version: a cooked folder put into a simulation through content handlers that modules register (static collision as bodies; volumes into World), and taken out again; RunicServer, the editor’s local world and the Cooker’s test use it instead of their own copies; a client scenario walks the folder with its collision drawn as shaded surfaces
     - **Done when:** RunicServer, the editor and the client load the same folder and a character walks on it; unloading leaves no body or volume behind

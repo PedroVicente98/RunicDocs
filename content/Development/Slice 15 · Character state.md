@@ -11,16 +11,16 @@ status: "Not started"
 owners: "Engine, Game"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/158"
 created: "2026-11-03"
-modified: "2026-11-13"
+modified: "2026-12-01"
 ---
 
-**Slice:** 15 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Game · **Issue:** [RunicEngine#158](https://github.com/PedroVicente98/RunicEngine/issues/158)
+**Slice:** 15 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Game · **Issue:** [RunicEngine#158](https://github.com/PedroVicente98/RunicEngine/issues/158)
 
 ← [[Slice 14 · Prediction]] · [[RunicGame — Development|All slices]] · [[Slice 16 · Ability toolkit]] →
 
-**Runnable result:** A dummy has health, tags and modifiers; casts and overlaps are drawn
+**Runnable result:** A dummy has health, tags and modifiers
 
-**Proves:** Attribute API, modifiers, pools and the lifecycle API, gameplay queries; Health declared by the Game
+**Proves:** Attribute API, modifiers, pools and the lifecycle API; Health declared by the Game
 
 ### Packages
 
@@ -28,10 +28,6 @@ modified: "2026-11-13"
     - Attribute API and modifiers: attributes the Game declares (ID, type, default, limits, replication, prediction) plus the Engine’s own movement and interaction attributes; modifier stacks with a replaceable aggregation; resource pools with a regeneration scheduler that runs Game rules; tags; the lifecycle API Kill(entity, source), which emits the death and kill facts (Combat fills in the source); the relation hook
     - **Done when:** Modifier order is deterministic; pools clamp; a test game declares Health and dies through Kill; the Engine declares no game attribute
     - **Needs:** [[Slice 5 · Moving entities|SIM-2]], [[Slice 9 · First cooker proof|CNT-1]]
-- [ ] **PHYS-5** · Gameplay queries · [RunicEngine#44](https://github.com/PedroVicente98/RunicEngine/issues/44) · not started
-    - Gameplay queries: ray, shape cast, overlap, per-worker query queues
-    - **Done when:** Results are identical for a fixed scene with any worker count
-    - **Needs:** [[Slice 7 · Physics|PHYS-1]], [[Slice 10 · Worker pool|SIM-3]]
 - [ ] **GSH-8** · Character attributes and pools · [RunicGame#49](https://github.com/PedroVicente98/RunicGame/issues/49) · not started
     - Character attributes and pools: Health, Stamina and Mana declared on the Engine attribute API, their regeneration rules, and the death rule (Health at zero calls Kill)
     - **Done when:** A dummy loses Health, dies through Kill and emits one kill fact; pools regenerate by RunicGame’s rule
