@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "54"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/346"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 54 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Platform
+**Slice:** 54 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#346](https://github.com/PedroVicente98/RunicEngine/issues/346)
 
 ← [[Slice 53 · Persistence]] · [[RunicGame — Development|All slices]] · [[Slice 55 · Scripted sequences]] →
 
@@ -25,15 +28,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **ASSET-3** · Labels and catalogs: labels on definitions and assets; the Cooker groups packages by label; one catalog per build (ID to package, hash, size and URL) that the client loads at login; Prefetch, IsReady and Release by label; a report of assets packed twice · no issue · not started
+- [ ] **ASSET-3** · Labels and catalogs · [RunicEngine#218](https://github.com/PedroVicente98/RunicEngine/issues/218) · not started
     - Labels and catalogs: labels on definitions and assets; the Cooker groups packages by label; one catalog per build (ID to package, hash, size and URL) that the client loads at login; Prefetch, IsReady and Release by label; a report of assets packed twice
     - **Done when:** A content-only patch is a new catalog plus the changed packages; Prefetch(label) has a test arena ready before it is entered
     - **Needs:** [[Slice 45 · World partitions|ASSET-2]], [[Slice 47 · Streamed world on screen|COOK-4]]
-- [ ] **ASSET-4** · On-demand packs: packs left out of the install and downloaded when the server says they are needed, through signed links that expire · no issue · not started
+- [ ] **ASSET-4** · On-demand packs · [RunicEngine#219](https://github.com/PedroVicente98/RunicEngine/issues/219) · not started
     - On-demand packs: packs left out of the install and downloaded when the server says they are needed, through signed links that expire
     - **Done when:** A pack marked on demand is absent after install and arrives when the server asks for it
     - **Needs:** ASSET-3
-- [ ] **PCDN-1** · Pack unlocks and the CDN: signed download links that expire, given only to accounts that unlocked a pack's content · no issue · not started
+- [ ] **PCDN-1** · Pack unlocks and the CDN · [RunicPlatform#44](https://github.com/PedroVicente98/RunicPlatform/issues/44) · not started
     - Pack unlocks and the CDN: signed download links that expire, given only to accounts that unlocked a pack's content
     - **Done when:** A gated pack downloads for an account that unlocked it and never for one that did not
     - **Needs:** [[Slice 52 · Accounts|PCS-1]], [[Slice 51 · Service foundation and the plugin|PSDK-2]]

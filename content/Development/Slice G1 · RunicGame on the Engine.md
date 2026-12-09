@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "G1"
 status: "Not started"
 owners: "Game"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/56"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G1 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G1 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#56](https://github.com/PedroVicente98/RunicGame/issues/56)
 
 ← [[Slice 77+ · Expansion]] · [[RunicGame — Development|All slices]] · [[Slice G2 · RunicGame as a project]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GAME-0** · RunicGameClient and RunicGameServer on the Engine: the shipping executables link the Engine and the game's modules; RunicGame is a project with no submodules; the Game catalog moves to the standalone layout with its RunicDocs table · no issue · not started
+- [ ] **GAME-0** · RunicGameClient and RunicGameServer on the Engine · [RunicGame#6](https://github.com/PedroVicente98/RunicGame/issues/6) · not started
     - RunicGameClient and RunicGameServer on the Engine: the shipping executables link the Engine and the game's modules; RunicGame is a project with no submodules; the Game catalog moves to the standalone layout with its RunicDocs table
     - **Done when:** Both start and stop cleanly in CI; the server links no presentation module
     - **Needs:** [[Slice 1 · Window and layers|APP-1]], [[Slice 1 · Window and layers|WIN-1]]

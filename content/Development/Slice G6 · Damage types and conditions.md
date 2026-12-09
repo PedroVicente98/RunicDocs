@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G6"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/61"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G6 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G6 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#61](https://github.com/PedroVicente98/RunicGame/issues/61)
 
 ← [[Slice G5 · First skills and relations]] · [[RunicGame — Development|All slices]] · [[Slice G7 · Defense]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-3** · Damage types, resolver order, status application policies (build-up and stacking), Bleed, Stagger and one interaction · no issue · not started
+- [ ] **GSH-3** · Damage types, resolver order, Bleed, Stagger and one interaction · [RunicGame#10](https://github.com/PedroVicente98/RunicGame/issues/10) · not started
     - Damage types, resolver order, status application policies (build-up and stacking), Bleed, Stagger and one interaction
     - **Done when:** A Stagger on an already staggered target becomes Trip
     - **Needs:** [[Slice 39 · Statuses and effects|CMB-4]]

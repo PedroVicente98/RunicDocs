@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "62"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/349"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 62 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 62 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#349](https://github.com/PedroVicente98/RunicEngine/issues/349)
 
 ← [[Slice 61 · AI state layer]] · [[RunicGame — Development|All slices]] · [[Slice 63 · Perception at night]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **AI-8** · Smart-object slots: objects declare slots (sit, sell, watch) that NPCs find, claim, use and release; only in active cells · no issue · not started
+- [ ] **AI-8** · Smart-object slots · [RunicEngine#249](https://github.com/PedroVicente98/RunicEngine/issues/249) · not started
     - Smart-object slots: objects declare slots (sit, sell, watch) that NPCs find, claim, use and release; only in active cells
     - **Done when:** Test NPCs sit, browse a stall and gather to watch an incident
     - **Needs:** [[Slice 61 · AI state layer|AI-7]], GPL-9
-- [ ] **GPL-9** · Slot reservation shared by players and NPCs: the interactions' reservation extended to smart-object slots · no issue · not started
+- [ ] **GPL-9** · Slot reservation shared by players and NPCs · [RunicEngine#235](https://github.com/PedroVicente98/RunicEngine/issues/235) · not started
     - Slot reservation shared by players and NPCs: the interactions' reservation extended to smart-object slots
     - **Done when:** A player and an NPC never take one seat
     - **Needs:** [[Slice 55 · Scripted sequences|GPL-5]]

@@ -86,7 +86,7 @@ flowchart LR
 * **The numbers are data.** Cost X, the forced-move limit and the lowest dilation rate live in settings, with placeholder values until the tests.
 * **When load falls,** empty channels close and players join the remaining ones.
 * **Realms,** whole copies of a world, fit the same model: each copy is a world in the directory, with its own mesh and coordinator.
-* **Open:** a free channel list lets players hop channels to hunt a rare spawn; see [[Open questions#Game channels and PvP|Open questions]].
+* **Open:** a free channel list lets players hop channels to hunt a rare spawn; the game decides it, and RunicGame's question is in the Vision ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
 
 ### Two meanings of "dynamic"
 

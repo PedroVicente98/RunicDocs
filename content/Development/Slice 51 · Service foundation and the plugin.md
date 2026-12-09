@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "51"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicPlatform/issues/30"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 51 · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine, Platform
+**Slice:** 51 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine, Platform · **Issue:** [RunicPlatform#30](https://github.com/PedroVicente98/RunicPlatform/issues/30)
 
 ← [[Slice 50 · Night on screen]] · [[RunicGame — Development|All slices]] · [[Slice 52 · Accounts]] →
 
@@ -27,23 +30,23 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PINF-1** · The runic-platform CLI and the local processes environment: PostgreSQL, NATS and the services started as processes by one command, from profiles in infra/ · no issue · not started
+- [ ] **PINF-1** · The runic-platform CLI and the local processes environment · [RunicPlatform#9](https://github.com/PedroVicente98/RunicPlatform/issues/9) · not started
     - The runic-platform CLI and the local processes environment: PostgreSQL, NATS and the services started as processes by one command, from profiles in infra/
     - **Done when:** The environment starts and the service tests pass against it
     - **Needs:** nothing
-- [ ] **PCT-1** · Protobuf service APIs and fact messages; C++ and Go code generation (the connect-ticket format moved to the Engine) · no issue · not started
+- [ ] **PCT-1** · Protobuf service APIs and fact messages; C++ and Go code generation · [RunicPlatform#6](https://github.com/PedroVicente98/RunicPlatform/issues/6) · not started
     - Protobuf service APIs and fact messages; C++ and Go code generation (the connect-ticket format moved to the Engine)
     - **Done when:** Both languages round-trip the same message
     - **Needs:** [[Slice 0 · Build without Godot|BUILD-1]]
-- [ ] **PSDK-1** · Go service skeleton: configuration, gRPC wiring, metrics · no issue · not started
+- [ ] **PSDK-1** · Go service skeleton · [RunicPlatform#10](https://github.com/PedroVicente98/RunicPlatform/issues/10) · not started
     - Go service skeleton: configuration, gRPC wiring, metrics
     - **Done when:** A sample service answers a gRPC call and reports metrics
     - **Needs:** PCT-1
-- [ ] **PSDK-2** · Persistence: PostgreSQL, transactions, migrations, idempotency store · no issue · not started
+- [ ] **PSDK-2** · Persistence · [RunicPlatform#11](https://github.com/PedroVicente98/RunicPlatform/issues/11) · not started
     - Persistence: PostgreSQL, transactions, migrations, idempotency store
     - **Done when:** A retried operation commits once
     - **Needs:** PSDK-1
-- [ ] **PPLG-1** · The RunicPlatform plugin: Plugins/RunicPlatform in the Engine, enabled per project; the PlatformOnlineBackend over the Platform's C++ client SDK (a pinned package, or the sibling checkout); the pinned Go SDK copy, with the editor keeping Services/go.mod current; the version check against an environment's Platform · no issue · not started
+- [ ] **PPLG-1** · The RunicPlatform plugin · [RunicEngine#307](https://github.com/PedroVicente98/RunicEngine/issues/307) · not started
     - The RunicPlatform plugin: Plugins/RunicPlatform in the Engine, enabled per project; the PlatformOnlineBackend over the Platform's C++ client SDK (a pinned package, or the sibling checkout); the pinned Go SDK copy, with the editor keeping Services/go.mod current; the version check against an environment's Platform
     - **Done when:** A project with the plugin enabled builds and runs against the local processes environment; a version mismatch is reported on connect; a project without it runs on the Local backend
     - **Needs:** [[Slice 30 · Transport and online interfaces|ONL-1]], PSDK-1

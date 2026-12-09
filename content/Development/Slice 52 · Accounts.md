@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "52"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicPlatform/issues/31"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 52 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Platform
+**Slice:** 52 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Platform · **Issue:** [RunicPlatform#31](https://github.com/PedroVicente98/RunicPlatform/issues/31)
 
 ← [[Slice 51 · Service foundation and the plugin]] · [[RunicGame — Development|All slices]] · [[Slice 52a · Platform area and Control API]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **SIM-5** · Service port: an outbox of durable operations with stable operation IDs and an inbox of accepted results drained at the TickBoundary; the Engine interface the Platform services bridge implements, shipped as the header-only Runic::SimulationPort target (Core types only) · no issue · not started
+- [ ] **SIM-5** · Service port · [RunicEngine#85](https://github.com/PedroVicente98/RunicEngine/issues/85) · not started
     - Service port: an outbox of durable operations with stable operation IDs and an inbox of accepted results drained at the TickBoundary; the Engine interface the Platform services bridge implements, shipped as the header-only Runic::SimulationPort target (Core types only)
     - **Done when:** A fake port that delivers a result twice is applied once; no I/O callback touches Flecs
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], [[Slice 7 · ECS and world coordinates|EVT-1]]
-- [ ] **PCS-1** · Accounts and entitlements, GlobalPlayerId issue, login, connect tickets signed with rotating keys whose public halves the simulations load · no issue · not started
+- [ ] **PCS-1** · Accounts and entitlements, GlobalPlayerId issue, login, connect tickets… · [RunicPlatform#13](https://github.com/PedroVicente98/RunicPlatform/issues/13) · not started
     - Accounts and entitlements, GlobalPlayerId issue, login, connect tickets signed with rotating keys whose public halves the simulations load
     - **Done when:** Login returns a signed ticket the simulation accepts
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]], [[Slice 30 · Transport and online interfaces|PTR-2]]
-- [ ] **PBND-1** · The plugin's service port: the Engine service port's backend with asynchronous gRPC calls; completions queued for the TickBoundary · no issue · not started
+- [ ] **PBND-1** · The plugin's service port · [RunicEngine#308](https://github.com/PedroVicente98/RunicEngine/issues/308) · not started
     - The plugin's service port: the Engine service port's backend with asynchronous gRPC calls; completions queued for the TickBoundary
     - **Done when:** A slow service never delays a tick
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PCT-1]], [[Slice 51 · Service foundation and the plugin|PPLG-1]], SIM-5

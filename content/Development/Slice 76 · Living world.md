@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "76"
 status: "Not started"
 owners: "Engine"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/189"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 76 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 76 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#189](https://github.com/PedroVicente98/RunicEngine/issues/189)
 
 ← [[Slice 75 · Tides, waves and weather]] · [[RunicGame — Development|All slices]] · [[Slice 77+ · Expansion]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **ENV-6** · World routines: cooked routes and schedules evaluated as position = f(route, world time, seed), with slow deterministic drift (a cycle that does not match the clock plus a small seeded variation) · no issue · not started
+- [ ] **ENV-6** · World routines · [RunicEngine#133](https://github.com/PedroVicente98/RunicEngine/issues/133) · not started
     - World routines: cooked routes and schedules evaluated as position = f(route, world time, seed), with slow deterministic drift (a cycle that does not match the clock plus a small seeded variation)
     - **Done when:** Two simulations compute the same routine position at the same world time, drift included
     - **Needs:** [[Slice 49 · Interest|ENV-1]]
-- [ ] **GPL-8** · Routine spawning: when a cell activates, routine entities (escorts, caravans, ships, mob routines) spawn where their routine puts them; stored exceptions override the routine and fade back into it · no issue · not started
+- [ ] **GPL-8** · Routine spawning · [RunicEngine#134](https://github.com/PedroVicente98/RunicEngine/issues/134) · not started
     - Routine spawning: when a cell activates, routine entities (escorts, caravans, ships, mob routines) spawn where their routine puts them; stored exceptions override the routine and fade back into it
     - **Done when:** A caravan appears at the right point of its route when a player arrives; a delayed escort rejoins its routine over time
     - **Needs:** [[Slice 58 · Navigation and spawning|GPL-6]], ENV-6, [[Slice 45 · World partitions|WORLD-3]], [[Slice 45 · World partitions|STREAM-2]]

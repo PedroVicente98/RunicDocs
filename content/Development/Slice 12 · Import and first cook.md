@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "12"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/324"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 12 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine
+**Slice:** 12 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#324](https://github.com/PedroVicente98/RunicEngine/issues/324)
 
 ← [[Slice 11 · Physics view]] · [[RunicGame — Development|All slices]] · [[Slice 13 · Worker pool]] →
 
@@ -27,19 +30,19 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CNT-1** · ContentId with engine: and game: namespaces, registries, lookup · no issue · not started
+- [ ] **CNT-1** · ContentId with engine · [RunicEngine#29](https://github.com/PedroVicente98/RunicEngine/issues/29) · not started
     - ContentId with engine: and game: namespaces, registries, lookup
     - **Done when:** Duplicate and unknown IDs are reported with their source
     - **Needs:** [[Slice 1 · Window and layers|CORE-1]]
-- [ ] **ASSET-1** · AssetId, handles, cache, loading of native cooked mesh and collision formats · no issue · not started
+- [ ] **ASSET-1** · AssetId, handles, cache, loading of native cooked mesh and collision… · [RunicEngine#28](https://github.com/PedroVicente98/RunicEngine/issues/28) · not started
     - AssetId, handles, cache, loading of native cooked mesh and collision formats
     - **Done when:** A cooked test mesh loads on client and server
     - **Needs:** CNT-1
-- [ ] **COOK-1** · First cooker proof: geometry from the Importer's output (no second glTF importer) into Jolt collision and a cell visual list; a mirrored placement cooks its own collision · no issue · not started
+- [ ] **COOK-1** · First cooker proof · [RunicEngine#30](https://github.com/PedroVicente98/RunicEngine/issues/30) · not started
     - First cooker proof: geometry from the Importer's output (no second glTF importer) into Jolt collision and a cell visual list; a mirrored placement cooks its own collision
     - **Done when:** A Blender mesh renders through the Runic renderer and is walkable; a mirrored placement is walkable
     - **Needs:** ASSET-1, [[Slice 10 · Physics|PHYS-1]], IMP-1
-- [ ] **IMP-1** · Runic::Importer: glTF through fastgltf and meshoptimizer into meshes and collision sources, images through Godot's Image code into GPU-compressed textures, the AssetId and import settings in a .runicmeta per asset; collision presets per file and Godot's naming suffixes (-col, -colonly, -convcolonly; -rcol stays an alias) · no issue · not started
+- [ ] **IMP-1** · Runic::Importer · [RunicEngine#277](https://github.com/PedroVicente98/RunicEngine/issues/277) · not started
     - Runic::Importer: glTF through fastgltf and meshoptimizer into meshes and collision sources, images through Godot's Image code into GPU-compressed textures, the AssetId and import settings in a .runicmeta per asset; collision presets per file and Godot's naming suffixes (-col, -colonly, -convcolonly; -rcol stays an alias)
     - **Done when:** A Blender mesh imports into Build/Cache and cooks into walkable collision; importing again with the same settings changes nothing
     - **Needs:** ASSET-1, CNT-1

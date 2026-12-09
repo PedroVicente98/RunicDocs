@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "73"
 status: "Not started"
 owners: "Engine"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/186"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 73 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 73 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#186](https://github.com/PedroVicente98/RunicEngine/issues/186)
 
 ← [[Slice 72 · Ships, wind and currents]] · [[RunicGame — Development|All slices]] · [[Slice 74 · Ships across borders]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CORE-6** · RenderData water and field kinds: water surface state, field grids · no issue · not started
+- [ ] **CORE-6** · RenderData water and field kinds · [RunicEngine#128](https://github.com/PedroVicente98/RunicEngine/issues/128) · not started
     - RenderData water and field kinds: water surface state, field grids
     - **Done when:** Versions change only when their source changes
     - **Needs:** [[Slice 5 · Debug drawing and the overlay|CORE-3]]
-- [ ] **CLI-8** · Water-surface and field-grid extractors from Water and Environment, change-driven · no issue · not started
+- [ ] **CLI-8** · Water-surface and field-grid extractors from Water and Environment,… · [RunicEngine#127](https://github.com/PedroVicente98/RunicEngine/issues/127) · not started
     - Water-surface and field-grid extractors from Water and Environment, change-driven
     - **Done when:** Grids re-extract only when the current or the wind changes
     - **Needs:** [[Slice 8 · Moving entities|CLI-1]], CORE-6, [[Slice 72 · Ships, wind and currents|WATER-5]]
-- [ ] **REN-11** · Water surfaces and field grids (arrows, streaks, heatmaps, water materials) · no issue · not started
+- [ ] **REN-11** · Water surfaces and field grids · [RunicEngine#264](https://github.com/PedroVicente98/RunicEngine/issues/264) · not started
     - Water surfaces and field grids (arrows, streaks, heatmaps, water materials)
     - **Done when:** A river surface and the ocean current draw from cooked data
     - **Needs:** [[Slice 18 · Lighting and effects|REN-6]], CLI-8

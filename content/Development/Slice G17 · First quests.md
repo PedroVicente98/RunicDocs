@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "G17"
 status: "Not started"
 owners: "Game"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/71"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G17 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game
+**Slice:** G17 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game · **Issue:** [RunicGame#71](https://github.com/PedroVicente98/RunicGame/issues/71)
 
 ← [[Slice G16 · First encounter]] · [[RunicGame — Development|All slices]] · [[Slice G18 · Mob profiles]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSVC-3** · Quest service: stores progress, deduplicates facts, commits rewards · no issue · not started
+- [ ] **GSVC-3** · Quest service · [RunicGame#23](https://github.com/PedroVicente98/RunicGame/issues/23) · not started
     - Quest service: stores progress, deduplicates facts, commits rewards
     - **Done when:** Replaying a fact changes nothing
     - **Needs:** [[Slice 57 · Quests|QST-2]], [[Slice 57 · Quests|PSDK-3]]
-- [ ] **GSRV-3** · First quests built with the Quest API · no issue · not started
+- [ ] **GSRV-3** · First quests built with the Quest API · [RunicGame#22](https://github.com/PedroVicente98/RunicGame/issues/22) · not started
     - First quests built with the Quest API
     - **Done when:** A kill-and-interact quest completes and persists
     - **Needs:** [[Slice 57 · Quests|QST-1]]

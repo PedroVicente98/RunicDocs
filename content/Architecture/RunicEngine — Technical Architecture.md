@@ -394,7 +394,6 @@ Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (se
 - [[Open questions]]
   - [[Open questions#Engine|Engine]]
   - [[Open questions#Platform|Platform]]
-  - [[Open questions#Game channels and PvP|Game: channels and PvP]]
   - [[Open questions#Game areas the architecture does not name yet|Game: areas the architecture does not name yet]]
   - [[Open questions#Game registration and targets|Game: registration and targets]]
   - [[Open questions#Game combat, builds and content|Game: combat, builds and content]]

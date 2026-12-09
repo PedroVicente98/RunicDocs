@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "3"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/317"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 3 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 3 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#317](https://github.com/PedroVicente98/RunicEngine/issues/317)
 
 ← [[Slice 2 · Render device]] · [[RunicGame — Development|All slices]] · [[Slice 4 · First lit scene]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-2** · Shaders: Godot's shader language, preprocessor and compiler in Runic types; the built-in GLSL compiled to SPIR-V at build time; a pipeline cache; compiler errors with their line · no issue · not started
+- [ ] **REN-2** · Shaders · [RunicEngine#205](https://github.com/PedroVicente98/RunicEngine/issues/205) · not started
     - Shaders: Godot's shader language, preprocessor and compiler in Runic types; the built-in GLSL compiled to SPIR-V at build time; a pipeline cache; compiler errors with their line
     - **Done when:** Every built-in shader compiles at build time; a material shader compiles at run time and a broken one reports its line
     - **Needs:** [[Slice 2 · Render device|REN-1]]

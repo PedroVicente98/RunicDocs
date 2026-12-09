@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "52a"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/345"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 52a · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform
+**Slice:** 52a · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#345](https://github.com/PedroVicente98/RunicEngine/issues/345)
 
 ← [[Slice 52 · Accounts]] · [[RunicGame — Development|All slices]] · [[Slice 53 · Persistence]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PCTL-1** · Control API: gRPC with roles (dev, ops, GM), an audit record of every write, the development part the editor uses and the operations part the console uses · no issue · not started
+- [ ] **PCTL-1** · Control API · [RunicPlatform#38](https://github.com/PedroVicente98/RunicPlatform/issues/38) · not started
     - Control API: gRPC with roles (dev, ops, GM), an audit record of every write, the development part the editor uses and the operations part the console uses
     - **Done when:** A write without the role is refused; every write leaves an audit record with who, when, what and the result
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]], [[Slice 52 · Accounts|PCS-1]]
-- [ ] **PDEV-1** · The editor's Platform area: Environments, Services, Facts, Data, Simulations, Fleets, Metrics and Deploy panels over the Control API and the runic-platform CLI; live coding pushes to remote simulations · no issue · not started
+- [ ] **PDEV-1** · The editor's Platform area · [RunicEngine#313](https://github.com/PedroVicente98/RunicEngine/issues/313) · not started
     - The editor's Platform area: Environments, Services, Facts, Data, Simulations, Fleets, Metrics and Deploy panels over the Control API and the runic-platform CLI; live coding pushes to remote simulations
     - **Done when:** The editor connects to the processes environment, lists the services, reads logs and facts, and makes an audited test action
     - **Needs:** PCTL-1, [[Slice 51 · Service foundation and the plugin|PPLG-1]], [[Slice 9 · Editor shell|EDT-2]]

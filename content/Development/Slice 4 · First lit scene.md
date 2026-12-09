@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "4"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/318"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 4 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 4 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#318](https://github.com/PedroVicente98/RunicEngine/issues/318)
 
 ← [[Slice 3 · Shaders]] · [[RunicGame — Development|All slices]] · [[Slice 5 · Debug drawing and the overlay]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-3** · Storage and the scene renderer: meshes, materials, textures, lights and render targets; culling and the Forward+ path; reference scenes rendered by Godot 4.7.2 as the check · no issue · not started
+- [ ] **REN-3** · Storage and the scene renderer · [RunicEngine#206](https://github.com/PedroVicente98/RunicEngine/issues/206) · not started
     - Storage and the scene renderer: meshes, materials, textures, lights and render targets; culling and the Forward+ path; reference scenes rendered by Godot 4.7.2 as the check
     - **Done when:** A cube on a plane with a sun shadow matches Godot 4.7.2's image of the same scene within the tolerance
     - **Needs:** [[Slice 3 · Shaders|REN-2]]

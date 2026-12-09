@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "19"
 status: "Not started"
 owners: "Engine"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/329"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 19 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 19 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#329](https://github.com/PedroVicente98/RunicEngine/issues/329)
 
 ← [[Slice 18 · Lighting and effects]] · [[RunicGame — Development|All slices]] · [[Slice 20 · World UI]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-7** · 2D canvas: Godot's canvas renderer in Runic types, which draws RmlUi's geometry and 2D shapes · no issue · not started
+- [ ] **REN-7** · 2D canvas · [RunicEngine#260](https://github.com/PedroVicente98/RunicEngine/issues/260) · not started
     - 2D canvas: Godot's canvas renderer in Runic types, which draws RmlUi's geometry and 2D shapes
     - **Done when:** A test canvas of sprites, shapes and text matches Godot's image of the same canvas
     - **Needs:** [[Slice 4 · First lit scene|REN-3]]
-- [ ] **TXT-1** · Runic::Text: Godot's TextServer Advanced in Runic types, with HarfBuzz, ICU, FreeType and MSDF from their own releases; it implements RmlUi's font-engine interface; the TranslationServer for UI strings · no issue · not started
+- [ ] **TXT-1** · Runic::Text · [RunicEngine#267](https://github.com/PedroVicente98/RunicEngine/issues/267) · not started
     - Runic::Text: Godot's TextServer Advanced in Runic types, with HarfBuzz, ICU, FreeType and MSDF from their own releases; it implements RmlUi's font-engine interface; the TranslationServer for UI strings
     - **Done when:** Mixed-script text shapes with fallback fonts; an RmlUi document renders its text through the TextServer; a translated string switches language at run time
     - **Needs:** REN-7
-- [ ] **UI-1** · Runic::UI over RmlUi: screens and view models bound to client state, input routing, and the batching RenderInterface (compiled geometry in one GPU buffer; consecutive records with the same texture, scissor and shader merged into indirect draws); RmlUi types never in public headers · no issue · not started
+- [ ] **UI-1** · Runic::UI over RmlUi · [RunicEngine#268](https://github.com/PedroVicente98/RunicEngine/issues/268) · not started
     - Runic::UI over RmlUi: screens and view models bound to client state, input routing, and the batching RenderInterface (compiled geometry in one GPU buffer; consecutive records with the same texture, scissor and shader merged into indirect draws); RmlUi types never in public headers
     - **Done when:** A test HUD of 500 elements draws in at most 10 draw calls (a target to revisit), with its CPU time per frame recorded next to a naive backend; a click on the skill bar triggers its action and never reaches the world
     - **Needs:** REN-7, TXT-1

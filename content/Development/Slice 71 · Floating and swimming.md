@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "71"
 status: "Not started"
 owners: "Engine"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/184"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 71 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 71 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#184](https://github.com/PedroVicente98/RunicEngine/issues/184)
 
 ← [[Slice 70 · Water bodies]] · [[RunicGame — Development|All slices]] · [[Slice 72 · Ships, wind and currents]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **WATER-3** · BuoyantBody on Jolt bodies, with an optional righting strength · no issue · not started
+- [ ] **WATER-3** · BuoyantBody on Jolt bodies · [RunicEngine#121](https://github.com/PedroVicente98/RunicEngine/issues/121) · not started
     - BuoyantBody on Jolt bodies, with an optional righting strength
     - **Done when:** A platform floats without drifting
     - **Needs:** [[Slice 70 · Water bodies|WATER-1]]
-- [ ] **WATER-4** · Character and object water movement · no issue · not started
+- [ ] **WATER-4** · Character and object water movement · [RunicEngine#122](https://github.com/PedroVicente98/RunicEngine/issues/122) · not started
     - Character and object water movement
     - **Done when:** A crate drifts with the current; a character swims with current influence
     - **Needs:** WATER-3, [[Slice 33 · Prediction|GPL-1]]

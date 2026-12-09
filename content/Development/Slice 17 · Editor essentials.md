@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "17"
 status: "Not started"
 owners: "Engine"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/327"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 17 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 17 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#327](https://github.com/PedroVicente98/RunicEngine/issues/327)
 
 ← [[Slice 16 · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 18 · Lighting and effects]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **EDT-22** · Editor essentials: the command-based undo stack, multi-select, move, rotate and scale gizmos with snapping (ImGuizmo), saved layouts, the shortcut editor, native file dialogs, drag and drop between docks, the asset browser with thumbnails, editor settings and per-module settings panels · no issue · not started
+- [ ] **EDT-22** · Editor essentials · [RunicEngine#294](https://github.com/PedroVicente98/RunicEngine/issues/294) · not started
     - Editor essentials: the command-based undo stack, multi-select, move, rotate and scale gizmos with snapping (ImGuizmo), saved layouts, the shortcut editor, native file dialogs, drag and drop between docks, the asset browser with thumbnails, editor settings and per-module settings panels
     - **Done when:** Every edit undoes and redoes; a multi-selection moves with snapping; the asset browser shows thumbnails of Content/
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]]

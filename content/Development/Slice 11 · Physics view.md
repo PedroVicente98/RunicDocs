@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "11"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/323"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 11 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 11 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#323](https://github.com/PedroVicente98/RunicEngine/issues/323)
 
 ← [[Slice 10 · Physics]] · [[RunicGame — Development|All slices]] · [[Slice 12 · Import and first cook]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PHYS-3** · Debug-geometry extraction: Jolt's debug interface implemented inside Physics, written into Core DebugGeometry buffers · no issue · not started
+- [ ] **PHYS-3** · Debug-geometry extraction · [RunicEngine#27](https://github.com/PedroVicente98/RunicEngine/issues/27) · not started
     - Debug-geometry extraction: Jolt's debug interface implemented inside Physics, written into Core DebugGeometry buffers
     - **Done when:** Bodies and shapes come out as plain lines and triangles; Physics links no renderer
     - **Needs:** [[Slice 10 · Physics|PHYS-1]], [[Slice 5 · Debug drawing and the overlay|CORE-3]]
-- [ ] **EDT-3** · Physics inspection: the physics Panel, selectable bodies with their properties, the physics geometry layer (DebugGeometry from PHYS-3, with cached meshes for large shapes) and the "see what the server sees" layer in the client and the editor viewport · no issue · not started
+- [ ] **EDT-3** · Physics inspection · [RunicEngine#281](https://github.com/PedroVicente98/RunicEngine/issues/281) · not started
     - Physics inspection: the physics Panel, selectable bodies with their properties, the physics geometry layer (DebugGeometry from PHYS-3, with cached meshes for large shapes) and the "see what the server sees" layer in the client and the editor viewport
     - **Done when:** Bodies are selectable with their properties; cooked collision draws over the visual and lines up with gameplay shapes
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]], PHYS-3, [[Slice 5 · Debug drawing and the overlay|REN-4]]

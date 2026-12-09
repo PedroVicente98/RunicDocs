@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "53"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/171"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 53 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform
+**Slice:** 53 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#171](https://github.com/PedroVicente98/RunicEngine/issues/171)
 
 ← [[Slice 52a · Platform area and Control API]] · [[RunicGame — Development|All slices]] · [[Slice 54 · Content delivery]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GPL-4** · Item and equipment runtime that mirrors ledger containers · no issue · not started
+- [ ] **GPL-4** · Item and equipment runtime that mirrors ledger containers · [RunicEngine#86](https://github.com/PedroVicente98/RunicEngine/issues/86) · not started
     - Item and equipment runtime that mirrors ledger containers
     - **Done when:** Equipping changes modifiers; the mirror matches the ledger after a reload
     - **Needs:** [[Slice 35 · Character state|GPL-2]]
-- [ ] **PBB-1** · Item ledger: containers, slots, atomic transfers, operation IDs; mechanisms only · no issue · not started
+- [ ] **PBB-1** · Item ledger · [RunicPlatform#14](https://github.com/PedroVicente98/RunicPlatform/issues/14) · not started
     - Item ledger: containers, slots, atomic transfers, operation IDs; mechanisms only
     - **Done when:** Concurrent transfers never duplicate or lose an item
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]]

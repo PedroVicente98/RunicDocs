@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "42"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/162"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 42 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 42 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#162](https://github.com/PedroVicente98/RunicEngine/issues/162)
 
 ← [[Slice 41 · Defense primitives]] · [[RunicGame — Development|All slices]] · [[Slice 43 · Data-driven content]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CMB-6** · Threat table and control primitives: control restriction sets (input, movement, abilities), forced motion (push, launch, pull) through Movement, control-state hooks · no issue · not started
+- [ ] **CMB-6** · Threat table and control primitives · [RunicEngine#52](https://github.com/PedroVicente98/RunicEngine/issues/52) · not started
     - Threat table and control primitives: control restriction sets (input, movement, abilities), forced motion (push, launch, pull) through Movement, control-state hooks
     - **Done when:** A test policy built on statuses and primitives stuns and knocks back a dummy; threat orders an NPC’s targets
     - **Needs:** [[Slice 41 · Defense primitives|CMB-5]]
-- [ ] **CMB-7** · Input buffer: depth, window and priority classes set by the Game; a buffered action starts on the first legal tick and is validated then; priority inputs skip it when the current ability allows the cancel · no issue · not started
+- [ ] **CMB-7** · Input buffer · [RunicEngine#53](https://github.com/PedroVicente98/RunicEngine/issues/53) · not started
     - Input buffer: depth, window and priority classes set by the Game; a buffered action starts on the first legal tick and is validated then; priority inputs skip it when the current ability allows the cancel
     - **Done when:** An early input fires on the first legal tick; a restriction in between cancels it
     - **Needs:** [[Slice 37 · Ability toolkit|CMB-1]], [[Slice 33 · Prediction|SIM-4]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "58"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/174"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 58 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 58 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#174](https://github.com/PedroVicente98/RunicEngine/issues/174)
 
 ← [[Slice 57 · Quests]] · [[RunicGame — Development|All slices]] · [[Slice 59 · AI brains]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GPL-6** · Spawn primitives, including spawn areas driven by rule data over cooked candidate points · no issue · not started
+- [ ] **GPL-6** · Factions and spawn primitives, including spawn areas driven by rule… · [RunicEngine#93](https://github.com/PedroVicente98/RunicEngine/issues/93) · not started
     - Spawn primitives, including spawn areas driven by rule data over cooked candidate points
     - **Done when:** A spawner keeps its population; a spawn area keeps its rule’s count and refills by elapsed time when its cell loads
     - **Needs:** [[Slice 35 · Character state|GPL-2]], [[Slice 45 · World partitions|COOK-3]], [[Slice 45 · World partitions|STREAM-2]]
-- [ ] **COOK-6** · Navigation tiles with Recast; candidate points for spawn areas checked against the navmesh · no issue · not started
+- [ ] **COOK-6** · Navigation tiles with Recast · [RunicEngine#92](https://github.com/PedroVicente98/RunicEngine/issues/92) · not started
     - Navigation tiles with Recast; candidate points for spawn areas checked against the navmesh
     - **Done when:** Tiles cook per cell; every candidate point is reachable
     - **Needs:** [[Slice 45 · World partitions|COOK-3]]
-- [ ] **NAV-1** · Detour runtime, nav tiles streamed by cell, path queries behind MoveGoal · no issue · not started
+- [ ] **NAV-1** · Detour runtime, nav tiles streamed by cell, path queries behind MoveGoal · [RunicEngine#94](https://github.com/PedroVicente98/RunicEngine/issues/94) · not started
     - Detour runtime, nav tiles streamed by cell, path queries behind MoveGoal
     - **Done when:** Paths cross cell borders; tiles load and unload with cells
     - **Needs:** [[Slice 45 · World partitions|WORLD-3]], COOK-6, [[Slice 45 · World partitions|STREAM-2]]

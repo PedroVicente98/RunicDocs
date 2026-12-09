@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "72"
 status: "Not started"
 owners: "Engine"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/185"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 72 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine
+**Slice:** 72 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#185](https://github.com/PedroVicente98/RunicEngine/issues/185)
 
 ← [[Slice 71 · Floating and swimming]] · [[RunicGame — Development|All slices]] · [[Slice 73 · Water and currents on screen]] →
 
@@ -27,19 +30,19 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **ENV-2** · Deterministic wind field with a cyclic baseline routine: per-region direction at any angle and a signed speed (0 has no effect; a negative speed reverses the push without changing the angle) · no issue · not started
+- [ ] **ENV-2** · Deterministic wind field with a cyclic baseline routine · [RunicEngine#123](https://github.com/PedroVicente98/RunicEngine/issues/123) · not started
     - Deterministic wind field with a cyclic baseline routine: per-region direction at any angle and a signed speed (0 has no effect; a negative speed reverses the push without changing the angle)
     - **Done when:** The same position and time give the same wind on two simulations; a negative speed reverses the push without changing its angle
     - **Needs:** [[Slice 49 · Interest|ENV-1]]
-- [ ] **WATER-5** · Ocean current fields from cooked vector grids · no issue · not started
+- [ ] **WATER-5** · Ocean current fields from cooked vector grids · [RunicEngine#125](https://github.com/PedroVicente98/RunicEngine/issues/125) · not started
     - Ocean current fields from cooked vector grids
     - **Done when:** Current interpolates smoothly across the grid
     - **Needs:** [[Slice 70 · Water bodies|WATER-1]]
-- [ ] **ENV-3** · Current modulation over time: cyclic baseline routine, tide phase, season, weather · no issue · not started
+- [ ] **ENV-3** · Current modulation over time · [RunicEngine#124](https://github.com/PedroVicente98/RunicEngine/issues/124) · not started
     - Current modulation over time: cyclic baseline routine, tide phase, season, weather
     - **Done when:** Every simulation samples the same current at the same time
     - **Needs:** [[Slice 49 · Interest|ENV-1]], WATER-5
-- [ ] **WATER-6** · WatercraftMovement: sail force, sail angle, lateral resistance · no issue · not started
+- [ ] **WATER-6** · WatercraftMovement · [RunicEngine#126](https://github.com/PedroVicente98/RunicEngine/issues/126) · not started
     - WatercraftMovement: sail force, sail angle, lateral resistance
     - **Done when:** Faster downstream and with a favorable wind; a crosswind pushes sideways
     - **Needs:** [[Slice 71 · Floating and swimming|WATER-4]], ENV-2

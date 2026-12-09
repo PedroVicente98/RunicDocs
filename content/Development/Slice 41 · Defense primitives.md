@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "41"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/161"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 41 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 41 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#161](https://github.com/PedroVicente98/RunicEngine/issues/161)
 
 ← [[Slice 40 · Effect definitions and cues]] · [[RunicGame — Development|All slices]] · [[Slice 42 · Control and threat]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GPL-3** · Restrictions: source-owned restriction sets, acquire and release by source, command-validation hooks · no issue · not started
+- [ ] **GPL-3** · Restrictions · [RunicEngine#51](https://github.com/PedroVicente98/RunicEngine/issues/51) · not started
     - Restrictions: source-owned restriction sets, acquire and release by source, command-validation hooks
     - **Done when:** Blocked commands are rejected on the server; releasing a source clears everything it held
     - **Needs:** [[Slice 35 · Character state|GPL-2]]
-- [ ] **CMB-5** · Hit resolution: each detected hit carries Game-defined fields and runs through Game-registered stages in order, which decide what it does; invulnerability as a restriction that ignores hits by tag · no issue · not started
+- [ ] **CMB-5** · Hit resolution · [RunicEngine#50](https://github.com/PedroVicente98/RunicEngine/issues/50) · not started
     - Hit resolution: each detected hit carries Game-defined fields and runs through Game-registered stages in order, which decide what it does; invulnerability as a restriction that ignores hits by tag
     - **Done when:** Stages run in registration order; an invulnerability restriction blocks tagged hits; the Engine applies no damage of its own
     - **Needs:** [[Slice 39 · Statuses and effects|CMB-4]], GPL-3

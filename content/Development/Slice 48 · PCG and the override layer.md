@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/f"
 slice: "48"
 status: "Not started"
 owners: "Engine"
+phase: "F"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/344"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 48 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 48 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#344](https://github.com/PedroVicente98/RunicEngine/issues/344)
 
 ← [[Slice 47 · Streamed world on screen]] · [[RunicGame — Development|All slices]] · [[Slice 49 · Interest]] →
 
@@ -25,15 +28,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PCG-1** · PCG graphs as data run by the Cooker, deterministic per seed, with their output cooked like other content · no issue · not started
+- [ ] **PCG-1** · PCG graphs as data run by the Cooker · [RunicEngine#279](https://github.com/PedroVicente98/RunicEngine/issues/279) · not started
     - PCG graphs as data run by the Cooker, deterministic per seed, with their output cooked like other content
     - **Done when:** A test region's dressing comes from its graph, the same for the same seed
     - **Needs:** [[Slice 45 · World partitions|COOK-3]]
-- [ ] **PCG-2** · The override layer with stable IDs, so edits survive regeneration; grass generated on the client around the camera · no issue · not started
+- [ ] **PCG-2** · The override layer with stable IDs, so edits survive regeneration · [RunicEngine#280](https://github.com/PedroVicente98/RunicEngine/issues/280) · not started
     - The override layer with stable IDs, so edits survive regeneration; grass generated on the client around the camera
     - **Done when:** An edited rock keeps its edit after the graph runs again; grass grows around the camera with no server data
     - **Needs:** PCG-1, [[Slice 22 · Meshes and terrain|REN-8]]
-- [ ] **EDT-21** · PCG graph editor: graphs as data on imgui-node-editor with a live preview of the Cooker's output, and the override layer's edits · no issue · not started
+- [ ] **EDT-21** · PCG graph editor · [RunicEngine#295](https://github.com/PedroVicente98/RunicEngine/issues/295) · not started
     - PCG graph editor: graphs as data on imgui-node-editor with a live preview of the Cooker's output, and the override layer's edits
     - **Done when:** A graph edited in the editor previews its dressing; an override made in the viewport is kept
     - **Needs:** PCG-1, [[Slice 17 · Editor essentials|EDT-22]]

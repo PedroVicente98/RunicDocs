@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "G19"
 status: "Not started"
 owners: "Platform, Game"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicPlatform/issues/32"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G19 · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Platform, Game
+**Slice:** G19 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Platform, Game · **Issue:** [RunicPlatform#32](https://github.com/PedroVicente98/RunicPlatform/issues/32)
 
 ← [[Slice G18 · Mob profiles]] · [[RunicGame — Development|All slices]] · [[Slice G20 · Ambient reactions]] →
 
@@ -27,23 +30,23 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PBB-2** · Currency wallets: balances and atomic transfers with operation IDs; mechanisms only · no issue · not started
+- [ ] **PBB-2** · Currency wallets · [RunicPlatform#17](https://github.com/PedroVicente98/RunicPlatform/issues/17) · not started
     - Currency wallets: balances and atomic transfers with operation IDs; mechanisms only
     - **Done when:** A balance changes once per operation ID under concurrent requests
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]]
-- [ ] **GSRV-5** · Death and respawn at the nearest discovered Altar in the same world, Altar discovery, durability loss, Altars as interactables · no issue · not started
+- [ ] **GSRV-5** · Death and respawn at the nearest discovered Altar in the same world,… · [RunicGame#26](https://github.com/PedroVicente98/RunicGame/issues/26) · not started
     - Death and respawn at the nearest discovered Altar in the same world, Altar discovery, durability loss, Altars as interactables
     - **Done when:** A character dies to a mob, respawns at an Altar and its gear loses durability
     - **Needs:** [[Slice 55 · Scripted sequences|GPL-5]], [[Slice G15 · Characters, inventory and loot|GSVC-1]]
-- [ ] **GSRV-6** · Map knowledge: discovered cells per Lineage, charts per node and layer, and cartography · no issue · not started
+- [ ] **GSRV-6** · Map knowledge · [RunicGame#27](https://github.com/PedroVicente98/RunicGame/issues/27) · not started
     - Map knowledge: discovered cells per Lineage, charts per node and layer, and cartography
     - **Done when:** Explored cells persist per Lineage; a chart unlocks its node layer for the Lineage
     - **Needs:** [[Slice 14 · Spatial index|WORLD-2]], [[Slice G15 · Characters, inventory and loot|GSVC-1]]
-- [ ] **GSVC-5** · Build persistence in the Character service: loadout, Discipline, skill points and level choices (class and role are derived); Altar reset that redistributes the points · no issue · not started
+- [ ] **GSVC-5** · Build persistence in the Character service · [RunicGame#28](https://github.com/PedroVicente98/RunicGame/issues/28) · not started
     - Build persistence in the Character service: loadout, Discipline, skill points and level choices (class and role are derived); Altar reset that redistributes the points
     - **Done when:** A build survives relog; an Altar reset rebuilds the loadout and redistributes the points exactly once
     - **Needs:** [[Slice G15 · Characters, inventory and loot|GSVC-1]], [[Slice G10 · Arena prototype|GSH-6]], PBB-2
-- [ ] **GCL-4** · Map screen with fog of war over the character’s map knowledge · no issue · not started
+- [ ] **GCL-4** · Map screen with fog of war over the character’s map knowledge · [RunicGame#25](https://github.com/PedroVicente98/RunicGame/issues/25) · not started
     - Map screen with fog of war over the character’s map knowledge
     - **Done when:** The map shows only what this character has discovered
     - **Needs:** [[Slice 19 · 2D canvas, text and UI|UI-1]], GSRV-6

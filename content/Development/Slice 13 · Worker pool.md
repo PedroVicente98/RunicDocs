@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "13"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/153"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 13 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 13 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#153](https://github.com/PedroVicente98/RunicEngine/issues/153)
 
 ← [[Slice 12 · Import and first cook]] · [[RunicGame — Development|All slices]] · [[Slice 14 · Spatial index]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PHYS-4** · Jolt job system on the Core worker pool: a JobSystem adapter inside Physics, so Jolt never owns threads · no issue · not started
+- [ ] **PHYS-4** · Jolt job system on the Core worker pool · [RunicEngine#32](https://github.com/PedroVicente98/RunicEngine/issues/32) · not started
     - Jolt job system on the Core worker pool: a JobSystem adapter inside Physics, so Jolt never owns threads
     - **Done when:** A physics step on the pool matches a single-thread step; no thread is created outside the pool
     - **Needs:** [[Slice 10 · Physics|PHYS-1]], [[Slice 6 · Fixed-step clock|CORE-2]]
-- [ ] **SIM-3** · Phases on the worker pool, per-worker buffers, deterministic merge; the physics step runs through PHYS-4 · no issue · not started
+- [ ] **SIM-3** · Phases on the worker pool, per-worker buffers, deterministic merge · [RunicEngine#33](https://github.com/PedroVicente98/RunicEngine/issues/33) · not started
     - Phases on the worker pool, per-worker buffers, deterministic merge; the physics step runs through PHYS-4
     - **Done when:** The same scene with one worker and with many gives identical results
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], PHYS-4

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G7"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/62"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G7 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G7 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#62](https://github.com/PedroVicente98/RunicGame/issues/62)
 
 ← [[Slice G6 · Damage types and conditions]] · [[RunicGame — Development|All slices]] · [[Slice G8 · Combat prototype]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-4** · Defense rules: hit-resolution stages (Guard modes, armor), Evasion charges and the dodge’s invulnerability restriction, Resolve T1 and T2 and Tolerance as status application policies · no issue · not started
+- [ ] **GSH-4** · Defense rules · [RunicGame#11](https://github.com/PedroVicente98/RunicGame/issues/11) · not started
     - Defense rules: hit-resolution stages (Guard modes, armor), Evasion charges and the dodge’s invulnerability restriction, Resolve T1 and T2 and Tolerance as status application policies
     - **Done when:** A dodge spends a charge; Guard blocks from the front
     - **Needs:** [[Slice 41 · Defense primitives|CMB-5]]

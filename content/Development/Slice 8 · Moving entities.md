@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "8"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/320"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 8 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 8 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#320](https://github.com/PedroVicente98/RunicEngine/issues/320)
 
 ← [[Slice 7 · ECS and world coordinates]] · [[RunicGame — Development|All slices]] · [[Slice 9 · Editor shell]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **SIM-2** · Phases, commands and command queue, deferred mutation, event flush at barriers · no issue · not started
+- [ ] **SIM-2** · Phases, commands and command queue, deferred mutation, event flush at… · [RunicEngine#20](https://github.com/PedroVicente98/RunicEngine/issues/20) · not started
     - Phases, commands and command queue, deferred mutation, event flush at barriers
     - **Done when:** Commands apply in phase order; facts are visible to the next phase
     - **Needs:** [[Slice 6 · Fixed-step clock|SIM-1]], [[Slice 7 · ECS and world coordinates|ECS-1]], [[Slice 7 · ECS and world coordinates|EVT-1]]
-- [ ] **CLI-1** · Presentation layer and extractor registry; the first extractor writes entities as debug shapes; camera · no issue · not started
+- [ ] **CLI-1** · Presentation layer and extractor registry · [RunicEngine#17](https://github.com/PedroVicente98/RunicEngine/issues/17) · not started
     - Presentation layer and extractor registry; the first extractor writes entities as debug shapes; camera
     - **Done when:** Entities are drawn from the RenderFrame only
     - **Needs:** [[Slice 7 · ECS and world coordinates|ECS-1]], [[Slice 5 · Debug drawing and the overlay|CORE-3]]
-- [ ] **REN-5** · Presenter into the renderer: the presenter's change lists go straight into storage by RenderInstanceId; instances keep 64-bit positions per cell, with one camera-relative offset per visible cell each frame; no rebase · no issue · not started
+- [ ] **REN-5** · Presenter into the renderer · [RunicEngine#258](https://github.com/PedroVicente98/RunicEngine/issues/258) · not started
     - Presenter into the renderer: the presenter's change lists go straight into storage by RenderInstanceId; instances keep 64-bit positions per cell, with one camera-relative offset per visible cell each frame; no rebase
     - **Done when:** 50,000 static instances cost nothing per frame unless they change; a 20 km walk shows no jitter and no hitch; the cost per changed instance is measured and recorded
     - **Needs:** [[Slice 5 · Debug drawing and the overlay|REN-4]], CLI-1

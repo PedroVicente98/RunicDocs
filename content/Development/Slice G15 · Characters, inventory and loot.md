@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/g"
 slice: "G15"
 status: "Not started"
 owners: "Game"
+phase: "G"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/69"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G15 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Game
+**Slice:** G15 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Game · **Issue:** [RunicGame#69](https://github.com/PedroVicente98/RunicGame/issues/69)
 
 ← [[Slice G14 · Visibility rules]] · [[RunicGame — Development|All slices]] · [[Slice G16 · First encounter]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSVC-1** · Character service · no issue · not started
+- [ ] **GSVC-1** · Character service · [RunicGame#18](https://github.com/PedroVicente98/RunicGame/issues/18) · not started
     - Character service
     - **Done when:** A character saves and reloads
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]]
-- [ ] **GSVC-2** · Inventory service: stacking, binding and trade rules over the Platform item ledger · no issue · not started
+- [ ] **GSVC-2** · Inventory service · [RunicGame#20](https://github.com/PedroVicente98/RunicGame/issues/20) · not started
     - Inventory service: stacking, binding and trade rules over the Platform item ledger
     - **Done when:** A loot grant is applied once across reconnects
     - **Needs:** [[Slice 53 · Persistence|PBB-1]]
-- [ ] **GSRV-1** · Loot rules and durable grant requests · no issue · not started
+- [ ] **GSRV-1** · Loot rules and durable grant requests · [RunicGame#19](https://github.com/PedroVicente98/RunicGame/issues/19) · not started
     - Loot rules and durable grant requests
     - **Done when:** Kill, loot, log out and keep the item
     - **Needs:** [[Slice 53 · Persistence|GPL-4]], [[Slice 52 · Accounts|PBND-1]]

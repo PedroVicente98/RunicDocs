@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/d"
 slice: "G3"
 status: "Not started"
 owners: "Game"
+phase: "D"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/58"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G3 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G3 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#58](https://github.com/PedroVicente98/RunicGame/issues/58)
 
 ← [[Slice G2 · RunicGame as a project]] · [[RunicGame — Development|All slices]] · [[Slice G4 · Character attributes]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-1** · Movement parameters and the prediction set in RunicGame::Shared · no issue · not started
+- [ ] **GSH-1** · Movement parameters and the prediction set in RunicGame::Shared · [RunicGame#8](https://github.com/PedroVicente98/RunicGame/issues/8) · not started
     - Movement parameters and the prediction set in RunicGame::Shared
     - **Done when:** Client and server move identically for the same inputs
     - **Needs:** [[Slice 33 · Prediction|SIM-4]], [[Slice 33 · Prediction|GPL-1]]

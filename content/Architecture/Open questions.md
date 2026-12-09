@@ -7,7 +7,7 @@ created: "2026-11-13"
 modified: "2026-12-09"
 ---
 
-Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals.
+Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). The same day the owner closed Nakama's question (Nakama is used) and kept the game's questions on channels and PvP in the Vision. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
 
 These questions were collected on 13 November 2026 from the repositories' former copies of the architecture (the Engine’s open questions, the Game’s module and service notes and its current state), when RunicDocs became the only source.
 
@@ -34,17 +34,7 @@ These questions were collected on 13 November 2026 from the repositories' former
 | Question | Decided in |
 | :---- | :---- |
 | The channel numbers: cost X, the forced-move limit and the lowest dilation rate, placeholder values in settings until tested | Tests in slice 68a |
-| Open-source Nakama runs as a single node; whether matchmaking at launch needs Nakama Enterprise's cluster | When the launch plan is made |
 | The edge in front of the simulations (relays against DDoS, or a gateway), re-evaluated against direct connection | When the launch plan is made (PINF-3) |
-
-### Game: channels and PvP
-
-| Question | Decided in |
-| :---- | :---- |
-| Channel hopping for rare spawns: the free channel list lets players switch channels to hunt a rare spawn. Proposals: a cooldown between channel changes (a setting), and rare spawns counted per region instead of per channel | Owner, before slice 68a |
-| Which relations count as a visible link to a fight for RunicGame's channel moves (the defaults are friend, guild, party, the party of a guild member, interaction and proximity) | The Game package that configures PCHN-1, with slice 68a |
-| Whether RunicGame has a PvE mode, a separate PvE server, or PvP only with instanced PvE; the working assumption is the last ([[Factions, PvP and crime]]) | Owner, after the Engine is done |
-| The faction system, being redefined | Owner (Vision) |
 
 ### Game: areas the architecture does not name yet
 

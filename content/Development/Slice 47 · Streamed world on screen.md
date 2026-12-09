@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/f"
 slice: "47"
 status: "Not started"
 owners: "Engine"
+phase: "F"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/165"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 47 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 47 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#165](https://github.com/PedroVicente98/RunicEngine/issues/165)
 
 ← [[Slice 46 · Data layers]] · [[RunicGame — Development|All slices]] · [[Slice 48 · PCG and the override layer]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CORE-4** · RenderData scene kinds: mesh instances with a stable RenderInstanceId, skinned instances with pose buffers and animation intent, world anchors · no issue · not started
+- [ ] **CORE-4** · RenderData scene kinds · [RunicEngine#67](https://github.com/PedroVicente98/RunicEngine/issues/67) · not started
     - RenderData scene kinds: mesh instances with a stable RenderInstanceId, skinned instances with pose buffers and animation intent, world anchors
     - **Done when:** Every kind round-trips through a frame packet in tests
     - **Needs:** [[Slice 5 · Debug drawing and the overlay|CORE-3]]
-- [ ] **CLI-4** · Mesh-instance extractor with interpolation, camera-relative conversion and a stable RenderInstanceId · no issue · not started
+- [ ] **CLI-4** · Mesh-instance extractor with interpolation, camera-relative conversion… · [RunicEngine#65](https://github.com/PedroVicente98/RunicEngine/issues/65) · not started
     - Mesh-instance extractor with interpolation, camera-relative conversion and a stable RenderInstanceId
     - **Done when:** Cooked meshes appear at their entities’ positions far from the origin
     - **Needs:** [[Slice 8 · Moving entities|CLI-1]], CORE-4, [[Slice 45 · World partitions|STREAM-2]]
-- [ ] **COOK-4** · Client packages: textures, LODs and materials as the Importer prepares them, packed by the Cooker with presets that exclude Tools/ and scripts · no issue · not started
+- [ ] **COOK-4** · Client packages · [RunicEngine#66](https://github.com/PedroVicente98/RunicEngine/issues/66) · not started
     - Client packages: textures, LODs and materials as the Importer prepares them, packed by the Cooker with presets that exclude Tools/ and scripts
     - **Done when:** A shipping client runs from its packages alone
     - **Needs:** [[Slice 12 · Import and first cook|COOK-1]]

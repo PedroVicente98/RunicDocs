@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G12"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/66"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G12 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G12 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#66](https://github.com/PedroVicente98/RunicGame/issues/66)
 
 ← [[Slice G11 · Camera rules]] · [[RunicGame — Development|All slices]] · [[Slice G13 · Soundtrack and audio content]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GCL-3** · First world UI: nameplates and health bars, an interaction prompt, one diegetic notice board · no issue · not started
+- [ ] **GCL-3** · First world UI · [RunicGame#16](https://github.com/PedroVicente98/RunicGame/issues/16) · not started
     - First world UI: nameplates and health bars, an interaction prompt, one diegetic notice board
     - **Done when:** The board accepts clicks in the world; Hidden players show no nameplate
     - **Needs:** [[Slice 20 · World UI|UI-2]]

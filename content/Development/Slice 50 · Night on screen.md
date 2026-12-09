@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/f"
 slice: "50"
 status: "Not started"
 owners: "Engine"
+phase: "F"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/170"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 50 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 50 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#170](https://github.com/PedroVicente98/RunicEngine/issues/170)
 
 ← [[Slice 49 · Interest]] · [[RunicGame — Development|All slices]] · [[Slice 51 · Service foundation and the plugin]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CORE-5** · RenderData world-state kinds: lights, environment frame, volumes · no issue · not started
+- [ ] **CORE-5** · RenderData world-state kinds · [RunicEngine#83](https://github.com/PedroVicente98/RunicEngine/issues/83) · not started
     - RenderData world-state kinds: lights, environment frame, volumes
     - **Done when:** Every kind round-trips through a frame packet in tests
     - **Needs:** [[Slice 5 · Debug drawing and the overlay|CORE-3]]
-- [ ] **CLI-7** · Light, environment and volume extractors from Perception and Environment · no issue · not started
+- [ ] **CLI-7** · Light, environment and volume extractors from Perception and Environment · [RunicEngine#82](https://github.com/PedroVicente98/RunicEngine/issues/82) · not started
     - Light, environment and volume extractors from Perception and Environment
     - **Done when:** Darkness and torches on screen match the server’s light values
     - **Needs:** [[Slice 8 · Moving entities|CLI-1]], CORE-5, [[Slice 49 · Interest|PRC-1]]
-- [ ] **REN-10** · Lights, environment and volumes from RenderData: torches, skylight, darkness zones and fog · no issue · not started
+- [ ] **REN-10** · Lights, environment and volumes from RenderData · [RunicEngine#263](https://github.com/PedroVicente98/RunicEngine/issues/263) · not started
     - Lights, environment and volumes from RenderData: torches, skylight, darkness zones and fog
     - **Done when:** Torches, skylight, darkness zones and fog show and toggle
     - **Needs:** [[Slice 18 · Lighting and effects|REN-6]], CLI-7

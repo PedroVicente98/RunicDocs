@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/i"
 slice: "69b"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "I"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/352"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 69b · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform
+**Slice:** 69b · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#352](https://github.com/PedroVicente98/RunicEngine/issues/352)
 
 ← [[Slice 69a · Nakama and session fleets]] · [[RunicGame — Development|All slices]] · [[Slice 70 · Water bodies]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CMB-9** · Combat behavior samples: reaction time from a telegraph cue to the defense input's view-time stamp (the server estimates when the cue could first be shown to that client from the fact's send tick and the client's latency), and aim error against player targets, recorded into the behavior counters. No extra traffic. Live flags: the game's rules read the counters inside the simulation and raise suspicion facts with the reason, also without the Platform. · no issue · not started
+- [ ] **CMB-9** · Combat behavior samples for the behavior counters · [RunicEngine#192](https://github.com/PedroVicente98/RunicEngine/issues/192) · not started
     - Combat behavior samples: reaction time from a telegraph cue to the defense input's view-time stamp (the server estimates when the cue could first be shown to that client from the fact's send tick and the client's latency), and aim error against player targets, recorded into the behavior counters. No extra traffic. Live flags: the game's rules read the counters inside the simulation and raise suspicion facts with the reason, also without the Platform.
     - **Done when:** A scripted defender that reacts instantly produces a reaction histogram at zero; a delayed one shows its delay; a test rule raises a suspicion fact for a bot
     - **Needs:** [[Slice 69 · Operations|SIM-7]], [[Slice 41 · Defense primitives|CMB-5]]
-- [ ] **PINT-1** · Integrity mechanism: each account's history of the simulations' suspicion facts and behavior summaries across sessions, days and accounts, scored by the rules and weights a game provides through the SDK, with a review queue in the console and actions as directives; nothing is banned automatically · no issue · not started
+- [ ] **PINT-1** · Integrity mechanism · [RunicPlatform#43](https://github.com/PedroVicente98/RunicPlatform/issues/43) · not started
     - Integrity mechanism: each account's history of the simulations' suspicion facts and behavior summaries across sessions, days and accounts, scored by the rules and weights a game provides through the SDK, with a review queue in the console and actions as directives; nothing is banned automatically
     - **Done when:** RunicBot sessions under test rules reach the review queue and a human test session does not; a GM action becomes a directive
     - **Needs:** CMB-9, [[Slice 69 · Operations|PBND-5]], [[Slice 69 · Operations|PCON-1]], [[Slice 57 · Quests|PSDK-3]]

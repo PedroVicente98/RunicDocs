@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/d"
 slice: "31"
 status: "Not started"
 owners: "Engine"
+phase: "D"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/156"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 31 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine
+**Slice:** 31 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#156](https://github.com/PedroVicente98/RunicEngine/issues/156)
 
 ← [[Slice 30 · Transport and online interfaces]] · [[RunicGame — Development|All slices]] · [[Slice 32 · Multiplayer play mode]] →
 
@@ -27,19 +30,19 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **SIM-6** · Replication registry: modules register replicated components and world-state values (schema, quantization profile, relevance); Network encodes only what is registered · no issue · not started
+- [ ] **SIM-6** · Replication registry · [RunicEngine#38](https://github.com/PedroVicente98/RunicEngine/issues/38) · not started
     - Replication registry: modules register replicated components and world-state values (schema, quantization profile, relevance); Network encodes only what is registered
     - **Done when:** A test component and a world-state value replicate without Network depending on the modules that own them
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]]
-- [ ] **NET-2** · Snapshots: extraction, quantization, deltas against the last acknowledged state, interpolation buffers · no issue · not started
+- [ ] **NET-2** · Snapshots · [RunicEngine#37](https://github.com/PedroVicente98/RunicEngine/issues/37) · not started
     - Snapshots: extraction, quantization, deltas against the last acknowledged state, interpolation buffers
     - **Done when:** Two clients see each other move smoothly under packet loss
     - **Needs:** [[Slice 30 · Transport and online interfaces|NET-1]], SIM-6
-- [ ] **NET-7** · The attach channel, development part: network and replication metrics recorded in the Core metrics registry; the RunicEditor attach channel over a local development socket inside Network, which lists the process's Inspectors and debug streams, sends their records, debug shapes and metrics, and receives development commands (compiled only into development and staging builds; development builds accept local connections only) · no issue · not started
+- [ ] **NET-7** · The attach channel, development part · [RunicEngine#116](https://github.com/PedroVicente98/RunicEngine/issues/116) · not started
     - The attach channel, development part: network and replication metrics recorded in the Core metrics registry; the RunicEditor attach channel over a local development socket inside Network, which lists the process's Inspectors and debug streams, sends their records, debug shapes and metrics, and receives development commands (compiled only into development and staging builds; development builds accept local connections only)
     - **Done when:** The RunicEditor attaches to a local development server and to a client, lists what each offers and sees the server's shapes; an edit reaches the server as a development command; a production build has no attach endpoint
     - **Needs:** [[Slice 30 · Transport and online interfaces|NET-1]], [[Slice 6 · Fixed-step clock|CORE-2]], [[Slice 16 · Live inspection and editing|CORE-9]], [[Slice 16 · Live inspection and editing|SIM-9]]
-- [ ] **EDT-13** · Development attach docks: a source picker (the editor's local world, a development server, a client), Panels opened for the Inspectors the process lists, the server's debug shapes in the viewport, edits sent as development commands; the server view, a detachable panel with the process's log, metrics and debug render (capsules, bodies, terrain, water, no textures) · no issue · not started
+- [ ] **EDT-13** · Development attach docks · [RunicEngine#283](https://github.com/PedroVicente98/RunicEngine/issues/283) · not started
     - Development attach docks: a source picker (the editor's local world, a development server, a client), Panels opened for the Inspectors the process lists, the server's debug shapes in the viewport, edits sent as development commands; the server view, a detachable panel with the process's log, metrics and debug render (capsules, bodies, terrain, water, no textures)
     - **Done when:** The editor attaches to a server and two clients and inspects and edits each of them live; the server view draws the server's capsules and bodies
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]], NET-7, [[Slice 16 · Live inspection and editing|EDT-18]]

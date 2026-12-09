@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/i"
 slice: "66"
 status: "Not started"
 owners: "Engine"
+phase: "I"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/350"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 66 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 66 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#350](https://github.com/PedroVicente98/RunicEngine/issues/350)
 
 ← [[Slice 65a · Parts by load]] · [[RunicGame — Development|All slices]] · [[Slice 67 · Cross-border combat]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PLAY-3** · Play configurations across simulations: a configuration splits a test region between simulations at a fixed border, starts them with their clients and attaches to each · no issue · not started
+- [ ] **PLAY-3** · Play configurations across simulations · [RunicEngine#305](https://github.com/PedroVicente98/RunicEngine/issues/305) · not started
     - Play configurations across simulations: a configuration splits a test region between simulations at a fixed border, starts them with their clients and attaches to each
     - **Done when:** One button starts two simulations sharing a border and their clients
     - **Needs:** [[Slice 32 · Multiplayer play mode|PLAY-2]], [[Slice 65 · Multiple simulations|DSIM-3]]

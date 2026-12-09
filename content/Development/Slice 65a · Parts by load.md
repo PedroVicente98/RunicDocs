@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/i"
 slice: "65a"
 status: "Not started"
 owners: "Platform"
+phase: "I"
+issue: "https://github.com/PedroVicente98/RunicPlatform/issues/45"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 65a · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Platform
+**Slice:** 65a · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Platform · **Issue:** [RunicPlatform#45](https://github.com/PedroVicente98/RunicPlatform/issues/45)
 
 ← [[Slice 65 · Multiple simulations]] · [[RunicGame — Development|All slices]] · [[Slice 66 · Play configurations across simulations]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PCS-7** · Placement by load, interaction and traffic: scores by load, memory and inter-simulation traffic, with distance from the regions' global coordinates; moves high-traffic pairs onto one machine by move-by-handoff, up to a per-machine cap; the allocator's process driver for a developer's machine · no issue · not started
+- [ ] **PCS-7** · Placement by load, interaction and traffic · [RunicPlatform#28](https://github.com/PedroVicente98/RunicPlatform/issues/28) · not started
     - Placement by load, interaction and traffic: scores by load, memory and inter-simulation traffic, with distance from the regions' global coordinates; moves high-traffic pairs onto one machine by move-by-handoff, up to a per-machine cap; the allocator's process driver for a developer's machine
     - **Done when:** Two simulations with heavy link traffic end on one machine with no loading screen; no machine passes its cap; the same planner runs on processes and on Agones
     - **Needs:** [[Slice 65 · Multiple simulations|PCS-2]], [[Slice 65 · Multiple simulations|PTR-4]]
-- [ ] **PPLN-1** · PartitionPlanner, inside the coordinator: initial parts from the world manifest; splits along cell borders that cut no indivisible group; merges of cold neighbors; moves by handoff; hysteresis and per-machine limits; borders where interaction is lowest; testable with recorded manifests and loads · no issue · not started
+- [ ] **PPLN-1** · PartitionPlanner, inside the coordinator · [RunicPlatform#40](https://github.com/PedroVicente98/RunicPlatform/issues/40) · not started
     - PartitionPlanner, inside the coordinator: initial parts from the world manifest; splits along cell borders that cut no indivisible group; merges of cold neighbors; moves by handoff; hysteresis and per-machine limits; borders where interaction is lowest; testable with recorded manifests and loads
     - **Done when:** A recorded load splits a hot part without cutting a castle, merges cold parts and never oscillates
     - **Needs:** [[Slice 65 · Multiple simulations|PCS-2]]

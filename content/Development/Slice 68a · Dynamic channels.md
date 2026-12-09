@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/i"
 slice: "68a"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "I"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/351"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 68a · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform
+**Slice:** 68a · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#351](https://github.com/PedroVicente98/RunicEngine/issues/351)
 
 ← [[Slice 68 · Battle scale]] · [[RunicGame — Development|All slices]] · [[Slice 69 · Operations]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PCHN-1** · Dynamic channels, in the coordinator: a region's channel opens above cost X and empty ones close; moves of movable players (from different guilds and groups, with no friendship ties) with a notice, forced at the limit, and every unlinked player moved out of a channel whose fight dilates its tick; the directory lists each region's channels for the client's channel list; the numbers in settings · no issue · not started
+- [ ] **PCHN-1** · Dynamic channels, in the coordinator · [RunicPlatform#41](https://github.com/PedroVicente98/RunicPlatform/issues/41) · not started
     - Dynamic channels, in the coordinator: a region's channel opens above cost X and empty ones close; moves of movable players (from different guilds and groups, with no friendship ties) with a notice, forced at the limit, and every unlinked player moved out of a channel whose fight dilates its tick; the directory lists each region's channels for the client's channel list; the numbers in settings
     - **Done when:** A crowded test region opens a second channel and moves only unlinked players; nobody linked to a fight is moved; a forced move happens only at the limit
     - **Needs:** [[Slice 65a · Parts by load|PPLN-1]], SIM-15
-- [ ] **SIM-15** · Time dilation and channel moves: a simulation's tick slows under overload down to a floor from settings, reported to its clients and the coordinator; each player's movability (not in combat and with no visible link to a fight, from the relations a game setting names) reported through the CoordinatorLink · no issue · not started
+- [ ] **SIM-15** · Time dilation and channel moves · [RunicEngine#231](https://github.com/PedroVicente98/RunicEngine/issues/231) · not started
     - Time dilation and channel moves: a simulation's tick slows under overload down to a floor from settings, reported to its clients and the coordinator; each player's movability (not in combat and with no visible link to a fight, from the relations a game setting names) reported through the CoordinatorLink
     - **Done when:** A fight past the limit dilates its simulation's tick and recovers when load falls; a player linked to a fighter is never reported movable
     - **Needs:** [[Slice 16 · Live inspection and editing|SIM-13]], [[Slice 68 · Battle scale|SIM-14]]

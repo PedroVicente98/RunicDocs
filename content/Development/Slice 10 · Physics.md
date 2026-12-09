@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "10"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/322"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 10 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine
+**Slice:** 10 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#322](https://github.com/PedroVicente98/RunicEngine/issues/322)
 
 ← [[Slice 9 · Editor shell]] · [[RunicGame — Development|All slices]] · [[Slice 11 · Physics view]] →
 
@@ -27,19 +30,19 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PHYS-1** · PhysicsWorld, bodies, shapes and collision layers on Jolt v5.6 in double precision, kept private · no issue · not started
+- [ ] **PHYS-1** · PhysicsWorld, bodies, shapes and collision layers on Jolt v5.6 in… · [RunicEngine#23](https://github.com/PedroVicente98/RunicEngine/issues/23) · not started
     - PhysicsWorld, bodies, shapes and collision layers on Jolt v5.6 in double precision, kept private
     - **Done when:** Bodies collide without jitter far from the origin
     - **Needs:** [[Slice 7 · ECS and world coordinates|WORLD-1]]
-- [ ] **PHYS-2** · CharacterVirtual integration and ground movement · no issue · not started
+- [ ] **PHYS-2** · CharacterVirtual integration and ground movement · [RunicEngine#24](https://github.com/PedroVicente98/RunicEngine/issues/24) · not started
     - CharacterVirtual integration and ground movement
     - **Done when:** A capsule walks, climbs steps and stops at walls
     - **Needs:** PHYS-1
-- [ ] **SIM-8** · Physics bridge: Flecs holds transforms and opaque Physics handles; a sync phase writes kinematic targets and character movement before the step and transforms back after it; body creation and removal follow their entities at the barrier; contact and sensor callbacks only fill buffers read as facts in the next phase · no issue · not started
+- [ ] **SIM-8** · Physics bridge between Flecs and Jolt · [RunicEngine#196](https://github.com/PedroVicente98/RunicEngine/issues/196) · not started
     - Physics bridge: Flecs holds transforms and opaque Physics handles; a sync phase writes kinematic targets and character movement before the step and transforms back after it; body creation and removal follow their entities at the barrier; contact and sensor callbacks only fill buffers read as facts in the next phase
     - **Done when:** The capsule’s Flecs transform matches its CharacterVirtual after every step; destroying an entity removes its body at the next barrier; a contact reaches the next phase as a fact and no callback touches Flecs
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], PHYS-2
-- [ ] **CLI-2** · Input mapping, actions and command builder over the AppEvents the window layer forwards: modifiers, chords, press and release events, and the layouts and presets the Game defines; keys stored as a GLFW key code plus scancode, named from the layout when shown; an API with contexts, starting with one · no issue · not started
+- [ ] **CLI-2** · Input mapping, actions and command builder over the AppEvents the… · [RunicEngine#22](https://github.com/PedroVicente98/RunicEngine/issues/22) · not started
     - Input mapping, actions and command builder over the AppEvents the window layer forwards: modifiers, chords, press and release events, and the layouts and presets the Game defines; keys stored as a GLFW key code plus scancode, named from the layout when shown; an API with contexts, starting with one
     - **Done when:** Key presses become movement commands; a modifier plus a key maps to its own action; input the UI consumed never reaches them
     - **Needs:** [[Slice 1 · Window and layers|WIN-1]], [[Slice 8 · Moving entities|SIM-2]]

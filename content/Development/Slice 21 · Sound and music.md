@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "21"
 status: "Not started"
 owners: "Engine"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/168"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 21 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 21 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#168](https://github.com/PedroVicente98/RunicEngine/issues/168)
 
 ← [[Slice 20 · World UI]] · [[RunicGame — Development|All slices]] · [[Slice 22 · Meshes and terrain]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **AUD-1** · Audio backend interface, buses, mixing, semantic sound events · no issue · not started
+- [ ] **AUD-1** · Audio backend interface, buses, mixing, semantic sound events · [RunicEngine#75](https://github.com/PedroVicente98/RunicEngine/issues/75) · not started
     - Audio backend interface, buses, mixing, semantic sound events
     - **Done when:** A sound event resolves through the registry to a backend call
     - **Needs:** [[Slice 12 · Import and first cook|ASSET-1]]
-- [ ] **AUD-2** · MusicDirector: contexts, fallback chains, albums, presets, radio playback, local profile · no issue · not started
+- [ ] **AUD-2** · MusicDirector · [RunicEngine#76](https://github.com/PedroVicente98/RunicEngine/issues/76) · not started
     - MusicDirector: contexts, fallback chains, albums, presets, radio playback, local profile
     - **Done when:** A context change switches album and remembers the position
     - **Needs:** AUD-1
-- [ ] **AUD-3** · The audio backend from Godot: the AudioServer, its 17 effects, the OS drivers (PulseAudio, ALSA, WASAPI, CoreAudio) and the WAV, Ogg Vorbis and MP3 streams in Runic types behind the backend interface; 3D attenuation from AudioStreamPlayer3D; the Audio dock with bus meters · no issue · not started
+- [ ] **AUD-3** · The audio backend from Godot · [RunicEngine#274](https://github.com/PedroVicente98/RunicEngine/issues/274) · not started
     - The audio backend from Godot: the AudioServer, its 17 effects, the OS drivers (PulseAudio, ALSA, WASAPI, CoreAudio) and the WAV, Ogg Vorbis and MP3 streams in Runic types behind the backend interface; 3D attenuation from AudioStreamPlayer3D; the Audio dock with bus meters
     - **Done when:** A sound event plays through its bus with volume control and 3D attenuation; the dock shows each bus's peak
     - **Needs:** AUD-1

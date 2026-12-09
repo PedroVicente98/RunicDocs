@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "G2"
 status: "Not started"
 owners: "Game"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/57"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G2 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G2 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#57](https://github.com/PedroVicente98/RunicGame/issues/57)
 
 ← [[Slice G1 · RunicGame on the Engine]] · [[RunicGame — Development|All slices]] · [[Slice G3 · RunicGame's movement and prediction]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GAME-1** · RunicGame as a RunicEngine project: the .runicproject with the Engine's version and path and the game's modules, the template's folder layout, the Editor module the RunicEditor loads · no issue · not started
+- [ ] **GAME-1** · RunicGame as a RunicEngine project · [RunicGame#7](https://github.com/PedroVicente98/RunicGame/issues/7) · not started
     - RunicGame as a RunicEngine project: the .runicproject with the Engine's version and path and the game's modules, the template's folder layout, the Editor module the RunicEditor loads
     - **Done when:** The RunicEditor opens RunicGame and loads its modules
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]]

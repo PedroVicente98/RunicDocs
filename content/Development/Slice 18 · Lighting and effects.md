@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "18"
 status: "Not started"
 owners: "Engine"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/328"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 18 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 18 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#328](https://github.com/PedroVicente98/RunicEngine/issues/328)
 
 ← [[Slice 17 · Editor essentials]] · [[RunicGame — Development|All slices]] · [[Slice 19 · 2D canvas, text and UI]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-6** · Lighting and effects: Godot's lights, shadows, sky, fog, volumetric fog, GI, SSAO, SSIL, SSR, glow, tonemapping, TAA and FSR in Runic types; world-snapped effects receive the camera's cell; GPU time per pass; the effects' view modes · no issue · not started
+- [ ] **REN-6** · Lighting and effects · [RunicEngine#259](https://github.com/PedroVicente98/RunicEngine/issues/259) · not started
     - Lighting and effects: Godot's lights, shadows, sky, fog, volumetric fog, GI, SSAO, SSIL, SSR, glow, tonemapping, TAA and FSR in Runic types; world-snapped effects receive the camera's cell; GPU time per pass; the effects' view modes
     - **Done when:** Each effect's reference scene matches Godot's image within the tolerance; GI and shadows stay stable while the camera crosses cells; the overlay shows the GPU time of each pass
     - **Needs:** [[Slice 4 · First lit scene|REN-3]]
-- [ ] **EDT-25** · Material editor: the material inspector with a preview sphere and compiler errors with their line; the shader text stays in the IDE · no issue · not started
+- [ ] **EDT-25** · Material editor · [RunicEngine#298](https://github.com/PedroVicente98/RunicEngine/issues/298) · not started
     - Material editor: the material inspector with a preview sphere and compiler errors with their line; the shader text stays in the IDE
     - **Done when:** A material edited in the inspector updates its preview; a broken shader shows its line in Problems
     - **Needs:** REN-6, [[Slice 17 · Editor essentials|EDT-22]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "55"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/172"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 55 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 55 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#172](https://github.com/PedroVicente98/RunicEngine/issues/172)
 
 ← [[Slice 54 · Content delivery]] · [[RunicGame — Development|All slices]] · [[Slice 56 · Cutscene shots]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GPL-5** · Interaction framework: interactables, reservation, interaction facts · no issue · not started
+- [ ] **GPL-5** · Interaction framework · [RunicEngine#89](https://github.com/PedroVicente98/RunicEngine/issues/89) · not started
     - Interaction framework: interactables, reservation, interaction facts
     - **Done when:** Two players cannot reserve the same target
     - **Needs:** [[Slice 35 · Character state|GPL-2]], [[Slice 7 · ECS and world coordinates|EVT-1]]
-- [ ] **FLOW-1** · Sequence runtime: trigger, condition and action registries, scheduler, timers on simulation time · no issue · not started
+- [ ] **FLOW-1** · Sequence runtime · [RunicEngine#87](https://github.com/PedroVicente98/RunicEngine/issues/87) · not started
     - Sequence runtime: trigger, condition and action registries, scheduler, timers on simulation time
     - **Done when:** A sequence waits, branches and acts only through commands and Gameplay APIs
     - **Needs:** GPL-5
-- [ ] **FLOW-2** · Termination path, restriction ownership, watchdog, presentation cues · no issue · not started
+- [ ] **FLOW-2** · Termination path, restriction ownership, watchdog, presentation cues · [RunicEngine#88](https://github.com/PedroVicente98/RunicEngine/issues/88) · not started
     - Termination path, restriction ownership, watchdog, presentation cues
     - **Done when:** Complete, abort, timeout, disconnect and shutdown all release everything the sequence held
     - **Needs:** FLOW-1, [[Slice 41 · Defense primitives|GPL-3]]

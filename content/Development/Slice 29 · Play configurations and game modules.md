@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/c"
 slice: "29"
 status: "Not started"
 owners: "Engine"
+phase: "C"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/336"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 29 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 29 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#336](https://github.com/PedroVicente98/RunicEngine/issues/336)
 
 ← [[Slice 28 · Camera system]] · [[RunicGame — Development|All slices]] · [[Slice 30 · Transport and online interfaces]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PLAY-1** · Play configurations: named sets of processes in Data/Play/ (servers, clients, bots, environment, starting world, checks, skipping the menus), the Play menu that runs them, rebuild and recook of what changed before a run, Sessions with a log per process, development tickets · no issue · not started
+- [ ] **PLAY-1** · Play configurations · [RunicEngine#303](https://github.com/PedroVicente98/RunicEngine/issues/303) · not started
     - Play configurations: named sets of processes in Data/Play/ (servers, clients, bots, environment, starting world, checks, skipping the menus), the Play menu that runs them, rebuild and recook of what changed before a run, Sessions with a log per process, development tickets
     - **Done when:** One button starts a named set of simulations and clients on one machine; a scenario runs headless by name in CTest
     - **Needs:** [[Slice 15 · Scenarios|BUILD-3]], [[Slice 9 · Editor shell|EDT-2]]
-- [ ] **GMOD-1** · Game modules: the GameModule entry through which a game's Shared, Server, Client and Editor modules register components, systems, handlers and tools and unregister before a reload; the editor and the programs load the modules the .runicproject names; the editor saves the open world, reloads a rebuilt module and restores the world by stable IDs; export links the Engine and the modules into `<Game>Server` and `<Game>Client`. Replaces the editor extension interface (GDT-20) · no issue · not started
+- [ ] **GMOD-1** · Game modules · [RunicEngine#217](https://github.com/PedroVicente98/RunicEngine/issues/217) · not started
     - Game modules: the GameModule entry through which a game's Shared, Server, Client and Editor modules register components, systems, handlers and tools and unregister before a reload; the editor and the programs load the modules the .runicproject names; the editor saves the open world, reloads a rebuilt module and restores the world by stable IDs; export links the Engine and the modules into `<Game>Server` and `<Game>Client`. Replaces the editor extension interface (GDT-20)
     - **Done when:** A test module's component shows in the editor's Inspector; rebuilding it reloads without closing the editor and the world comes back the same; the exported executables run the same scenario
     - **Needs:** [[Slice 1 · Window and layers|APP-1]], [[Slice 9 · Editor shell|EDT-2]], [[Slice 9 · Editor shell|SCENE-1]]

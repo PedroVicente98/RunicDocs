@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G9"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/64"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G9 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G9 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#64](https://github.com/PedroVicente98/RunicGame/issues/64)
 
 ← [[Slice G8 · Combat prototype]] · [[RunicGame — Development|All slices]] · [[Slice G10 · Arena prototype]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GCNT-1** · Skills, items and effects as data; one custom behavior · no issue · not started
+- [ ] **GCNT-1** · Skills, items and effects as data · [RunicGame#14](https://github.com/PedroVicente98/RunicGame/issues/14) · not started
     - Skills, items and effects as data; one custom behavior
     - **Done when:** A skill changes through data with live reload
     - **Needs:** [[Slice 43 · Data-driven content|CNT-2]]

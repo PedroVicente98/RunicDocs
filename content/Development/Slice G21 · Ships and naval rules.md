@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "G21"
 status: "Not started"
 owners: "Game"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/74"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G21 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G21 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#74](https://github.com/PedroVicente98/RunicGame/issues/74)
 
 ← [[Slice G20 · Ambient reactions]] · [[RunicGame — Development|All slices]] · [[Slice G22 · Weather and world events]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GNAV-1** · Ship classes, sails and naval rules · no issue · not started
+- [ ] **GNAV-1** · Ship classes, sails and naval rules · [RunicGame#29](https://github.com/PedroVicente98/RunicGame/issues/29) · not started
     - Ship classes, sails and naval rules
     - **Done when:** A ship class sails with its Game stats
     - **Needs:** [[Slice 72 · Ships, wind and currents|WATER-6]]

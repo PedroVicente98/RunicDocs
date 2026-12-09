@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "35"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/158"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 35 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 35 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#158](https://github.com/PedroVicente98/RunicEngine/issues/158)
 
 ← [[Slice 34 · Prediction of other entities and rollback]] · [[RunicGame — Development|All slices]] · [[Slice 36 · Tag requirements]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GPL-2** · Attribute API and modifiers: attributes the Game declares (ID, type, default, limits, replication, prediction) plus the Engine’s own movement and interaction attributes; modifier stacks with a replaceable aggregation; resource pools with a regeneration scheduler that runs Game rules; tags; the lifecycle API Kill(entity, source), which emits the death and kill facts (Combat fills in the source); the relation hook · no issue · not started
+- [ ] **GPL-2** · Attributes, modifiers, resources and tags · [RunicEngine#43](https://github.com/PedroVicente98/RunicEngine/issues/43) · not started
     - Attribute API and modifiers: attributes the Game declares (ID, type, default, limits, replication, prediction) plus the Engine’s own movement and interaction attributes; modifier stacks with a replaceable aggregation; resource pools with a regeneration scheduler that runs Game rules; tags; the lifecycle API Kill(entity, source), which emits the death and kill facts (Combat fills in the source); the relation hook
     - **Done when:** Modifier order is deterministic; pools clamp; a test game declares Health and dies through Kill; the Engine declares no game attribute
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], [[Slice 12 · Import and first cook|CNT-1]]

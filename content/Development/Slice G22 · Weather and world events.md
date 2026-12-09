@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "G22"
 status: "Not started"
 owners: "Game"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/75"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G22 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G22 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#75](https://github.com/PedroVicente98/RunicGame/issues/75)
 
 ← [[Slice G21 · Ships and naval rules]] · [[RunicGame — Development|All slices]] · [[Slice G23 · World routines]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GWTH-1** · Weather patterns, tide gameplay and the wind and current routines; the world-events service that decides storms and schedules operator events · no issue · not started
+- [ ] **GWTH-1** · Weather patterns, tide gameplay and the wind and current routines · [RunicGame#30](https://github.com/PedroVicente98/RunicGame/issues/30) · not started
     - Weather patterns, tide gameplay and the wind and current routines; the world-events service that decides storms and schedules operator events
     - **Done when:** A Game weather pattern runs on schedule; an operator event changes a current for its duration and the routine resumes
     - **Needs:** [[Slice 75 · Tides, waves and weather|ENV-5]], [[Slice 75 · Tides, waves and weather|PCS-3]]

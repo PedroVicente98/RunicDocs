@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "G23"
 status: "Not started"
 owners: "Game"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/76"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G23 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G23 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#76](https://github.com/PedroVicente98/RunicGame/issues/76)
 
 ← [[Slice G22 · Weather and world events]] · [[RunicGame — Development|All slices]] · [[Slice G24 · Services in operation]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSVC-9** · World routines service: stores player-caused exceptions to routines and how they fade back · no issue · not started
+- [ ] **GSVC-9** · World routines service · [RunicGame#31](https://github.com/PedroVicente98/RunicGame/issues/31) · not started
     - World routines service: stores player-caused exceptions to routines and how they fade back
     - **Done when:** A delayed escort stays delayed across a simulation restart and rejoins its routine on schedule
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]]

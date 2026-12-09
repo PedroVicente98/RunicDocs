@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G10"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/40"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G10 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G10 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#40](https://github.com/PedroVicente98/RunicGame/issues/40)
 
 ← [[Slice G9 · Skills, items and effects as data]] · [[RunicGame — Development|All slices]] · [[Slice G11 · Camera rules]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-6** · Arena class set: three named classes, one per role (from Sword + Shield, Spear and Wand + Focus), their weapon and Discipline skill trees and armor weights as Shared data and rules · no issue · not started
+- [ ] **GSH-6** · Arena class set · [RunicGame#15](https://github.com/PedroVicente98/RunicGame/issues/15) · not started
     - Arena class set: three named classes, one per role (from Sword + Shield, Spear and Wand + Focus), their weapon and Discipline skill trees and armor weights as Shared data and rules
     - **Done when:** Each class fills its role in a 3v3 arena test with Game values and equal point totals
     - **Needs:** [[Slice G8 · Combat prototype|GSH-5]], [[Slice G9 · Skills, items and effects as data|GCNT-1]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "36"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/339"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 36 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 36 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#339](https://github.com/PedroVicente98/RunicEngine/issues/339)
 
 ← [[Slice 35 · Character state]] · [[RunicGame — Development|All slices]] · [[Slice 37 · Ability toolkit]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **TAG-1** · Tag requirements as data (require, block, cancel) on actions and abilities; a renamed tag keeps working through a redirect · no issue · not started
+- [ ] **TAG-1** · Tag requirements as data · [RunicEngine#236](https://github.com/PedroVicente98/RunicEngine/issues/236) · not started
     - Tag requirements as data (require, block, cancel) on actions and abilities; a renamed tag keeps working through a redirect
     - **Done when:** A requirement block gates a test action; a tag renamed with a redirect still matches
     - **Needs:** [[Slice 35 · Character state|GPL-2]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "43"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/163"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 43 · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine
+**Slice:** 43 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#163](https://github.com/PedroVicente98/RunicEngine/issues/163)
 
 ← [[Slice 42 · Control and threat]] · [[RunicGame — Development|All slices]] · [[Slice 44 · Data assets and tools]] →
 
@@ -27,23 +30,23 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CNT-2** · Versioned schemas, validation, loading, live-reload hooks · no issue · not started
+- [ ] **CNT-2** · Versioned schemas, validation, loading, live-reload hooks · [RunicEngine#55](https://github.com/PedroVicente98/RunicEngine/issues/55) · not started
     - Versioned schemas, validation, loading, live-reload hooks
     - **Done when:** A changed definition reloads without a restart
     - **Needs:** [[Slice 12 · Import and first cook|CNT-1]], [[Slice 16 · Live inspection and editing|CORE-9]]
-- [ ] **COOK-2** · Validation of data-driven definitions · no issue · not started
+- [ ] **COOK-2** · Validation of data-driven definitions · [RunicEngine#56](https://github.com/PedroVicente98/RunicEngine/issues/56) · not started
     - Validation of data-driven definitions
     - **Done when:** Invalid definitions fail the cook with clear errors
     - **Needs:** CNT-2
-- [ ] **EDT-6** · Runic data in the editor: readers and writers for Runic files, inspectors and validation generated from schemas, live reload into a running server, background cooking with progress · no issue · not started
+- [ ] **EDT-6** · Runic data in the editor · [RunicEngine#285](https://github.com/PedroVicente98/RunicEngine/issues/285) · not started
     - Runic data in the editor: readers and writers for Runic files, inspectors and validation generated from schemas, live reload into a running server, background cooking with progress
     - **Done when:** A skill edited in the inspector reloads in the running server; a long cook never freezes the editor
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]], CNT-2, COOK-2
-- [ ] **EDT-10** · Assistants: New Flecs system, New behavior, New quest condition or action, New AI node, New data type, New component, New Go service · no issue · not started
+- [ ] **EDT-10** · Assistants · [RunicEngine#288](https://github.com/PedroVicente98/RunicEngine/issues/288) · not started
     - Assistants: New Flecs system, New behavior, New quest condition or action, New AI node, New data type, New component, New Go service
     - **Done when:** Each assistant writes compiling files, registers them and opens them in the IDE
     - **Needs:** EDT-6
-- [ ] **SCR-4** · Script cooking: the Cooker compiles scripts to bytecode for the pinned Lua version, and servers outside development load cooked scripts · no issue · not started
+- [ ] **SCR-4** · Script cooking · [RunicEngine#245](https://github.com/PedroVicente98/RunicEngine/issues/245) · not started
     - Script cooking: the Cooker compiles scripts to bytecode for the pinned Lua version, and servers outside development load cooked scripts
     - **Done when:** A syntax error fails the cook with the file and line; a cooked script behaves as its source
     - **Needs:** [[Slice 27 · Lua scripting|SCR-3]], CNT-2, COOK-2

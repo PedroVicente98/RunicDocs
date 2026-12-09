@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G11"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/65"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G11 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G11 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#65](https://github.com/PedroVicente98/RunicGame/issues/65)
 
 ← [[Slice G10 · Arena prototype]] · [[RunicGame — Development|All slices]] · [[Slice G12 · First world UI]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GCL-5** · RunicGame's camera rules: a shot per movement mode and combat framing on the camera system · no issue · not started
+- [ ] **GCL-5** · RunicGame's camera rules · [RunicGame#54](https://github.com/PedroVicente98/RunicGame/issues/54) · not started
     - RunicGame's camera rules: a shot per movement mode and combat framing on the camera system
     - **Done when:** Each movement mode switches to its shot; a fight frames both targets
     - **Needs:** [[Slice 28 · Camera system|CAM-2]], [[Slice G8 · Combat prototype|GCL-1]]

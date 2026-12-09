@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/i"
 slice: "G24"
 status: "Not started"
 owners: "Game"
+phase: "I"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/77"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G24 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G24 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#77](https://github.com/PedroVicente98/RunicGame/issues/77)
 
 ← [[Slice G23 · World routines]] · [[RunicGame — Development|All slices]]
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSVC-11** · RunicGame's integrity rules and weights on the Platform's integrity mechanism (PINT-1): reaction-time distributions, consistency over a session, route repetition, session shape, and currency or items flowing from many accounts to one, weighted for this game's economy and play. Flags players for human review; never bans by itself. Thresholds, features and weights are secret and server-side. · no issue · not started
+- [ ] **GSVC-11** · RunicGame's integrity rules and weights · [RunicGame#41](https://github.com/PedroVicente98/RunicGame/issues/41) · not started
     - RunicGame's integrity rules and weights on the Platform's integrity mechanism (PINT-1): reaction-time distributions, consistency over a session, route repetition, session shape, and currency or items flowing from many accounts to one, weighted for this game's economy and play. Flags players for human review; never bans by itself. Thresholds, features and weights are secret and server-side.
     - **Done when:** RunicBot sessions are flagged for review and a human test session is not
     - **Needs:** [[Slice 69b · Integrity|PINT-1]], [[Slice 57 · Quests|PSDK-3]]

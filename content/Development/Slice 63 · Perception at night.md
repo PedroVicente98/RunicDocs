@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "63"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/176"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 63 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 63 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#176](https://github.com/PedroVicente98/RunicEngine/issues/176)
 
 ← [[Slice 62 · Smart-object slots]] · [[RunicGame — Development|All slices]] · [[Slice 64 · Reactive combat]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PRC-3** · Perception profiles: warn and detect radii from light and concealment, with a minimum · no issue · not started
+- [ ] **PRC-3** · Perception profiles · [RunicEngine#98](https://github.com/PedroVicente98/RunicEngine/issues/98) · not started
     - Perception profiles: warn and detect radii from light and concealment, with a minimum
     - **Done when:** Radii shrink with darkness and stealth but never below the minimum
     - **Needs:** [[Slice 49 · Interest|PRC-1]]
-- [ ] **AI-3** · Perception lifecycle: Aggroable, warn and detect wake, target validation, leash, return home, sleep · no issue · not started
+- [ ] **AI-3** · Perception lifecycle · [RunicEngine#97](https://github.com/PedroVicente98/RunicEngine/issues/97) · not started
     - Perception lifecycle: Aggroable, warn and detect wake, target validation, leash, return home, sleep
     - **Done when:** A mob walks toward a warning, attacks on detection and returns past its leash
     - **Needs:** [[Slice 59 · AI brains|AI-1]], PRC-3

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "59"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/175"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 59 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 59 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#175](https://github.com/PedroVicente98/RunicEngine/issues/175)
 
 ← [[Slice 58 · Navigation and spawning]] · [[RunicGame — Development|All slices]] · [[Slice 60 · AI editor]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **AI-1** · AI contracts and runtime shell: components, intents, working memory, AIDefinition, BehaviorTree.CPP adapter, brain pool, wake and sleep · no issue · not started
+- [ ] **AI-1** · AI contracts and runtime shell · [RunicEngine#95](https://github.com/PedroVicente98/RunicEngine/issues/95) · not started
     - AI contracts and runtime shell: components, intents, working memory, AIDefinition, BehaviorTree.CPP adapter, brain pool, wake and sleep
     - **Done when:** A test tree ticks only while its NPC is awake
     - **Needs:** [[Slice 35 · Character state|GPL-2]], [[Slice 13 · Worker pool|SIM-3]]
-- [ ] **AI-2** · Command bridge and data assets: intents become movement and combat commands; tree loading, registries, personality profiles · no issue · not started
+- [ ] **AI-2** · Command bridge and data assets · [RunicEngine#96](https://github.com/PedroVicente98/RunicEngine/issues/96) · not started
     - Command bridge and data assets: intents become movement and combat commands; tree loading, registries, personality profiles
     - **Done when:** AI commands pass the same validation as player commands
     - **Needs:** AI-1, [[Slice 58 · Navigation and spawning|NAV-1]], [[Slice 37 · Ability toolkit|CMB-2]]

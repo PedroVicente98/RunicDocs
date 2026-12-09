@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "5"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/319"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 5 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 5 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#319](https://github.com/PedroVicente98/RunicEngine/issues/319)
 
 ← [[Slice 4 · First lit scene]] · [[RunicGame — Development|All slices]] · [[Slice 6 · Fixed-step clock]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CORE-3** · RenderData foundation: the double-buffered RenderFrame, DebugGeometry (lines, triangles, text, cached debug meshes) and the debug-draw API that turns shapes into it · no issue · not started
+- [ ] **CORE-3** · RenderData foundation · [RunicEngine#18](https://github.com/PedroVicente98/RunicEngine/issues/18) · not started
     - RenderData foundation: the double-buffered RenderFrame, DebugGeometry (lines, triangles, text, cached debug meshes) and the debug-draw API that turns shapes into it
     - **Done when:** A frame is written on one thread and read on another with no lock; debug vertices need no conversion before upload; every debug shape becomes lines and triangles
     - **Needs:** [[Slice 1 · Window and layers|CORE-1]]
-- [ ] **REN-4** · Debug drawing on the Runic renderer: Core's DebugGeometry (CORE-3) drawn batched with depth-tested and overlay materials; toggled layers; the basic view modes (wireframe, overdraw, unshaded) and the draw counters · no issue · not started
+- [ ] **REN-4** · Debug drawing on the Runic renderer · [RunicEngine#207](https://github.com/PedroVicente98/RunicEngine/issues/207) · not started
     - Debug drawing on the Runic renderer: Core's DebugGeometry (CORE-3) drawn batched with depth-tested and overlay materials; toggled layers; the basic view modes (wireframe, overdraw, unshaded) and the draw counters
     - **Done when:** Every debug shape and text draws batched in one frame; layers and view modes toggle; the counters show objects, primitives and draw calls
     - **Needs:** [[Slice 4 · First lit scene|REN-3]], CORE-3
-- [ ] **DEV-1** · Development overlay: ImGui as an overlay layer in development builds, with an OnDevUI hook on every layer; debug-layer toggles · no issue · not started
+- [ ] **DEV-1** · Development overlay · [RunicEngine#208](https://github.com/PedroVicente98/RunicEngine/issues/208) · not started
     - Development overlay: ImGui as an overlay layer in development builds, with an OnDevUI hook on every layer; debug-layer toggles
     - **Done when:** The overlay toggles debug layers; a shipping build links no ImGui
     - **Needs:** [[Slice 1 · Window and layers|WIN-1]], REN-4

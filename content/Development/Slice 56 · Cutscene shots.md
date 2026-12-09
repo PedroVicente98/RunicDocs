@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "56"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/347"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 56 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 56 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#347](https://github.com/PedroVicente98/RunicEngine/issues/347)
 
 ← [[Slice 55 · Scripted sequences]] · [[RunicGame — Development|All slices]] · [[Slice 57 · Quests]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CAM-3** · Cutscene shots: a sequence's shots played on every client and blended back to the player's camera, never pausing the server · no issue · not started
+- [ ] **CAM-3** · Cutscene shots · [RunicEngine#273](https://github.com/PedroVicente98/RunicEngine/issues/273) · not started
     - Cutscene shots: a sequence's shots played on every client and blended back to the player's camera, never pausing the server
     - **Done when:** A test cutscene plays its shots on two clients and blends back
     - **Needs:** [[Slice 28 · Camera system|CAM-2]], [[Slice 55 · Scripted sequences|FLOW-1]]
-- [ ] **EDT-28** · Cutscene timeline: shots, animations, sounds and lines placed in time, saved as a sequence the GameplayFlow plays · no issue · not started
+- [ ] **EDT-28** · Cutscene timeline · [RunicEngine#301](https://github.com/PedroVicente98/RunicEngine/issues/301) · not started
     - Cutscene timeline: shots, animations, sounds and lines placed in time, saved as a sequence the GameplayFlow plays
     - **Done when:** A cutscene built on the timeline plays on two clients
     - **Needs:** CAM-3, [[Slice 55 · Scripted sequences|FLOW-2]]

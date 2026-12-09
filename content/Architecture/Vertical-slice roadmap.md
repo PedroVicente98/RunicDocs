@@ -14,6 +14,7 @@ Each slice is small, ends in something runnable and testable, and adds one piece
 * **Kind:** Same (v4's slice unchanged; in Phase A, already built on the preview branch); Godot replaced (the same goal, standalone code); New (a rung of the Godot rewrite, or new Engine or Platform work); Added (a Unity or Unreal addition, always a slice of its own, after Godot parity or after the slice it extends; see [[Engine systems from Unity and Unreal (Engine)]]); Game moved out (its Game packages went to the Game track); Changed (its packages moved between the Engine and the Platform).
 * **Every Engine slice proves itself with test content** in RunicServer, RunicClient and the test project; the Game's version of the same feature is a Game-track slice right after it ([[Engine, Platform and the game project (Engine, Platform, Game)#Engine and game boundary|Engine and game boundary]]). The Engine and its tools come first ([[Principles and performance targets]], principle 10).
 * **Record the hours of every slice** from slice 2 on; they recalibrate the rest of the plan.
+* **Phases are tags too** (decided 9 December 2026): each slice's Development note is tagged phase/a to phase/k and its issues are labeled phase:A to phase:K, next to their slice label; a Game-track slice takes the phase of the latest Engine slice it follows.
 
 ### Before Phase A · Close the preview branch
 
@@ -21,7 +22,7 @@ Phase A starts from main, so the preview branch (slices 1 to 11 of v4) closes fi
 
 1. **The mirrored-placements fix,** on the preview branch: a mirrored placement cooks its own collision instead of being refused (slice 9 of v4, D6), with acceptance tests. The Cooker links no Godot, so the fix carries over to slice 12 unchanged.
 2. **Slice checks for slices 1 to 11,** in order, then the merge into main: fast-forward or a merge commit, never a squash; issues closed and notes regenerated.
-3. **The GitHub issues move to the new numbering** before the Development notes are regenerated from them ([[RunicGame — Development]]).
+3. **The GitHub issues move to the new numbering** before the Development notes are regenerated from them ([[RunicGame — Development]]). Done on 9 December 2026, ahead of the slice checks: every slice and package of this roadmap has its issue. The issues of v4's Godot packages and of the v4 slices this roadmap rebuilds keep their v4 numbers with the label v4, which the Development notes skip; the open ones close at the preview's slice checks.
 
 The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c is 24, 11d is 25 and 11e is 27. The old slice 12, the transport, is now 30, and the old 13, with the development attach, is 31; slice 12 here is the standalone import and first cook. None of the five is built on Godot first, so no work is done twice, and all five still come before the network.
 

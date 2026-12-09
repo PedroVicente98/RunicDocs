@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G4"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/59"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G4 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G4 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#59](https://github.com/PedroVicente98/RunicGame/issues/59)
 
 ← [[Slice G3 · RunicGame's movement and prediction]] · [[RunicGame — Development|All slices]] · [[Slice G5 · First skills and relations]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-8** · Character attributes and pools: Health, Stamina and Mana declared on the Engine attribute API, their regeneration rules, and the death rule (Health at zero calls Kill) · no issue · not started
+- [ ] **GSH-8** · Character attributes and pools · [RunicGame#49](https://github.com/PedroVicente98/RunicGame/issues/49) · not started
     - Character attributes and pools: Health, Stamina and Mana declared on the Engine attribute API, their regeneration rules, and the death rule (Health at zero calls Kill)
     - **Done when:** A dummy loses Health, dies through Kill and emits one kill fact; pools regenerate by RunicGame’s rule
     - **Needs:** [[Slice 35 · Character state|GPL-2]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "22"
 status: "Not started"
 owners: "Engine"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/330"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 22 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 22 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#330](https://github.com/PedroVicente98/RunicEngine/issues/330)
 
 ← [[Slice 21 · Sound and music]] · [[RunicGame — Development|All slices]] · [[Slice 23 · Animated characters]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-8** · Meshes and terrain: mesh instances from cooked cells and entities, repeated meshes instanced; Terrain3D's clipmap mesher and shader on the renderer, from the cooked heightmap the server also reads · no issue · not started
+- [ ] **REN-8** · Meshes and terrain · [RunicEngine#261](https://github.com/PedroVicente98/RunicEngine/issues/261) · not started
     - Meshes and terrain: mesh instances from cooked cells and entities, repeated meshes instanced; Terrain3D's clipmap mesher and shader on the renderer, from the cooked heightmap the server also reads
     - **Done when:** Cooked meshes and terrain draw correctly far from the origin, from loose cooked files
     - **Needs:** [[Slice 8 · Moving entities|REN-5]], [[Slice 12 · Import and first cook|COOK-1]]

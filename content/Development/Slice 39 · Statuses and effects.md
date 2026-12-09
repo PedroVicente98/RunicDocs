@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "39"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/160"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 39 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 39 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#160](https://github.com/PedroVicente98/RunicEngine/issues/160)
 
 ← [[Slice 38 · Ability waits]] · [[RunicGame — Development|All slices]] · [[Slice 40 · Effect definitions and cues]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CMB-3** · Status storage (instances, timers, periodic ticks, apply, refresh and remove, events, queries by tag, replication), every application going through a policy the Game registers; cooldowns with shared groups and charges; costs as a list against Game pools · no issue · not started
+- [ ] **CMB-3** · Status storage, cooldowns and costs · [RunicEngine#47](https://github.com/PedroVicente98/RunicEngine/issues/47) · not started
     - Status storage (instances, timers, periodic ticks, apply, refresh and remove, events, queries by tag, replication), every application going through a policy the Game registers; cooldowns with shared groups and charges; costs as a list against Game pools
     - **Done when:** Durations, ticks and cooldowns expire on the right tick; two test policies (refresh and intensity stacking) change the result with no Engine change; a shared cooldown group behaves as a global cooldown
     - **Needs:** [[Slice 37 · Ability toolkit|CMB-1]]
-- [ ] **CMB-4** · Rule pipeline and behavior registries (fixed hooks for Game code); value variants selected by a per-hit context the Game defines · no issue · not started
+- [ ] **CMB-4** · Rule pipeline and behavior registries · [RunicEngine#48](https://github.com/PedroVicente98/RunicEngine/issues/48) · not started
     - Rule pipeline and behavior registries (fixed hooks for Game code); value variants selected by a per-hit context the Game defines
     - **Done when:** A test rule and a test behavior run in order; a value with a base and a contextual variant resolves by the hit context; the Engine holds no game rule
     - **Needs:** CMB-3
-- [ ] **EDT-5** · Resolver debugger panel, reading the resolver's Inspector in the local world or through the attach · no issue · not started
+- [ ] **EDT-5** · Resolver debugger panel · [RunicEngine#284](https://github.com/PedroVicente98/RunicEngine/issues/284) · not started
     - Resolver debugger panel, reading the resolver's Inspector in the local world or through the attach
     - **Done when:** It shows which rules applied to a hit and why
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]], CMB-4, [[Slice 31 · Replication and attach|EDT-13]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/j"
 slice: "74"
 status: "Not started"
 owners: "Engine"
+phase: "J"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/187"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 74 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 74 · **Phase:** [[Vertical-slice roadmap#Phase J · Water and the living world (70–76)|J · Water and the living world (70–76)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#187](https://github.com/PedroVicente98/RunicEngine/issues/187)
 
 ← [[Slice 73 · Water and currents on screen]] · [[RunicGame — Development|All slices]] · [[Slice 75 · Tides, waves and weather]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **WATER-7** · Ship-group handoff: a watercraft, its crew, passengers and cargo registered as one transfer-snapshot group · no issue · not started
+- [ ] **WATER-7** · Ship-group handoff · [RunicEngine#130](https://github.com/PedroVicente98/RunicEngine/issues/130) · not started
     - Ship-group handoff: a watercraft, its crew, passengers and cargo registered as one transfer-snapshot group
     - **Done when:** A ship with passengers and cargo crosses a simulation border with nothing lost or left behind
     - **Needs:** [[Slice 72 · Ships, wind and currents|WATER-6]], [[Slice 65 · Multiple simulations|DSIM-3]]

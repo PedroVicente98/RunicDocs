@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/d"
 slice: "34"
 status: "Not started"
 owners: "Engine"
+phase: "D"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/338"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 34 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 34 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#338](https://github.com/PedroVicente98/RunicEngine/issues/338)
 
 ← [[Slice 33 · Prediction]] · [[RunicGame — Development|All slices]] · [[Slice 35 · Character state]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **NET-13** · Prediction of other entities: a prediction mode per entity (interpolated, predicted, owner-predicted), prediction switching while the local player interacts with an entity, and generic rollback of the components flagged predicted in their declaration (a ring buffer per tick, restored before replay) · no issue · not started
+- [ ] **NET-13** · Prediction of other entities · [RunicEngine#252](https://github.com/PedroVicente98/RunicEngine/issues/252) · not started
     - Prediction of other entities: a prediction mode per entity (interpolated, predicted, owner-predicted), prediction switching while the local player interacts with an entity, and generic rollback of the components flagged predicted in their declaration (a ring buffer per tick, restored before replay)
     - **Done when:** A pushed crate and a grabbed dummy switch to predicted and back; a refused grab rolls back; a new predicted component rolls back with no hand-written reconciliation
     - **Needs:** [[Slice 33 · Prediction|NET-3]], [[Slice 33 · Prediction|SIM-4]]

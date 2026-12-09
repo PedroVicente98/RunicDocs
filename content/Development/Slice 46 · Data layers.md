@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/f"
 slice: "46"
 status: "Not started"
 owners: "Engine"
+phase: "F"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/343"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 46 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 46 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#343](https://github.com/PedroVicente98/RunicEngine/issues/343)
 
 ← [[Slice 45 · World partitions]] · [[RunicGame — Development|All slices]] · [[Slice 47 · Streamed world on screen]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **LAYER-1** · Data layers: content sets with a scope and a default state that a world-state value switches, in three states (unloaded, loaded, active), with a dock; no per-player phasing · no issue · not started
+- [ ] **LAYER-1** · Data layers · [RunicEngine#234](https://github.com/PedroVicente98/RunicEngine/issues/234) · not started
     - Data layers: content sets with a scope and a default state that a world-state value switches, in three states (unloaded, loaded, active), with a dock; no per-player phasing
     - **Done when:** Flipping a test flag activates its layer's content in every client and the server; the dock shows each layer's state
     - **Needs:** [[Slice 45 · World partitions|STREAM-2]], [[Slice 45 · World partitions|WORLD-3]]

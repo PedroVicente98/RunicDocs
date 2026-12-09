@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "61"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/348"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 61 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 61 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#348](https://github.com/PedroVicente98/RunicEngine/issues/348)
 
 ← [[Slice 60 · AI editor]] · [[RunicGame — Development|All slices]] · [[Slice 62 · Smart-object slots]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **AI-7** · The AI state layer over the behavior trees: Routine, Alert, Combat, Flee and Return as states that run trees, edited in the AI editor · no issue · not started
+- [ ] **AI-7** · The AI state layer over the behavior trees · [RunicEngine#248](https://github.com/PedroVicente98/RunicEngine/issues/248) · not started
     - The AI state layer over the behavior trees: Routine, Alert, Combat, Flee and Return as states that run trees, edited in the AI editor
     - **Done when:** A test NPC goes from Routine to Alert to Combat and back on events
     - **Needs:** [[Slice 59 · AI brains|AI-2]]

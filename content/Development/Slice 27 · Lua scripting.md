@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/c"
 slice: "27"
 status: "Not started"
 owners: "Engine"
+phase: "C"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/334"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 27 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 27 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#334](https://github.com/PedroVicente98/RunicEngine/issues/334)
 
 ← [[Slice 26 · Entity API]] · [[RunicGame — Development|All slices]] · [[Slice 28 · Camera system]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **SCR-1** · Lua runtime: one Lua VM per simulation, run on the simulation thread; the Lua version pinned with the build; a sandboxed environment (no io, os, load, debug or package); a memory cap per VM through its allocator; an instruction budget per call through the count hook; errors isolated per entry and logged with the script, line and entity · no issue · not started
+- [ ] **SCR-1** · Lua runtime · [RunicEngine#242](https://github.com/PedroVicente98/RunicEngine/issues/242) · not started
     - Lua runtime: one Lua VM per simulation, run on the simulation thread; the Lua version pinned with the build; a sandboxed environment (no io, os, load, debug or package); a memory cap per VM through its allocator; an instruction budget per call through the count hook; errors isolated per entry and logged with the script, line and entity
     - **Done when:** A runaway loop is stopped within its budget and logged while the tick completes; a script cannot reach io, os or load; a script error fails only its own entry
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], [[Slice 12 · Import and first cook|CNT-1]]
-- [ ] **SCR-2** · Core bindings: Entity, GlobalEntity and WorldPosition as opaque handles that keep their C++ type rules (a Lua integer never stands in for them); component fields read and written by name through their field descriptions; states read and changed through the states API; Lua functions run on facts (a state entered, a volume entered) and at a low rate; development commands and scripted test scenarios in Lua; structural changes queued as commands; state between calls only in components · no issue · not started
+- [ ] **SCR-2** · Core bindings · [RunicEngine#243](https://github.com/PedroVicente98/RunicEngine/issues/243) · not started
     - Core bindings: Entity, GlobalEntity and WorldPosition as opaque handles that keep their C++ type rules (a Lua integer never stands in for them); component fields read and written by name through their field descriptions; states read and changed through the states API; Lua functions run on facts (a state entered, a volume entered) and at a low rate; development commands and scripted test scenarios in Lua; structural changes queued as commands; state between calls only in components
     - **Done when:** A script that reacts to a trigger volume’s entry changes a component field and a state, and the same change made in C++ lands on the same tick; a script cannot reach Flecs or Jolt
     - **Needs:** SCR-1, [[Slice 16 · Live inspection and editing|ECS-3]], [[Slice 16 · Live inspection and editing|SIM-9]], [[Slice 25 · Volumes and queries|SIM-11]]
-- [ ] **SCR-3** · Development reload and annotations: a script edited while RunicServer runs is reloaded from its source at the next TickBoundary, keeping simulation state (development builds); a lua-language-server annotation file generated from the bindings; the scripting Inspector (VMs, memory, budgets, errors with file and line, reloads) · no issue · not started
+- [ ] **SCR-3** · Development reload and annotations · [RunicEngine#244](https://github.com/PedroVicente98/RunicEngine/issues/244) · not started
     - Development reload and annotations: a script edited while RunicServer runs is reloaded from its source at the next TickBoundary, keeping simulation state (development builds); a lua-language-server annotation file generated from the bindings; the scripting Inspector (VMs, memory, budgets, errors with file and line, reloads)
     - **Done when:** A script edited while RunicServer runs changes the behavior at the next tick, with no restart; the annotation file lists every bound function; the editor shows a script error with its file and line
     - **Needs:** SCR-2, [[Slice 16 · Live inspection and editing|CORE-9]]

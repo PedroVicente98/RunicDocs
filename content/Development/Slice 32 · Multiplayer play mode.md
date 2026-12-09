@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/d"
 slice: "32"
 status: "Not started"
 owners: "Engine"
+phase: "D"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/337"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 32 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 32 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#337](https://github.com/PedroVicente98/RunicEngine/issues/337)
 
 ← [[Slice 31 · Replication and attach]] · [[RunicGame — Development|All slices]] · [[Slice 33 · Prediction]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **PLAY-2** · Multiplayer play mode: servers and clients with a network preset per client and the attach opened on each; Simulate (the open scene on a server with clients, through the menus or straight into the game); a crashed play process shows its stack in the Problems panel · no issue · not started
+- [ ] **PLAY-2** · Multiplayer play mode · [RunicEngine#304](https://github.com/PedroVicente98/RunicEngine/issues/304) · not started
     - Multiplayer play mode: servers and clients with a network preset per client and the attach opened on each; Simulate (the open scene on a server with clients, through the menus or straight into the game); a crashed play process shows its stack in the Problems panel
     - **Done when:** A configuration starts a server and three clients with 150 ms on one of them; Simulate starts the open scene; a crashed client's stack reaches Problems
     - **Needs:** [[Slice 29 · Play configurations and game modules|PLAY-1]], [[Slice 31 · Replication and attach|NET-2]], [[Slice 30 · Transport and online interfaces|NET-12]], [[Slice 31 · Replication and attach|EDT-13]]

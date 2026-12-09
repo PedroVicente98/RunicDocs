@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "60"
 status: "Not started"
 owners: "Engine"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/178"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 60 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 60 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#178](https://github.com/PedroVicente98/RunicEngine/issues/178)
 
 ← [[Slice 59 · AI brains]] · [[RunicGame — Development|All slices]] · [[Slice 61 · AI state layer]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **EDT-11** · AI editor: behavior-tree canvas on imgui-node-editor, palette from the runtime registration, inspector, asset browser, XML save and load · no issue · not started
+- [ ] **EDT-11** · AI editor · [RunicEngine#289](https://github.com/PedroVicente98/RunicEngine/issues/289) · not started
     - AI editor: behavior-tree canvas on imgui-node-editor, palette from the runtime registration, inspector, asset browser, XML save and load
     - **Done when:** A tree is edited, saved and reloaded
     - **Needs:** [[Slice 9 · Editor shell|EDT-2]], [[Slice 59 · AI brains|AI-2]]
-- [ ] **EDT-12** · AI tools: NPC definition and personality editors, content-ID validation, live NPC debugger · no issue · not started
+- [ ] **EDT-12** · AI tools · [RunicEngine#290](https://github.com/PedroVicente98/RunicEngine/issues/290) · not started
     - AI tools: NPC definition and personality editors, content-ID validation, live NPC debugger
     - **Done when:** A running NPC’s tree state is visible live
     - **Needs:** EDT-11, [[Slice 64 · Reactive combat|AI-5]], [[Slice 31 · Replication and attach|EDT-13]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G5"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/60"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G5 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game
+**Slice:** G5 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game · **Issue:** [RunicGame#60](https://github.com/PedroVicente98/RunicGame/issues/60)
 
 ← [[Slice G4 · Character attributes]] · [[RunicGame — Development|All slices]] · [[Slice G6 · Damage types and conditions]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-2** · First skills on the ability toolkit: one melee, one projectile · no issue · not started
+- [ ] **GSH-2** · First skills on the ability toolkit · [RunicGame#9](https://github.com/PedroVicente98/RunicGame/issues/9) · not started
     - First skills on the ability toolkit: one melee, one projectile
     - **Done when:** Both hit a dummy with Game timings
     - **Needs:** [[Slice 37 · Ability toolkit|CMB-2]], [[Slice G4 · Character attributes|GSH-8]], GSH-9
-- [ ] **GSH-9** · Relations: the function the Engine asks (hostile, friendly or neutral), built from factions, PvE mode, Outlaw, pirates and groups · no issue · not started
+- [ ] **GSH-9** · Relations · [RunicGame#50](https://github.com/PedroVicente98/RunicGame/issues/50) · not started
     - Relations: the function the Engine asks (hostile, friendly or neutral), built from factions, PvE mode, Outlaw, pirates and groups
     - **Done when:** A dummy is hostile and a party member friendly; changing a test character’s faction flips the result
     - **Needs:** [[Slice 35 · Character state|GPL-2]]

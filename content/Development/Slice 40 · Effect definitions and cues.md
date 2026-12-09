@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "40"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/341"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 40 · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 40 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#341](https://github.com/PedroVicente98/RunicEngine/issues/341)
 
 ← [[Slice 39 · Statuses and effects]] · [[RunicGame — Development|All slices]] · [[Slice 41 · Defense primitives]] →
 
@@ -27,15 +30,15 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CMB-11** · Effect definitions: one definition of duration, period, modifiers and the cues an effect raises · no issue · not started
+- [ ] **CMB-11** · Effect definitions · [RunicEngine#241](https://github.com/PedroVicente98/RunicEngine/issues/241) · not started
     - Effect definitions: one definition of duration, period, modifiers and the cues an effect raises
     - **Done when:** One test effect definition drives a damage over time and its cue
     - **Needs:** [[Slice 39 · Statuses and effects|CMB-3]], CUE-1
-- [ ] **CUE-1** · Cues: one ID per predicted action so a cue plays once; persistent cues that follow replicated state with no extra bytes; camera impulses · no issue · not started
+- [ ] **CUE-1** · Cues · [RunicEngine#239](https://github.com/PedroVicente98/RunicEngine/issues/239) · not started
     - Cues: one ID per predicted action so a cue plays once; persistent cues that follow replicated state with no extra bytes; camera impulses
     - **Done when:** A persistent cue reaches a client that joins late; a predicted cue plays once; a cue shakes the camera
     - **Needs:** [[Slice 31 · Replication and attach|SIM-6]], [[Slice 28 · Camera system|CAM-2]]
-- [ ] **EDT-26** · Effect editor: a particle-effect inspector with curves and a preview · no issue · not started
+- [ ] **EDT-26** · Effect editor · [RunicEngine#299](https://github.com/PedroVicente98/RunicEngine/issues/299) · not started
     - Effect editor: a particle-effect inspector with curves and a preview
     - **Done when:** A test effect edited with curves previews in the viewport
     - **Needs:** [[Slice 18 · Lighting and effects|REN-6]], [[Slice 17 · Editor essentials|EDT-22]]

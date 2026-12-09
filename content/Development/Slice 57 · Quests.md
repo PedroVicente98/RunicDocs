@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "57"
 status: "Not started"
 owners: "Engine, Platform"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/173"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 57 · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine, Platform
+**Slice:** 57 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#173](https://github.com/PedroVicente98/RunicEngine/issues/173)
 
 ← [[Slice 56 · Cutscene shots]] · [[RunicGame — Development|All slices]] · [[Slice 58 · Navigation and spawning]] →
 
@@ -27,23 +30,23 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **QST-1** · Quest runtime and quest-creation API: definitions, objectives, triggers from facts, instances · no issue · not started
+- [ ] **QST-1** · Quest runtime and quest-creation API · [RunicEngine#90](https://github.com/PedroVicente98/RunicEngine/issues/90) · not started
     - Quest runtime and quest-creation API: definitions, objectives, triggers from facts, instances
     - **Done when:** A quest defined only in data advances from kill and interaction facts
     - **Needs:** [[Slice 55 · Scripted sequences|FLOW-1]]
-- [ ] **QST-2** · Durable bridge: outgoing quest facts with stable IDs through the service port; accepted results applied at the TickBoundary · no issue · not started
+- [ ] **QST-2** · Durable bridge · [RunicEngine#91](https://github.com/PedroVicente98/RunicEngine/issues/91) · not started
     - Durable bridge: outgoing quest facts with stable IDs through the service port; accepted results applied at the TickBoundary
     - **Done when:** A replayed fact never doubles progress; no service callback touches Flecs
     - **Needs:** QST-1, [[Slice 52 · Accounts|SIM-5]]
-- [ ] **PSDK-3** · NATS wiring: publish, subscribe, JetStream where replay is needed · no issue · not started
+- [ ] **PSDK-3** · NATS wiring · [RunicPlatform#16](https://github.com/PedroVicente98/RunicPlatform/issues/16) · not started
     - NATS wiring: publish, subscribe, JetStream where replay is needed
     - **Done when:** A fact published once is consumed once per subscriber
     - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-1]]
-- [ ] **PBND-4** · NATS in the plugin's service port: durable facts published from the outbox; world directives and other subscriptions delivered to the inbox at the TickBoundary · no issue · not started
+- [ ] **PBND-4** · NATS in the plugin's service port · [RunicEngine#311](https://github.com/PedroVicente98/RunicEngine/issues/311) · not started
     - NATS in the plugin's service port: durable facts published from the outbox; world directives and other subscriptions delivered to the inbox at the TickBoundary
     - **Done when:** A fact published from a tick reaches a test subscriber once; a slow broker never delays a tick
     - **Needs:** [[Slice 52 · Accounts|PBND-1]], PSDK-3
-- [ ] **SCR-5** · The registry adapter: read-only contexts of GameplayFlow, Quest and interactions; a Lua function registered under an ID as an action, condition or trigger, behind the same registries as C++ entries; the ScriptBinding component (script and parameters) that an interactable or a volume calls · no issue · not started
+- [ ] **SCR-5** · The registry adapter · [RunicEngine#246](https://github.com/PedroVicente98/RunicEngine/issues/246) · not started
     - The registry adapter: read-only contexts of GameplayFlow, Quest and interactions; a Lua function registered under an ID as an action, condition or trigger, behind the same registries as C++ entries; the ScriptBinding component (script and parameters) that an interactable or a volume calls
     - **Done when:** A boss phase and a quest condition written in Lua pass the same tests as their C++ versions; data that names an entry stays the same when its implementation moves between C++ and Lua
     - **Needs:** [[Slice 27 · Lua scripting|SCR-2]], [[Slice 55 · Scripted sequences|GPL-5]], [[Slice 55 · Scripted sequences|FLOW-2]], QST-1

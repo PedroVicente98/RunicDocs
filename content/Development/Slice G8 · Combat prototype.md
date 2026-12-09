@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "G8"
 status: "Not started"
 owners: "Game"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/63"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G8 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game
+**Slice:** G8 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Game · **Issue:** [RunicGame#63](https://github.com/PedroVicente98/RunicGame/issues/63)
 
 ← [[Slice G7 · Defense]] · [[RunicGame — Development|All slices]] · [[Slice G9 · Skills, items and effects as data]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSH-5** · Crowd-control types and the CC target cap on the control primitives; threat, taunt, Challenge; FriendlyLock and the aim-assist strength on the targeting API; input-buffer settings (one slot, Dodge and Guard first); the combat prototype acceptance list · no issue · not started
+- [ ] **GSH-5** · Threat, taunt, Challenge and the combat prototype acceptance list · [RunicGame#13](https://github.com/PedroVicente98/RunicGame/issues/13) · not started
     - Crowd-control types and the CC target cap on the control primitives; threat, taunt, Challenge; FriendlyLock and the aim-assist strength on the targeting API; input-buffer settings (one slot, Dodge and Guard first); the combat prototype acceptance list
     - **Done when:** The full prototype list passes; FriendlyLock never selects a hostile
     - **Needs:** [[Slice 42 · Control and threat|CMB-6]], [[Slice 42 · Control and threat|CMB-7]]
-- [ ] **GCL-1** · First game UI in RmlUi: HUD and skill bar, bound to view models · no issue · not started
+- [ ] **GCL-1** · First game UI in RmlUi · [RunicGame#12](https://github.com/PedroVicente98/RunicGame/issues/12) · not started
     - First game UI in RmlUi: HUD and skill bar, bound to view models
     - **Done when:** The skill bar triggers abilities and UI clicks never attack
     - **Needs:** [[Slice 19 · 2D canvas, text and UI|UI-1]]

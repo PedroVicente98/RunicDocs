@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "37"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/159"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 37 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 37 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#159](https://github.com/PedroVicente98/RunicEngine/issues/159)
 
 ← [[Slice 36 · Tag requirements]] · [[RunicGame — Development|All slices]] · [[Slice 38 · Ability waits]] →
 
@@ -27,11 +30,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CMB-1** · Ability toolkit: timelines of named phases from data, phase lengths set by a Game hook when the ability starts, phase events, cancel requests and phase-time adjustment, a release input routed to the active ability; hit timing per skill (ServerTime, CappedRewind) · no issue · not started
+- [ ] **CMB-1** · Ability toolkit · [RunicEngine#45](https://github.com/PedroVicente98/RunicEngine/issues/45) · not started
     - Ability toolkit: timelines of named phases from data, phase lengths set by a Game hook when the ability starts, phase events, cancel requests and phase-time adjustment, a release input routed to the active ability; hit timing per skill (ServerTime, CappedRewind)
     - **Done when:** Timeline phases fire on exact ticks; a Game hook lengthens a phase
     - **Needs:** [[Slice 35 · Character state|GPL-2]], [[Slice 12 · Import and first cook|CNT-1]]
-- [ ] **CMB-2** · Targeting: target slots the Game names, selection helpers (under the aim ray, nearest in a cone, cycling a filtered list), targets in the command payload checked for range, line of sight and relation, aim-assist and homing hooks; combat volumes and hit detection over Physics queries: every hit ordered along the hit timeline with deterministic tie-breaking, filters, and per-ability hit limits the Game sets (stop at the first hit, the third or never), with each hit target’s relation · no issue · not started
+- [ ] **CMB-2** · Targeting, combat volumes and hit detection · [RunicEngine#46](https://github.com/PedroVicente98/RunicEngine/issues/46) · not started
     - Targeting: target slots the Game names, selection helpers (under the aim ray, nearest in a cone, cycling a filtered list), targets in the command payload checked for range, line of sight and relation, aim-assist and homing hooks; combat volumes and hit detection over Physics queries: every hit ordered along the hit timeline with deterministic tie-breaking, filters, and per-ability hit limits the Game sets (stop at the first hit, the third or never), with each hit target’s relation
     - **Done when:** A melee arc and a projectile each hit a dummy exactly once; a target out of range or out of sight is rejected
     - **Needs:** CMB-1, [[Slice 25 · Volumes and queries|PHYS-5]], [[Slice 25 · Volumes and queries|SIM-12]]

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "G18"
 status: "Not started"
 owners: "Game"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/72"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G18 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G18 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#72](https://github.com/PedroVicente98/RunicGame/issues/72)
 
 ← [[Slice G17 · First quests]] · [[RunicGame — Development|All slices]] · [[Slice G19 · Exploration prototype]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSRV-4** · Mob profiles, light values, behavior trees and custom nodes · no issue · not started
+- [ ] **GSRV-4** · Mob profiles, light values, behavior trees and custom nodes · [RunicGame#24](https://github.com/PedroVicente98/RunicGame/issues/24) · not started
     - Mob profiles, light values, behavior trees and custom nodes
     - **Done when:** Mobs warn, detect and leash at night with Game values
     - **Needs:** [[Slice 63 · Perception at night|AI-3]], [[Slice 63 · Perception at night|PRC-3]]

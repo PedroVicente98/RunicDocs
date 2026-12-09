@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "2"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/316"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 2 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 2 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#316](https://github.com/PedroVicente98/RunicEngine/issues/316)
 
 ← [[Slice 1 · Window and layers]] · [[RunicGame — Development|All slices]] · [[Slice 3 · Shaders]] →
 
@@ -25,7 +28,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **REN-1** · Render device: Godot's RenderingDevice, render graph and Vulkan driver in Runic types behind Source/Boundary/; a swapchain per window; GPU resource names and debug labels; the include check of derived code · no issue · not started
+- [ ] **REN-1** · Render device · [RunicEngine#204](https://github.com/PedroVicente98/RunicEngine/issues/204) · not started
     - Render device: Godot's RenderingDevice, render graph and Vulkan driver in Runic types behind Source/Boundary/; a swapchain per window; GPU resource names and debug labels; the include check of derived code
     - **Done when:** A triangle draws, a compute dispatch runs and a resize survives with the Vulkan validation layers clean; derived code includes no other module
     - **Needs:** [[Slice 1 · Window and layers|WIN-1]], [[Slice 0 · Build without Godot|MATH-1]]

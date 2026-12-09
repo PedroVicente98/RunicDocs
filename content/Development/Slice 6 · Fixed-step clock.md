@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "6"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/146"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 6 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine
+**Slice:** 6 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#146](https://github.com/PedroVicente98/RunicEngine/issues/146)
 
 ← [[Slice 5 · Debug drawing and the overlay]] · [[RunicGame — Development|All slices]] · [[Slice 7 · ECS and world coordinates]] →
 
@@ -27,19 +30,19 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **SIM-1** · SimulationRuntime: 60 Hz master clock, 30/20/10 Hz domains, TickContext, the Simulation layer, domain metrics; RunicServer runs it with its settings from configuration · no issue · not started
+- [ ] **SIM-1** · SimulationRuntime · [RunicEngine#13](https://github.com/PedroVicente98/RunicEngine/issues/13) · not started
     - SimulationRuntime: 60 Hz master clock, 30/20/10 Hz domains, TickContext, the Simulation layer, domain metrics; RunicServer runs it with its settings from configuration
     - **Done when:** Domain tick counts stay exact over a long run, with no drift
     - **Needs:** [[Slice 1 · Window and layers|APP-1]], CORE-2, CORE-8
-- [ ] **CORE-2** · Worker pool, metrics registry (per-tick timings and counters), debug-stream registry where modules publish traces, and the per-tick arenas and per-worker buffers the simulation phases write into · no issue · not started
+- [ ] **CORE-2** · Worker pool, metrics registry · [RunicEngine#12](https://github.com/PedroVicente98/RunicEngine/issues/12) · not started
     - Worker pool, metrics registry (per-tick timings and counters), debug-stream registry where modules publish traces, and the per-tick arenas and per-worker buffers the simulation phases write into
     - **Done when:** Jobs run on the pool; metrics are recorded per tick domain; a per-tick arena resets without returning memory to the system
     - **Needs:** [[Slice 1 · Window and layers|CORE-1]]
-- [ ] **CORE-8** · Process configuration: typed settings read once at start from defaults, the module's JSON settings file (checked against its schema) and the command line (--key=value), in that order of precedence (worker count, ports, paths, development flags); no environment variables · no issue · not started
+- [ ] **CORE-8** · Process configuration · [RunicEngine#197](https://github.com/PedroVicente98/RunicEngine/issues/197) · not started
     - Process configuration: typed settings read once at start from defaults, the module's JSON settings file (checked against its schema) and the command line (--key=value), in that order of precedence (worker count, ports, paths, development flags); no environment variables
     - **Done when:** A setting resolves from each source in precedence order; an unknown key or a bad value is reported with its source; an environment variable changes nothing
     - **Needs:** [[Slice 1 · Window and layers|CORE-1]]
-- [ ] **DEV-4** · CPU timeline: zones through Runic macros on every thread, a per-thread trace window in the Metrics dock and Tracy for detailed captures, development builds only · no issue · not started
+- [ ] **DEV-4** · CPU timeline · [RunicEngine#276](https://github.com/PedroVicente98/RunicEngine/issues/276) · not started
     - CPU timeline: zones through Runic macros on every thread, a per-thread trace window in the Metrics dock and Tracy for detailed captures, development builds only
     - **Done when:** A frame's zones per thread show in the trace window; a shipping build compiles the macros to nothing
     - **Needs:** CORE-2

@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/b"
 slice: "G13"
 status: "Not started"
 owners: "Game"
+phase: "B"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/67"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G13 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G13 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#67](https://github.com/PedroVicente98/RunicGame/issues/67)
 
 ← [[Slice G12 · First world UI]] · [[RunicGame — Development|All slices]] · [[Slice G14 · Visibility rules]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GCL-2** · Soundtrack settings screens and audio content · no issue · not started
+- [ ] **GCL-2** · Soundtrack settings screens and audio content · [RunicGame#17](https://github.com/PedroVicente98/RunicGame/issues/17) · not started
     - Soundtrack settings screens and audio content
     - **Done when:** A player assigns an album to a music context
     - **Needs:** [[Slice 21 · Sound and music|AUD-2]], [[Slice 19 · 2D canvas, text and UI|UI-1]]

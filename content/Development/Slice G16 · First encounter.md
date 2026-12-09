@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/h"
 slice: "G16"
 status: "Not started"
 owners: "Game"
+phase: "H"
+issue: "https://github.com/PedroVicente98/RunicGame/issues/70"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** G16 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game
+**Slice:** G16 · **Phase:** [[Vertical-slice roadmap#Phase H · Scripted world and AI (55–64)|H · Scripted world and AI (55–64)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#70](https://github.com/PedroVicente98/RunicGame/issues/70)
 
 ← [[Slice G15 · Characters, inventory and loot]] · [[RunicGame — Development|All slices]] · [[Slice G17 · First quests]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **GSRV-2** · First encounter: a boss phase and a cutscene on GameplayFlow · no issue · not started
+- [ ] **GSRV-2** · First encounter · [RunicGame#21](https://github.com/PedroVicente98/RunicGame/issues/21) · not started
     - First encounter: a boss phase and a cutscene on GameplayFlow
     - **Done when:** Every exit path releases the player’s restrictions
     - **Needs:** [[Slice 55 · Scripted sequences|FLOW-2]]

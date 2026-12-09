@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/c"
 slice: "28"
 status: "Not started"
 owners: "Engine"
+phase: "C"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/335"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 28 · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine
+**Slice:** 28 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#335](https://github.com/PedroVicente98/RunicEngine/issues/335)
 
 ← [[Slice 27 · Lua scripting]] · [[RunicGame — Development|All slices]] · [[Slice 29 · Play configurations and game modules]] →
 
@@ -25,11 +28,11 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **CAM-1** · Camera shots as definitions and the camera brain: shots chosen and blended by priority, a shot per movement mode · no issue · not started
+- [ ] **CAM-1** · Camera shots as definitions and the camera brain · [RunicEngine#237](https://github.com/PedroVicente98/RunicEngine/issues/237) · not started
     - Camera shots as definitions and the camera brain: shots chosen and blended by priority, a shot per movement mode
     - **Done when:** Walking, sprinting and mounting each switch to their shot with a blend
     - **Needs:** [[Slice 8 · Moving entities|CLI-1]], [[Slice 12 · Import and first cook|CNT-1]]
-- [ ] **CAM-2** · Camera collision and bounds, two-target framing and impulses from triggers · no issue · not started
+- [ ] **CAM-2** · Camera collision and bounds · [RunicEngine#238](https://github.com/PedroVicente98/RunicEngine/issues/238) · not started
     - Camera collision and bounds, two-target framing and impulses from triggers
     - **Done when:** The camera never passes through a wall; a test trigger shakes it
     - **Needs:** CAM-1, [[Slice 25 · Volumes and queries|PHYS-5]]

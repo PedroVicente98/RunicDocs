@@ -46,6 +46,7 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 > - [[RunicGame — Development|Slices checklist]]
 > - [[Development overview]]: every slice in full
 > - [[Slice 0 · Build without Godot|Slice 0]]: where it starts
+> - By phase: [A](tags/phase/a) · [B](tags/phase/b) · [C](tags/phase/c) · [D](tags/phase/d) · [E](tags/phase/e) · [F](tags/phase/f) · [G](tags/phase/g) · [H](tags/phase/h) · [I](tags/phase/i) · [J](tags/phase/j) · [K](tags/phase/k)
 > - [GitHub Project](https://github.com/users/PedroVicente98/projects/7)
 
 > [!note] Lore and quests

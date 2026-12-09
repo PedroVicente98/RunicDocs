@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/e"
 slice: "44"
 status: "Not started"
 owners: "Engine"
+phase: "E"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/342"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 44 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 44 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#342](https://github.com/PedroVicente98/RunicEngine/issues/342)
 
 ← [[Slice 43 · Data-driven content]] · [[RunicGame — Development|All slices]] · [[Slice 45 · World partitions]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **DATA-1** · Data authoring tools: tagged definitions, the table view (sort, filter, edit many rows, paste from a spreadsheet), curves as a field type baked to tables at load, find references from the Cooker's dependency graph; gameplay never writes a definition · no issue · not started
+- [ ] **DATA-1** · Data authoring tools · [RunicEngine#306](https://github.com/PedroVicente98/RunicEngine/issues/306) · not started
     - Data authoring tools: tagged definitions, the table view (sort, filter, edit many rows, paste from a spreadsheet), curves as a field type baked to tables at load, find references from the Cooker's dependency graph; gameplay never writes a definition
     - **Done when:** Twelve definitions edited at once in the table view reload in the running server; find references lists every user of a curve
     - **Needs:** [[Slice 43 · Data-driven content|CNT-2]], [[Slice 43 · Data-driven content|EDT-6]]

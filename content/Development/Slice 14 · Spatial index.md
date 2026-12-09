@@ -6,14 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
+  - "phase/a"
 slice: "14"
 status: "Not started"
 owners: "Engine"
+phase: "A"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/154"
 created: "2026-12-09"
 modified: "2026-12-09"
 ---
 
-**Slice:** 14 · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine
+**Slice:** 14 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#154](https://github.com/PedroVicente98/RunicEngine/issues/154)
 
 ← [[Slice 13 · Worker pool]] · [[RunicGame — Development|All slices]] · [[Slice 15 · Scenarios]] →
 
@@ -27,7 +30,7 @@ modified: "2026-12-09"
 
 ### Packages
 
-- [ ] **WORLD-2** · Sparse 3D spatial index (XZ columns holding only occupied Y cells), exact XYZ candidate queries (radius, box, ellipsoid), membership updates; authored volumes (caves, rule areas, indivisible volumes) with point-in-volume queries; the volume kind picks the backend (static rule areas in the index, a volume that moves with an entity as a Physics sensor) · no issue · not started
+- [ ] **WORLD-2** · Sparse 3D spatial index · [RunicEngine#34](https://github.com/PedroVicente98/RunicEngine/issues/34) · not started
     - Sparse 3D spatial index (XZ columns holding only occupied Y cells), exact XYZ candidate queries (radius, box, ellipsoid), membership updates; authored volumes (caves, rule areas, indivisible volumes) with point-in-volume queries; the volume kind picks the backend (static rule areas in the index, a volume that moves with an entity as a Physics sensor)
     - **Done when:** Query results match brute force in 3D and draw in the debug view; a point inside a cave volume is reported inside it; a static rule area creates no Physics body
     - **Needs:** [[Slice 7 · ECS and world coordinates|WORLD-1]]
