@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-09"
 ---
 
 Audio is client presentation only: the simulation decides what happened, RunicGame turns it into semantic audio events and music contexts, and the Engine’s audio system plays them. Players may replace the soundtrack, never sound effects, and nothing they choose can change gameplay.
@@ -16,13 +16,13 @@ Audio is client presentation only: the simulation decides what happened, RunicGa
 
 | Part | Owner | Contains |
 | :---- | :---- | :---- |
-| Runic::Audio | Engine | Backend interface (implemented by GodotBridge on Godot’s AudioServer), sources and handles, buses and mixing, semantic event routing, MusicDirector, albums, soundtrack presets, local profile persistence, playback state, crossfades and transitions |
+| Runic::Audio | Engine | Backend interface (implemented by Godot's AudioServer, drivers and streams rewritten in Runic types, AUD-3), sources and handles, buses and mixing, semantic event routing, MusicDirector, albums, soundtrack presets, local profile persistence, playback state, crossfades and transitions |
 | Audio content and presentation rules | Game | Concrete music contexts, default soundtrack assignments, sound-effect event definitions, context priority, bundled music and sounds, the soundtrack settings screens |
 | Soundtrack configuration | Player (local file) | Active preset, user presets, albums, track paths, playback state |
 | Platform | Platform | Nothing in the soundtrack path; no service is needed |
-| GameServer | Game | No audio backend, decoders, profiles or soundtrack UI |
+| `<Game>Server` | Game | No audio backend, decoders, profiles or soundtrack UI |
 
-Runic::Audio depends only on Core and Assets. It never depends on combat, AI, quests, simulation authority, Platform networking or persistence services. Godot’s AudioServer sits behind its backend interface, so the registry and the MusicDirector stay free of Godot; where the MusicDirector finally lives is an open decision (see [[Godot integration (Engine)|Godot integration]]).
+Runic::Audio depends only on Core and Assets. It never depends on combat, AI, quests, simulation authority, Platform networking or persistence services. The audio backend, Godot's AudioServer with its buses, 17 effects, OS drivers and the WAV, Ogg Vorbis and MP3 streams rewritten in Runic types, sits behind the backend interface inside Runic::Audio, so the registry and the MusicDirector stay independent of it (decided 5 December 2026: port the AudioServer, a higher cost now for a game that is faster to make later; see [[Godot-derived code (Engine)]]).
 
 ![[arch-audio-routing-sound-effects-and-soundtrack.png]]
 *Audio routing — sound effects and soundtrack*
@@ -141,4 +141,4 @@ The RunicEditor and client development builds show the current music context and
 | Context compatibility | An old preset without a new context resolves it through fallback and stays editable |
 | Broken local track | A deleted file is skipped or falls back without a crash, and the editor reports it |
 | Sound-effect boundary | An event resolves through the registry, has no player remapping UI, and is inspectable in tooling |
-| Headless boundary | The GameServer builds with no audio backend or soundtrack dependency, and gameplay is identical whatever soundtrack clients use |
+| Headless boundary | The server builds with no audio backend or soundtrack dependency, and gameplay is identical whatever soundtrack clients use |

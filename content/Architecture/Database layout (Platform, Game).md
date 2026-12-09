@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 Every PostgreSQL schema, table and column, which service owns each, and where C++ and Go reach the database. Merged from [[RunicEngine — Appendix Database Layout|RunicEngine — Appendix: Database Layout]] (26 October 2026). Items built on existing decisions are marked as such; everything new is a Proposal until reviewed. Numbers are estimates for planning. Size: 32 schemas, 167 tables, 1,042 columns; the relationship diagrams per schema are in the [[Runic Database Map]].
@@ -15,7 +15,7 @@ Every PostgreSQL schema, table and column, which service owns each, and where C+
 
 * PostgreSQL is the only database; every service is built on the Platform Go SDK (Architecture v4, PSDK-2).  
 * The C++ simulation never talks to a database. The Engine may not depend on databases, gRPC or NATS, and nothing blocks the 30 Hz tick (principle 5).  
-* The simulation sends durable operations through the Engine's service port (SIM-5); the Platform's ServicesBridgeLayer turns them into asynchronous gRPC calls and NATS messages (PBND-1, PBND-4), and results come back at safe ticks.  
+* The simulation sends durable operations through the Engine's service port (SIM-5); the RunicPlatform plugin's service port (PBND-1, PBND-4; the services bridge before 9 December 2026) turns them into asynchronous gRPC calls and NATS messages, and results come back at safe ticks.  
 * Every durable change is an operation with an ID, so retries are safe. Durable writes happen at explicit boundaries: logout, trade, upgrade, loot, world transition and the periodic checkpoint.  
 * The item ledger and the currency wallets are Platform mechanisms with no game rules (PBB-1 to PBB-3); the Game's Inventory, Economy and Trade services apply the rules.  
 * Accounts are global; worlds (shards) are hosted in regional datacenters.  
@@ -70,13 +70,13 @@ Mobs, stats and definitions are not database rows. The database holds only what 
 
 #### C++: no database connection
 
-The GameServer never opens a database connection, and neither does the Cooker or the RunicEditor. The simulation states what must become durable; the Platform's C++ bridge carries it to the Go services; only Go services hold PostgreSQL connections. A slow database therefore delays a result by some ticks, never the tick itself, and a retried operation commits once.
+The game server never opens a database connection, and neither does the Cooker or the RunicEditor. The simulation states what must become durable; the RunicPlatform plugin carries it to the Go services; only Go services hold PostgreSQL connections. A slow database therefore delays a result by some ticks, never the tick itself, and a retried operation commits once.
 
 | Piece | Where | What it does |
 | :---- | :---- | :---- |
-| SimulationPort | RunicEngine · Runic::Simulation (SIM-5), header-only Runic::SimulationPort | Outbox of durable operations with stable IDs and an inbox of results drained at safe ticks. The Engine's only door to persistence; it knows no service, SQL or protocol. |
+| SimulationPort | RunicEngine · Runic::Simulation (SIM-5), header-only Runic::SimulationPort | Outbox of durable operations with stable IDs and an inbox of results drained at the TickBoundary. The Engine's only door to persistence; it knows no service, SQL or protocol. |
 | Persistence bridge | RunicGame · RunicGame::Server (Source/Server/Persistence) | Decides what is durable: builds EnterWorld, GrantLoot, Checkpoint and the other operations from Flecs state, and applies their results. The Game's only C++ that knows durable state exists. |
-| ServicesBridgeLayer | RunicPlatform · server bindings (PBND-1, PBND-4) | Implements the service port: asynchronous gRPC calls and NATS publish and subscribe on I/O threads, completions queued for safe ticks. The only C++ that holds network clients to services. |
+| The plugin's service port | RunicEngine · the RunicPlatform plugin (PBND-1, PBND-4) | Implements the service port's backend: asynchronous gRPC calls and NATS publish and subscribe on I/O threads, completions queued for the TickBoundary. The only C++ that holds network clients to services. Without the Platform, the Local backend hands operations to the game's handlers instead ([[Online interfaces, game shapes and services (Engine, Platform)#Facts and the service port|Facts and the service port]]). |
 | Snapshot contributors | RunicEngine · DistributedSimulation (DSIM-3) | Handoff between simulations moves state simulation to simulation, never through the database. |
 
 ```cpp
@@ -91,7 +91,7 @@ void OnLootRolled(SimContext& sim, const LootRolled& fact) {
     });
 }
 
-// At the safe point of a later tick:
+// At the TickBoundary of a later tick:
 for (const OpResult& r : sim.ServicePort().DrainResults())
     ApplyGrantResult(sim.World(), r);             // mirror the ledger in Flecs (GPL-4)
 ```
@@ -107,7 +107,7 @@ for (const OpResult& r : sim.ServicePort().DrainResults())
 | Quest, kill and map facts | NATS JetStream (replayable) | Quest, Character, Rankings, Territory | quest.processed\_facts and quest\_progress, character.bestiary and map\_knowledge, ranking.\*, territory.node\_contributions |
 | Checkpoint | gRPC batch, about every 60 s (proposal), on logout and on world transition | Character.Checkpoint | character.character\_checkpoint, character\_effects, durable\_cooldowns |
 | Behavior summaries | NATS, lossy stream | Behavior scoring | behavior.minute\_summaries |
-| Inbound to the simulation | NATS subscriptions, delivered at safe ticks | Directives, Moderation, Guild, Territory, Mail | Weather and current events, mutes and kicks, guild and family changes for nameplates and hostility, node owner and auction tax changes, mail notices |
+| Inbound to the simulation | NATS subscriptions, delivered at the TickBoundary | Directives, Moderation, Guild, Territory, Mail | Weather and current events, mutes and kicks, guild and family changes for nameplates and hostility, node owner and auction tax changes, mail notices |
 
 #### Go: one pool per service, one schema per service
 
@@ -116,7 +116,7 @@ Each service opens one pool (pgx) through PgBouncer with its own role and search
 | Service | Layer | Code | Schemas it owns |
 | :---- | :---- | :---- | :---- |
 | Accounts and Admission | Platform | RunicPlatform/services/accounts | account, ticket, directory |
-| World Coordinator | Platform | RunicPlatform/services/coordinator | coordinator |
+| Coordinator | Platform | RunicPlatform/services/coordinator | coordinator |
 | Instance allocation | Platform | RunicPlatform/services/instances | instance |
 | World directives | Platform | RunicPlatform/services/directives | directive |
 | Chat and party groups | Platform | RunicPlatform/services/social | social |
@@ -205,7 +205,7 @@ Notation: PK primary key (several PK columns \= composite key), UQ unique, → f
 | login\_queue | entry\_id bigint PK; shard\_id int → shards; account\_id bigint ⇢ account.accounts; cohort\_id text → admission\_cohorts null; enqueued\_at timestamptz; admitted\_at timestamptz null | Persisted queue so a restart keeps everyone's place. |
 | admission\_cohorts | cohort\_id text PK; rule jsonb; opens\_at timestamptz | Waves by account cohort for the gradual free-to-play phase. |
 
-#### coordinator — World Coordinator (PCS-2, PCS-7)
+#### coordinator — the coordinator (PCS-2, PCS-7, PPLN-1, PCHN-1)
 
 *Platform · shard database · Built on decisions.* Maps, regions, neighbors, live simulations and who owns what. Operational state the Coordinator must recover after its own restart.
 
@@ -214,7 +214,7 @@ Notation: PK primary key (several PK columns \= composite key), UQ unique, → f
 | maps | map\_id int PK; content\_id text; kind text; world\_epoch\_ms bigint | The Engine's WorldId: the main world, the sky world, instance maps. — map\_id: WorldId; content\_id: game:map/...; kind: main, persistent, instance\_template; world\_epoch\_ms: start of world time for the Environment clock |
 | regions | region\_id int PK; map\_id int → maps; content\_id text; origin\_x double; origin\_y double; origin\_z double; boundary jsonb; content\_build text | Cooked regions with their 64-bit origin. — origin\_x: WorldPosition, 64-bit; boundary: polygon from the cook; content\_build: cook build that produced it |
 | region\_neighbors | region\_id int PK → regions; neighbor\_id int PK → regions; border\_kind text | Neighbor topology for handoff candidates. PK (region\_id, neighbor\_id). — border\_kind: land, sea, sky |
-| simulations | simulation\_id bigint PK; pod\_name text; node\_name text; state text; vcpus smallint; started\_at timestamptz; heartbeat\_at timestamptz | Running GameServer pods. — simulation\_id: SimulationId; state: starting, ready, draining, shutdown |
+| simulations | simulation\_id bigint PK; pod\_name text; node\_name text; state text; vcpus smallint; started\_at timestamptz; heartbeat\_at timestamptz | Running simulation pods (`<Game>Server` processes). — simulation\_id: SimulationId; state: starting, ready, draining, shutdown |
 | authority\_assignments | assignment\_id bigint PK; region\_id int → regions; partition\_bounds jsonb null; simulation\_id bigint → simulations; epoch bigint; assigned\_at timestamptz; released\_at timestamptz null | Which simulation owns a region or an authority partition, with its epoch. — partition\_bounds: null \= the whole region; never cuts an indivisible volume; epoch: AuthorityEpoch |
 | placement\_moves | move\_id bigint PK; simulation\_id bigint → simulations; from\_node text; to\_node text; reason text; started\_at timestamptz; finished\_at timestamptz null | Move-by-handoff history (load, traffic, resize). — reason: load, traffic, resize |
 

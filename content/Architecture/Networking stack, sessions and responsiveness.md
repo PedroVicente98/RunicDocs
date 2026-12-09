@@ -5,36 +5,39 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-12"
+modified: "2026-12-09"
 ---
 
-Clients talk directly to their simulation through the Engine’s transport interface, implemented by the Platform on GameNetworkingSockets; the player’s own actions feel instant through prediction that runs the game’s shared code, plus an input queue.
+Clients talk directly to their simulation through the Engine's transport interface, implemented in the Engine's Network on GameNetworkingSockets (decided 9 December 2026: the transport, tickets and links moved from the Platform, so the Engine runs any online game on its own); the player's own actions feel instant through prediction that runs the game's shared code, plus an input queue.
 
 ### Stack (decided)
 
 | Piece | Owner | Used for |
 | :---- | :---- | :---- |
 | Transport interface | Engine | The only door between a process and the network; tick-safe ingress and egress queues |
-| GameNetworkingSockets transport | Platform | Real-time UDP, client ↔ simulation and simulation ↔ simulation: reliable and unreliable messages, encryption, congestion control |
+| GameNetworkingSockets transport | Engine (Network, PTR-1) | Real-time UDP, client ↔ simulation and simulation ↔ simulation: reliable and unreliable messages, encryption, congestion control |
+| Loopback and local transports | Engine | Single-player inside the client process; links between simulations in one process or on one machine |
+| Connect tickets | Engine (format and verification, PTR-2); the issuer is the online backend | Local tickets from the Local backend, real ones from the Platform |
+| Network conditioner | Engine (NET-12) | Latency, jitter, loss and bandwidth per connection, for any transport, set from play configurations |
 | Replication, interest, prediction, handoff roles | Engine | What to send, to whom, and how clients correct themselves |
 | Realtime message encoding | Engine | Every message on the realtime connection, envelope included: inputs, snapshots, deltas, simulation-link messages |
-| Protobuf contracts | Platform (games add messages) | Service APIs, published facts and the connect-ticket format; never per-tick traffic |
+| Protobuf contracts | Platform (games add messages) | Service APIs and published facts; never per-tick traffic |
 | gRPC | Platform SDK | Calls that need an answer: load character, consume item, commit trade, allocate instance |
 | NATS | Platform SDK | Publish and subscribe without an answer; JetStream only where replay is required |
 | Go services | Platform and Game | Core services and game services |
 | Agones and Kubernetes | Platform | Simulation lifecycle, placement, fleets, configuration |
 
-Runic::Network encodes every message on the realtime connection, envelope included; high-frequency payloads are bit-packed and quantized. Protobuf (Platform Contracts) defines service APIs, published facts and the connect-ticket format, never per-tick traffic.
+Runic::Network encodes every message on the realtime connection, envelope included; high-frequency payloads are bit-packed and quantized. Protobuf (Platform Contracts) defines service APIs and published facts, never per-tick traffic.
 
 ### Sessions
 
-1. The client logs in through the Platform auth service and receives a signed, short-lived connect ticket for its simulation.
+1. The client gets a signed, short-lived connect ticket for its simulation from the online backend: with the Platform, the Launcher logs in and the directory hands out the ticket and the simulation's address; with the Local backend, the ticket is signed with a local key, or a local network accepts open connections ([[Online interfaces, game shapes and services (Engine, Platform)]]).
 
-2. The client opens a transport connection directly to the simulation and presents the ticket first.
+2. The client opens a transport connection directly to the simulation and presents the ticket first. There is no gateway; an edge relay can be put in front later, with the directory handing out the relay's address (decided 9 December 2026, [[Online interfaces, game shapes and services (Engine, Platform)#Direct connection and gateways|Direct connection and gateways]]).
 
 3. The simulation checks the ticket locally (signature, expiry and key ID against the configured public keys), with no service call in the hot path.
 
-4. The WorldSession survives handoffs: one authoritative connection plus up to three candidate connections near borders.
+4. The WorldSession survives handoffs: one authoritative connection plus up to three candidate connections near borders. A move to another channel of the region is a transfer like a handoff, announced to the player ([[Automatic simulations and channels (Engine, Platform)#Dynamic channels per region|Dynamic channels]]).
 
 | Traffic | Delivery |
 | :---- | :---- |
@@ -46,7 +49,7 @@ Runic::Network encodes every message on the realtime connection, envelope includ
 
 ### Client prediction and reconciliation (decided)
 
-* Prediction runs RunicGame::Shared, the same code the server runs, with only a subset of systems enabled: the local player’s movement, its own skill timelines and nearby collision. There is no separate copy to keep in sync.
+* Prediction runs the game's Shared module (RunicGame::Shared in RunicGame), the same code the server runs, with only a subset of systems enabled: the local player's movement, its own skill timelines and nearby collision, plus other entities while the player interacts with them (NET-13). There is no separate copy to keep in sync.
 
 * The client applies its own input immediately and keeps a short history of numbered inputs; the server returns authoritative state with the last input it processed, and the client replays the inputs after it.
 

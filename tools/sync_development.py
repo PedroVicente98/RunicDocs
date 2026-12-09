@@ -6,7 +6,8 @@ Regenerate content/Development/ from the Architecture and the GitHub issues.
     python3 tools/sync_development.py --issues DIR    # use saved issues: DIR/RunicEngine.jsonl, ... (one issue per line)
 
 What comes from where:
-- slices (name, runnable result, what they prove, owners, Godot) and their order: Architecture/Vertical-slice roadmap.md
+- slices (name, runnable result, what they prove, owners, the v4 number, kind or the Engine slices a Game slice
+  follows) and their order: Architecture/Vertical-slice roadmap.md
 - packages (what, done when, needs, slice): the tables in Architecture/Modules, work packages and the implementation
   contract (Engine, Platform, Game).md
 - status and links: the GitHub issues of RunicEngine, RunicPlatform and RunicGame. A package is done when its issue is
@@ -49,16 +50,24 @@ def table_rows(text: str):
 
 
 def read_slices():
-    slices = []
+    """Slices from every roadmap table whose header starts with "Slice": the Engine phases and the Game track (G1...).
+    Columns are found by their header; the ones after Owner (Was, Kind, After) are shown in the slice's note."""
+    slices, header = [], None
     for c in table_rows(ROADMAP.read_text()):
-        if len(c) < 6 or c[0] == "Slice":
+        if c and plain(c[0]) == "Slice":
+            header = [plain(x) for x in c]
             continue
-        m = re.match(r"^(\d+[a-z]?\+?)\.?\s+(.*)$", plain(c[0]))
+        if len(c) < 6 or not header:
+            continue
+        m = re.match(r"^(G?\d+[a-z]?\+?)\.?\s+(.*)$", plain(c[0]))
         if not m:
             continue
-        slices.append(dict(id=m.group(1), name=m.group(2), runnable=plain(c[1]), proves=plain(c[2]),
-                           packages=[p.strip() for p in plain(c[3]).split(",") if p.strip()],
-                           owners=plain(c[4]), godot=plain(c[5])))
+        col = {h: plain(v) for h, v in zip(header, c)}
+        extra = [(h, col[h]) for h in header[header.index("Owner") + 1:] if col.get(h) and col[h] != "—"]
+        slices.append(dict(id=m.group(1), name=m.group(2), runnable=col.get("Runnable result", ""),
+                           proves=col.get("Proves", ""),
+                           packages=[p.strip() for p in col.get("Packages", "").split(",") if p.strip()],
+                           owners=col.get("Owner", ""), extra=extra))
     return slices
 
 
@@ -205,8 +214,8 @@ def main():
             head.append(f"**Issue:** {issue_link(sinfo)}")
         lines += [" · ".join(head), "", nav, ""]
         lines += [f"**Runnable result:** {s['runnable']}", "", f"**Proves:** {s['proves']}", ""]
-        if s["godot"] and s["godot"] != "—":
-            lines += [f"**Godot:** {s['godot']}", ""]
+        for label, value in s["extra"]:
+            lines += [f"**{'Was (v4 number)' if label == 'Was' else label}:** {value}", ""]
         lines += ["### Packages", ""]
         for pid, pinfo in zip(s["packages"], pinfos):
             p = packages.get(pid, {})

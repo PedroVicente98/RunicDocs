@@ -8,26 +8,26 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
-The world is assembled in the RunicEditor (Godot) as one low-detail world scene plus detailed region scenes, Blender makes the assets, and the Cooker turns those scenes into Runic-native server and client packages; the shipping client and server never read an editor scene or a Blender file.
+The world is assembled in the RunicEditor as one low-detail world scene plus detailed region scenes, all Runic scenes ([[Scenes, prefabs and the project file (Engine)]]); Blender makes the assets, the Importer brings them in, and the Cooker turns the scenes into Runic-native server and client packages. The shipping client and server never read an editor scene or a Blender file.
 
 ### Ownership
 
 | Part | Owner | Contains |
 | :---- | :---- | :---- |
-| RunicEditor world tools (GodotTools) | Engine (tool) | World and region scenes, RunicRegion3D proxies, New region from layout, neighbor proxies, marker nodes, validation, the “see what the server sees” layer, cook launch |
-| Cooker | Engine (tool) | Orchestration, Runic format writers, collision, nav and water cooking, incremental builds, validation |
+| RunicEditor world tools (WorldTools) | Engine (tool) | World and region scenes, region proxies, New region from layout, neighbor proxies, markers as components, validation, the "see what the server sees" layer, cook launch, PCG graphs and terrain brushes |
+| Importer | Engine (tool) | Meshes, skeletons, clips, textures and materials imported into Build/Cache, with the AssetId and import settings in a .runicmeta per asset |
+| Cooker | Engine (tool) | Orchestration, Runic format writers, collision, nav and water cooking, incremental builds, validation, client and server packages |
 | Runtime formats | Engine | World manifest, region headers, cell files, packages, collision, nav tiles, water fragments, spawn areas |
-| Godot import and export | Godot, configured by Engine presets | Imported meshes, textures and materials; the client .pck |
 | Blender export helper | Engine (optional tool) | Collision and LOD naming conventions and glTF export presets |
-| World content | Game | World.tscn, region scenes, terrain, shared assets, marker nodes, spawn rules, water and wind maps, metadata values |
+| World content | Game | The world scene, region scenes, terrain, shared assets, marker components, spawn rules, water and wind maps, metadata values |
 | Platform | Platform | Nothing in authoring or cooking |
 
-### Godot and Blender
+### The editor and Blender
 
-Blender makes assets; Godot assembles the world. The border is glTF (plus the terrain heightmap): nothing from a .blend reaches Godot or the Cooker, Blender never knows a game rule, and Godot never edits a mesh.
+Blender makes assets; the RunicEditor assembles the world. The border is glTF (plus the terrain heightmap): nothing from a .blend reaches the editor or the Cooker, Blender never knows a game rule, and the editor never edits a mesh.
 
 | Task | Where | Leaves as |
 | :---- | :---- | :---- |
@@ -36,57 +36,48 @@ Blender makes assets; Godot assembles the world. The border is glTF (plus the te
 | Simplified collision meshes and hand-made LODs | Blender | glTF, with the naming convention |
 | Rigs, skinning and animations | Blender | glTF with its clips |
 | Large-scale terrain sculpting | Blender or a terrain tool | Heightmap (.exr) and masks |
-| Asset import: default collision, LOD, compression | Godot | Import settings |
-| Final materials and shaders | Godot | The project’s materials and shaders |
-| World layout: regions, each region’s origin, asset placement | Godot | World and region scenes (.tscn) |
-| Runic markers: spawn areas, volumes, interactables, routes, colliders | Godot | Marker nodes |
-| Water: rivers, lakes, ocean | Godot | RunicWaterBody3D (rivers on Path3D) |
-| Decorative vegetation and scattering | Godot, through tools | MultiMesh; interactive resources spawn by rule |
-| Terrain painting and fine shaping | Godot, through a Runic tool or plugin | Terrain layers |
-| Lighting, sky, environment and post-processing | Godot | Environment resources |
-| Player UI | Godot | UI scenes |
-| Data: skills, items, AI, quests, spawn rules | Godot, through schema inspectors | Runic data files |
-| Cooking and export | Godot (RunicEditor) | Server and client packages |
+| Asset import: default collision, LOD, compression | The Importer | Import settings in the asset's .runicmeta |
+| Final materials and shaders | The RunicEditor's material editor | The project's materials, in Godot's shading language |
+| World layout: regions, each region's origin, asset placement | The RunicEditor | World and region scenes (.runicscene) |
+| Runic markers: spawn areas, volumes, interactables, routes, colliders | The RunicEditor | Components on entities in the scene |
+| Water: rivers, lakes, ocean | The RunicEditor | Water-body components (rivers on splines) |
+| Decorative vegetation and scattering | The RunicEditor, through PCG graphs | Instanced placements; interactive resources spawn by rule |
+| Terrain painting and fine shaping | The RunicEditor, through the terrain brushes | Terrain layers |
+| Lighting, sky, environment and post-processing | The RunicEditor | The environment section of a region scene |
+| Player UI | RmlUi documents, with a live preview | UI documents and styles |
+| Data: skills, items, AI, quests, spawn rules | The RunicEditor, through schema inspectors and the table view | Runic data files |
+| Cooking and packaging | The RunicEditor, or runic-cook on build machines | Server and client packages |
 
-* **One path:** meshes and animation enter through glTF; when an asset is re-exported, Godot re-imports it and updates the scenes that use it.
-
-* **Units and axes:** meters and scale 1\. glTF is Y-up; Blender’s exporter converts from Blender’s Z-up, and Godot is already Y-up.
-
-* **Identity:** an asset gets a stable UID in Godot, and the Cooker maps that UID to the Runic AssetId.
-
-* **Collision:** the naming convention is decided once and documented in the project template, so the artist in Blender and the importer in Godot speak the same language.
+* **One path:** meshes and animation enter through glTF; when an asset is re-exported, the Importer re-imports it and the scenes that use it update.
+* **Units and axes:** meters and scale 1. glTF is Y-up; Blender's exporter converts from Blender's Z-up, and the Engine is Y-up.
+* **Identity:** an asset gets a stable AssetId in its .runicmeta, kept across re-imports and renames.
+* **Collision:** the naming convention is decided once and documented in the project template, so the artist in Blender and the Importer speak the same language: Godot's suffixes (-col, -colonly, -convcolonly), with -rcol kept as an alias.
 
 ### World scene and region scenes
 
-The v3 model stays: one low-detail map with the layout and one file per region with the detail, together one world. In Godot both levels are scenes.
+The v3 model stays: one low-detail map with the layout and one file per region with the detail, together one world. In the RunicEditor both levels are Runic scenes.
 
-* **World.tscn** is the master plan (the old WorldLayout.blend): region boundaries, low-resolution macro terrain, major routes, large rivers and landmarks. Each region appears in it as a RunicRegion3D node that shows only a lightweight proxy of the region; a double click opens the detailed scene.
-
-* **Regions/Greenvale.tscn** is the region with all its detail, edited near its local origin. Its root is a RunicRegion node with the RegionId, the boundary polygon and the global origin.
-
+* **World/Main.runicscene** is the master plan (the old WorldLayout.blend): region boundaries, low-resolution macro terrain, major routes, large rivers and landmarks. Each region appears in it as an entity with a RegionProxy component that shows only a lightweight proxy of the region; a double click opens the detailed scene.
+* **World/Regions/Greenvale.runicscene** is the region with all its detail, edited near its local origin. Its root entity carries the RegionId, the boundary polygon and the global origin.
 * **Neighbors and borders:** while a region is edited, its neighbors show as read-only proxies, placed by the difference between origins (computed in double and only then converted), with an overlap band on the border to match terrain and assets.
+* **New region from layout** is v3's "Create Region From Layout": from a boundary drawn in the world scene it creates the region scene with its origin, the cut of the macro terrain and the neighbor references. It is a one-time step; afterwards the region owns its detail.
+* **64-bit origins:** a float vector 712 km from the origin moves in 6.25 cm steps, so a region origin is a 64-bit WorldPosition (doubles, or integer centimeters in the file), never a float vector.
 
-* **New region from layout** is v3’s “Create Region From Layout”: from a boundary drawn in World.tscn it creates the region scene with its origin, the cut of the macro terrain and the neighbor references. It is a one-time step; afterwards the region owns its detail.
-
-* **64-bit origins:** Godot’s Vector3 is float32 and, 712 km from the origin, moves in 6.25 cm steps. A region origin is stored as three float properties (which Godot keeps as doubles) or as 64-bit integer centimeters, never as a Vector3.
-
-```cpp
-// Illustrative: in World.tscn
-class RunicRegion3D : public godot::Node3D {
-    GDCLASS(RunicRegion3D, godot::Node3D)
-    godot::String regionScene;                    // "uid://…" of the detailed scene; never loaded here
-    double originX = 0, originY = 0, originZ = 0; // global origin in double
-    godot::Ref<godot::Mesh> proxy;                // lightweight version, rebuilt when the region is saved
-};
+```text
+// Illustrative: in World/Main.runicscene, entities section (Flecs Script)
+greenvale : engine.region_proxy {
+  RegionProxy: {scene: "World/Regions/Greenvale.runicscene",   // never loaded here
+                origin: [10240.0, 0.0, -2048.0]}                // global origin in double
+}
 ```
 
 **Gameplay regions are not terrain tiles.** A designer-facing region can have any polygon that follows geography, politics, biome or content, while terrain and streaming subdivisions stay a regular grid.
 
 ### Large worlds in the editor
 
-World.tscn never loads the detail: it holds references to the regions and a proxy of each. Instancing a scene inside another loads all of it in Godot, which is why RunicRegion3D does not instance its region.
+The world scene never loads the detail: it holds references to the regions and a proxy of each. A region proxy is not a scene instance, so opening the world never loads a region.
 
-1. Opening World.tscn shows every region as a proxy, plus the macro terrain.
+1. Opening the world scene shows every region as a proxy, plus the macro terrain.
 
 2. A double click on a region opens its scene in another tab; only then is its detail loaded.
 
@@ -102,11 +93,11 @@ Estimate for a 100 km² world (10 by 10 km in 25 regions of 2 by 2 km):
 | 25 proxies of about 20,000 triangles | 500,000 triangles; a common GPU draws millions per frame |
 | **Total when opening the world** | **A few MB** |
 | One detailed region: terrain at 0.5 m | 4,000 × 4,000 \= 16 million samples, about 32 MB |
-| One detailed region: 200,000 decorative trees and rocks in MultiMesh | 48 bytes per instance, about 10 MB |
+| One detailed region: 200,000 decorative trees and rocks, instanced | 48 bytes per instance, about 10 MB |
 | **Total when opening a region** | **Tens of MB, plus the meshes** |
-| All 25 detailed regions at once | Over 1 GB and a huge node count; what the model avoids |
+| All 25 detailed regions at once | Over 1 GB and millions of entities; what the model avoids |
 
-* **Decorative vegetation in MultiMesh:** one node draws thousands of instances; a node per tree would make the scene tree enormous.
+* **Decorative vegetation is instanced:** placed by PCG graphs or the editor and drawn in instanced batches, never an entity per tree; grass grows on the client.
 
 * **Precision:** detail is edited only inside a region, near its local origin; the world scene is at layout scale.
 
@@ -144,30 +135,30 @@ Aprons keep these continuous across a boundary:
 
 **Region borders are technically boring:** crossing one never implies a terrain, renderer, physics or navmesh seam, a server boundary or a loading screen. Streaming and ownership are separate concerns.
 
-### Marker nodes and what they cook into
+### Markers and what they cook into
 
-Runic marker nodes exist only in the editor: RunicSpawnArea3D, RunicVolume3D, RunicInteractable3D, RunicWaterBody3D, RunicRoute3D and RunicCollider3D. Cooking turns them into placements and volumes, and on load the Engine creates Flecs entities by its own rules. The game adds its own marker types through its editor library.
+Runic markers are entities with components in a scene's entities section, placed with the editor's tools (EDT-7): spawn areas, volumes, interactables, water bodies, routes and colliders. Cooking turns them into placements and volumes, and on load the Engine creates Flecs entities by its own rules. The game adds its own marker components through its modules.
 
 | In the editor | The server receives | The client receives |
 | :---- | :---- | :---- |
 | Scenery mesh (rock, building) | Cooked Jolt collision | Mesh ID and transform per cell; the same collision near the player, for prediction |
 | Terrain | Jolt heightfield | Terrain mesh and materials; the heightfield near the player |
-| RunicSpawnArea3D (trees, crops, ores, mobs) | The area, its rule and candidate points | Nothing fixed; each spawned entity arrives replicated |
-| RunicVolume3D (cave, PvP zone, flight zone) | AuthoredVolume | Only if it has a visible effect, such as fog |
-| RunicInteractable3D (door, chest) | A placement that becomes a Flecs entity and a kinematic body | The visual; its state arrives replicated |
+| Spawn area (trees, crops, ores, mobs) | The area, its rule and candidate points | Nothing fixed; each spawned entity arrives replicated |
+| Volume (cave, PvP zone, flight zone) | AuthoredVolume | Only if it has a visible effect, such as fog |
+| Interactable (door, chest) | A placement that becomes a Flecs entity and a kinematic body | The visual; its state arrives replicated |
 | Rivers and water bodies | Water fragments and flow fields | The water surface |
 | (derived from collision) | Recast nav tiles | Nothing |
-| Textures, materials, shaders | Nothing | Godot’s .pck |
+| Textures, materials, shaders | Nothing | The client packages |
 
 Collision goes to both sides: the server needs it for authority and the client, near the player, for prediction. Both copies are the same Cooker output, in Runic’s Jolt in 64-bit, which is why prediction agrees with the server.
 
 **How collision is marked:**
 
-1. **Asset default:** in Godot’s import settings, each mesh says which collision it generates: the mesh itself, a convex hull, a simplified mesh or none.
+1. **Asset default:** in the asset's .runicmeta import settings, each mesh says which collision it generates: the mesh itself, a convex hull, a simplified mesh or none.
 
 2. **Collision mesh in the glTF:** the artist models the simple version and exports it alongside, under the naming convention.
 
-3. **RunicCollider3D:** a box, sphere, capsule or convex shape placed in the map for invisible walls, stairs and similar cases. The colliders are Runic’s because Godot’s physics is not in the build.
+3. **Collider components:** a box, sphere, capsule or convex shape placed in the map for invisible walls, stairs and similar cases.
 
 **Why server and client agree:**
 
@@ -179,11 +170,11 @@ Collision goes to both sides: the server needs it for authority and the client, 
 
 ### Resources by spawn area (decided)
 
-Interactive resources (trees that can be cut or harvested, crops such as potatoes and carrots, ores, herbs) are never placed one by one. They spawn by rules inside spawn areas; the map only says where they may appear. Decorative vegetation stays in MultiMesh with no entity.
+Interactive resources (trees that can be cut or harvested, crops such as potatoes and carrots, ores, herbs) are never placed one by one. They spawn by rules inside spawn areas; the map only says where they may appear. Decorative vegetation stays instanced with no entity.
 
 | Stage | What happens |
 | :---- | :---- |
-| Authoring | A RunicSpawnArea3D (volume, polygon or painted mask) points at a rule in Data/, such as game:greenvale\_apples |
+| Authoring | A spawn-area component (volume, polygon or painted mask) points at a rule in Data/, such as game:greenvale\_apples |
 | Rule | A schema-backed file that says what, how many, when and where inside the area; complexity grows by levels |
 | Cooking | The server receives the area and a list of valid candidate points (on the ground, acceptable slope, clear of rocks, reachable); the client receives nothing |
 | Runtime | In the maintenance phase the spawn system evaluates the rules of active areas, picks points and queues commands; each resource becomes a Flecs entity with a static Jolt body |
@@ -253,55 +244,54 @@ The rules are in the Vision: [[Economy, housing and land]] › Houses and Baseme
 
 ### Interchange: glTF and terrain sources
 
-glTF 2.0 and GLB are the mesh and scene interchange from Blender, imported by Godot. glTF is a source format, never the runtime world representation, and the Cooker reads geometry from the scenes Godot imported instead of running a second importer.
+glTF 2.0 and GLB are the mesh and scene interchange from Blender, imported by the Runic Importer (fastgltf and meshoptimizer). glTF is a source format, never the runtime world representation, and the Cooker reads geometry from the Importer's output instead of running a second importer.
 
 ```text
-.blend -> .glb/.gltf + terrain sources -> Godot import -> scenes in the RunicEditor -> Cooker -> Runic packages
-                                                                                    -> Godot export -> client .pck
+.blend -> .glb/.gltf + terrain sources -> Importer (Build/Cache) -> scenes in the RunicEditor -> Cooker -> server and client packages
 ```
 
 Large terrain is never forced into one glTF triangle mesh. Heightfield-like land uses a terrain source (for example a high-precision height.exr plus biome, material and hole or cave masks), while cliffs, caves, arches, overhangs, buildings, ruins, bridges and floating islands stay general meshes.
 
 ### Cooker
 
-The Cooker is Runic code: the orchestration layer and native-format writer. It runs inside the RunicEditor from an export plugin, and build machines run the same RunicEditor without a window.
+The Cooker is Runic code: the orchestration layer and native-format writer. It runs inside the RunicEditor in the background, and build machines run it headless as runic-cook.
 
 | Pipeline stage | Technology | Where it runs |
 | :---- | :---- | :---- |
 | Asset modeling | Blender | External application |
 | Interchange | glTF 2.0 and GLB | Source data |
-| Import, textures, LODs and materials | Godot importers | RunicEditor |
-| World assembly and markers | RunicEditor (GodotTools) | Editor |
+| Import, textures, LODs and materials | The Runic Importer (fastgltf, meshoptimizer, Godot's Image code and GPU compressors) | RunicEditor or runic-cook |
+| World assembly and markers | The RunicEditor's world tools | Editor |
 | Collision cooking and runtime | Jolt Physics | Cooker, client and server |
 | Collision simplification | meshoptimizer | Cooker |
 | Navmesh cooking | Recast | Cooker |
-| Navigation runtime | Detour and DetourTileCache | GameServer |
+| Navigation runtime | Detour and DetourTileCache | `<Game>Server` |
 | Package compression | Zstandard | Cooker, plus runtime decompression |
-| Client visual package | Godot export (.pck) | RunicEditor |
-| Rendering | Godot (libgodot, template target) | GameClient |
+| Client packages | The Cooker, with labels and catalogs | RunicEditor or runic-cook |
+| Rendering | Runic::Renderer (Godot's renderer in Runic types) | `<Game>Client` |
 | Gameplay and world ECS | Flecs | Runtime |
 
 | Executable | Links |
 | :---- | :---- |
-| GameClient | libgodot (template), godot-cpp, Jolt (for prediction and local collision), Flecs, Zstandard, Engine runtime |
-| GameServer | Jolt, Flecs, Detour, Zstandard, Engine runtime |
-| RunicEditor | libgodot (editor), godot-cpp, the Cooker (Jolt cooking, Recast, meshoptimizer, Zstandard, Runic writers), Engine runtime |
+| `<Game>Client` | The Window, Renderer, Text, UI (RmlUi) and Audio modules, Jolt (for prediction and local collision), Flecs, Zstandard, Engine runtime |
+| `<Game>Server` | Jolt, Flecs, Detour, Zstandard, Engine runtime |
+| RunicEditor | The editor modules (ImGui), the Importer, the Cooker (Jolt cooking, Recast, meshoptimizer, Zstandard, Runic writers), the renderer, Engine runtime |
 
-**One authored truth, many runtime products.** From one castle, terrain patch or region the Cooker emits Jolt collision shapes, Recast and Detour nav tiles, terrain cells and masks, world placements and metadata, water fragments and flow fields, spawn areas with candidate points, server-only gameplay and spatial data and client cell visual lists; Godot’s export emits the textures, meshes and materials. The runtime never needs to understand an editor scene.
+**One authored truth, many runtime products.** From one castle, terrain patch or region the Cooker emits Jolt collision shapes, Recast and Detour nav tiles, terrain cells and masks, world placements and metadata, water fragments and flow fields, spawn areas with candidate points, server-only gameplay and spatial data, client cell visual lists and the client packages with textures, meshes and materials. The runtime never needs to understand an editor scene.
 
 ### Cooked world files and packages
 
-No scene survives cooking. The Cooker reads World.tscn and each region scene and writes the Runic format; at runtime there is no scene, only the manifest and the cells.
+No scene survives cooking. The Cooker reads the world scene and each region scene and writes the Runic format; at runtime there is no scene, only the manifest and the cells.
 
-| In authoring (Godot) | Becomes when cooked | Who uses it at runtime |
+| In authoring | Becomes when cooked | Who uses it at runtime |
 | :---- | :---- | :---- |
-| World.tscn | MainWorld.runicworld: region registry (ID, global origin, bounds, neighbors), global ocean and environment, package index | Server and client, at load |
-| Regions/Greenvale.tscn | Greenvale/region.header plus 3D cells of 64 m, each as .server and .client | The server loads cells near players; the client near the camera |
-| Meshes placed in the region | Visual list per cell (AssetId and transform relative to the cell); Jolt collision in the server cell | The presenter creates instances in the RenderingServer; server and prediction use the collision |
-| Marker nodes | Placements, volumes, spawn areas, routes, water and nav tiles in the server cells | The server creates Flecs entities when the cell loads |
-| Meshes, textures and materials in Content/ | The client .pck | Godot inside the client |
+| World/Main.runicscene | MainWorld.runicworld: region registry (ID, global origin, bounds, neighbors), global ocean and environment, package index | Server and client, at load |
+| World/Regions/Greenvale.runicscene | Greenvale/region.header plus 3D cells of 64 m, each as .server and .client | The server loads cells near players; the client near the camera |
+| Meshes placed in the region | Visual list per cell (AssetId and transform relative to the cell); Jolt collision in the server cell | The presenter creates renderer instances; server and prediction use the collision |
+| Marker components | Placements, volumes, spawn areas, routes, water and nav tiles in the server cells | The server creates Flecs entities when the cell loads |
+| Meshes, textures and materials in Content/ | Client packages, listed in the build's catalog | The renderer inside the client |
 
-The region is the unit of authoring and organization; the cell is the unit of loading; and who owns each part of the world at runtime is decided by the v3 authority partition, never by the file. Every global position is the region origin (double) plus the position the editor saved, and inside a cell it is relative to the cell origin, small and precise in float again.
+The region is the unit of authoring and organization; the cell is the unit of loading; and who owns each part of the world at runtime is decided by the coordinator's parts and channels, never by the file ([[Automatic simulations and channels (Engine, Platform)]]). Every global position is the region origin (double) plus the position the editor saved, and inside a cell it is relative to the cell origin, small and precise in float again.
 
 ```text
 MainWorld.runicworld
@@ -321,53 +311,58 @@ A logical region becomes a header, cells, terrain pages, collision pages, nav ti
 | Client cook | Server cook |
 | :---- | :---- |
 | Cell visual lists (AssetId, transform, LOD and proxy references) | Jolt collision data |
-| The .pck from Godot’s export: meshes, textures, materials, UI, audio | Detour navigation tiles |
+| Client packages: meshes, textures, materials, shaders, UI, audio | Detour navigation tiles |
 | Client-safe data definitions | Spawn areas, placements and spatial metadata |
 | Client water render data | Region rules and server world objects |
 | Collision near the player for prediction | Server water fragments and flow representation |
 
-**Incremental cooking and the editor loop.** The Cooker tracks dependencies: moving one rock in Greenvale re-cooks only the cells it touches and their seam-dependent neighbors, and never unrelated continents. In development: you move a rock and save; the Cooker re-cooks its cells in seconds; the local server reloads those cells at a safe point (unload and load, like streaming); the client reloads their visuals. The “see what the server sees” layer draws the cooked collision, volumes, spawn points and nav tiles over the viewport, so a rock that looks solid without collision shows up before the game runs. For a live preview of water or AI in the viewport, the editor can run a local headless Runic simulation; that is still Runic code, not Godot.
+**Incremental cooking and the editor loop.** The Cooker tracks dependencies: moving one rock in Greenvale re-cooks only the cells it touches and their seam-dependent neighbors, and never unrelated continents. In development: you move a rock and save; the Cooker re-cooks its cells in seconds; the local server reloads those cells at the TickBoundary (unload and load, like streaming); the client reloads their visuals. The “see what the server sees” layer draws the cooked collision, volumes, spawn points and nav tiles over the viewport, so a rock that looks solid without collision shows up before the game runs. For a live preview of water or AI in the viewport, the editor can run a local headless Runic simulation.
 
 ### Authoring work per roadmap slice
 
-The pipeline grows inside the vertical-slice roadmap; gameplay never stops for a long “build the whole editor and cooker” phase.
+The pipeline grows inside the [[Vertical-slice roadmap]]; gameplay never stops for a long "build the whole editor and cooker" phase.
 
 | Roadmap slice | World and asset work |
 | :---- | :---- |
-| 0\. Build skeleton | libgodot in both targets; the RunicEditor spike; Cooker target and module boundaries; no production cooking yet |
-| 6\. Editor shell | The RunicEditor opens the RunicGame project; project template and layout |
-| 9\. First cooker proof | Blender to GLB, imported by Godot, collision cooked by the Runic Cooker; walk on it |
-| 13\. Replication | The Run button feeds the client and the headless server the same cooked data |
-| 15–19. Combat | Only the collision and metadata real combat obstacles and queries need |
-| 20\. Data-driven content | Runic data files in the editor through schemas, stable asset IDs, live reload |
-| 21\. World partitions | Major milestone: World.tscn and region scenes, marker nodes, region, sector, 3D cell, volume and spawn-area cooking, activation-volume streaming, Jolt cell collision, manifests, the server view layer; GDScript enabled for editor tools |
-| 22\. World rendering | Godot import settings and the client .pck export |
-| 23\. Animated characters | Skinned meshes and clips imported by Godot |
-| 25\. Interest | Network relevance uses the same spatial vocabulary without coupling replication to presentation |
-| 28–30. Persistence, sequences and quests | Persistent world-object IDs and authored gameplay markers in cooked regions |
-| 31\. Navigation and spawning | Recast cooking, Detour runtime, spawn-area candidate points checked against the navmesh |
-| 36\. Multiple simulations | Packages stay unchanged while different simulations own adjacent space and players transfer |
-| 40–43. Water and environment | Water bodies, river curves, current and wind maps authored in the editor |
-| 44+. Production world | HLOD, advanced terrain materials, light baking and probes, incremental cooking at scale, large-world validation, plugin compatibility |
+| 0\. Build without Godot | Cooker target and module boundaries; no production cooking yet |
+| 9\. Editor shell | The RunicEditor opens a project and a .runicscene; project template and layout |
+| 12\. Import and first cook | Blender to GLB, imported by the Runic Importer, collision cooked by the Cooker; walk on it; mirrored placements cook their own collision |
+| 22\. Meshes and terrain | Cooked meshes and Terrain3D's clipmaps drawn from loose cooked files |
+| 23\. Animated characters | Skinned meshes, skeletons and clips imported and cooked |
+| 24\. Cells in the simulation | One streaming path for server, client and editor |
+| 31–32\. Replication and multiplayer play | Play configurations feed the clients and the headless server the same cooked data |
+| 35–42\. Gameplay APIs | Only the collision and metadata real combat obstacles and queries need |
+| 43–44\. Data-driven content and data tools | Runic data files through schemas, the table view and curves, stable asset IDs, live reload |
+| 45\. World partitions | Major milestone: the world and region scenes, markers as components, region, sector, 3D cell, volume and spawn-area cooking, activation-volume streaming, Jolt cell collision, manifests, the server view layer, terrain brushes |
+| 46\. Data layers | Layers authored in World/Layers/ |
+| 47\. Streamed world on screen | Client packages for meshes and terrain |
+| 48\. PCG and the override layer | Dressing from graphs in the Cooker; edits survive regeneration |
+| 49\. Interest | Network relevance uses the same spatial vocabulary without coupling replication to presentation |
+| 53–57\. Persistence, sequences and quests | Persistent world-object IDs and authored gameplay markers in cooked regions |
+| 58\. Navigation and spawning | Recast cooking, Detour runtime, spawn-area candidate points checked against the navmesh |
+| 65\. Multiple simulations | Packages stay unchanged while different simulations own adjacent space and players transfer |
+| 70–75\. Water and environment | Water bodies, river curves, current and wind maps authored in the editor |
+| 77+\. Production world | HLOD, advanced terrain materials, light baking and probes, incremental cooking at scale, large-world validation |
 
-**First cooker proof:** test\_region.glb imported by Godot into a test scene, its collision cooked into test.jolt and its placement into a test cell; the client draws the mesh through Godot, client and server collision work, and a character walks on it. Recast, HLOD, terrain splatmaps, world manifests, spawn areas, compression and region tools all wait until after this proof — complexity is earned one slice at a time.
+**First cooker proof:** test\_region.glb imported by the Importer into a test scene, its collision cooked into test.jolt and its placement into a test cell; the client draws the mesh through the Runic renderer, client and server collision work, and a character walks on it. Recast, HLOD, terrain splatmaps, world manifests, spawn areas, compression and region tools all wait until after this proof — complexity is earned one slice at a time.
 
-**Graphics quality grows independently.** The full MMO architecture can run on programmer art and Godot’s default materials. Textured meshes, PBR materials, shadows, terrain shaders, sky, fog and water rendering, vegetation, baked lighting, post-processing and polish mature without redesigning the world-file architecture: the pipeline provides data, Godot decides final quality.
+**Graphics quality grows independently.** The full MMO architecture can run on programmer art and default materials. Textured meshes, PBR materials, shadows, terrain shaders, sky, fog and water rendering, vegetation, baked lighting, post-processing and polish mature without redesigning the world-file architecture: the pipeline provides data, the renderer decides final quality.
 
 ### Project layout and schemas
 
 ```text
 RunicGame/                          (a RunicEngine project)
-  project.godot  runic.project.json
-  Content/
-    World.tscn                      world scene: layout, macro terrain, RunicRegion3D proxies
-    Regions/West/Greenvale.tscn     region scenes with detail and markers
-    Regions/West/Highland.tscn
-    FloatingIslands/IslandChain_01.tscn
-    Volumes/DeepCaves.tscn
-    SharedAssets/Buildings/  Rocks/  Vegetation/  Materials/
-    UI/                             player UI scenes and themes
-    SkyWorld/World.tscn             the sky world’s scene (a separate WorldId)
+  RunicGame.runicproject
+  World/
+    Main.runicscene                 world scene: layout, macro terrain, region proxies
+    Regions/West/Greenvale.runicscene   region scenes with detail and markers
+    Regions/West/Highland.runicscene
+    FloatingIslands/IslandChain_01.runicscene
+    Volumes/DeepCaves.runicscene
+    Prefabs/  Layers/  PCG/  Overrides/
+    Sky.runicscene                  the sky world's scene (a separate WorldId)
+  Content/                          source assets, each with a .runicmeta: Buildings/ Rocks/ Vegetation/ Materials/
+  UI/                               RmlUi documents and styles
   Data/                             skills, items, AI, quests, spawn rules
   Build/Cooked/MainWorld/           (cooked output)
     MainWorld.runicworld
@@ -392,4 +387,4 @@ RegionSource (read from the region scene)
 
 The Cooker derives the automatic sectors and cells and the runtime package dependencies.
 
-**Contract:** one logical world is authored in the RunicEditor as a low-detail world scene plus detailed region scenes; Blender makes assets and glTF is the border. Region is an authored concept; sector and cell are automatic runtime structures; simulation ownership is separate. Terrain borders derive from canonical shared data and cook with neighbor aprons. Artists work in region-local coordinates with 64-bit global origins and read-only neighbor proxies. The Cooker reads the scenes and emits Runic-native server and client packages, and Godot’s export emits the client .pck; no scene survives cooking. The world is indexed by sparse 3D cells and authored volumes; activation volumes around players decide what loads and simulates, and separate maps are separate worlds.
+**Contract:** one logical world is authored in the RunicEditor as a low-detail world scene plus detailed region scenes; Blender makes assets and glTF is the border. Region is an authored concept; sector and cell are automatic runtime structures; simulation ownership is separate. Terrain borders derive from canonical shared data and cook with neighbor aprons. Artists work in region-local coordinates with 64-bit global origins and read-only neighbor proxies. The Cooker reads the scenes and the Importer's output and emits Runic-native server and client packages; no scene survives cooking. The world is indexed by sparse 3D cells and authored volumes; activation volumes around players decide what loads and simulates, and separate maps are separate worlds.

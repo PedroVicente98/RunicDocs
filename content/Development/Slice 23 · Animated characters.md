@@ -9,38 +9,47 @@ tags:
 slice: "23"
 status: "Not started"
 owners: "Engine"
-issue: "https://github.com/PedroVicente98/RunicEngine/issues/166"
 created: "2026-11-03"
-modified: "2026-11-03"
+modified: "2026-12-09"
 ---
 
-**Slice:** 23 · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#166](https://github.com/PedroVicente98/RunicEngine/issues/166)
+**Slice:** 23 · **Status:** Not started · **Packages done:** 0 of 6 · **Owners:** Engine
 
-← [[Slice 22 · World rendering]] · [[RunicGame — Development|All slices]] · [[Slice 23a · World UI]] →
+← [[Slice 22 · Meshes and terrain]] · [[RunicGame — Development|All slices]] · [[Slice 24 · Cells in the simulation]] →
 
-**Runnable result:** A skinned character animates with blended clips
+**Runnable result:** Godot's AnimationTree ported: the graph as data, parameters from components, evaluation in systems on the client; the graph editor and clip events; it may change or split at its kickoff
 
-**Proves:** Animation runtime, skinned extractor, skinned presentation in Godot, skinned-mesh import
+**Proves:** Animation graph and mixer, skinned extraction and rendering, skeleton and clip import, the animation editor
 
-**Godot:** Skinned characters (open animation decision)
+**Was (v4 number):** 23
+
+**Kind:** Godot replaced
 
 ### Packages
 
-- [ ] **ANIM-1** · Skeletons, clips, animator and blending · [RunicEngine#69](https://github.com/PedroVicente98/RunicEngine/issues/69) · not started
-    - Skeletons, clips, animator and blending (scope set by the open animation decision)
-    - **Done when:** Clips blend without pops
-    - **Needs:** [[Slice 9 · First cooker proof|ASSET-1]]
-- [ ] **CLI-5** · Skinned-instance extractor with poses or animation intent, per the open… · [RunicEngine#70](https://github.com/PedroVicente98/RunicEngine/issues/70) · not started
-    - Skinned-instance extractor with poses or animation intent, per the open animation decision
+- [ ] **ANIM-1** · Runic::Animation: Godot's AnimationTree, state machine, blend tree, blend spaces and AnimationMixer in Runic types; the graph as data; parameters bound to components (movement mode, attack phase and its start tick, flags); evaluation in a system on the client in chunks of 256 on the worker pool; clip events as cues. The decision may change at slice 23's kickoff · no issue · not started
+    - Runic::Animation: Godot's AnimationTree, state machine, blend tree, blend spaces and AnimationMixer in Runic types; the graph as data; parameters bound to components (movement mode, attack phase and its start tick, flags); evaluation in a system on the client in chunks of 256 on the worker pool; clip events as cues. The decision may change at slice 23's kickoff
+    - **Done when:** A test character walks, runs and attacks in phases from the ECS state; a client that joins late fast-forwards an attack to its phase; poses reach the renderer through the change lists
+    - **Needs:** [[Slice 12 · Import and first cook|ASSET-1]], [[Slice 13 · Worker pool|SIM-3]]
+- [ ] **CLI-5** · Skinned-instance extractor: poses from the Animation module per entity into the RenderFrame · no issue · not started
+    - Skinned-instance extractor: poses from the Animation module per entity into the RenderFrame
     - **Done when:** Characters animate on screen
-    - **Needs:** [[Slice 22 · World rendering|CLI-4]], ANIM-1
-- [ ] **GDB-6** · Skinned instances · [RunicEngine#72](https://github.com/PedroVicente98/RunicEngine/issues/72) · not started
-    - Skinned instances: poses into RenderingServer skeletons, or AnimationTree driven by intent, per the open animation decision
+    - **Needs:** [[Slice 8 · Moving entities|CLI-1]], ANIM-1
+- [ ] **REN-9** · Skinned instances: poses from the Animation module into renderer skeletons, through the presenter's change lists · no issue · not started
+    - Skinned instances: poses from the Animation module into renderer skeletons, through the presenter's change lists
     - **Done when:** An animated character renders
-    - **Needs:** [[Slice 22 · World rendering|GDB-5]], CLI-5
-- [ ] **COOK-5** · Skinned meshes and animation clips · [RunicEngine#71](https://github.com/PedroVicente98/RunicEngine/issues/71) · not started
-    - Skinned meshes and animation clips (Runic clip data only if the animation decision needs it)
-    - **Done when:** A rigged character and its clips cook
-    - **Needs:** [[Slice 9 · First cooker proof|COOK-1]]
+    - **Needs:** [[Slice 22 · Meshes and terrain|REN-8]], CLI-5
+- [ ] **COOK-5** · Skinned meshes, skeletons and animation clips, with the animation graphs as data · no issue · not started
+    - Skinned meshes, skeletons and animation clips, with the animation graphs as data
+    - **Done when:** A rigged character, its clips and its graph cook
+    - **Needs:** [[Slice 12 · Import and first cook|COOK-1]], IMP-2
+- [ ] **IMP-2** · Skeleton, skin and clip import from glTF, with clip events from the clips' markers · no issue · not started
+    - Skeleton, skin and clip import from glTF, with clip events from the clips' markers
+    - **Done when:** A rigged character and its clips import and play
+    - **Needs:** [[Slice 12 · Import and first cook|IMP-1]]
+- [ ] **EDT-23** · Animation editor: state machine, blend tree and blend-space editors on imgui-node-editor, clip events on a clip timeline, and the live graph of an entity with its state and weights · no issue · not started
+    - Animation editor: state machine, blend tree and blend-space editors on imgui-node-editor, clip events on a clip timeline, and the live graph of an entity with its state and weights
+    - **Done when:** A state machine edited in the editor drives a test character; the live view shows its current state and weights
+    - **Needs:** ANIM-1, [[Slice 17 · Editor essentials|EDT-22]]
 
 *Generated by `tools/sync_development.py` from the [[Vertical-slice roadmap]], the work packages and the GitHub issues. Change those, then run it again.*

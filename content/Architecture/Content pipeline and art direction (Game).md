@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 How RunicGame's content is made: the art direction and its budgets, and a pipeline where a small set of human-made base models becomes many variants through scripts and recipes, so one or two developers can produce a vertical slice. Merged from [[RunicGame — Appendix Content Pipeline and Art Direction|RunicGame — Appendix: Content Pipeline and Art Direction]] (26 to 30 October 2026); the rendering, lighting and animation decisions of 9 November are in [[Rendering, lighting and visibility (Engine, Game)]], and the art direction players see is in [[Business model, launch, visuals and audio#Visuals|Visuals]]. Items are labeled Decision, Proposal, Open or Dropped; numbers are examples for tuning. In short: World of Warcraft's identity (color, readable shapes, armor design) on bodies with near-real proportions like Black Desert's, at a fidelity between World of Warcraft and ArcheAge.
@@ -41,9 +41,9 @@ Why the body matters more than the triangle count: World of Warcraft's large pau
 | Hand-painted (World of Warcraft) | Light, shadow and highlights painted into the color texture; little or no normal map | About 5 MB (1 map) | Painted highlights do not move with the sun, which looks wrong with weather and the day cycle |
 | Stylized physically based (hybrid) | Painterly color plus real roughness and metal; optional low-resolution normal map | 9 to 10 MB | Reacts to dynamic light and still looks good at 1K, about 4× less memory per character than 2K |
 
-* **Proposal.** Much of World of Warcraft's look comes from saturated lighting, soft fog and color grading. In Godot these are environment resources, the cheapest part to change later.
+* **Proposal.** Much of World of Warcraft's look comes from saturated lighting, soft fog and color grading. In the Runic renderer (Godot's environment code in Runic types) these are a region's environment settings, the cheapest part to change later.
 * **Proposal.** Every asset (characters, mobs, props, environment) uses the same texture approach, and bought or free assets are filtered by it. Mixing styles is the usual mistake of small teams.
-* **Proposal.** Before locking the approach, texture one armor piece in the realistic and the hybrid style and compare both in Godot under morning, noon and sunset light.
+* **Proposal.** Before locking the approach, texture one armor piece in the realistic and the hybrid style and compare both in the Runic renderer under morning, noon and sunset light.
 
 #### Reference sources
 
@@ -51,7 +51,7 @@ Why the body matters more than the triangle count: World of Warcraft's large pau
 * ArtStation and 80.lv: artists from World of Warcraft, ArcheAge and Lost Ark often post wireframes, texture sheets and triangle counts.
 * Gameplay videos at maximum settings, comparisons of low and ultra settings, and sieges or large PvP fights, which show what each game scales down.
 * Other MMOs as points between stylized and realistic: Lost Ark (detailed stylized-realistic armor), Guild Wars 2 (painterly environments), Elder Scrolls Online (closer to realistic, large PvP) and Throne and Liberty (realistic, large sieges).
-* Sketchfab: it counts triangles, but the vertex count rises in the engine at texture seams and hard edges, so check again after importing into Godot. The Model Inspector shows the wireframe and texture sizes. Prefer models tagged game-ready or real game rips. Filter by Animated and watch the elbows and shoulders to judge a rig.
+* Sketchfab: it counts triangles, but the vertex count rises in the engine at texture seams and hard edges, so check again after importing into the RunicEditor. The Model Inspector shows the wireframe and texture sizes. Prefer models tagged game-ready or real game rips. Filter by Animated and watch the elbows and shoulders to judge a rig.
 
 ### Budgets
 
@@ -123,10 +123,10 @@ Distant characters need small texture versions: a 256-pixel texture uses 1/64 of
 ### Animation
 
 * **Decision.** The vertical slice uses free animations and rigs from the web.
-* **Proposal.** Quaternius' Universal Animation Library 1 and 2 as the main source: 120+ and 130+ animations on a humanoid rig ready for Godot, under CC0. The second volume adds melee and armed combos, parkour, farming and fishing. The free Standard version of the first has 45 animations; the full set comes in the paid Pro and Source versions.
+* **Proposal.** Quaternius' Universal Animation Library 1 and 2 as the main source: 120+ and 130+ animations on a standard humanoid rig, under CC0. The second volume adds melee and armed combos, parkour, farming and fishing. The free Standard version of the first has 45 animations; the full set comes in the paid Pro and Source versions.
 * **Proposal.** Mixamo only for internal use. It is free for commercial games, but its FAQ excludes templates and asset packages that redistribute its raw character or animation files, and forbids using its content to train machine-learning models. The Engine will be distributed, so its templates and samples ship only with CC0 or own animations. Check Adobe's current terms before use.
 * **Proposal.** Later: motion capture packs for sword and spear combat, or markerless capture from phone video, polished in Blender for weight, anticipation and the hit frame.
-* **Proposal.** Retargeting in Godot with SkeletonProfileHumanoid, which maps bones automatically and works best with common English bone names. Twist and corrective bones are not part of that profile; they are computed in code from the limb rotation, so they work with any retargeted clip.
+* **Proposal.** Retargeting in the Importer with a humanoid skeleton profile like Godot's SkeletonProfileHumanoid, which maps bones automatically and works best with common English bone names. Twist and corrective bones are not part of that profile; they are computed in code from the limb rotation, so they work with any retargeted clip.
 * **Proposal.** Swings are built in the phases of the Vision's timing profiles (startup, active, recovery), each with a clean blend point, so cancelling into a dodge does not make the character jump. Example: a sword light attack has 6 ticks of startup (about 200 ms) and 8 ticks of recovery (about 267 ms).
 * **Proposal.** The pipeline exports each clip's hit marker, and the validation script fails a clip whose marker differs from its weapon's timing profile by more than one tick (33 ms).
 * **Proposal.** One skeleton per creature family: humanoid, quadruped, bird and so on. Mixamo and Quaternius cover humanoids only, so wolves need their own quadruped rig and animations, reused by every four-legged creature.
@@ -148,7 +148,7 @@ Distant characters need small texture versions: a 256-pixel texture uses 1/64 of
 
 * **Decision.** Modular objects and sets of trees, rocks and props that change per biome and type. Species share a model with different textures and colors (apple and cherry). Trees are made of 3 or 4 parts (roots, trunk, canopy and leaves) that combine into different types and states.
 * **Proposal.** Modular for authoring, merged for runtime: the pipeline combines the parts into finished meshes per type and state (full, harvested, stump, cut), so each tree draws as one mesh.
-* **Proposal.** Decorative trees and rocks use MultiMesh, and species differ by per-instance color and texture-layer data instead of separate materials.
+* **Proposal.** Decorative trees and rocks are drawn instanced, and species differ by per-instance color and texture-layer data instead of separate materials.
 * **Decision (9 November).** Distant trees become impostors with the Octahedral Impostor LOD plugin, for now (see [[Rendering, lighting and visibility (Engine, Game)#Far rendering|Far rendering]]).
 * **Proposal.** Biome variation (snow on upward faces, autumn color, dryness, wetness) comes from shader parameters driven by each node's climate, with no new models or textures.
 * **Proposal.** Rocks, crates, planks and modular walls are good candidates for parametric generators.
@@ -167,7 +167,7 @@ Example with 2,000 trees on screen: as four separate parts with no instancing, a
 * **Decision.** Textures are either procedural (ship wood, grass) or made by hand (items).
 * **Decision.** Texture and asset quality is not a priority for the vertical slice.
 
-|  | **Image texture** | **Procedural in the Godot shader** |
+|  | **Image texture** | **Procedural in the shader** |
 | :---- | :---- | :---- |
 | Memory | 2K about 5.3 MB, 1K about 1.3 MB, 512 tiling about 0.35 MB | About 0 MB, only parameters |
 | GPU work | A cheap hardware texture read per pixel | Math for every pixel, every frame: each noise layer is about 50 operations, so 4 layers are about 200 |
@@ -177,10 +177,10 @@ Example with 2,000 trees on screen: as four separate parts with no instancing, a
 
 Four noise layers over half of a 1080p screen are about 300M operations per frame, a fraction of a percent of a mid-range GPU. The cost scales with pixels (4× at 4K) and with the number of such materials on screen.
 
-* **Proposal.** Blender's procedural materials do not run in Godot, so they are always baked into images. A node graph plus a seed is a recipe: change a parameter and the pipeline re-bakes every variant (apple and cherry, oak and pine, new and old wood). The same look at runtime needs a Godot shader rewrite.
+* **Proposal.** Blender's procedural materials do not run in the engine, so they are always baked into images. A node graph plus a seed is a recipe: change a parameter and the pipeline re-bakes every variant (apple and cherry, oak and pine, new and old wood). The same look at runtime needs a shader rewrite in Godot's shading language, which the Runic renderer keeps.
 * **Proposal.** Characters, armor, weapons and items: unique image textures, baked or painted, with dye masks.
 * **Proposal.** Ship wood, stone, grass and terrain: small tiling images (512 to 1K) reused across thousands of objects, with runtime variation by world position (tint, wear).
-* **Proposal.** Weather and biome layers (snow, wetness, moss, autumn): procedural in the Godot shader, driven by node climate.
+* **Proposal.** Weather and biome layers (snow, wetness, moss, autumn): procedural in the shader, driven by node climate.
 
 ### Pipeline
 
@@ -192,7 +192,7 @@ Four noise layers over half of a 1080p screen are about 300M operations per fram
 
 #### Build flow
 
-**Proposal.** Base .blend files and recipes, then the headless Blender build, then the validation script, then the glTF export. From glTF on, the flow is the one in Architecture v4: Godot import (textures, LODs, materials), RunicEditor scenes, the Cooker for server and client packages, and Godot's export for the client .pck.
+**Proposal.** Base .blend files and recipes, then the headless Blender build, then the validation script, then the glTF export. From glTF on, the flow is the Engine's ([[World authoring and cooking (Engine, Game)]]): the Runic Importer (textures, LODs, materials), RunicEditor scenes, and the Cooker for the server and client packages.
 
 #### Naming and attachment points
 
@@ -276,21 +276,21 @@ Four noise layers over half of a 1080p screen are about 300M operations per fram
 
 * Recipes, the validation script and the naming conventions.
 * The MPFB2 bodies and one armor set made from the body.
-* Quaternius animations retargeted in Godot.
-* Trees merged into meshes per state and drawn with MultiMesh.
+* Quaternius animations retargeted by the Importer.
+* Trees merged into meshes per state and drawn instanced.
 * One ship with its stations.
 * The wolf and the goblin.
 
-The Blender side can start before slices 22 (world rendering) and 23 (animated characters) of the roadmap. Until GDB-13, assets use Godot's standard material, which the proposed texture approach already fits.
+The Blender side can start before slices 22 (meshes and terrain) and 23 (animated characters) of the roadmap. Until REN-12, assets use the standard material from Godot's renderer in Runic types, which the proposed texture approach already fits.
 
 ### Requirements by repository
 
 #### Engine
 
 * Blender export helper grown into a game-agnostic build tool: recipe runner for headless Blender, validation with budgets read from project settings, attachment-point and collision naming, hit-marker export.
-* Skinned characters (ANIM-1, COOK-5, CLI-5, GDB-6): one skeleton per creature family, twist and corrective bones computed at runtime, animation update rates by distance, attachment points for weapons, cloak and back slot.
-* Presenter (GDB-5): MultiMesh with per-instance color and texture-layer data, one mesh per resource state, impostors for distant vegetation, merged meshes and small texture versions for distant characters.
-* Production look (GDB-13): shader layers for weather and biome driven by environment data.
+* Skinned characters (ANIM-1, COOK-5, CLI-5, REN-9): one skeleton per creature family, twist and corrective bones computed at runtime, animation update rates by distance, attachment points for weapons, cloak and back slot.
+* Presenter (REN-8): instanced draws with per-instance color and texture-layer data, one mesh per resource state, impostors for distant vegetation, merged meshes and small texture versions for distant characters.
+* Production look (REN-12): shader layers for weather and biome driven by environment data.
 * Map marker import: painted layers, points, areas and paths cooked into volumes, routes and placed objects, with a validation step that lists missing or broken markers.
 * Terrain hydrology at cook time: channels, height above the channel, low spots and slide paths, with editor views for the flood at monsoon and the slide paths.
 
@@ -318,9 +318,9 @@ The Blender side can start before slices 22 (world rendering) and 23 (animated c
 ### Open
 
 * The final texture approach, after the side-by-side test of the realistic and hybrid styles.
-* Final triangle and bone budgets, after measuring a 100 vs 100 scene in Godot.
+* Final triangle and bone budgets, after measuring a 100 vs 100 scene on the Runic renderer.
 * Client animation (Architecture v4, open decision 3), checked against the crowd budget above.
-* How distant characters use small texture versions in Godot.
+* How distant characters use small texture versions in the renderer.
 * The source of quadruped animations.
 * Which models become scripted generators and which stay as files.
 * Face rig: bones, shape keys or both, for Black Desert-style creation.

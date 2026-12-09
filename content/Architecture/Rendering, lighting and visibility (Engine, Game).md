@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 Visual direction, far rendering, lighting, fog and haze, and how far entities are visible, decided on 9 November 2026 and merged from [[RunicGame — Appendix Rendering, Lighting and Visibility|RunicGame — Appendix: Rendering, Lighting and Visibility]]. It builds on [[Content pipeline and art direction (Game)]]; the rules players see are in [[Business model, launch, visuals and audio#Visuals|Visuals]] and [[Real exploration#Night and lighting|Night and lighting]]. In short: mid-poly characters in a low-poly, stylized world; everything rendered as far as possible with levels of detail, and fog never hides distance; air haze always on; lighting from cook-time bakes that work at any sun angle plus real-time sun shadows up to 100 m; entities visible up to 1 km, less in darkness, and the client knows only what the player knows. Labels: Decision, Proposal, Open, Dropped; numbers are planning estimates, CPU costs are ±3× unless noted, and final values come from measuring in Godot. The far entity tier is a future idea in [[GFX-02 Far Entity Tier|GFX-02]].
@@ -30,7 +30,7 @@ Visual direction, far rendering, lighting, fog and haze, and how far entities ar
 * **Decision.** One standard skeleton (the Content Pipeline appendix's shared skeleton).  
 * **Decision.** Attack feel: short anticipation, overshoot and follow-through, fast through the hit and slower in recovery with the cancel window inside the recovery, client-only hitstop of 2 to 4 frames on impact, weapon trails, a small camera shake and strong sound.  
 * **Decision.** Attacks can move the character; the movement happens in the simulation. Clips play in place on the moving capsule. Lunges can be authored with root motion in Blender or Cascadeur; the build step extracts the root curve into the skill's movement data and removes it from the clip, so the feet do not slide. The validation script checks the curve against the skill path, like it checks hit markers.  
-* **Decision.** Foot IK, client only: sample the ground under each foot from the terrain heightmap, lower the pelvis by the larger gap, bend each leg with a two-bone solver, tilt the foot to the slope (capped at about 30°), fade in when standing or walking and out when airborne, rolling or attacking (about 0.1 s). Within 30 to 50 m only; well under 0.5 ms per frame for about 50 characters. Hand IK keeps the off hand on spears and greatswords when bone-scaled heights change arm length. Where it runs depends on Architecture v4 open decision 3 (Runic evaluator or Godot's IK nodes, back in Godot 4.6).  
+* **Decision.** Foot IK, client only: sample the ground under each foot from the terrain heightmap, lower the pelvis by the larger gap, bend each leg with a two-bone solver, tilt the foot to the slope (capped at about 30°), fade in when standing or walking and out when airborne, rolling or attacking (about 0.1 s). Within 30 to 50 m only; well under 0.5 ms per frame for about 50 characters. Hand IK keeps the off hand on spears and greatswords when bone-scaled heights change arm length. It runs in the Animation module after the graph's evaluation on the client ([[UI, input and animation (Engine)#Animation|Animation]]).  
 * **Decision.** Edge loops: at least three at elbows and knees, plus density at shoulders, armpits and hips (Content Pipeline appendix). One ring pinches like a kinked hose; three or more fold like a sleeve.  
 * **Decision.** Mixamo and other existing animations work on these models: animation drives bones, not polygons. Licensing stays as in the Content Pipeline appendix.
 
@@ -42,23 +42,23 @@ Visual direction, far rendering, lighting, fog and haze, and how far entities ar
 | Mixamo | Animation library and auto-rigger | Internal use only | Free; no redistribution in templates |
 | Cascadeur | Physics-assisted keyframing: set key poses, it fills the body and fixes momentum and balance | Swings | Free non-commercial; Indie plan from about $8/month (annual) for FBX export |
 | Phone video mocap | Raw motion from video | Staff and sword moves | Varies |
-| Godot retargeting | Maps any humanoid clip onto the standard skeleton | Import | Built in |
+| Importer retargeting | Maps any humanoid clip onto the standard skeleton, with a humanoid profile like Godot's | Import | Engine tool |
 
 Flow: source clip → retarget to the standard skeleton → polish in Blender or Cascadeur → split into timing phases, add the hit marker, extract root motion → validation script → library.
 
 ### Platforms and renderer
 
 * **Decision.** Linux, Windows and macOS. No mobile.  
-* **Decision.** Godot's Forward+ rendering method (the full desktop renderer; volumetric fog and SDFGI need it): Direct3D 12 or Vulkan on Windows, Vulkan on Linux, Metal on Apple Silicon with MoltenVK as the fallback on Intel Macs.
+* **Decision.** The Forward+ path of Godot's renderer, rewritten in Runic types (the full desktop renderer; volumetric fog and SDFGI need it; see [[Godot-derived code (Engine)]]): Vulkan on Linux and Windows first; Metal on macOS and Direct3D 12 on Windows come in the expansion from Godot's drivers (REN-13, decided 5 December 2026).
 
 ### Far rendering
 
 * **Decision.** Render as far as possible with LOD. Fog is never used to limit distance.  
-* **Decision.** Terrain3D: a C++ GDExtension (MIT) using geometric clipmaps, as in The Witcher 3, for terrains up to 65.5 × 65.5 km with 10 levels of detail and 32 textures. The 51.2 km map fits. It runs as a Godot node on the client. The server's Jolt heightfield comes from the same cooked heightmap.  
-* **Decision.** HLOD proxies per region, built by the cooker after placement: all static props merged into one simplified mesh with one texture (example: 300 objects at 2k triangles, 600k in total, become one mesh of 5k to 20k and one draw call), switched with Godot's visibility ranges. HLOD stays at slice 44+ as in Architecture v4.  
+* **Decision.** Terrain3D: a C++ GDExtension (MIT) using geometric clipmaps, as in The Witcher 3, for terrains up to 65.5 × 65.5 km with 10 levels of detail and 32 textures. The 51.2 km map fits. Its clipmap mesher and shader run in the Runic renderer without the node, rewritten in Runic types. The server's Jolt heightfield comes from the same cooked heightmap.  
+* **Decision.** HLOD proxies per region, built by the cooker after placement: all static props merged into one simplified mesh with one texture (example: 300 objects at 2k triangles, 600k in total, become one mesh of 5k to 20k and one draw call), switched with visibility ranges. HLOD stays in the expansion (slice 77+).  
 * **Decision.** Trees: mesh LODs up to about 300 m, impostors up to 2 to 3 km, then the forest is baked into the far terrain (canopy color and height written into the far terrain tiles from the flora layer).  
-* **Decision.** Impostors: the Octahedral Impostor LOD plugin, for now. It bakes 144 views per object from the editor and switches with visibility ranges. Its license is free for private and commercial use with credit to its author. As an editor tool whose output is cooked, it fits the GDScript rule.  
-* **Decision.** Camera-relative rendering (64-bit world positions turned into small floats around the camera) and Godot's reversed-Z depth buffer. A float32 position at 50 km from the camera is still accurate to about 4 mm.  
+* **Decision.** Impostors: octahedral impostors baked by an editor tool (144 views per object) and switched with visibility ranges, on the model of the Octahedral Impostor LOD plugin for Godot, whose license allows private and commercial use with credit to its author. The output is cooked.  
+* **Decision.** Camera-relative rendering (64-bit world positions turned into small floats around the camera) and a reversed-Z depth buffer, as in Godot's renderer. A float32 position at 50 km from the camera is still accurate to about 4 mm.  
 * **Open.** Confirm in the vertical slice that Terrain3D's LOD rings reach tens of kilometers at the chosen vertex spacing. For reference, a clipmap of 10 to 11 rings reaches about 65 km with 0.3M to 1M triangles.  
 * **Open.** If the Engine itself ever ships the impostor plugin, check that its license allows redistribution.
 
@@ -101,7 +101,7 @@ Contrast left at each distance:
 * **Decision.** Cook-time bakes that do not depend on the sun, derived from GIMP layers that already exist, like terrain hydrology (table below).  
 * **Decision.** Changing a region rebakes it plus a margin of about 10 km: at low sun a 1,000 m ridge throws a shadow nearly 6 km long.  
 * **Decision.** Optional GIMP "light" layer for painted overrides (a cursed forest, the sanity region, magical glow), following the marker conventions and feeding both the client bake and the server darkness grid.  
-* **Decision.** Real-time sun shadows use Godot's default 100 m. Beyond that, horizon maps (mountains), canopy maps (forests) and AO (creases) take over, with a fade at the edge. Going to 200 m would cover 4× the ground and redraw up to 4× the objects into the shadow map.  
+* **Decision.** Real-time sun shadows use the renderer's default 100 m, as in Godot. Beyond that, horizon maps (mountains), canopy maps (forests) and AO (creases) take over, with a fade at the edge. Going to 200 m would cover 4× the ground and redraw up to 4× the objects into the shadow map.  
 * **Decision.** Global illumination as a graphics setting: High = SDFGI + SSAO, Medium = SSIL + SSAO, Low = SSAO. The bakes are present at every level, so Low still looks right.  
   * SDFGI: builds a coarse 3D shape copy of the static scene around the camera and traces light bounces through it every frame; works with a moving sun and needs no bake; default reach about 205 m; costs a few ms on the GPU, can leak light through thin walls, and only static geometry feeds it.  
   * SSAO: darkens contact areas and creases using only what is on screen. Cheap.  
@@ -116,7 +116,7 @@ Contrast left at each distance:
 | Canopy occlusion | Flora layer and tree placement | Dark forest floor, near and far | About 4 m, a terrain texture channel |
 | Server darkness grid | Sky visibility and canopy | Darkness input for the server's visibility range (dense forests are darker) | 32 m grid, about 2.6 MB for the whole map |
 | Per-asset AO and curvature | Each model | The painted-light cues | Headless Blender build |
-| Interior lightmaps | Dungeons, caves, the Underground | Full baked light where lights never move | Once per prefab in Godot (GPU). House interiors with windows get baked AO plus real-time sun |
+| Interior lightmaps | Dungeons, caves, the Underground | Full baked light where lights never move | Once per prefab, by Godot's lightmapper rewritten in Runic types when it is needed (GPU). House interiors with windows get baked AO plus real-time sun |
 
 ### Entity visibility
 
@@ -170,8 +170,8 @@ Contrast left at each distance:
 * Interest management: visibility range function with ambient light, emission and weather, the 1 m to 1 km clamp, hysteresis, and anonymous silhouette events with a viewer-scoped handle.  
 * Combat netcode: telegraph fast-forward, defender grace and predicted impacts limited to known entities.  
 * Cooker: horizon map, sky visibility, canopy occlusion, server darkness grid, HLOD proxies, far-terrain canopy, interior lightmaps, rebake of a region plus margin.  
-* Terrain3D integration as a client runtime node; cooked heightmap for Jolt on the server.  
-* Impostor plugin in the editor, output cooked.  
+* Terrain3D's mesher and shader in the renderer; cooked heightmap for Jolt on the server.  
+* Impostor baking in the editor, output cooked.  
 * Haze, far fog banks and near volumetric fog driven by environment data; the V slider in the editor; GI quality levels; master shader support.  
 * Animation: foot and hand IK; root-motion extraction in the Blender build tool.
 

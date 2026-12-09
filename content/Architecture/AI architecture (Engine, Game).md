@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-13"
+modified: "2026-12-09"
 ---
 
 AI is reasoning, not authority. The Engine’s AI module reads permitted facts, keeps bounded working memory, ticks behavior trees and emits intents; the simulation validates and executes those intents exactly like player commands. RunicGame supplies the trees, personalities, perception values and game-specific nodes.
@@ -17,7 +17,7 @@ AI is reasoning, not authority. The Engine’s AI module reads permitted facts, 
 | Part | Owner | Contains |
 | :---- | :---- | :---- |
 | Runic::AI | Engine | Flecs components, wake, perception, think, target and sleep systems, BehaviorTreeRuntime (the BehaviorTree.CPP adapter), brain pool, intent buffers, generic nodes |
-| Runic::GodotTools (AI docks) | Engine (tool) | Behavior-tree editor on Godot’s GraphEdit, AI asset browser, inspectors, personality editor, validation, live debugger |
+| AI editor (Engine/Editor/AITools) | Engine (tool) | Behavior-tree and state-layer editor on imgui-node-editor, AI asset browser, inspectors, personality editor, validation, live debugger |
 | Light and perception API | Engine | Warn and detect radii from light and concealment (see [[Engine gameplay APIs (Engine)\|Engine gameplay APIs]]) |
 | Runic::Navigation | Engine | Detour runtime behind the MoveTo and MoveGoal contract |
 | Perception values | Game | PerceptionProfiles, light curves, concealment values |
@@ -35,8 +35,8 @@ AI is reasoning, not authority. The Engine’s AI module reads permitted facts, 
 | Perception | Warn and detect radii come from the light and perception API: base × light curve × concealment, clamped to a minimum and maximum. Stealth and invisibility are concealment values (zero means undetectable). There is no line-of-sight vision simulation. The Aggroable toggle remains for reasons unrelated to perception: dead, GM, protected |
 | Wake and sleep | Brains are active only when relevant: warn or detect, damage, encounter or script activation, or another explicit wake source. Dormant and unloaded NPCs never tick full trees |
 | Scheduler | Decisions and perception at 20 Hz, maintenance at 10 Hz, movement, combat and physics at 30 Hz |
-| Editor | No embedded Groot2: a native Runic editor inside the RunicEditor on Godot’s GraphEdit, using the same assets as the runtime |
-| Editor dependency | Runic::AI knows nothing about editor or UI code; the AI docks in GodotTools depend on AI contracts and editor services, never the reverse |
+| Editor | No embedded Groot2: a native Runic editor inside the RunicEditor on imgui-node-editor, using the same assets as the runtime |
+| Editor dependency | Runic::AI knows nothing about editor or UI code; the AI editor depends on AI contracts and editor services, never the reverse |
 | Game boundary | The Engine provides generic mechanisms and nodes; RunicGame supplies concrete trees, personalities, content definitions and game-specific nodes |
 
 **Rule:** the behavior tree decides what an NPC wants to attempt; the authoritative simulation decides whether that action is legal and what actually happens.
@@ -59,7 +59,7 @@ AI is reasoning, not authority. The Engine’s AI module reads permitted facts, 
 
 * Observable behavior: developers can inspect current nodes, memory, utility scores, targets, reaction timers, event inputs and emitted intents.
 
-* A headless-safe runtime with no Godot, window or editor dependency.
+* A headless-safe runtime with no renderer, window or editor dependency.
 
 **Non-goals**
 
@@ -124,8 +124,8 @@ Runic::AI is a Flecs-integrated module, not a second simulation engine: the Simu
 
 | Module | May depend on | Must not depend on |
 | :---- | :---- | :---- |
-| Runic::AI | Core and runtime contracts, the Runic API over Flecs (Runic::ECS), gameplay command and event contracts, Perception, Navigation, BehaviorTree.CPP | Godot, editor docks, client presentation, native Flecs except through Runic::ECSNative |
-| Runic::GodotTools (AI docks) | Runic::AI definitions and contracts, GodotTools, Godot’s GraphEdit | Authoritative simulation ownership; direct mutation of live combat state |
+| Runic::AI | Core and runtime contracts, the Runic API over Flecs (Runic::ECS), gameplay command and event contracts, Perception, Navigation, BehaviorTree.CPP | Presentation, editor modules, native Flecs except through Runic::ECSNative |
+| AI editor (AITools) | Runic::AI definitions and contracts, the editor modules, imgui-node-editor | Authoritative simulation ownership; direct mutation of live combat state |
 | RunicGame AI content | The public Runic AI extension API, game ability and content registries | Internal BehaviorTreeRuntime details where avoidable |
 
 ### Data model
@@ -580,17 +580,17 @@ void ApplyAIIntents(AIIntentBuffers& buffers, SimulationCommandBuffer& commands)
 
 ### AI editor (inside the RunicEditor)
 
-Runic builds its own editor inside the RunicEditor, on Godot’s GraphEdit, instead of embedding the standalone BehaviorTree.CPP editor. The library remains the executor; Runic owns the authoring experience so trees, NPC definitions, personalities, validation, asset management, world selection, Flecs inspection and live debugging live in one tool.
+Runic builds its own editor inside the RunicEditor, on imgui-node-editor (the library the animation editor also uses), instead of embedding the standalone BehaviorTree.CPP editor. The library remains the executor; Runic owns the authoring experience so trees, NPC definitions, personalities, validation, asset management, world selection, Flecs inspection and live debugging live in one tool.
 
-| Runic::AI (server-safe runtime) | Runic::GodotTools, AI docks (editor only) |
+| Runic::AI (server-safe runtime) | The AI editor, AITools (editor only) |
 | :---- | :---- |
-| AI components, definitions and contracts | GraphEdit behavior-tree canvas |
+| AI components, definitions and contracts | Node-editor behavior-tree canvas |
 | BehaviorTreeRuntime | Node palette |
 | Perception and think systems | Asset browser |
 | Event consumers | Node and property inspector |
 | Intent producer | Personality editor, validation, runtime debugger, selected-NPC inspection |
 
-Runic::AI never includes or links Godot or editor code; the AI docks use the public AI definition and debug interfaces to author and inspect.
+Runic::AI never includes or links presentation or editor code; the AI editor uses the public AI definition and debug interfaces to author and inspect.
 
 ```cpp
 struct BehaviorTreeAsset {
@@ -641,7 +641,7 @@ void RegisterAINode(BT::BehaviorTreeFactory& factory, AIEditorRegistry& editorRe
 
 * Visualize wake or sleep state, warn, detect and leash radii, target and last perception facts in the viewport with the debug layers.
 
-* Save trees independently of the live simulation; hot reload only through a development-only safe-point operation.
+* Save trees independently of the live simulation; hot reload only through a development-only operation at the TickBoundary.
 
 **Interaction rules**
 
@@ -649,13 +649,13 @@ void RegisterAINode(BT::BehaviorTreeFactory& factory, AIEditorRegistry& editorRe
 
 * Runtime highlights are read-only overlays unless a specific debug command is implemented.
 
-* Live tree replacement happens only at an explicit safe point; a tree is never destroyed or replaced while it ticks.
+* Live tree replacement happens only at the TickBoundary; a tree is never destroyed or replaced while it ticks.
 
 * The editor’s node list comes from the runtime’s registration plus editor metadata, never a second hard-coded list.
 
 ### Runtime AI debugging
 
-The RunicEditor attaches to development and staging servers through the GameServer’s Diagnostics layer and shows:
+The RunicEditor attaches to development and staging servers through the server's attach channel and shows:
 
 | Debug view | Minimum information |
 | :---- | :---- |
@@ -685,8 +685,8 @@ RunicEngine/
         TreeAssets/     tree loading, AIDefinition registry, profiles (AI-2)
         Debugging/      per-brain traces and diagnostics (AI-5)
       Tests/
-    Tools/GodotTools/
-      Source/AI/  AIDocks.cpp  BehaviorTreeGraph.cpp  NodePalette.cpp  TreeInspector.cpp
+    Editor/AITools/
+      Source/     AIDocks.cpp  BehaviorTreeGraph.cpp  StateLayerGraph.cpp  NodePalette.cpp  TreeInspector.cpp
                   PersonalityEditor.cpp  RuntimeAIDebugger.cpp  AIValidation.cpp
 
 RunicGame/
@@ -698,8 +698,8 @@ RunicGame/
 
 | Target | Content | Shipped in |
 | :---- | :---- | :---- |
-| Runic::AI | Generic runtime AI, Flecs systems, tree adapter, definitions, intents and events | GameServer; GameClient only if client-side AI is ever needed |
-| Runic::GodotTools (AI docks) | GraphEdit tree editor, inspectors, debug tools | RunicEditor only |
+| Runic::AI | Generic runtime AI, Flecs systems, tree adapter, the state layer and smart-object slots, definitions, intents and events | `<Game>Server`; `<Game>Client` only if client-side AI is ever needed |
+| AITools (AI editor) | Node-editor tree and state-layer editor, inspectors, debug tools | RunicEditor only |
 | RunicGame AI | Trees, personalities, perception profiles, game-specific nodes and rules | Game content and RunicGame::Server |
 
 ### Performance and scaling
@@ -753,7 +753,7 @@ RunicGame/
 
 5. A SkillStarted fact produced in the realtime phase reaches AI memory only in the post-realtime phase and is acted on in a later pre-realtime tick.
 
-6. Runic::AI builds and runs headless with no Godot or editor dependency.
+6. Runic::AI builds and runs headless with no presentation or editor dependency.
 
 7. Selecting a live NPC in the RunicEditor shows the same BrainHandle, tree, memory and intents the runtime instrumentation records.
 
@@ -768,11 +768,11 @@ RunicGame/
 | 5\. Reactive combat | SkillStarted perception, IncomingThreat, reaction timer, ChooseDefense utility |
 | 6\. Data assets | Tree loading, AIDefinition registry, personality and perception profiles, BasicMelee content |
 | 7\. Instrumentation | Per-brain execution trace; event, memory, utility and intent diagnostics |
-| 8\. AI editor MVP | RunicEditor dock, asset browser, GraphEdit canvas, palette, inspector, XML save and load |
+| 8\. AI editor MVP | RunicEditor dock, asset browser, node-editor canvas, palette, inspector, XML save and load |
 | 9\. Runic-specific tools | NPC definition editor, personality editor, content-ID validation, live entity attachment |
 | 10\. Scale tests | Thousands of loaded NPCs with controlled awake percentages; profile tree ticks, perception fan-out, spatial queries and allocations |
 
-The steps map to work packages: steps 1 and 2 are AI-1, and steps 4 and 6 are AI-2 (slice 32, AI brains); step 3 is AI-3 (slice 33, perception at night); step 5 is AI-4 and step 7 is AI-5 (slice 34, reactive combat); steps 8 and 9 are GDT-11 and GDT-12 (slice 35, AI editor); step 10 is AI-6 (slice 38, battle scale).
+The steps map to work packages: steps 1 and 2 are AI-1, and steps 4 and 6 are AI-2 (slice 59, AI brains); step 3 is AI-3 (slice 63, perception at night); step 5 is AI-4 and step 7 is AI-5 (slice 64, reactive combat); steps 8 and 9 are EDT-11 and EDT-12 (slice 60, AI editor); step 10 is AI-6 (slice 68, battle scale). Two additions from Unreal's StateTree and Smart Objects follow: the state layer over the trees (AI-7, slice 61) and smart-object slots (AI-8, slice 62); see [[Engine systems from Unity and Unreal (Engine)#AI state layer and smart-object slots|AI state layer and smart-object slots]].
 
 ### Invariants
 
@@ -798,7 +798,7 @@ The steps map to work packages: steps 1 and 2 are AI-1, and steps 4 and 6 are AI
 
 * Editor code is a separate target and never required by a headless server.
 
-* The AI editor runs in the RunicEditor on GraphEdit and edits shared assets; Groot2 is not embedded.
+* The AI editor runs in the RunicEditor on imgui-node-editor and edits shared assets; Groot2 is not embedded.
 
 * Debugging exposes the chain event, memory, tree, utility, intent, command result.
 

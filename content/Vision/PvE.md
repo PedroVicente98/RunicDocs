@@ -6,7 +6,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 PvE is a pillar, not an add-on: each dungeon and raid has exclusive materials that, together with drops, become the endgame weapons used in PvP. When content doesn't give power, it gives exclusive cosmetics.
@@ -20,7 +20,7 @@ PvE is a pillar, not an add-on: each dungeon and raid has exclusive materials th
 | Boss region (PvPvE) | A whole region, every faction | World | Rewards by contribution |
 | Rare mobs | Solo or group | World | Rare materials and mounts |
 
-World bosses and the boss region are PvPvE: only PvP mode characters take part, and the world boss targets only PvP players (see [[Factions, PvP and crime]]).
+World bosses and the boss region are PvPvE in the open world: every character there takes part, and the world boss targets players (see [[Factions, PvP and crime]]).
 
 **Naval raid rules**
 

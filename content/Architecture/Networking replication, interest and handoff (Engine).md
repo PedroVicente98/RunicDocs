@@ -8,7 +8,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 Each client receives a priority-ordered, bandwidth-capped delta of only what it may perceive, which keeps a 500-player battle near 50 KB/s per player.
@@ -67,14 +67,14 @@ Candidates come from the 3D cells around the client inside its interest volume (
 
 * Near a border, neighbor simulations receive ghost state and the client preconnects to up to three candidates; crossing promotes one and drops the others, with no loading screen.
 
-* Connection roles: Primary (authoritative), WarmCandidate (connected and prepared for promotion), Dormant (kept with minimal traffic) and Retiring (the old authority during a grace window). The player’s WorldSession stays the same while the Platform tells the client to prepare, promote, sleep, retire or drop connections; gameplay code never reasons about addresses.
+* Connection roles: Primary (authoritative), WarmCandidate (connected and prepared for promotion), Dormant (kept with minimal traffic) and Retiring (the old authority during a grace window). The player’s WorldSession stays the same while the online backend (the Platform's directory, or the Local backend's fixed split) tells the client to prepare, promote, sleep, retire or drop connections; gameplay code never reasons about addresses.
 
 * Cross-boundary combat: the target’s owner resolves the hit (ForeignCombatVolume, then RemoteHitResult).
 
-* World partition is not simulation ownership. Regions, Sectors and Cells stay fixed, while an AuthorityPartition (an operational area with an owner and an epoch) can give a busy area such as a city its own simulation; a partition never cuts an indivisible volume (an island, a castle, a docked ship). Every participating simulation loads the same static geometry; each dynamic entity keeps exactly one owner and appears as a ghost elsewhere. Players are never spread round-robin across simulations, which would turn most local interactions into remote ones.
+* World partition is not simulation ownership. Regions, Sectors and Cells stay fixed, while parts (sets of cells with an owner and an epoch, which the coordinator splits, merges and moves by load) decide which simulation owns what, so a busy area such as a city becomes its own part ([[Automatic simulations and channels (Engine, Platform)]]); a part never cuts an indivisible volume (an island, a castle, a docked ship). Every participating simulation loads the same static geometry; each dynamic entity keeps exactly one owner and appears as a ghost elsewhere. Players are never spread round-robin across simulations, which would turn most local interactions into remote ones.
 
 * A world boss keeps its health, phase, AI and cooldowns on one simulation. Attacks from players owned elsewhere arrive as foreign combat, and the boss’s area effects reach other simulations as foreign effect volumes that each applies only to its own entities.
 
 * Simulation-to-simulation traffic uses a direct link chosen by locality — an in-memory queue in one process, a local socket or shared memory on one machine, GameNetworkingSockets between machines — never NATS or gRPC in the hot path. DistributedSimulation semantics are the same on every channel; shared memory is only a message channel, never a central memory shared between simulations.
 
-* The code lives in two Engine modules: Runic::DistributedSimulation (authority, ghost state, transfer and its snapshot-contributor registry, foreign interactions, authority partitions) and Runic::Network (all encoding, including snapshots, ghost deltas and transfer messages; interest; prediction); the Platform transport carries the bytes. GameplayFlow, Quest and Water register their state as snapshot contributors, so a sequence, a quest or a whole ship group moves with its owner.
+* The code lives in two Engine modules: Runic::DistributedSimulation (authority, ghost state, transfer and its snapshot-contributor registry, foreign interactions, authority partitions) and Runic::Network (all encoding, including snapshots, ghost deltas and transfer messages; interest; prediction); the Network's transports carry the bytes: GameNetworkingSockets between machines, a local socket or shared memory on one machine, an in-memory queue in one process (moved from the Platform on 9 December 2026). GameplayFlow, Quest and Water register their state as snapshot contributors, so a sequence, a quest or a whole ship group moves with its owner.

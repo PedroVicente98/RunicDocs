@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-01"
+modified: "2026-12-09"
 ---
 
 Geometry answers spatial questions; Flecs answers what entities are, how they relate and which rules apply.
@@ -77,7 +77,64 @@ ctx.Has(player, Mounted);           // a toggle test
 
 **Why the category matters (planning numbers until the benchmark replaces them).** Every distinct combination of tags is a Flecs table. If each quest flag were a tag, 2,000 players at different points of their quests could spread over about 2,000 one-entity tables, and a system that walks players would visit 2,000 tables instead of one. At about 50 to 100 ns per table (overhead plus a cache miss), that is 0.1 to 0.2 ms per system per tick, or 2 to 4 ms of the 33 ms tick across 20 systems. Each add or remove also moves the entity and copies all its components: from hundreds of nanoseconds to about 1 µs for an entity with about 40 components. In a container, 3,000 flags (about 250 quests × 12) take about 375 bytes per character, about 750 KB for 2,000 characters, and fragment nothing.
 
-**Benchmark.** A harness measures tag, toggle, container and DontFragment with 2,000 entities, in nanoseconds per operation and milliseconds per tick. Its numbers replace the planning numbers above, and DontFragment is used where it wins.
+**Benchmark.** The ECS-2 harness measured tag, toggle, container and DontFragment with 2,000 entities; its numbers are in [[#The entity API kinds, queries and guard rails|The entity API]] below, and DontFragment is used where it wins.
+
+### The entity API: kinds, queries and guard rails
+
+Game and Engine code use entities through Runic::ECS and Runic::Physics. Flecs and Jolt stay underneath, and the API is shaped so the costly mistakes, table fragmentation and searches every tick, are hard to make by accident.
+
+**What counts as an entity.** In Flecs everything is an entity: components, tags, relationship kinds, queries, prefabs. In Runic only what you create is.
+
+| Kind | What it is | Example |
+| :---- | :---- | :---- |
+| Placed entity | Has a WorldTransform: a 64-bit position and a rotation | A crate, an NPC, a door |
+| Data entity | No transform | A party, a quest instance, a timer owner |
+| Prefab | An authored template, a .runicprefab whose entities section is Flecs Script; instances are made from it | World/Prefabs/crate.runicprefab |
+| Flecs internals | Components, queries, observers | Never listed in tools |
+
+The outliner, the inspector and the attach docks list placed and data entities only.
+
+**State by category.** A state is declared once with its category, and the category picks the storage; nobody picks a Flecs trait by hand. A state that moves the entity to another table fragments; the rest do not. Costs measured in ECS-2:
+
+| Category | Use for | Storage | Fragments | ns per change |
+| :---- | :---- | :---- | :---- | :---- |
+| Plain component | Dense data every entity of a kind has: velocity, a movement state | Flecs table, the default | Only when added or removed | 65 to 71 to add or remove, at the barrier |
+| Rare component (new) | Data few entities have, or that comes and goes often | Flecs DontFragment, outside the table; its queries are slower | No | Measured in slice 26 |
+| Hot flag | Stunned, Mounted, InCombat | Toggle bit | No | 43 to 69 |
+| Relation, many targets | MountedOn(horse): thousands of possible horses | Exclusive, kept beside the table | No | 168 to 179 |
+| Relation, few targets | A team, a faction: a handful of targets | Exclusive; entities with one target stored together | Yes | 179 to 201 |
+| Content flag | MetTheHarbormaster | One bit in the state container | No | 14 to 15 |
+| Value | A reputation, a counter | A 64-bit number in the container | No | 15 to 17 |
+| Derived | IsNight, IsHealthLow | Computed when asked | — | — |
+| Raw Flecs tag, through ECSNative | Anything | A new table per combination | Yes | 144 to 168 |
+
+Why it matters: in the ECS-2 benchmark, 2,000 entities changing 8 states per tick cost 0.84 to 1.28 ms as hot flags. As raw tags they cost 2.6 to 4.5 ms and split the entities across 256 tables, which every later query must visit.
+
+**Transform.** WorldTransform holds a 64-bit position and a 32-bit rotation; sizes, offsets and directions stay 32-bit. The renderer receives positions per cell, relative to the camera ([[Godot-derived code (Engine)#Translating versus rewriting the run-time cost|Godot-derived code]]). Attachments, such as a sword on a hand, arrive with animation (slice 23) as a parent relation plus a 32-bit local offset.
+
+**Queries.** There are three kinds, and the API names which one you use:
+
+| Kind | Made | Use for | Guard rail |
+| :---- | :---- | :---- | :---- |
+| Cached query | Once, at setup | Every system that runs each tick | Visits only matching tables: 2,000 entities in one table in 2 to 3 µs |
+| Uncached query | When needed | Tools, console commands, tests | Counted and flagged when run inside a tick |
+| Lookup | Get, TryGet or Has on one entity | Point access | None needed |
+
+Queries filtered by a hot flag or a relation, so a system walks only the entities in a state, come next.
+
+**Systems.** A system is a function registered on the SimulationRuntime in a phase and a rate slot, running cached queries. There are no Flecs systems, so one scheduler decides the order. A system's work splits into chunks of 256 entities on the worker pool, and results merge in a fixed order (slice 13).
+
+**Relationships.** Exclusive relations, one target at a time, come through state declarations; when the target is destroyed, ECS-4 (slice 24) reports the exit. A relation with many targets at once, such as everyone threatening an NPC, is a component holding a short list until a real need justifies a Runic type; raw Flecs pairs stay behind ECSNative.
+
+**Physics per entity, opt in.** A world enables physics once. An entity gets a body by receiving a physics description (shape, layer, and static, kinematic or dynamic) or a character description; removing it removes the body. Jolt types never cross a public header, and the bridge is the only writer of physics components.
+
+**Inspection.** Every component registers a description and field descriptions (ECS-3). The editor's Inspector panel edits fields with undo, and each state shows its category, owner and visibility.
+
+**Guard rails.** The Metrics dock shows table moves per tick, the number of tables, uncached queries run inside a tick and the modules linking ECSNative, with warnings past thresholds you set. The editor's Add state tool asks for the category, never for a Flecs trait.
+
+**Raw Flecs.** ECSNative stays the escape hatch: linked privately, listed at configure, never in a public header. When the same native use appears twice, it becomes a Runic API.
+
+**New work:** ECS-4 (slice 24) brings the removal hooks, which replace the physics bridge's count check. ECS-5 (slice 26) adds entity kinds, rare components, query kinds and the guard rails on top.
 
 ### Flecs rules
 
@@ -141,6 +198,6 @@ ctx.Has(player, Mounted);           // a toggle test
 
 * **Contacts are facts.** Jolt’s contact and sensor callbacks run on worker threads and only fill buffers; the next phase reads them as facts. No callback touches Flecs.
 
-* **The volume kind picks the backend.** Whoever authors a volume picks its kind (a quest area, an Overhear zone, a spawn area, a wall, a ship’s deck), and World decides where it lives: static rule areas in the Runic spatial index, solid collision as a static body in its object layer, a volume that moves with an entity as a sensor body.
+* **The volume kind picks the backend.** Whoever authors a volume picks its kind (a quest area, an Overhear zone, a spawn area, a wall, a ship’s deck), and Spatial (formerly World) decides where it lives: static rule areas in the Runic spatial index, solid collision as a static body in its object layer, a volume that moves with an entity as a sensor body.
 
 SIM-8 implements the first four rules and WORLD-2 the last (see [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]]).
