@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-09"
 ---
 
 Wind, time-varying currents, tides, gameplay swell and weather are deterministic functions of world time, position and a small replicated weather state. Every simulation and every client computes the same environment from the same inputs, so nothing about it is replicated per tick; the Game supplies the patterns and decides what they mean.
@@ -27,7 +27,7 @@ Wind, time-varying currents, tides, gameplay swell and weather are deterministic
 
 ### Environment clock
 
-* World time counts from a world epoch the World Coordinator issues (read from configuration until PCS-2 ships in slice 36); each simulation derives it from its synchronized clock at start, advances it with the fixed-step master clock and corrects drift slowly.
+* World time counts from a world epoch the coordinator issues (read from configuration until PCS-2 ships in slice 65, and always without the Platform); each simulation derives it from its synchronized clock at start, advances it with the fixed-step master clock and corrects drift slowly.
 
 * Clients receive world time at connection and in snapshots, so they evaluate the same functions as the server.
 

@@ -7,14 +7,15 @@ tags:
 cssclasses:
   - "home-dashboard"
 created: "2026-11-03"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 The RunicGame and RunicEngine design documentation, kept as Markdown. It started on 2026-11-03 as an export of
 the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/drive/folders/1hSflbWXn8Y2Ox-3QPFpXjrVkMo5warhv).
 
 > [!abstract] Vision
-> How the game works. The Vision states the rules.
+> How the game works. The Vision states the rules. It is a work in progress: everything in it can change until it is
+> implemented and tested.
 >
 > - [[RunicGame — Complete MMORPG Vision|Contents]]
 > - [[Overview]]
@@ -26,6 +27,7 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 >
 > - [[RunicEngine — Technical Architecture|Contents]]
 > - [[Architecture overview]]
+> - [[Engine, Platform and the game project (Engine, Platform, Game)|Engine, Platform and the game project]]: version 5, the standalone engine
 > - [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]]
 > - [[Vertical-slice roadmap]]
 > - [[Decisions log]]
@@ -43,7 +45,8 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 >
 > - [[RunicGame — Development|Slices checklist]]
 > - [[Development overview]]: every slice in full
-> - [[Slice 0 · Build skeleton|Slice 0]]: where it starts
+> - [[Slice 0 · Build without Godot|Slice 0]]: where it starts
+> - By phase: [A](tags/phase/a) · [B](tags/phase/b) · [C](tags/phase/c) · [D](tags/phase/d) · [E](tags/phase/e) · [F](tags/phase/f) · [G](tags/phase/g) · [H](tags/phase/h) · [I](tags/phase/i) · [J](tags/phase/j) · [K](tags/phase/k)
 > - [GitHub Project](https://github.com/users/PedroVicente98/projects/7)
 
 > [!note] Lore and quests
@@ -53,7 +56,7 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 > - [[RunicGame — Quest Design|Quest Design]]
 
 > [!quote] Archive
-> The original appendices, unchanged, all merged into the Vision and the Architecture. The second link lists the notes that hold each one's content.
+> The original appendices, unchanged, all merged into the Vision and the Architecture. The second link lists the notes that hold each one's content. The last entry is a note that a later version of the Architecture replaced.
 >
 > - [[RunicGame — Appendix Nodes, Economy and Exploration|Nodes, Economy and Exploration]] · [notes](tags/appendix/nodes-economy-exploration)
 > - [[RunicGame — Appendix Ping Resolution|Ping Resolution]] · [notes](tags/appendix/ping-resolution)
@@ -63,6 +66,7 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 > - [[RunicGame — Design Compile, 5 to 9 November 2026|Design Compile, 5 to 9 November]] · [notes](tags/appendix/design-compile)
 > - [[RunicGame — Appendix Rendering, Lighting and Visibility|Rendering, Lighting and Visibility]] · [notes](tags/appendix/rendering-lighting-visibility)
 > - [[RunicGame — Combat Systems Review|Combat Systems Review]] · [notes](tags/appendix/combat-review)
+> - [[Godot integration (Engine)|Godot integration]]: the version 4 design, replaced on 9 December 2026
 
 > [!example] Updates
 > What changed in the notes, newest first.

@@ -4,10 +4,10 @@ tags:
   - "architecture"
 source: "RunicEngine — Technical Architecture"
 created: "2026-11-13"
-modified: "2026-12-01"
+modified: "2026-12-09"
 ---
 
-Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals.
+Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). The same day the owner closed Nakama's question (Nakama is used) and kept the game's questions on channels and PvP in the Vision. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
 
 These questions were collected on 13 November 2026 from the repositories' former copies of the architecture (the Engine’s open questions, the Game’s module and service notes and its current state), when RunicDocs became the only source.
 
@@ -15,24 +15,26 @@ These questions were collected on 13 November 2026 from the repositories' former
 
 | Question | Decided in |
 | :---- | :---- |
-| The layering and naming of World, Physics and Simulation (analysis of 1 December 2026). Physics links only Core today, although its catalog row allows World, so the row reads as if World sat below Physics. Proposal: Physics depends on Core only; World (the world’s space: coordinates, cells, the spatial index, volumes as data) and Physics are sibling services; Simulation is the running world that composes them, as Unreal’s UWorld owns its physics scene and Godot’s World3D its physics space; volume bodies are made there (SIM-11). Optionally rename Runic::World to a name that says space rather than the running world | Owner, before slice 11d’s kickoff |
-| Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 11e), the editor’s palettes and the Cooker can use them before GameplayFlow (slice 29). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 11e) |
-| Stable authored IDs for marker nodes: slice 9 derives a mesh’s AssetId from its file’s Godot UID and node path, so renaming a node changes its ID, while volumes, spawn areas and interactables need IDs that data and scripts can refer to across renames. Proposal: an explicit content ID property on Runic marker nodes, unique per world and checked by the Cooker | WORLD-4 contract session (slice 11d) |
-| How the Engine’s own programs talk over a network without the Platform: RunicServer has no Platform layers, NET-1 has only an in-process loopback, and slices 13 and 14 run a server and clients in separate processes. Options: (A) a small local transport in Network for development and tests (local UDP with a reliable lane and a lag-and-loss simulator), as Unreal ships its own IP net driver and Unity its own transport, with the Platform’s GameNetworkingSockets transport as the production one; (B) the Engine programs load the Platform transport as a runtime plugin, with no compile-time link; (C) network results only in RunicGame’s executables. Proposal: A, which NET-7’s local attach socket also uses | Owner, at slice 12’s kickoff |
-| Inspection providers (CORE-9, SIM-10) were adopted provisionally on 1 December 2026: the owner confirms the design after reading the code | Owner, before CORE-9’s contract session (slice 11b) |
-| Whether a project tool will ever need Engine code inside the editor, which only a modular build (the Engine as shared libraries) would allow, and how such a tool would move from the editor extension interface to it | Owner, with GDT-20 (slice 20) |
-| GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay’s catalog row allows only Simulation and Environment: confirm that they arrive through Simulation’s public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
+| The event hub's name: it holds a simulation's event buffers and the sequence of their IDs, and neither EventHub nor SimulationEvents says that ([[Concurrency and names (Engine)#First rename list|First rename list]]) | The name review, with the class map, in slice 0 |
+| The detailed threading design: the architecture, the code, every game operation and the directional diagram | Delivered to the owner before the MainThreadQueue's contract (slice 1) |
+| Animation with Flecs: the AnimationTree decision may change after the owner's study, and slice 23 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 23's kickoff |
+| The UI targets (a 500-element HUD in at most 10 draw calls) and the UI's optimizations (batching, LOD, atlas plates) | Measured and decided in slice 19 |
+| The title bar on native Wayland: read GLFW's internals at the pinned version, or apply a patch | EDT-1 contract session (slice 9) |
+| What comes in from Godot 4.8 stable, once it ships ([[Godot-derived code (Engine)#Later Godot versions|Later Godot versions]]) | Owner, when 4.8 stable ships |
+| Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 27), the editor's palettes and the Cooker can use them before GameplayFlow (slice 55). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 27) |
+| GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay's catalog row allows only Simulation and Environment: confirm that they arrive through Simulation's public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
 | The MoveTo and MoveGoal contract between Navigation and AI | NAV-1 contract session, with AI-2 |
-| How development builds turn on Jolt’s debug renderer, which the build configures off | PHYS-3 contract session (slice 8) |
-| The shape of the override operation ENV-5 receives through the service port’s inbox | PBND-4 (slice 30) and PCS-3 (slice 43) |
-| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 11e) |
+| How development builds turn on Jolt's debug renderer, which the build configures off | PHYS-3 contract session (slice 11) |
+| The shape of the override operation ENV-5 receives through the service port's inbox | PBND-4 (slice 57) and PCS-3 (slice 75) |
+| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 27) |
 | Whether a predicted script hook may also run on the client (the same bytecode on both sides, kept simple, corrected by the server), or scripts stay server-only | SCR-6, when the expansion slices are planned |
 
 ### Platform
 
 | Question | Decided in |
 | :---- | :---- |
-| The canonical Go module path: the placeholder runic.local/platform or the hosted github.com/PedroVicente98/RunicPlatform | Owner, before the first Go code (PCT-1, slice 12) |
+| The channel numbers: cost X, the forced-move limit and the lowest dilation rate, placeholder values in settings until tested | Tests in slice 68a |
+| The edge in front of the simulations (relays against DDoS, or a gateway), re-evaluated against direct connection | When the launch plan is made (PINF-3) |
 
 ### Game: areas the architecture does not name yet
 
@@ -78,7 +80,7 @@ RunicGame::Shared and RunicGame::Server list some contents without an area (see 
 | Which service commits trade-pack delivery payments (gold and special resources): Economy or Inventory | When the expansion is planned |
 | GSRV-7 writes four subsystems and is split into smaller packages | When the expansion is planned |
 | The Market Isle’s purchases other than inventory expansions: their currency and service | Owner |
-| Item upgrades: the item progression needs them before slice 44+, and no earlier package exists | Owner (roadmap) |
+| Item upgrades: the item progression needs them before the expansion (slice 77+), and no earlier package exists | Owner (roadmap) |
 
 ### Game: quests, encounters and naval play
 
@@ -97,7 +99,7 @@ RunicGame::Shared and RunicGame::Server list some contents without an area (see 
 | :---- | :---- |
 | How the client reaches Game services for screens such as auction search, trade or mail: through the simulation as commands, or a Platform gateway | Owner, before the first such screen |
 | The dialogue screen’s design, which waits for the dialogue data format | GSRV-3, then the Game UI package that draws it |
-| Camera rules, animation binding, Game extractors and VFX have no package; nor do the optional key-sequence combos and the chain key | The Game slices that first need them |
+| Animation binding, Game extractors and VFX have no package; nor do the optional key-sequence combos and the chain key (camera rules are GCL-5, slice G11) | The Game slices that first need them |
 
 ### Game: services
 

@@ -6,12 +6,14 @@ Regenerate content/Development/ from the Architecture and the GitHub issues.
     python3 tools/sync_development.py --issues DIR    # use saved issues: DIR/RunicEngine.jsonl, ... (one issue per line)
 
 What comes from where:
-- slices (name, runnable result, what they prove, owners, Godot) and their order: Architecture/Vertical-slice roadmap.md
+- slices (name, runnable result, what they prove, owners, the v4 number, kind or the Engine slices a Game slice
+  follows), their phases and their order: Architecture/Vertical-slice roadmap.md. Each slice note is tagged with its
+  phase (phase/a ...); a Game-track slice takes the phase of the Engine slice it follows
 - packages (what, done when, needs, slice): the tables in Architecture/Modules, work packages and the implementation
   contract (Engine, Platform, Game).md
 - status and links: the GitHub issues of RunicEngine, RunicPlatform and RunicGame. A package is done when its issue is
   closed; "ready" is the status:ready label. A slice is done when its issue is closed, in progress when one of its
-  packages is done.
+  packages is done. Issues labeled v4 are kept as history of the v4 numbering and are skipped.
 
 Only content/Development/ is written. A note whose text didn't change keeps its dates.
 """
@@ -48,17 +50,51 @@ def table_rows(text: str):
             yield [c.strip() for c in line.strip().strip("|").split("|")]
 
 
+def read_phases():
+    """The roadmap's phases, in order: {letter: title} from its "### Phase A · <title>" headings."""
+    phases = {}
+    for line in ROADMAP.read_text().splitlines():
+        m = re.match(r"^### Phase ([A-Z]) · (.+)$", line)
+        if m:
+            phases[m.group(1)] = m.group(2).strip()
+    return phases
+
+
 def read_slices():
-    slices = []
-    for c in table_rows(ROADMAP.read_text()):
-        if len(c) < 6 or c[0] == "Slice":
+    """Slices from every roadmap table whose header starts with "Slice": the Engine phases and the Game track (G1...).
+    Columns are found by their header; the ones after Owner (Was, Kind, After) are shown in the slice's note.
+    Each slice gets its phase: the "### Phase X" heading above its table, or, for a Game-track slice, the phase of
+    the Engine slice its After column names."""
+    slices, header, phase = [], None, None
+    for line in ROADMAP.read_text().splitlines():
+        if line.startswith("### "):
+            m = re.match(r"^### Phase ([A-Z]) · ", line)
+            phase = m.group(1) if m else None
             continue
-        m = re.match(r"^(\d+[a-z]?\+?)\.?\s+(.*)$", plain(c[0]))
+        if not line.startswith("|") or line.startswith("| :"):
+            continue
+        c = [x.strip() for x in line.strip().strip("|").split("|")]
+        if c and plain(c[0]) == "Slice":
+            header = [plain(x) for x in c]
+            continue
+        if len(c) < 6 or not header:
+            continue
+        m = re.match(r"^(G?\d+[a-z]?\+?)\.?\s+(.*)$", plain(c[0]))
         if not m:
             continue
-        slices.append(dict(id=m.group(1), name=m.group(2), runnable=plain(c[1]), proves=plain(c[2]),
-                           packages=[p.strip() for p in plain(c[3]).split(",") if p.strip()],
-                           owners=plain(c[4]), godot=plain(c[5])))
+        col = {h: plain(v) for h, v in zip(header, c)}
+        extra = [(h, col[h]) for h in header[header.index("Owner") + 1:] if col.get(h) and col[h] != "—"]
+        slices.append(dict(id=m.group(1), name=m.group(2), runnable=col.get("Runnable result", ""),
+                           proves=col.get("Proves", ""),
+                           packages=[p.strip() for p in col.get("Packages", "").split(",") if p.strip()],
+                           owners=col.get("Owner", ""), extra=extra, phase=phase, after=col.get("After", "")))
+    by_id = {s["id"]: s for s in slices}
+    order = list(read_phases())
+    for s in slices:  # Game-track slices name the slices they follow ("Slices 43 and 44", "Slice 28 and G8")
+        if s["phase"] is None and s["after"]:
+            ids = re.findall(r"\bG\d+\b|(?<![\w])\d+[a-z]?\+?", s["after"])
+            found = [by_id[i]["phase"] for i in ids if i in by_id and by_id[i]["phase"] in order]
+            s["phase"] = max(found, key=order.index) if found else None
     return slices
 
 
@@ -81,17 +117,19 @@ def fetch_issues(saved: Path | None):
     issues = []
     for repo in REPOS:
         if saved:
-            lines = (saved / f"{repo}.jsonl").read_text().splitlines()
+            lines = (saved / f"{repo}.jsonl").read_text().split("\n")  # not splitlines: bodies may hold U+2028
         else:
             lines = []
             for page in range(1, 20):  # page by page: the session proxy can't follow gh's --paginate links
                 out = subprocess.run(["gh", "api", "-X", "GET", f"repos/{OWNER}/{repo}/issues", "-f", "state=all",
                                       "-f", "per_page=100", "-f", f"page={page}", "--jq", ".[]"],
-                                     capture_output=True, text=True, check=True).stdout.splitlines()
+                                     capture_output=True, text=True, check=True).stdout.split("\n")
                 lines += out
                 if len(out) < 100:
                     break
         for line in lines:
+            if not line.strip():
+                continue
             i = json.loads(line)
             if "pull_request" in i:
                 continue
@@ -104,6 +142,8 @@ def index_issues(issues):
     slices, packages = {}, {}
     for i in issues:
         labels = {l["name"] for l in i["labels"]}
+        if "v4" in labels:  # v4 history: its numbering is not the roadmap's
+            continue
         info = dict(repo=i["_repo"], number=i["number"], url=i["html_url"], closed=i["state"] == "closed",
                     ready="status:ready" in labels)
         if "type:slice" in labels:
@@ -128,6 +168,14 @@ def file_name(name):
 
 def issue_link(info):
     return f"[{info['repo']}#{info['number']}]({info['url']})"
+
+
+def phase_link(letter, phases):
+    """A link to the phase's section of the roadmap."""
+    title = phases.get(letter)
+    if not title:
+        return letter
+    return f"[[Vertical-slice roadmap#Phase {letter} · {title}|{letter} · {title}]]"
 
 
 def render(frontmatter_lines, created, modified, body):
@@ -160,7 +208,7 @@ def main():
     ap.add_argument("--issues", type=Path, help="folder with saved issues (RunicEngine.jsonl, ...) instead of gh")
     args = ap.parse_args()
 
-    slices, packages = read_slices(), read_packages()
+    slices, packages, phases = read_slices(), read_packages(), read_phases()
     slice_issues, package_issues = index_issues(fetch_issues(args.issues))
     slice_of = {pid: s for s in slices for pid in s["packages"]}
 
@@ -201,12 +249,14 @@ def main():
         lines = []
         head = [f"**Slice:** {s['id']}", f"**Status:** {status}", f"**Packages done:** {done} of {total}",
                 f"**Owners:** {s['owners']}"]
+        if s["phase"]:
+            head.insert(1, f"**Phase:** {phase_link(s['phase'], phases)}")
         if sinfo:
             head.append(f"**Issue:** {issue_link(sinfo)}")
         lines += [" · ".join(head), "", nav, ""]
         lines += [f"**Runnable result:** {s['runnable']}", "", f"**Proves:** {s['proves']}", ""]
-        if s["godot"] and s["godot"] != "—":
-            lines += [f"**Godot:** {s['godot']}", ""]
+        for label, value in s["extra"]:
+            lines += [f"**{'Was (v4 number)' if label == 'Was' else label}:** {value}", ""]
         lines += ["### Packages", ""]
         for pid, pinfo in zip(s["packages"], pinfos):
             p = packages.get(pid, {})
@@ -227,8 +277,12 @@ def main():
         lines += ["", f"*Generated by `tools/sync_development.py` from the [[Vertical-slice roadmap]], the work packages "
                       f"and the GitHub issues. Change those, then run it again.*", ""]
         fm = [f"title: {yaml_str(name)}", "aliases:", f"  - {yaml_str('Slice ' + s['id'])}", "tags:",
-              '  - "development"', '  - "slice"', f'  - "progress/{status.lower().replace(" ", "-")}"',
-              f"slice: {yaml_str(s['id'])}", f"status: {yaml_str(status)}", f"owners: {yaml_str(s['owners'])}"]
+              '  - "development"', '  - "slice"', f'  - "progress/{status.lower().replace(" ", "-")}"']
+        if s["phase"]:
+            fm.append(f'  - "phase/{s["phase"].lower()}"')
+        fm += [f"slice: {yaml_str(s['id'])}", f"status: {yaml_str(status)}", f"owners: {yaml_str(s['owners'])}"]
+        if s["phase"]:
+            fm.append(f"phase: {yaml_str(s['phase'])}")
         if sinfo:
             fm.append(f"issue: {yaml_str(sinfo['url'])}")
         written.add(write_note(name, fm, "\n" + "\n".join(lines)).name)
@@ -256,13 +310,23 @@ def main():
         f"**Progress:** {slices_done} of {len(slices)} slices done · {pk_done} of {len(all_pids)} packages done "
         f"({repos_line}) · {len(ready)} packages ready to start: {', '.join(ready) if ready else 'none'}.",
         "",
-        "**Slices**",
+        "**By phase:** " + " · ".join(f"[{x}](tags/phase/{x.lower()})" for x in phases)
+        + ". Each slice note is tagged with its phase; a Game-track slice takes the phase of the Engine slice it follows.",
         "",
     ]
-    for s, name, status, done, total in summary:
-        box = "x" if status == "Done" else " "
-        extra = " · in progress" if status == "In progress" else ""
-        lines.append(f"- [{box}] [[{name}]] · {done}/{total} packages · {s['owners']}{extra}")
+    groups = [(f"Phase {x} · {title}", [e for e in summary if e[0]["phase"] == x and not e[0]["id"].startswith("G")])
+              for x, title in phases.items()]
+    groups.append(("Game track", [e for e in summary if e[0]["id"].startswith("G")]))
+    for heading, entries in groups:
+        if not entries:
+            continue
+        lines += [f"### {heading}", ""]
+        for s, name, status, done, total in entries:
+            box = "x" if status == "Done" else " "
+            extra = " · in progress" if status == "In progress" else ""
+            phase = f" · phase {s['phase']}" if s["id"].startswith("G") and s["phase"] else ""
+            lines.append(f"- [{box}] [[{name}]] · {done}/{total} packages · {s['owners']}{phase}{extra}")
+        lines.append("")
     lines += ["", "*Generated by `tools/sync_development.py`: a package is done when its issue is closed, a slice when "
                   "its issue is closed. Close the issues on GitHub, then run the script again.*", ""]
     fm = [f"title: {yaml_str(DOC_NOTE)}", "tags:", '  - "development"']

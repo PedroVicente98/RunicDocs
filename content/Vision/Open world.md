@@ -6,7 +6,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 The map is very large and dense, and everything in it is interactable: ruins, magical places, floating islands, desolate places and hard mobs. The inspiration comes from Tales of Demons and Gods (without separate dimensions as a theme) and from Crimson Desert's feeling of exploration and nature. Sailing and exploring are the central activities.
@@ -37,3 +37,16 @@ The main world is one continuous map: the surface, with at least three continent
 * **The boss region.** A whole region is a world boss. Everything done in it (farming mobs, gathering, interactions) advances the summoning, and the fight takes the whole region. Contribution counts per player, guild and faction, with rankings, fixed rewards and luck scaled by contribution; killing enemies in PvP steals part of their contribution.  
 * **Camera.** Close to the character, with no far zoom. *Proposal: photo mode only out of combat.*  
 * **Technical base.** The world uses sparse 3D cells and activation volumes around the players, described in [[RunicEngine — Technical Architecture]]. Caves, nodes and other rules are volumes authored in the RunicEditor; the Sky Island is another world, with a checkpoint transition.
+
+### Crowded regions and channels
+
+Decided on 9 December 2026. The world stays one world, and a crowded region opens channels: copies of the region that open and close with the number of players, so a busy place never slows everyone down.
+
+* **One channel until it fills.** A region has a single channel until the load needs more; then a second opens, and so on. When the crowd thins, empty channels close.
+* **The player picks.** The channel list shows as many channels as the region has, one when there is one and three when there are three, and the player can switch to any of them.
+* **Moves never touch a fight.** When a new channel opens, the game moves some players who are not interacting with anyone: from different guilds and groups, with no friendship ties. A moved player sees a notice, the channel symbol blinking. Nobody in a fight is moved, and neither is anyone with a visible link to it: a friend, a guild member, the party, the party of a guild member, someone they are interacting with, or someone close by. Leaving a fight moves nobody by itself.
+* **A fight too big for one channel** slows down a little for everyone in it, as in EVE Online, while everyone not linked to it moves to another channel.
+* **Open:** a free channel list lets players switch channels to hunt a rare spawn (proposals: a cooldown between changes, rare spawns counted per region).
+
+How the Engine and the Platform do it is in [[Automatic simulations and channels (Engine, Platform)]].
+

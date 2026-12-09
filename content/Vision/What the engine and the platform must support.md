@@ -6,7 +6,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-11-16"
+modified: "2026-12-09"
 ---
 
 A summary of the requirements this document creates for RunicEngine and the platform, grouped by area. The appendices add their own requirements per repository.
@@ -34,4 +34,5 @@ A summary of the requirements this document creates for RunicEngine and the plat
 | Factions | Faction, Outlaw, Infamy and piracy; group rules per faction, with pirates able to group with everyone; Outlaw through the normal skill pipeline (cooldown, activation, replication), with the cooldown kept in world time to survive a handoff between simulations |
 | Platform | Accounts and the Lineage; the subscription tied to land, offline labor and the labor reserve; no real-money shop; the base model (free-to-play or buy-to-play) is open |
 | Client | A custom soundtrack (albums, presets and radios per context), with no swapping of sound effects; optional key combos; a close camera with no far zoom |
-| PvE and PvP participation | A persistent Participation mode and Jurisdiction per area (Open world, Sanctuary, Safe route, PvE instance); target discovery decided by the attacker, filtered by target category (player, mob, world boss), and a small component with mode, faction, Outlaw state and timers; PvE and PvP characters without collision between them, carried by the same ship; a ship with a trade pack becomes a PvP ship automatically; server validation of trade packs, ships, world bosses, surveying and mode changes |
+| PvP and jurisdiction | Jurisdiction per area (Open world, Sanctuary, Safe route, PvE instance); target discovery decided by the attacker, filtered by target category (player, mob, world boss), and a small component with faction, Outlaw state and timers; a ship with a trade pack becomes a PvP ship automatically; server validation of trade packs, ships, world bosses and surveying (working assumption: the open world is always PvP) |
+| Crowded regions | Channels per region opened and closed by load: a channel list the player picks from, moves of players with no visible link to a fight with a notice, nobody linked to a fight ever moved, and time dilation as the last resort (see [[Automatic simulations and channels (Engine, Platform)]]) |

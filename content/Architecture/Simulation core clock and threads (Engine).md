@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-01"
+modified: "2026-12-09"
 ---
 
 The simulation advances in fixed steps on a 60 Hz master clock with 30, 20 and 10 Hz domains, and every step runs its work across a pool of worker threads. Those rates are the Engine’s defaults and RunicGame’s: from SIM-13 a project sets its own master and domain rates (a shooter’s 64 Hz realtime, a slow simulation’s 10 Hz), and the domains are named by their role (realtime, perception, slow) rather than their rate.
@@ -59,7 +59,7 @@ Every simulation is multi-threaded. Phases stay in a fixed order; the work insid
 
 * Network I/O and service clients run on their own threads and only enqueue.
 
-* The worker count can change at a safe point between ticks, for example after a CPU resize.
+* The worker count can change at the TickBoundary, for example after a CPU resize.
 
 * Early slices run the pool with one worker for easier debugging. The code is written phase-safe from day one, so more workers is a configuration change.
 

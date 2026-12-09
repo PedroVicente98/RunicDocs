@@ -9,7 +9,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-11-19"
+modified: "2026-12-09"
 ---
 
 ### Recorded decisions
@@ -75,12 +75,13 @@ modified: "2026-11-19"
 | Repeated effects between role and Discipline | Don't stack; the strongest wins. Provisional: confirm with the skill pools |
 | Starting world size | The surface map is 51.2 × 51.2 km (about 2,621 km²), with about 600 km² of land as a baseline that follows the content and sea around every continent; the Sky Island map is the same size; the world grows with the game live |
 | Pillar 8 | Play without obligation: no dailies, login streaks or rewards that punish time away |
-| PvE and PvP coexistence | A pillar of the game: one world and one economy; PvP is the default and PvE mode is always available; full combat isolation between the modes in the open world, except in the PvE instance |
+| PvP and PvE | Working assumption (9 December 2026), replacing the PvE and PvP modes: the open world is always PvP, in ArcheAge's style, and PvE content is instanced; one world and one economy; whether a PvE mode or a PvE server returns is open |
+| Crowded regions | A crowded region opens channels, copies of the region; the player picks one from a list; players with no visible link to a fight may be moved to a lighter channel, with a notice; nobody in a fight or linked to one is ever moved (9 December 2026) |
 | Content and targets | All content is PvE, PvP or PvPvE; target discovery is decided by the attacker, without marking ordinary mobs |
-| Vocabulary | Participation mode, Jurisdiction and Balance Profile are distinct terms; none is ever called just "context" |
-| World bosses and the boss region | PvPvE: only PvP mode takes part; world bosses target only PvP players |
-| Trade packs and ships | Need PvP mode, even on the safe routes of the starting areas; a ship with a trade pack becomes a PvP ship, with PvE characters aboard only as passengers |
-| Outlaw and Infamy | A toggle skill only in PvP mode; a cooldown of about 30 min restarted by each hit on your own faction; Infamy only for reported kills; enough Infamy makes a pirate; support only from another Outlaw |
+| Vocabulary | Jurisdiction and Balance Profile are distinct terms; neither is ever called just "context" |
+| World bosses and the boss region | PvPvE in the open world: every character there takes part, and world bosses target players |
+| Trade packs and ships | Exposed to PvP on every route except the safe routes of the starting areas; a ship with a trade pack becomes a PvP trade ship |
+| Outlaw and Infamy | A toggle skill that allows attacking your own faction (what PvP mode means under the working assumption); a cooldown of about 30 min restarted by each hit on your own faction; Infamy only for reported kills; enough Infamy makes a pirate; support only from another Outlaw |
 | Runes | Nothing is ever called just "Rune": every use carries a qualifier (see [[Runes]]) |
 | Names | Every specific name in the game is in English |
 | Housing | Open-world plots only, no instanced housing; two-floor designs with balconies; farming and husbandry on the plot; recall with a cost and a cooldown; home crafting stations need the profession's mastery; any house can have a packing bench and a resource-pack processing station; buffs only from rare-reward furniture, never combat; no bank, commerce, workers or expeditions at the house |
@@ -129,11 +130,11 @@ modified: "2026-11-19"
 * The base business model (free-to-play or buy-to-play) and, with it, the launch plan.  
 * Defense's dodge shape and Vitality's exclusive; the Dual Axes' signature mechanic.  
 * The new race traits.  
-* The cooldown and requirements of switching between the PvE and PvP modes.  
+* Whether RunicGame has a PvE mode, a separate PvE server, or only PvP with instanced PvE (the working assumption); the faction system, being redefined.  
+* Channel hopping for rare spawns, now that the channel list is free (proposals: a cooldown between changes, rare spawns per region).  
 * The Infamy limit to become a pirate and the rate at which Infamy decays.  
 * Whether pirates can return to a continental faction.  
 * Whether picking up a dropped trade pack from your own faction is a crime.  
-* Whether a PvE mode player needs to switch to PvP to commit the crime required to change faction.  
 * Whether profession proficiency is account-wide or per character.  
 * Whether climbing mounts use stamina.  
 * The name of the runes of living beings, the special resource from coin purses, quest points and the Market Isle.  

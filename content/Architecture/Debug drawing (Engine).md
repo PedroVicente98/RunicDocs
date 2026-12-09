@@ -6,29 +6,28 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-09"
 ---
 
-Debug drawing is the first thing the client shows through Godot: a debug-draw API that turns shapes into plain DebugGeometry, and GodotBridge layers that draw it with Godot. That alone is enough to debug movement, Jolt collision, client reconciliation, attack volumes, projectiles, cells, paths, ships, gliders, water flow and boss telegraphs before any production art exists.
+Debug drawing is the first thing the client shows on the Runic renderer: a debug-draw API that turns shapes into plain DebugGeometry, and the renderer's debug layers that draw it (slice 5). That alone is enough to debug movement, Jolt collision, client reconciliation, attack volumes, projectiles, cells, paths, ships, gliders, water flow and boss telegraphs before any production art exists.
 
-**Core rule:** simulation owns meaning; GodotBridge owns visualization. Flecs, Jolt, combat, networking and gameplay systems never call Godot.
+**Core rule:** simulation owns meaning; the renderer owns visualization. Flecs, Jolt, combat, networking and gameplay systems never call the renderer.
 
 ### Ownership
 
 | Layer | Owner | Owns | Does not own |
 | :---- | :---- | :---- | :---- |
-| Simulation and client world | Engine and Game | Transforms, prediction, collision state, combat volumes | Godot resources, materials, draw calls |
-| Debug-draw API (Core) | Engine | Turning abstract shapes into DebugGeometry lines, triangles and text | Jolt bodies, gameplay entities, Godot |
-| Debug layers (Runic::GodotBridge) | Engine | Uploading DebugGeometry to the RenderingServer, materials, toggles, the development overlay | Combat rules, physics authority, ECS behavior |
-| Physics view | Engine (development only) | Runic::Physics extracts Jolt debug geometry into plain Core buffers; a GodotBridge layer draws them | Gameplay rendering; a link between Physics and GodotBridge |
-| Godot | Third party | Rendering, windows, the RenderingServer | Scenes of the game, gameplay objects, skill meaning |
+| Simulation and client world | Engine and Game | Transforms, prediction, collision state, combat volumes | GPU resources, materials, draw calls |
+| Debug-draw API (Core) | Engine | Turning abstract shapes into DebugGeometry lines, triangles and text | Jolt bodies, gameplay entities, the renderer |
+| Debug layers (Runic::Renderer, REN-4) and the overlay (Runic::DevOverlay, DEV-1) | Engine | Uploading DebugGeometry, materials, toggles, view modes; the ImGui overlay with the layer toggles | Combat rules, physics authority, ECS behavior |
+| Physics view | Engine (development only) | Runic::Physics extracts Jolt debug geometry into plain Core buffers; the renderer's debug layer draws them | Gameplay rendering; a link between Physics and the renderer |
 | What gets drawn and in which color | Game | Debug overlays for its own systems | — |
 
-**First milestone (slice 2):** a grid, one movable capsule, one camera, one attack arc, one ray, and text showing the simulation tick and network state, all drawn by Godot from the debug-draw API. If that works reliably, debug drawing is already useful.
+**First milestone (slice 5):** a grid, one movable capsule, one camera, one attack arc, one ray, and text showing the simulation tick and network state, all drawn by the Runic renderer from the debug-draw API. If that works reliably, debug drawing is already useful.
 
 ### Debug-draw API
 
-Shapes are generated on the CPU into DebugGeometry; nothing about a capsule, cone or attack arc reaches Godot except lines and triangles. The API lives with DebugGeometry in Core, so the server can also produce shapes for the RunicEditor’s live attach.
+Shapes are generated on the CPU into DebugGeometry; nothing about a capsule, cone or attack arc reaches the renderer except lines and triangles. The API lives with DebugGeometry in Core, so the server can also produce shapes for the RunicEditor’s live attach.
 
 ```cpp
 // Illustrative contract, not a frozen API. Core/Public/RenderData/DebugDraw.hpp
@@ -59,7 +58,7 @@ Positions are camera-relative floats, like every RenderData type. DebugBatch cho
 
 ### Math helpers for wire shapes
 
-Every remaining shape is CPU-side geometry generation. Shapes never become Jolt bodies, and Godot never needs to know what a capsule, cone or attack arc means.
+Every remaining shape is CPU-side geometry generation. Shapes never become Jolt bodies, and the renderer never needs to know what a capsule, cone or attack arc means.
 
 ```cpp
 static Vec3  Add(Vec3 a, Vec3 b)   { return { a.x + b.x, a.y + b.y, a.z + b.z }; }
@@ -336,31 +335,25 @@ void DebugDraw::DrawGridXZ(float halfSize, float spacing, uint32_t color) {
 | Hit normal | Arrow from the impact point along the normal |
 | Water flow and wind | Arrows on a grid of sample points |
 
-### Drawing DebugGeometry with Godot
+### Drawing DebugGeometry on the renderer
 
-GodotBridge keeps one mesh per batch in the RenderingServer and rebuilds it each frame from the DebugGeometry; lines use a line primitive, filled shapes a triangle primitive, and text becomes Label3D instances from a small pool.
+The renderer's debug layer (REN-4) keeps one vertex buffer per batch and refills it each frame from the DebugGeometry; lines use a line primitive, filled shapes a triangle primitive, and text uses the MSDF label path ([[UI, input and animation (Engine)#Player UI on RmlUi|world labels]]). Positions arrive camera-relative per cell, so no rebase exists ([[Godot-derived code (Engine)#Translating versus rewriting the run-time cost|Godot-derived code]]).
 
 ```cpp
-// Illustrative: GodotBridge debug layer, on Godot's main thread
-void DebugLayers::Upload(const DebugGeometry& g, Vec3 presenterShift) {
-    auto* rs = godot::RenderingServer::get_singleton();
-    rs->mesh_clear(m_LinesMesh);
+// Illustrative: the renderer's debug layer, on the render thread
+void DebugLayer::Upload(const DebugGeometry& g, RenderContext& ctx) {
+    m_Lines.Reset();
     if (g.lines.empty()) return;
-
-    godot::Array arrays;
-    arrays.resize(godot::RenderingServer::ARRAY_MAX);
-    arrays[godot::RenderingServer::ARRAY_VERTEX] = ToPackedVector3(g.lines, presenterShift);
-    arrays[godot::RenderingServer::ARRAY_COLOR]  = ToPackedColor(g.lines);
-    rs->mesh_add_surface_from_arrays(m_LinesMesh, godot::RenderingServer::PRIMITIVE_LINES, arrays);
-    rs->mesh_surface_set_material(m_LinesMesh, 0, m_DepthTestedMaterial);   // the Overlay batch uses a no-depth material
+    m_Lines.Write(g.lines);                                   // camera-relative floats, no conversion
+    ctx.Draw(m_Lines, Primitive::Lines, m_DepthTestedMaterial);  // the Overlay batch uses a no-depth material
 }
 ```
 
-The materials are unshaded and take their color from the vertex color, one with depth testing and one without, so the two batches of v3 keep their meaning. Native lines are one pixel wide; thick or stylized lines become camera-facing quads in the triangle batch.
+The materials are unshaded and take their color from the vertex color, one with depth testing and one without, so the two batches of v3 keep their meaning. Native lines are one pixel wide; thick or stylized lines become camera-facing quads in the triangle batch. The renderer's view modes (wireframe, overdraw, unshaded and the rest of Godot's 28) and its draw counters sit next to the debug layers in the same menu ([[Tools (Engine)#What comes with Godot's code|What comes with Godot's code]]).
 
-### Physics debug view (Physics extracts, GodotBridge draws)
+### Physics debug view (Physics extracts, the renderer draws)
 
-Jolt and Godot never know about each other, and Runic::Physics and Runic::GodotBridge never link each other. Physics fills plain debug-geometry buffers defined in Core; a GodotBridge debug layer draws those buffers like any other debug geometry. There are two paths.
+Jolt and the renderer never know about each other, and Runic::Physics and Runic::Renderer never link each other. Physics fills plain debug-geometry buffers defined in Core; the renderer's debug layer draws those buffers like any other debug geometry. There are two paths.
 
 **Path A — draw the shapes the Engine already knows.** The simulation knows a player is a capsule, a trigger is a box and a ship has a hull proxy; read the dimensions from the physics-facing component and call the matching primitive. The debug-draw API receives plain vectors and dimensions, never JPH::Body, JPH::Shape, BodyID or physics pointers. This is the default for gameplay work.
 
@@ -375,7 +368,7 @@ void DrawBroadphaseBounds(DebugDraw& draw, const Bounds& bounds) {
 }
 ```
 
-**Path B — Jolt’s own debug interface,** for Jolt’s internal body and constraint visualization. Jolt calls an application-supplied DebugRenderer. In RunicEngine that adapter lives inside Runic::Physics (Source/Jolt) and writes lines and triangles into a Core DebugGeometry buffer in camera-relative floats; PhysicsSystem::DrawBodies drives it. Jolt shapes can also draw themselves this way, which helps inspect mesh, compound and convex geometry without teaching GodotBridge any Jolt shape type.
+**Path B — Jolt’s own debug interface,** for Jolt’s internal body and constraint visualization. Jolt calls an application-supplied DebugRenderer. In RunicEngine that adapter lives inside Runic::Physics (Source/Jolt) and writes lines and triangles into a Core DebugGeometry buffer in camera-relative floats; PhysicsSystem::DrawBodies drives it. Jolt shapes can also draw themselves this way, which helps inspect mesh, compound and convex geometry without teaching the renderer any Jolt shape type.
 
 ```cpp
 // Runic::Physics, Source/Jolt (development builds only)
@@ -394,14 +387,14 @@ public:
         // Optional; later exported as debug text.
     }
 private:
-    DebugGeometry& m_out;   // plain Core type: lines and triangles, no Godot
+    DebugGeometry& m_out;   // plain Core type: lines and triangles, no renderer types
 };
 
 // Physics public API, no Jolt types:
 physicsWorld.ExtractDebugGeometry(cameraOrigin, settings, debugGeometry);
 
-// GodotBridge physics layer, on Godot's main thread:
-debugLayers.Upload(debugGeometry, presenterShift);
+// The client's physics-geometry extractor (CLI-11) puts it into the RenderFrame;
+// the renderer's debug layer draws it like any other debug geometry.
 ```
 
 Keep Path B development-only: normal gameplay rendering never depends on JPH\_DEBUG\_RENDERER. Because Jolt runs in double precision, ToCameraRelative subtracts the render origin from each JPH::RVec3 before converting to floats.
@@ -436,19 +429,19 @@ Keep Path B development-only: normal gameplay rendering never depends on JPH\_DE
 
 * **A vertex budget per frame.** The debug layers cap the vertices they upload; dropped vertices are counted in development builds so a missing shape is explainable.
 
-* **Threading.** Godot calls stay in the GodotLayer on Godot’s main thread. Simulation workers write debug commands into per-worker buffers merged at the barrier, matching the simulation’s model.
+* **Threading.** Renderer calls stay on the render thread, which reads the RenderFrame through its latest-value exchange. Simulation workers write debug commands into per-worker buffers merged at the barrier, matching the simulation’s model.
 
 * **Render geometry is never collision truth.** Combat uses exact math and Jolt queries; drawing samples that data for people.
 
-* **Large coordinates.** Every conversion from 64-bit world positions to floats happens during extraction and in the presenter shift, before anything reaches Godot.
+* **Large coordinates.** Every conversion from 64-bit world positions to floats happens during extraction, relative to the camera's cell, before anything reaches the renderer.
 
 ### Implementation order and definition of done
 
-1. Start the GodotLayer and open a window (GDB-1).
+1. Open a window (WIN-1) on the renderer's first rungs (REN-1 to REN-3).
 
 2. Implement DebugDraw lines and the line upload with the depth-tested and overlay materials.
 
-3. Add a camera from the client into Godot’s viewport.
+3. Add a camera from the client into the renderer's view.
 
 4. Implement grid, AABB, circle and sphere.
 
@@ -462,6 +455,6 @@ Keep Path B development-only: normal gameplay rendering never depends on JPH\_DE
 
 9. Add Path A of the Jolt bridge; add the full Jolt debug interface only when needed.
 
-10. Add the development overlay panel with layer toggles.
+10. Add the ImGui development overlay with layer toggles and the basic view modes (DEV-1).
 
-**Done when** a predicted capsule moves around a grid, the authoritative correction shows separately, attack volumes render with the same dimensions combat uses, and Jolt collision state can be inspected — without any simulation system calling Godot.
+**Done when** a predicted capsule moves around a grid, the authoritative correction shows separately, attack volumes render with the same dimensions combat uses, and Jolt collision state can be inspected — without any simulation system calling the renderer.

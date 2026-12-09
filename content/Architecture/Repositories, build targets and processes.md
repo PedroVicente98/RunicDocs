@@ -5,22 +5,26 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-01"
+modified: "2026-12-09"
 ---
 
-Three repositories and one CMake build graph: RunicGame owns the executables, the Engine and Platform are libraries and services it builds on, and the server never links rendering or player UI code.
+Three repositories and three products: the RunicEngine is the editor, the runtime and the tools; the RunicPlatform is the online backend; a game such as RunicGame is a project the editor opens. The server never links rendering, player UI or editor code. Who owns what, and why, is in [[Engine, Platform and the game project (Engine, Platform, Game)]]; this note holds the build targets and the processes.
 
 ### Repositories
 
 | Repository | License | Owns |
 | :---- | :---- | :---- |
-| RunicEngine | Open source (C++) | Engine modules, the entry point and ApplicationHost, the RunicEditor (the Godot editor through LibGodot) with GodotTools and the Cooker, GodotBridge, its own game-agnostic RunicServer and RunicClient, the RunicBot, the project template; pins Godot and godot-cpp |
-| RunicPlatform | Open source (C++ and Go) | GameNetworkingSockets transport, server bindings (services bridge and lifecycle layers), Protobuf contracts, Go SDK, core services, building blocks, Agones and Kubernetes manifests, dashboards |
-| RunicGame | Closed source | GameClient and GameServer executables (RunicGameClient, RunicGameServer), game modules and the game’s editor library, Go game services, content; it is a RunicEngine project (project.godot, runic.project.json) |
+| RunicEngine | Open source (C++, MIT) | Engine modules, the entry point and ApplicationHost, the editor modules and the RunicEditor, the Importer, the Cooker and PCG, the programs (RunicServer, RunicClient, RunicBot, runic-cook), the RunicPlatform plugin with the Platform's C++ client SDK and Go SDK pinned, the templates (new projects and the Launcher), the Engine test project; Godot's code copied once and rewritten in Runic types ([[Godot-derived code (Engine)]]) |
+| RunicPlatform | Open source (Go and infrastructure, MIT) | Protobuf contracts, the Go SDK, the C++ client SDK, core services (accounts, directory, coordinator, allocator, directives, admission), building blocks (item ledger, currency wallets), the Control API and the web console, the Nakama plugin, the integrity mechanism, the runic-platform CLI, Agones and Kubernetes charts, local profiles and dashboards; no Engine header |
+| RunicGame | Closed source | A RunicEngine project: the .runicproject, the game's C++ modules (Shared, Server, Client, Editor), Lua, scenes, content and data, the Go game services in Services/, Deploy/; its shipping executables are RunicGameClient and RunicGameServer (`<Game>Client` and `<Game>Server`) |
 
-RunicGame is the superproject: it pins RunicEngine and RunicPlatform as git submodules, which CI and releases build from. RunicPlatform pins RunicEngine the same way, so its C++ bindings build and test on their own. For daily work, a CMake option (RUNIC\_ENGINE\_DIR, RUNIC\_PLATFORM\_DIR) points at sibling checkouts instead. The Game’s executable targets are RunicGameClient and RunicGameServer; this document calls them GameClient and GameServer. RunicEngine pins Godot and godot-cpp as submodules at a release tag and builds libgodot from source in two targets (see [[Godot integration (Engine)|Godot integration]]).
+No submodules: the project names the Engine version it wants and, for a source build, the Engine's path; Services/go.mod names the Go SDK version; for daily work the three repositories are sibling checkouts, with a CMake option for the plugin's C++ client SDK and a go.work for the Go SDK ([[Engine, Platform and the game project (Engine, Platform, Game)#Repositories and versions|Repositories and versions]]). The Engine pins its third-party libraries in external/ with SHA-256 and uses them as released.
+
+**The module tables below are the code's catalogs.** CI in each repository compares its CMake catalog with its table here (`checks.catalog_sync`), so each table keeps describing the code as it is, Godot included, until the slice that changes the catalog changes the table in the same change: slice 0 for the Engine (BUILD-1, BUILD-2, MATH-1), G1 and G2 for RunicGame (GAME-0, GAME-1), and slices 30, 51 and 52 for the Platform's C++ (the transport moves to the Engine, the server bindings to the plugin). The layout they move to follows each table.
 
 ### Engine modules
+
+The catalog of the code on the preview branch, with Godot; slice 0 replaces it with the layout in [[#Standalone module layout]].
 
 | Group | Module | Contains | Depends on | Headless | Packages |
 | :---- | :---- | :---- | :---- | :---- | :---- |
@@ -55,9 +59,46 @@ RunicGame is the superproject: it pins RunicEngine and RunicPlatform as git subm
 
 Runic::GameplayAPI is the umbrella target of the GameplayAPI group: it links Gameplay, Combat, GameplayFlow and Quest so the Game links one name, while each module keeps its own boundary and tests.
 
-Godot never reads Physics or the simulation: the client builds a list of what to show each frame (render extraction) and GodotBridge hands it to Godot. Physics debug drawing works the same way: Physics fills plain debug-geometry buffers defined in Core, and a GodotBridge debug layer draws them, so neither module links the other. Collision shapes and render meshes are different data.
+### Standalone module layout
+
+The planned layout of the Engine after slice 0 ([[Standalone runtime and editor (Engine)#The Engine repository|The Engine repository]]); each module joins the catalog in the slice of its first package, with its row in the catalog table above. Presentation never reads Physics or the simulation: the client builds a list of what to show each frame (render extraction) and the renderer draws it. Physics debug drawing works the same way: Physics fills plain debug-geometry buffers defined in Core, and the renderer's debug layer draws them, so neither module links the other.
+
+| Group | Planned module | Contains | Depends on | Headless | Packages |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Foundation | Runic::Math | GLM types under Runic names and Runic geometry (AABB, Plane, Frustum, Ray, Rect, a Basis with its convention in the type) | — | yes | MATH-1 |
+| Foundation | Runic::Core | As in the catalog, with math moved to Math; Inspectors in place of inspection providers | Math | yes | CORE-1 to CORE-9 |
+| Foundation | Runic::Application | Entry point, ApplicationHost, LayerStack, PostToMainThread and the MainThreadQueue, loop policies, the game-module loader | Core | yes | APP-1, APP-2, GMOD-1 |
+| Foundation | Runic::Events, Runic::Content | As in the catalog; settings files in JSON with a schema | Core | yes | EVT-1, CNT-1, CNT-2 |
+| Foundation | Runic::Assets | As in the catalog, plus labels, catalogs and on-demand packs | Core, Content | yes | ASSET-1 to ASSET-4 |
+| Simulation core | Runic::ECS | As in the catalog, plus entity kinds, rare components, query kinds and guard rails | Core | yes | ECS-1 to ECS-5 |
+| Simulation core | Runic::Spatial | The catalog's Runic::World, renamed | Core, ECS | yes | WORLD-1 to WORLD-4 |
+| Simulation core | Runic::Physics, Runic::Simulation | As in the catalog; the Simulation adds time dilation and the movable-player report, and applies results at the TickBoundary | As in the catalog | yes | PHYS-1 to PHYS-6, SIM-1 to SIM-15 |
+| Simulation core | Runic::Streaming | As in the catalog, plus data layers | As in the catalog | yes | STREAM-1, STREAM-2, LAYER-1 |
+| Simulation core | Runic::Scene | .runicscene and .runicprefab files, the section registry, instantiation into an ECS world, stable IDs ([[Scenes, prefabs and the project file (Engine)]]) | Core, Content, ECS | yes | SCENE-1 |
+| GameplayAPI, Scripting, World systems | As in the catalog | Gameplay adds tag requirements, cues and shared slot reservation; Combat adds waits and effect definitions; AI adds the state layer and smart-object slots ([[Engine systems from Unity and Unreal (Engine)]]) | As in the catalog | yes | GPL-1 to GPL-9, TAG-1, CUE-1, CMB-1 to CMB-11, AI-1 to AI-8, and the rest as in the catalog |
+| Networking | Runic::Network | As in the catalog, plus the GameNetworkingSockets transport, connect tickets and simulation links (moved from the Platform), the network conditioner, prediction of other entities; the Diagnostics layer becomes the AttachChannel | Application, Simulation, DistributedSimulation, Gameplay, Perception | yes | NET-1 to NET-13, PTR-1 to PTR-4 |
+| Networking | Runic::Online | The OnlineBackend interfaces and the Local backend ([[Online interfaces, game shapes and services (Engine, Platform)]]) | Core, Network, Simulation | yes | ONL-1 |
+| Networking | Runic::DistributedSimulation | As in the catalog | Simulation, Events, Spatial | yes | DSIM-1 to DSIM-5 |
+| Presentation | Runic::Window | GLFW windows, input, gamepads, cursors, the Vulkan surface, the title bar per OS | Application | no | WIN-1 |
+| Presentation | Runic::Renderer | Godot's renderer in Runic types: Device, Shaders, Storage, Scene, Effects, Canvas, Terrain; debug layers and view modes; the presenter's storage path | Core, Math, Window, Assets | no | REN-1 to REN-13 |
+| Presentation | Runic::Text | Godot's TextServer and TranslationServer in Runic types; RmlUi's font engine | Core, Assets | no | TXT-1 |
+| Presentation | Runic::UI | Runic::UI over RmlUi: screens, view models, world panels, the HUD layout, batched drawing ([[UI, input and animation (Engine)]]) | Renderer, Text, Client | no | UI-1 to UI-4 |
+| Presentation | Runic::Client | As in the catalog, over the Window and the Renderer instead of Godot | As in the catalog, plus Window | no | CLI-1 to CLI-11 |
+| Presentation | Runic::Camera | Shots, the camera brain, cutscene shots | Client, Physics | no | CAM-1 to CAM-3 |
+| Presentation | Runic::Animation | Godot's AnimationTree and mixer in Runic types, evaluated in ECS systems | Core, Assets, ECS, Simulation | no | ANIM-1 |
+| Presentation | Runic::Audio | Backend interface, buses, MusicDirector; Godot's AudioServer, drivers and streams behind it | Core, Assets | no | AUD-1 to AUD-3 |
+| Presentation | Runic::DevOverlay | ImGui overlay, pages, console, CPU trace; development builds only | Application, Window, Renderer | no | DEV-1 to DEV-4 |
+| Tools | Runic::Importer | glTF, images, fonts and audio into runtime data; .runicmeta per asset | Core, Content, Assets | tool | IMP-1, IMP-2 |
+| Tools | Runic::Cooker | As in the catalog, reading the Importer's output and Runic scenes | As in the catalog, plus Scene and Importer | tool | COOK-1 to COOK-8 |
+| Tools | Runic::PCG | Graphs as data run by the Cooker, the override layer | Cooker, Scene | tool | PCG-1, PCG-2 |
+| Editor | EditorUI, ProjectManager, Viewport, Inspector, AssetBrowser, Play, WorldTools, DataTools, AITools, AnimationTools, AttachDocks | The RunicEditor in ImGui ([[Standalone runtime and editor (Engine)#The editor|The editor]]) | Most modules | never shipped | EDT-1 to EDT-29, PLAY-1 to PLAY-3, DATA-1 |
+| Plugins | RunicPlatform | The online backend over the Platform, the lifecycle layer, the service port over gRPC and NATS, the editor's Platform area; the Platform's C++ client SDK and Go SDK pinned | Online, Application, Simulation, Core; the Platform's C++ client SDK | yes, except its editor part | PPLG-1, PBND-1 to PBND-5, PDEV-1 |
+
+Leaving with Godot: Runic::GodotBridge and Runic::GodotTools. The programs (RunicServer, RunicClient, RunicEditor, RunicBot, runic-cook) live in Engine/Programs/ and are not modules.
 
 ### Game modules
+
+The catalog of RunicGame's code today; G1 and G2 replace it with the planned layout below.
 
 | Target | Contains | Depends on |
 | :---- | :---- | :---- |
@@ -72,7 +113,11 @@ Godot never reads Physics or the simulation: the client builds a list of what to
 
 Each Game library target is created by the first package that writes into it (decided in slice 1).
 
+**Planned (G1, G2).** RunicGame::Shared, Server, Client and Editor stay, as game modules the Engine's programs load in development and the shipping executables link (GMOD-1). Client links Runic::Client, UI, Camera, Animation and Audio instead of GodotBridge, and its GameUI is RmlUi documents. Editor links the Engine's editor modules instead of GodotTools; the narrow editor extension interface is gone. Server links Runic::Online instead of the Platform's server bindings; the RunicPlatform plugin, enabled in the .runicproject, supplies the services bridge and lifecycle. The executables are RunicGameServer and RunicGameClient, linked from the Engine and the modules by the export.
+
 ### Platform modules (Platform)
+
+The catalog of RunicPlatform's code today; slices 30, 51 and 52 move its C++ out (the transport and links to the Engine's Network, the server bindings to the Engine's RunicPlatform plugin), after which the Platform includes no Engine header.
 
 | Module | Contains | Depends on | Packages |
 | :---- | :---- | :---- | :---- |
@@ -84,19 +129,23 @@ Each Game library target is created by the first package that writes into it (de
 | Building blocks (Go) | Item ledger (containers, slots, atomic transfers, operation IDs), currency wallets and transfers that move items and currency in one transaction; mechanisms only, with no game rules | Go SDK | PBB-1 to PBB-3 |
 | Infrastructure | Local development stack, Agones fleets, Kubernetes manifests, Prometheus and Grafana dashboards | — | PINF-1, PINF-2 |
 
+**Planned.** Contracts (protobuf service APIs and facts; the connect-ticket format moves to the Engine), the C++ client SDK (cpp/client: calls to the Platform, usable by any C++ program), the Go SDK, core services (accounts and entitlements, directory, coordinator with the PartitionPlanner and channels, allocator with its Agones and process Drivers, directives, admission), building blocks, the Control API and the web console, the Nakama plugin, the integrity mechanism, content delivery, the runic-platform CLI and infrastructure (charts, Agones, local profiles, monitoring). Packages: PCT-1, PSDK-1 to PSDK-3, PCS-1 to PCS-7, PPLN-1, PCHN-1, PBB-1 to PBB-3, PCTL-1, PCON-1, PNKM-1, PINT-1, PCDN-1, PINF-1 to PINF-3 ([[Modules, work packages and the implementation contract (Engine, Platform, Game)#Platform|Platform packages]]).
+
 ### Processes
 
 | Process | Owner | Runs | Shipped |
 | :---- | :---- | :---- | :---- |
-| GameClient | Game | Client layers on the Engine; Godot renders, plays audio and owns the window | Yes; shipping builds use Godot’s template build and no development overlay |
-| GameServer | Game | Server layers on the Engine, one region per pod | Yes, to the server fleet |
-| RunicEditor | Engine | The Godot editor with the Runic tools and the project’s editor library; attaches to development processes (servers and clients) and to staging servers | Never |
-| Cooker | Engine | Inside the RunicEditor, or the RunicEditor headless on build machines | Never |
-| RunicServer | Engine | The Engine’s own game-agnostic server: the Engine’s server layers as they arrive (Network, Simulation, Diagnostics) with neutral test content and no Platform layers; where Engine slices show their server results | Never |
-| RunicClient | Engine | The Engine’s own game-agnostic client: the Engine’s client layers with the GodotLayer on top and neutral test content; where Engine slices show their client results | Never |
+| `<Game>Client` (RunicGameClient) | Game | The game: client layers on the Engine, linked with the game's modules | Yes; no development overlay, attach or ImGui |
+| `<Game>Server` (RunicGameServer) | Game | Server layers on the Engine, linked with the game's modules; one or more simulations, owning the parts and channels the coordinator assigns | Yes, to the server fleet |
+| Launcher | Game, from an Engine template | Login, updates and the Play button | Yes |
+| RunicEditor | Engine | The editor with every game module loaded; Play, the attach and the Platform area | Never |
+| RunicServer | Engine | The development server: loads the game's Shared and Server modules, or none for Engine slices | Never |
+| RunicClient | Engine | The development client: loads the game's Shared and Client modules, or none for Engine slices; `--local` runs single-player | Never |
 | RunicBot | Engine | The client runtime without presentation, many bot sessions per process, for scale tests | Never |
-| Game services | Game | Go services built on the Platform SDK | Yes, to the server fleet |
-| Platform services | Platform | Core services and building blocks | Yes, to the server fleet |
+| runic-cook | Engine | Headless cooking on build machines | Never |
+| Game services | Game | Go services on the Platform SDK, in the project's Services/ | Yes, to the server fleet |
+| Platform services | Platform | Core services, building blocks, Nakama, the Control API and the console | Yes, to the server fleet |
+| runic-platform | Platform | The CLI that starts and stops environments and deploys; the editor calls it | A tool |
 
 ### Four axes that must stay separate
 
@@ -105,7 +154,7 @@ Each Game library target is created by the first package that writes into it (de
 | Compile-time dependencies | Which code may use which code? | CMake targets |
 | Process composition | Which coarse features run in this executable, and in what order? | ApplicationHost \+ LayerStack |
 | Simulation scheduling | What simulation work runs now, and before what? | 60 Hz master scheduler, 30/20/10 Hz domains, explicit phases |
-| Distributed topology | Which process owns this region or entity? | World Coordinator, SimulationOwner, authority epochs |
+| Distributed topology | Which simulation owns this cell or entity, and in which channel? | The coordinator (parts and channels by load), SimulationOwner, authority epochs |
 
 ### Three event families
 

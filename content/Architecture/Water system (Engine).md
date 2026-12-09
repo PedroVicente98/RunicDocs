@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-10-30"
+modified: "2026-12-09"
 ---
 
 Water is a queryable, streamed spatial field, not a global height plane: any position can be sampled for surface, depth, flow and submersion. Buoyancy and movement are separate components that consume those facts, so passive water costs nothing and only ships, swimmers and drifting objects pay.
@@ -146,7 +146,7 @@ struct WaterQueryContext {
 
 * **Cached locality:** moving entities usually stay in the same fragment, so the context tests the previous fragment before any broader cell lookup.
 
-* **Thread safety:** sampling is read-only and safe from any worker in a parallel phase; fragment registration happens only at streaming safe points.
+* **Thread safety:** sampling is read-only and safe from any worker in a parallel phase; fragment registration happens only at the TickBoundary, when Streaming applies cells.
 
 ### Buoyancy and movement are separate components
 
