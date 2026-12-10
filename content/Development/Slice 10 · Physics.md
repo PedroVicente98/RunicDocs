@@ -13,14 +13,14 @@ owners: "Engine"
 phase: "A"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/322"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 **Slice:** 10 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#322](https://github.com/PedroVicente98/RunicEngine/issues/322)
 
 ← [[Slice 9 · Editor shell]] · [[RunicGame — Development|All slices]] · [[Slice 11 · Physics view]] →
 
-**Runnable result:** A capsule walks on static terrain far from the origin under GLFW input
+**Runnable result:** A capsule walks on static terrain far from the origin under SDL3 input
 
 **Proves:** Jolt in double precision, CharacterVirtual, the Flecs and Jolt bridge, input mapping
 
@@ -43,7 +43,7 @@ modified: "2026-12-09"
     - **Done when:** The capsule’s Flecs transform matches its CharacterVirtual after every step; destroying an entity removes its body at the next barrier; a contact reaches the next phase as a fact and no callback touches Flecs
     - **Needs:** [[Slice 8 · Moving entities|SIM-2]], PHYS-2
 - [ ] **CLI-2** · Input mapping, actions and command builder over the AppEvents the… · [RunicEngine#22](https://github.com/PedroVicente98/RunicEngine/issues/22) · not started
-    - Input mapping, actions and command builder over the AppEvents the window layer forwards: modifiers, chords, press and release events, and the layouts and presets the Game defines; keys stored as a GLFW key code plus scancode, named from the layout when shown; an API with contexts, starting with one
+    - Input mapping, actions and command builder over the AppEvents the window layer forwards: modifiers, chords, press and release events, and the layouts and presets the Game defines; keys stored as an SDL scancode plus keycode, named from the layout when shown; an API with contexts, starting with one
     - **Done when:** Key presses become movement commands; a modifier plus a key maps to its own action; input the UI consumed never reaches them
     - **Needs:** [[Slice 1 · Window and layers|WIN-1]], [[Slice 8 · Moving entities|SIM-2]]
 

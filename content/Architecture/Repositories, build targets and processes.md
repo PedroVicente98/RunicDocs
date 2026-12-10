@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Three repositories and three products: the RunicEngine is the editor, the runtime and the tools; the RunicPlatform is the online backend; a game such as RunicGame is a project the editor opens. The server never links rendering, player UI or editor code. Who owns what, and why, is in [[Engine, Platform and the game project (Engine, Platform, Game)]]; this note holds the build targets and the processes.
@@ -79,7 +79,7 @@ The planned layout of the Engine after slice 0 ([[Standalone runtime and editor 
 | Networking | Runic::Network | As in the catalog, plus the GameNetworkingSockets transport, connect tickets and simulation links (moved from the Platform), the network conditioner, prediction of other entities; the Diagnostics layer becomes the AttachChannel | Application, Simulation, DistributedSimulation, Gameplay, Perception | yes | NET-1 to NET-13, PTR-1 to PTR-4 |
 | Networking | Runic::Online | The OnlineBackend interfaces and the Local backend ([[Online interfaces, game shapes and services (Engine, Platform)]]) | Core, Network, Simulation | yes | ONL-1 |
 | Networking | Runic::DistributedSimulation | As in the catalog | Simulation, Events, Spatial | yes | DSIM-1 to DSIM-5 |
-| Presentation | Runic::Window | GLFW windows, input, gamepads, cursors, the Vulkan surface, the title bar per OS | Application | no | WIN-1 |
+| Presentation | Runic::Window | SDL3 windows, input and text input with IME, gamepads, cursors, the Vulkan surface, the title bar's hit test | Application | no | WIN-1 |
 | Presentation | Runic::Renderer | Godot's renderer in Runic types: Device, Shaders, Storage, Scene, Effects, Canvas, Terrain; debug layers and view modes; the presenter's storage path | Core, Math, Window, Assets | no | REN-1 to REN-13 |
 | Presentation | Runic::Text | Godot's TextServer and TranslationServer in Runic types; RmlUi's font engine | Core, Assets | no | TXT-1 |
 | Presentation | Runic::UI | Runic::UI over RmlUi: screens, view models, world panels, the HUD layout, batched drawing ([[UI, input and animation (Engine)]]) | Renderer, Text, Client | no | UI-1 to UI-4 |

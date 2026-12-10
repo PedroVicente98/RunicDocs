@@ -18,7 +18,7 @@ In v4 Godot did 22 jobs for the Engine. In the standalone engine, 8 become code 
 
 | Job | In v4 | Standalone | Comes from | Godot code, lines |
 | :---- | :---- | :---- | :---- | :---- |
-| Window, input, frame loop | Godot's DisplayServer, paced by LibGodot | Runic::Window on GLFW: windows, input, gamepads, cursors, the Vulkan surface; ApplicationHost owns the loop again | Library (GLFW 3.4) | — |
+| Window, input, frame loop | Godot's DisplayServer, paced by LibGodot | Runic::Window on SDL3: windows, input, text input with IME, gamepads, cursors, the Vulkan surface; ApplicationHost owns the loop again | Library (SDL 3.4) | — |
 | 3D and 2D rendering, shader compiler | RenderingServer, Forward+, RenderingDevice, Vulkan | Runic::Renderer: Godot's renderer, RenderingDevice and Vulkan driver in Runic types, without the RenderingServer's RID API; the 2D canvas renderer comes along | Derived from Godot | 136,854 C++ and 28,188 GLSL |
 | Materials and particles | StandardMaterial3D, GPUParticles3D | The shader generators lifted out of BaseMaterial3D and ParticleProcessMaterial into Runic material and effect types | Derived from Godot | Parts of 4,103 and 2,846 |
 | Terrain | The Terrain3D GDExtension node | Terrain3D's clipmap mesher and shader on the renderer, without the node; the server's heightfield keeps coming from the same cooked heightmap | Derived from Terrain3D (MIT) | Not measured |
@@ -67,7 +67,7 @@ RunicEngine/
     Tests/            tests across modules and programs
     TestProject/      the Engine test project: content and scenarios only
   cmake/              build helpers, the module catalog, Dependencies.cmake (pins with SHA-256)
-  external/           pinned libraries: Flecs, Jolt, GLM, GLFW, ImGui (docking), volk, VMA, glslang,
+  external/           pinned libraries: Flecs, Jolt, GLM, SDL3, ImGui (docking), volk, VMA, glslang,
                       SPIRV-Reflect, HarfBuzz, FreeType, ICU, msdfgen, RmlUi, fastgltf,
                       meshoptimizer, GameNetworkingSockets, Tracy (development only)
   preview/  scripts/
@@ -78,7 +78,7 @@ Leaving the repository with Godot: GodotBridge, GodotTools, external/godot and g
 
 ### Editor, server and client: separate processes
 
-Decided on 6 December 2026. The editor never runs the game's rules in its own process. Multiplayer Play starts N servers and M clients, each client in its own GLFW window, and windowless bots, in an inspected mode (attached) or a real-game mode identical to the export. Embedding a client window in an editor tab, still in another process as Godot does since 4.4, comes later.
+Decided on 6 December 2026. The editor never runs the game's rules in its own process. Multiplayer Play starts N servers and M clients, each client in its own window, and windowless bots, in an inspected mode (attached) or a real-game mode identical to the export. Embedding a client window in an editor tab, still in another process as Godot does since 4.4, comes later.
 
 * **How engines do it.** Unreal's Play In Editor runs inside the editor process by default; with "Run Under One Process" off, each player gets its own instance, which loads slower but represents the real environment better. Unity's Play Mode runs in the editor process, and Multiplayer Play Mode adds up to three players as child processes. Godot always runs the game in a separate process, even when its window is embedded, so a crash never takes the editor down.
 * **What the editor runs.** Layers of editor over the same Engine modules: the open scene (a local ECS world), the viewports' renderer, the Importer and the Cooker. Exporting the game is building `<Game>Client` and `<Game>Server` without the editor layers.
@@ -92,10 +92,10 @@ The RunicEditor is an ImGui application that owns its window, viewports and dock
 
 * **Shell and styling.** ImGui's docking branch, pinned like the other libraries, under a thin Runic::EditorUI layer: theme tokens (colors, rounding, spacing, borders, fonts, sizes), an icon font and a panel API. A panel declares its title, icon, menu entries and contents; the shell lays it out and saves the layout. The theme is applied to every panel, always, in the code every panel shares, so no panel styles itself.
 * **Theme.** A JSON theme file with the tokens; the default is ImGui's dark style plus a light one; fonts are ImGui's default or TTF and OTF files named in the theme. A screen to edit the theme comes before the Engine is distributed.
-* **Windows, docking and multi-viewport,** on by default (decided 5 and 8 December 2026). A panel dragged out of the main window becomes an OS window created by ImGui's GLFW backend; the main window alone has the menus and the custom title bar. Every OS window has its own swapchain, as Godot's RenderingDevice already presents to several windows. A dock-space API gives named layouts saved per user, "open in a new window" on any panel and one layout per workflow (scene, animation, AI, data).
+* **Windows, docking and multi-viewport,** on by default (decided 5 and 8 December 2026). A panel dragged out of the main window becomes an OS window created by ImGui's SDL3 backend; the main window alone has the menus and the custom title bar. Every OS window has its own swapchain, as Godot's RenderingDevice already presents to several windows. A dock-space API gives named layouts saved per user, "open in a new window" on any panel and one layout per workflow (scene, animation, AI, data).
 * **Viewports.** Each scene viewport is a render target with its own camera shown as an ImGui image; the scene can be open in several windows and viewports at once. Each extra view draws the scene again on the GPU, so unfocused views may run at a lower rate or resolution (a proposal).
-* **On Linux,** ImGui's GLFW backend turns multi-viewport off on native Wayland. XWayland decides only that: with it, GLFW runs on X11 and ImGui turns viewports on; without it, panels dock but stay inside the main window.
-* **Title bar.** Our own code in Runic::Window, one implementation per OS chosen by the preprocessor (Windows, Linux on Wayland or X11, macOS), through GLFW's native accessors (glfwGetWin32Window and the others), using the technique of TheCherno's GLFW fork in our code instead of the fork. On native Wayland it reads GLFW's internals at the pinned version, or a patch is applied only if unavoidable, to be analyzed. If nothing works, the system title bar stays: the editor never breaks.
+* **On Linux,** ImGui's SDL3 backend turns multi-viewport off on native Wayland: it allows viewports only on SDL's Windows, macOS and X11 drivers. XWayland decides only that: the editor asks SDL for its X11 driver first, so with XWayland SDL runs on X11 and ImGui turns viewports on; without it, SDL falls back to Wayland and panels dock but stay inside the main window. Clients keep SDL's default, which prefers native Wayland.
+* **Title bar.** The editor draws its own title bar in ImGui on a borderless window, and Runic::Window tells the OS which parts drag the window, resize it or hold its buttons through SDL3's hit test (SDL_SetWindowHitTest), which SDL implements on Windows, X11, Wayland and macOS: one code path, with no per-OS code and no patch. Its behavior on the main Wayland compositors is checked in the EDT-1 contract. If anything fails, the system title bar stays: the editor never breaks.
 
 | Part | What it does | Built with |
 | :---- | :---- | :---- |

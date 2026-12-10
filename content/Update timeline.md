@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 10 December 2026
 
-- **Channels as each game's choice; EventHub kept; the threading design during Phase A; Phase A starts by closing the preview; the Vision's PvE and PvP open (owner, 10 December 2026)**
+- **Window and input move from GLFW to SDL3, for typing Chinese (owner, 10 December 2026)**
+    - Changed: [[Application and LayerStack (Engine)]], [[Architecture overview]], [[Client runtime (Game on Engine)]], [[Decisions log]], [[Engine systems from Unity and Unreal (Engine)]], [[Modules, work packages and the implementation contract (Engine, Platform, Game)]], [[Open questions]], [[Repositories, build targets and processes]], [[Standalone runtime and editor (Engine)]], [[UI, input and animation (Engine)]], [[Vertical-slice roadmap]]; 2 generated Development notes
+- **Channels as each game's choice; EventHub kept; the threading design during Phase A; Phase A starts by closing the preview; the Vision's PvE and PvP open (owner, 10 December 2026)** · [d47e8a2](https://github.com/PedroVicente98/RunicDocs/commit/d47e8a2a932c24a0b20185dfb4641afab0b3c3ff)
     - Added: 1 generated Development notes
     - Changed: [[Automatic simulations and channels (Engine, Platform)]], [[Client runtime (Game on Engine)]], [[Concurrency and names (Engine)]], [[Decisions log]], [[Modules, work packages and the implementation contract (Engine, Platform, Game)]], [[Networking stack, sessions and responsiveness]], [[Open questions]], [[RunicEngine — Technical Architecture]], [[Vertical-slice roadmap]], [[About the Vision]], [[Factions, PvP and crime]], [[Open world]], [[Overview]], [[Recorded decisions and next steps]], [[RunicGame — Complete MMORPG Vision]], [[What the engine and the platform must support]]; 4 generated Development notes
     - Removed: 1 generated Development notes
