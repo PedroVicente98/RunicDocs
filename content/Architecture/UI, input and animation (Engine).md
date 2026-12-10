@@ -5,10 +5,10 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
-Player UI on RmlUi behind a Runic layer, input on GLFW with Godot's InputMap design, and Godot's AnimationTree ported into the ECS. Decided between 5 and 8 December 2026. What the game's UI shows and how its HUD looks is the Game's ([[Render data, extraction and world UI (Engine, Game)#World UI diegetic first, with fallbacks|World UI]]).
+Player UI on RmlUi behind a Runic layer, input on SDL3 with Godot's InputMap design, and Godot's AnimationTree ported into the ECS. Decided between 5 and 8 December 2026; the window and input library is SDL3 since 10 December 2026, replacing GLFW ([[Decisions log]]). What the game's UI shows and how its HUD looks is the Game's ([[Render data, extraction and world UI (Engine, Game)#World UI diegetic first, with fallbacks|World UI]]).
 
 ### Player UI on RmlUi
 
@@ -25,14 +25,15 @@ Decided on 6 and 8 December 2026: everything is RmlUi, on screen and in the worl
 
 ### Input
 
-Decided on 6 December 2026: an API with contexts now, starting with one context, on the design of Godot's InputMap. A key is stored as a GLFW key code plus its scancode; the name comes from the keyboard layout when it is shown, and is stored only as a cache.
+Decided on 6 December 2026: an API with contexts now, starting with one context, on the design of Godot's InputMap. A key is stored as an SDL scancode plus its keycode; the name comes from the keyboard layout when it is shown, and is stored only as a cache.
 
-* **What GLFW gives.** GLFW's key functions deal with physical keys, and its constants follow the US keyboard: GLFW_KEY_W is the key where W sits on a US keyboard, whatever is printed on it. glfwGetKeyName returns the key's name in the current layout, for showing shortcuts. On AZERTY, the key in W's US position has a Z printed on it: pressing it gives GLFW_KEY_W and glfwGetKeyName returns "z", so "move forward" bound to GLFW_KEY_W lands in the same place (ZQSD happens by itself) and the controls screen shows "Z". On the Brazilian ABNT2 layout, Ç is the US semicolon's position.
+* **What SDL3 gives.** Every key event carries two codes. The scancode is the physical key, from one list for every OS (the USB usage tables), named after the US keyboard: SDL_SCANCODE_W is the key where W sits on a US keyboard, whatever is printed on it. The keycode is what that key types in the current layout, and SDL_GetKeyName gives its name, for showing shortcuts. On AZERTY, the key in W's US position has a Z printed on it: pressing it gives SDL_SCANCODE_W with the keycode for z, so "move forward" bound to SDL_SCANCODE_W lands in the same place (ZQSD happens by itself) and the controls screen shows "Z". On the Brazilian ABNT2 layout, Ç is the US semicolon's position.
+* **Text input** (decided 10 December 2026, for Chinese at launch). Chinese is typed through the system's input method: the player types pinyin, the input method shows the text being composed and a list of candidate characters, and only the chosen characters are committed. SDL3 sends the composition and the committed text as separate events. A focused text field turns text input on for its window (a text input context keeps gameplay keys from acting meanwhile), reports its caret so the candidate list opens beside it, and RmlUi's text-input handler draws the composition inline; the game may also draw the candidate list itself, which matters in fullscreen.
 * **Keys that print nothing** (Shift, F1, arrows) have no layout name; their names are ours and go through UI translation.
 * **When the letter matters** (I for inventory), a binding may ask for the letter instead of the position; optional, per action.
 * **Timing on keys:** hold, tap, N taps, repeat, chords and sequences (CLI-10, slice 15).
 * **Contexts.** Godot's input map is simple: actions, events per action, deadzone, strength, just pressed and just released; CLI-2 already has that shape (actions, chords, modifiers, presets). In Unreal's Enhanced Input, mapping contexts come and go at run time with priorities, and a higher context that consumes the input blocks the lower ones. Runic's action map belongs to a context, and the stack of active contexts starts with one; priorities and consumption come later without breaking users of the API.
-* **From Godot's input system** (Input 2,381 lines, InputMap 957, InputEvent 1,952 in 4.7.2) only the InputMap's design and useful pieces such as deadzones and axes come over; devices, cursors and gamepad mapping already come from GLFW, and the rest serves Godot's nodes and DisplayServer, which don't exist here.
+* **From Godot's input system** (Input 2,381 lines, InputMap 957, InputEvent 1,952 in 4.7.2) only the InputMap's design and useful pieces such as deadzones and axes come over; devices, cursors and gamepads already come from SDL3 (Godot itself has used SDL3 for its controllers on desktop since 4.5), and the rest serves Godot's nodes and DisplayServer, which don't exist here.
 * **A controls editor** like Godot's InputMap editor: named actions, the WASD, space, shift and E defaults, and each key's local name (slice 15).
 
 ### Animation

@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 The Engine runs any online game on its own and is the editor that opens a game's project; the Platform puts a game at scale; a game composes the Engine's mechanisms with its own rules and, when it uses the Platform, its own Go services. Ownership and the reasons behind it are in [[Engine, Platform and the game project (Engine, Platform, Game)]].
@@ -79,6 +79,6 @@ flowchart TB
 | Accounts, world control, instances | The online interfaces | Configuration; guild and mail services | Core services: accounts, entitlements, the coordinator (parts and channels by load), session fleets, Nakama for matchmaking, chat and groups |
 | Bots and cheating | Server authority, command validation, live bot and macro measures, an extension point for a client anticheat | The detection rules and weights, secret and server-side; the choice of a client anticheat | The integrity mechanism and the review queue |
 | Infrastructure and monitoring | Metrics recorded in every process, with a Prometheus endpoint | Dashboards for game metrics | Agones, Kubernetes, Prometheus, Grafana, the web console |
-| Presentation | Client runtime and extraction; the renderer, text, audio and animation from Godot's code in Runic types; Runic::UI over RmlUi; the window on GLFW; the ImGui development overlay | Game UI documents, view models, game extraction, art | — |
+| Presentation | Client runtime and extraction; the renderer, text, audio and animation from Godot's code in Runic types; Runic::UI over RmlUi; the window on SDL3; the ImGui development overlay | Game UI documents, view models, game extraction, art | — |
 | Tools and authoring | The RunicEditor: scenes, markers as components, schema inspectors, region tools, docks, assistants, play configurations, the Platform area; the Importer, the Cooker and PCG; the project template | The game's Editor module; world and region scenes; spawn rules | The Control API the editor's Platform area uses |
 | Water and environment | WaterSystem, buoyancy, water movement, wind, tides, waves, weather evaluation, wind and current routines, world routines | Water content, profiles, ship rules, weather patterns, wind and current routines and events, nautical charts | Weather, wind and current event directives with a duration; the Go SDK persistence that Game services use for durable water state |

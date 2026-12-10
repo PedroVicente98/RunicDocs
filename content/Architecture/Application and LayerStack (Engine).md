@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Every executable is an Application on the Engine’s ApplicationHost: a stack of layers that receives events top-down and updates bottom-up, while the simulation’s internal order stays inside its scheduler. It is the pattern of TheCherno's Hazel engine, which RunicEngine already follows in APP-1; the standalone engine adds a window module, a loop paced by the renderer, a development UI hook and a queue to the main thread ([[Standalone runtime and editor (Engine)]]).
@@ -68,7 +68,7 @@ RUNIC_ENTRY_POINT() defines main() in one source file instead of a header, as Ha
 | Program | Layers, bottom to top | Overlays (always above layers) |
 | :---- | :---- | :---- |
 | RunicServer and `<Game>Server` | Network (ingress and egress, the online backend: Local or the RunicPlatform plugin) → Simulation (scheduler and world; one or more simulations) → the plugin's lifecycle layer when the plugin is enabled → AttachChannel (development and staging builds) | None |
-| RunicClient and `<Game>Client` | Window (GLFW: events, input) → Network → Prediction → Presentation (interpolation, camera, render extraction, audio cues) → Renderer, UI and Audio | DevOverlay (ImGui), development builds only; a shipping client has no overlay, attach or ImGui |
+| RunicClient and `<Game>Client` | Window (SDL3: events, input, text input) → Network → Prediction → Presentation (interpolation, camera, render extraction, audio cues) → Renderer, UI and Audio | DevOverlay (ImGui), development builds only; a shipping client has no overlay, attach or ImGui |
 | RunicClient --local | Window → Simulation → loopback transport → Prediction → Presentation → Renderer, UI and Audio | DevOverlay |
 | RunicEditor | Window → the editor shell and docks → the open scene's local world → viewports → play sessions as child processes → attach clients | None; the editor is ImGui throughout |
 | RunicBot | Network → bot runtime (prediction subset and bot brains for many sessions) | None |

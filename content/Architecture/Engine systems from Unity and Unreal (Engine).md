@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Ten systems added on 3 December 2026 from the comparison with Unity and Unreal, plus PCG, each a slice of its own after Godot parity ([[Vertical-slice roadmap]]). Each section follows the same order: what it is, what was already planned, what is added, who owns what, how it connects and a worked example. The examples use neutral test content; RunicGame's versions are slices of the Game track.
@@ -332,7 +332,7 @@ If the player crosses a border mid-charge, the new simulation receives {ChargedS
 
 One player's evening touches every system above, in this order; the system doing the work is named in each step.
 
-1. **Launch.** The launcher compares catalogs and downloads only the three packages that changed (content delivery). The client opens a GLFW window and draws the login screen in RmlUi through the Runic renderer.
+1. **Launch.** The launcher compares catalogs and downloads only the three packages that changed (content delivery). The client opens an SDL3 window and draws the login screen in RmlUi through the Runic renderer.
 2. **Enter the world.** The ticket admits the player to Greenvale's simulation. The activation volume streams the cells around them; each cell's packages come through the catalog, with the PCG dressing already cooked in, and the client grows the grass around the camera (PCG).
 3. **The festival is on.** The flag festival.winter is set, so the event:winter_festival layer is active; its pack was prefetched two hours ago (data layers, content delivery).
 4. **The market lives.** Vendors in their Routine state hold Sell slots, customers Browse. A cart's wheel breaks; bystanders take its Watch slots, and the player picks "Help repair" through the same reservation (state layer, slots, interactions).
