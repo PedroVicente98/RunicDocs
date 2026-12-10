@@ -33,7 +33,7 @@ Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (se
 - [[Repositories, build targets and processes]]
   - [[Repositories, build targets and processes#Repositories|Repositories]]
   - [[Repositories, build targets and processes#Engine modules|Engine modules]]
-  - [[Repositories, build targets and processes#Standalone module layout|Standalone module layout]]
+  - [[Repositories, build targets and processes#Engine modules|Engine modules (standalone layout)]]
   - [[Repositories, build targets and processes#Game modules|Game modules]]
   - [[Repositories, build targets and processes#Platform modules (Platform)|Platform modules (Platform)]]
   - [[Repositories, build targets and processes#Processes|Processes]]
