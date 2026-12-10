@@ -5,11 +5,11 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 > [!warning] Work in progress: everything here can change
-> The Vision is a set of theoretical ideas, open to change until each one is implemented and tested (decided 9 December 2026). The priority is a solid Engine with no conflicts; the Vision is polished once the Engine is done. Being redefined now: the faction system and RunicGame's PvE and PvP model, which for now follows a working assumption, the open world always PvP with instanced PvE ([[Factions, PvP and crime]]).
+> The Vision is a set of theoretical ideas, open to change until each one is implemented and tested (decided 9 December 2026). The priority is a solid Engine with no conflicts; the Vision is polished once the Engine is done. Being redefined now: the faction system, and RunicGame's PvE and PvP model, which is open; the idea kept for now puts PvP at the center, with the open world always PvP and PvE only in instances ([[Factions, PvP and crime]]).
 
 This is RunicGame's gameplay vision: it describes how the game should work, to guide the development of the engine, the platform and the game. It says what and why; the technical how lives in the RunicEngine documents.
 

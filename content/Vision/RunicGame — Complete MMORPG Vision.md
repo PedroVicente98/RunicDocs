@@ -5,11 +5,11 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 > [!warning] Work in progress: everything here can change
-> The Vision is a set of theoretical ideas, open to change until each one is implemented and tested (decided 9 December 2026). The priority is a solid Engine with no conflicts; the Vision is polished once the Engine is done. Being redefined now: the faction system and RunicGame's PvE and PvP model, which for now follows a working assumption, the open world always PvP with instanced PvE ([[Factions, PvP and crime]]).
+> The Vision is a set of theoretical ideas, open to change until each one is implemented and tested (decided 9 December 2026). The priority is a solid Engine with no conflicts; the Vision is polished once the Engine is done. Being redefined now: the faction system, and RunicGame's PvE and PvP model, which is open; the idea kept for now puts PvP at the center, with the open world always PvP and PvE only in instances ([[Factions, PvP and crime]]).
 
 Updated 30 October 2026 · Pedro. Rewritten in English from the Portuguese version of 13 October 2026, with every conflict recorded in [[RunicGame — Ideias]] resolved.
 
@@ -64,7 +64,7 @@ Updated 30 October 2026 · Pedro. Rewritten in English from the Portuguese versi
   - [[Real exploration#Exploration XP|Exploration XP]]
   - [[Real exploration#Professions|Professions]]
 - [[Factions, PvP and crime]]
-  - [[Factions, PvP and crime#PvP in the open world (working assumption)|PvP in the open world (working assumption)]]
+  - [[Factions, PvP and crime#PvP in the open world (open)|PvP in the open world (open)]]
   - [[Factions, PvP and crime#Jurisdiction|Jurisdiction]]
   - [[Factions, PvP and crime#Who finds whom|Who finds whom]]
   - [[Factions, PvP and crime#Outlaw and Infamy|Outlaw and Infamy]]

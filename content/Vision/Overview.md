@@ -7,7 +7,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 RunicGame is a giant open-world MMORPG where exploring land, sea, sky and underground is the focus, with tactical action combat, named classes built from a weapon loadout and a Discipline, and a loop where faction PvP, group PvE and one world economy with regional trade feed each other.
@@ -20,7 +20,7 @@ RunicGame is a giant open-world MMORPG where exploring land, sea, sky and underg
 4. **PvE that matters** — dungeons, raids, naval raids and a boss region, with exclusive materials that feed the gear used in PvP.  
 5. **Fair land and economy** — one world auction, regional trade through trade packs and nodes, and housing with no monopolies and no lost progress.  
 6. **A clear subscription** — a subscription and no cash shop at all; the subscription gives land and offline labor, with no surprise limits. Whether the base game is free-to-play or buy-to-play is still open.  
-7. **One world, PvP in the open** — working assumption of 9 December 2026: the open world is always PvP, in ArcheAge's style, and PvE content such as dungeons and raids is instanced. All content is PvE, PvP or PvPvE, there is one world economy, and the riskiest content pays more. A crowded region opens channels, copies of the region, without ever splitting a fight. Whether a PvE mode or a PvE server returns is open.  
+7. **One world, PvP in the open** — open, with the idea kept since 9 December 2026: PvP at the center, the open world always PvP in ArcheAge's style, and PvE content such as dungeons and raids only in instances. All content is PvE, PvP or PvPvE, there is one world economy, and the riskiest content pays more. A crowded region opens channels, copies of the region, without ever splitting a fight. Whether a PvE mode or a PvE server returns is open.  
 8. **Play without obligation** — no dailies, login streaks or rewards that punish time away, and nobody loses anything personal by being away. Recurring content is weekly and community-driven, and its rewards are good but never necessary.
 
 **Fair play** (decided on 22 October; see [[Security (Engine, Platform, Game)]])

@@ -4,10 +4,10 @@ tags:
   - "architecture"
 source: "RunicEngine — Technical Architecture"
 created: "2026-11-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
-Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). The same day the owner closed Nakama's question (Nakama is used) and kept the game's questions on channels and PvP in the Vision. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
+Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). The same day the owner closed Nakama's question (Nakama is used) and kept the game's questions on channels and PvP in the Vision; on 10 December the owner kept EventHub as the event hub's name and set when the threading design is delivered. Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
 
 These questions were collected on 13 November 2026 from the repositories' former copies of the architecture (the Engine’s open questions, the Game’s module and service notes and its current state), when RunicDocs became the only source.
 
@@ -15,9 +15,8 @@ These questions were collected on 13 November 2026 from the repositories' former
 
 | Question | Decided in |
 | :---- | :---- |
-| The event hub's name: it holds a simulation's event buffers and the sequence of their IDs, and neither EventHub nor SimulationEvents says that ([[Concurrency and names (Engine)#First rename list|First rename list]]) | The name review, with the class map, in slice 0 |
-| The detailed threading design: the architecture, the code, every game operation and the directional diagram | Delivered to the owner before the MainThreadQueue's contract (slice 1) |
-| Animation with Flecs: the AnimationTree decision may change after the owner's study, and slice 23 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 23's kickoff |
+| The detailed threading design: the Engine's threads, the Platform's and how a game interacts with them and configures them, with the code, every game operation and the directional diagram | Delivered during Phase A and iterated with the owner until approved; the first version before the MainThreadQueue's contract (slice 1) |
+| Animation with Flecs: open until enough is known after the owner's study; until then the recommendation holds (the graph as data, parameters from components, evaluation on the client), and slice 23 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 23's kickoff |
 | The UI targets (a 500-element HUD in at most 10 draw calls) and the UI's optimizations (batching, LOD, atlas plates) | Measured and decided in slice 19 |
 | The title bar on native Wayland: read GLFW's internals at the pinned version, or apply a patch | EDT-1 contract session (slice 9) |
 | What comes in from Godot 4.8 stable, once it ships ([[Godot-derived code (Engine)#Later Godot versions|Later Godot versions]]) | Owner, when 4.8 stable ships |

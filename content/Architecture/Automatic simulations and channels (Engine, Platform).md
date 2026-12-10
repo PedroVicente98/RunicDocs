@@ -6,7 +6,7 @@ tags:
   - "repo/platform"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Nobody draws a server map. The developer declares each world's shape and a few hints; the coordinator splits and merges the world into parts by load, without cutting indivisible volumes, and the Engine does the handoff. When a region gets crowded, it gets channels: copies of the region opened and closed by load. Decided on 8 and 9 December 2026. The world partition (regions, sectors, cells) stays content, never a server: who owns which cells is an operational decision ([[World space coordinates, cells and activation (Engine)]], [[Networking replication, interest and handoff (Engine)#Simulations, handoff and ghosts|Simulations, handoff and ghosts]]). What changed from v4 is that dynamic splitting is the default, replacing "one region per pod" with authority partitions only for busy areas.
@@ -62,31 +62,29 @@ flowchart LR
   A --> A2
 ```
 
-### Dynamic channels per region
+### Channels per region
 
-Decided on 9 December 2026. A channel is a copy of one region, opened and closed by load. It is heat diffusion applied to players: the load of a hot channel flows into a lighter one, without jumps and without touching anyone who is fighting. How the game shows it to players is in [[Open world#Crowded regions and channels|Open world]].
+Decided on 9 December 2026, and made each game's choice on 10 December. A channel is a copy of one region, with its own players and its own parts. Channels are a Platform mechanism that a game sets up per world; what every game needs is the parts by load above, and channels sit on top of them. How RunicGame would use them is an idea of the Vision, a work in progress ([[Open world#Crowded regions and channels|Open world]]).
 
 ```mermaid
 flowchart LR
-  subgraph R["Region, crowded"]
+  subgraph R["Region in dynamic mode"]
     C1["Channel 1: above cost X"]
     C2["Channel 2: new, lighter"]
   end
   F["A fight and everyone linked to it"] --- C1
-  C1 -- "unlinked players move, with a notice" --> C2
-  P["Player picks from the channel list"] --> C2
+  C1 -- "movable players, by the game's policy, with a notice" --> C2
+  P["Manual switch, if the game allows it"] --> C2
 ```
 
-* **One channel per region until more are needed.** A channel belongs to the region, never to a server: each region counts its own channels, and inside each channel the parts keep splitting by load.
-* **Above cost X a new channel opens.** The coordinator opens it and chooses players to move who are not interacting: from different guilds and groups, with no friendship ties. Moved players see a notice (the channel symbol blinks).
-* **The channel list is free.** The client shows a plain list with as many channels as the load requires, one when there is one and three when there are three, and the player picks any of them.
-* **Nobody linked to a fight is moved.** Being linked means taking part in the fight or having a visible link to someone who does: a friend, a guild member, a party member, the party of a guild member, someone interacting with them, or being close by. Leaving combat changes nothing by itself; a player becomes movable only when no visible link to the fight remains. The simulation reports who is movable; which relations count is a game setting, with these as the Engine defaults.
-* **At the limit, the move is forced** for unlinked players only.
-* **When the fight itself passes a simulation's limit** and no channel change can avoid touching the combat group, that channel slows its tick, like EVE Online's time dilation, and everyone not linked to the fight moves to another channel (SIM-15 with PCHN-1, slice 68a).
-* **The numbers are data.** Cost X, the forced-move limit and the lowest dilation rate live in settings, with placeholder values until the tests.
-* **When load falls,** empty channels close and players join the remaining ones.
+* **Three modes, set per world by the game:** no channels, so a region is never copied and only its parts split by load; a fixed number of channels per region; or dynamic channels, opened above cost X and closed when empty.
+* **A channel belongs to the region, never to a server.** Each region counts its own channels, and inside each channel the parts keep splitting by load.
+* **Who moves is the game's policy.** The simulation reports each player's links: taking part in a fight, or a visible link to someone who does, through the relations a game setting names (a friend, a guild member, the party, the party of a guild member, someone interacting with them and proximity are the Engine's defaults). The coordinator moves only the players the policy calls movable, with a notice to their client, and can force the move at a limit.
+* **Switching by hand is an option.** The directory lists each region's channels; the game decides whether its client shows the list and with what limits.
+* **When a fight passes a simulation's limit,** the game's overload policy decides what happens: everyone not linked to the fight moves to another channel, the channel's tick slows like EVE Online's time dilation (SIM-15), new entries are refused, or a mix of these (PCHN-1 with SIM-15, slice 68a).
+* **The numbers are data.** Cost X, the fixed count, the forced-move limit and the lowest dilation rate live in settings, with placeholder values until the tests.
 * **Realms,** whole copies of a world, fit the same model: each copy is a world in the directory, with its own mesh and coordinator.
-* **Open:** a free channel list lets players hop channels to hunt a rare spawn; the game decides it, and RunicGame's question is in the Vision ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
+* **A game's own questions,** such as RunicGame's channel hopping to hunt a rare spawn, are decided by the game; RunicGame's are in the Vision ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
 
 ### Two meanings of "dynamic"
 
@@ -97,7 +95,7 @@ In the realm-sharding article of gameng.io (28 April 2026), dynamic sharding cre
 | Three layers: gateway, simulation, persistence | The client connects directly to its simulation with a ticket; the simulations are the parts; persistence is the services with an outbox, never holding the tick | The same, without the gateway: direct connection ([[Online interfaces, game shapes and services (Engine, Platform)#Direct connection and gateways|Direct connection]]) |
 | Each entity has one authoritative server | Each cell has one owner, with an epoch on assignments | The same |
 | Handoff with ghosts and a preloaded destination | Links between neighbors, ghosts and candidate connections near the border | The same |
-| Dynamic sharding: copies of a zone, as in World of Warcraft | Dynamic channels per region | Decided |
+| Dynamic sharding: copies of a zone, as in World of Warcraft | Channels per region, in the mode a game sets (none, fixed or dynamic) | Decided |
 | Deng and Lau's heat diffusion (2014) | The load of hot channels flows into lighter ones | Decided |
 | EVE Online's time dilation | The last resort when a fight itself passes the limit | Decided |
 | Cells whose authority migrates, as in SpatialOS | Parts by load | The same |

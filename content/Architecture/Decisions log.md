@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 | Area | Decision |
@@ -124,10 +124,13 @@ modified: "2026-12-09"
 | Matchmaking | Nakama as a Platform plugin for matchmaking and social services; a Runic FleetManager over the allocator's Driver; login through the Platform's accounts by custom authentication; open-source Nakama runs as a single node (9 December 2026) |
 | Anticheat | Server authority and command validation first; bots and macros detected on the server, live in the simulation and over time in the Platform's integrity mechanism with a review queue in the console; rules and weights are each game's, secret and server-side; a client anticheat is each developer's choice, through an Engine extension point and channel (9 December 2026, [[Security (Engine, Platform, Game)#Bots and scripts|Security]]) |
 | Databases | PostgreSQL only, with JSONB for document-like data; MongoDB is out (9 December 2026) |
-| Channels | A crowded region gets channels, copies opened and closed by load and owned by the region, never a server: one channel until cost X, then more; the client lists them and the player picks freely; the coordinator moves players with no visible link to a fight, from different guilds and groups with no friendship ties, with a notice, and forces the move only at the limit; nobody linked to a fight moves; a fight past a simulation's limit slows its channel's tick while unlinked players move out; numbers in settings with placeholder values (9 December 2026, [[Automatic simulations and channels (Engine, Platform)#Dynamic channels per region|Dynamic channels]]) |
+| Channels | Channels are a Platform mechanism that each game sets per world: no channels, a fixed number per region, or dynamic channels opened above cost X; a channel belongs to the region, never to a server; the game's policies decide who moves (the simulation reports links), whether players switch by hand and what happens when a fight passes a simulation's limit (moves, time dilation, refused entries); the parts by load are what every game needs; numbers in settings. RunicGame's use is an idea of the Vision (9 and 10 December 2026, [[Automatic simulations and channels (Engine, Platform)#Channels per region|Channels]]) |
 | Console and Control API | A web console for the Platform plugs in Nakama, Agones, dashboards, servers, services and the review queue; the editor's Platform area uses the same Control API, with roles (dev, ops, GM) and an audit of every write (9 December 2026) |
 | Direct connection | Clients connect directly to their simulation with a ticket and candidate connections; a gateway or edge relays can be added later, with the directory handing out the relay's address (9 December 2026) |
-| Open now | The event hub's name, the detailed threading design, the animation decision after the Flecs study, rare-spawn channel hopping, the PvE and PvP mode of RunicGame and the faction system; questions packages and the owner still have to settle are in [[Open questions]] |
+| Event hub | EventHub stays the name: `Runic::Events::EventHub`, one per simulation, holding its event buffers and their ID sequence (owner, 10 December 2026) |
+| Phase A start | The owner reviewed v4's slices 1 to 11 on the preview branch: they merge into main as they are, Phase A works on its own branch and starts with the mirrored-placements fix (10 December 2026, [[Vertical-slice roadmap#Phase A starts · Close the preview branch|Phase A starts]]) |
+| Threading design | Delivered during Phase A, for the Engine, the Platform and how a game interacts and configures, and iterated with the owner until approved; the first version before the MainThreadQueue's contract (10 December 2026) |
+| Open now | The detailed threading design, delivered during Phase A; animation with Flecs, open until slice 23 with the recommendation holding until then; and RunicGame's channel hopping, PvE and PvP model and faction system, in the Vision; questions packages and the owner still have to settle are in [[Open questions]] |
 
 ---
 

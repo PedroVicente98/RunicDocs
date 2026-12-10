@@ -3,7 +3,7 @@ title: "RunicGame — Development"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
@@ -109,7 +109,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 66 · Play configurations across simulations]] · 0/1 packages · Engine
 - [ ] [[Slice 67 · Cross-border combat]] · 0/4 packages · Engine
 - [ ] [[Slice 68 · Battle scale]] · 0/5 packages · Engine
-- [ ] [[Slice 68a · Dynamic channels]] · 0/2 packages · Engine, Platform
+- [ ] [[Slice 68a · Channels]] · 0/2 packages · Engine, Platform
 - [ ] [[Slice 69 · Operations]] · 0/8 packages · Engine, Platform
 - [ ] [[Slice 69a · Nakama and session fleets]] · 0/2 packages · Platform
 - [ ] [[Slice 69b · Integrity]] · 0/2 packages · Engine, Platform

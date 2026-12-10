@@ -13,12 +13,12 @@ owners: "Engine, Platform"
 phase: "I"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/182"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 **Slice:** 69 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 8 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#182](https://github.com/PedroVicente98/RunicEngine/issues/182)
 
-← [[Slice 68a · Dynamic channels]] · [[RunicGame — Development|All slices]] · [[Slice 69a · Nakama and session fleets]] →
+← [[Slice 68a · Channels]] · [[RunicGame — Development|All slices]] · [[Slice 69a · Nakama and session fleets]] →
 
 **Runnable result:** Fleets on Agones, the Platform's web console with Grafana plugged in, staging attach and the remote environment with live coding; the local cluster with kind or k3d
 

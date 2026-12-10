@@ -7,11 +7,11 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 > [!warning] Being redefined (9 December 2026)
-> The faction system will change, and RunicGame's PvE and PvP model is not decided. This note keeps the two continental factions and the pirates as the baseline and follows the working assumption below: PvP in the whole open world, with instanced PvE. The direction being explored is several kingdoms with treaties between them instead of two fixed factions; nothing of it is decided yet.
+> The faction system will change, and RunicGame's PvE and PvP model is not decided. This note keeps the two continental factions and the pirates as the baseline and follows the idea below, which is still open: PvP at the center, in the whole open world, with PvE only in instances. The direction being explored is several kingdoms with treaties between them instead of two fixed factions; nothing of it is decided yet.
 
 There are three factions: Faction 1 (Continent 1), Faction 2 (Continent 2\) and the Pirates. Every character starts in a continental faction and, through their own actions, can move to the other or become a pirate. Working names and lore: [[RunicGame — Lore]].
 
@@ -27,12 +27,12 @@ There are three factions: Faction 1 (Continent 1), Faction 2 (Continent 2\) and 
 * **Sources of PvP.** Faction wars, intercepting trade packs, node wars, disputes on the wild continent, stealing contribution in the boss region and Outlaws against their own faction.  
 * **PvP on the same scale** (decided on 9 November): PvP numbers can differ from PvE, since each is balanced separately, and PvP must work for 1v1 and for 100v100 on the same number scale. At the current scale, characters deal too much damage in PvP relative to other characters' health; PvE is fine. *Proposals: health stays one pool, since in PvPvE a character is hit by mobs and players at once; a PvP damage coefficient on hits against players sets the 1v1 time to kill (open: ×0.25 fits the slow, long-cooldown combat best, ×0.4 gives sharper PvP); focus-fire pressure, PvP only, where each extra attacker on the same target within a few seconds adds less (×0.85 per attacker, capped at about 6.7 times a single attacker); healing on a player hit by another player in the last 10 s uses the PvP value.*
 
-### PvP in the open world (working assumption)
+### PvP in the open world (open)
 
-Working assumption since 9 December 2026, until RunicGame's PvE and PvP model is decided: the open world is always PvP, in the style of ArcheAge, and PvE content is instanced. There is no PvE mode for now; whether a PvE mode or a separate PvE server comes back is open (see [[Recorded decisions and next steps#Being defined (Open)|Being defined]]). It replaces the earlier participation modes, a default PvP mode and a protected PvE mode sharing one world.
+Open: RunicGame's PvE and PvP model is not decided (10 December 2026). The idea kept for now puts PvP at the center: the open world is always PvP, in the style of ArcheAge, and PvE happens only in instances. There is no PvE mode for now; whether a PvE mode or a separate PvE server comes back is open (see [[Recorded decisions and next steps#Being defined (Open)|Being defined]]). It replaces the earlier participation modes, a default PvP mode and a protected PvE mode sharing one world.
 
 * **Enemy factions and pirates** can be attacked anywhere in the open world, except in Sanctuaries and on the safe routes of the starting areas.
-* **Your own faction** can be attacked only with the Outlaw toggle on: under this assumption, that toggle is what "PvP mode" means (see [[Factions, PvP and crime#Outlaw and Infamy|Outlaw and Infamy]]).
+* **Your own faction** can be attacked only with the Outlaw toggle on: under this idea, that toggle is what "PvP mode" means (see [[Factions, PvP and crime#Outlaw and Infamy|Outlaw and Infamy]]).
 * **PvE instances.** Dungeons and raids are instances. Inside them everyone plays under the same PvE rules and can heal, buff and revive each other; on leaving, the open-world rules return.
 * **Trade packs** are exposed to PvP on every route except the safe routes of the starting areas: the shortest, the least profitable and repeatable without limit.
 * **Ships.** A ship carrying trade packs is a PvP trade ship. On ordinary ships the usual owner and crew permissions apply.

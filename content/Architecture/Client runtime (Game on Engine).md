@@ -7,7 +7,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 `<Game>Client` (RunicGameClient) is the Engine's client with the game's modules linked in: it predicts with the shared game code, presents an interpolated world through the Runic renderer, and runs the player UI the server never has. In development, RunicClient loads the same modules ([[Engine, Platform and the game project (Engine, Platform, Game)#The game project|The game project]]). The v3 layer stack stays; presentation is the Engine's own: a GLFW window, the renderer and text from Godot's code in Runic types, RmlUi for the UI and Godot's AudioServer behind the audio backend ([[Standalone runtime and editor (Engine)]]).
@@ -34,6 +34,6 @@ modified: "2026-12-09"
 * **Light:** rendered from the same emitters and ambient profiles the server uses, so what the server treats as lit matches what the player sees.
 * **GameUI (Game):** RmlUi documents, one per client state (Boot, Login, server and character select, loading, World HUD), bound to view models in C++ through Runic::UI; the map with fog of war is one of them, and the HUD's widgets move in the layout mode. Most UI lives in the world as diegetic panels, anchored elements and batched name plates. The UI never reads Flecs.
 * **Audio (client only):** sound effects play through semantic audio events on the audio backend (Godot's AudioServer in Runic types), and players customize only the soundtrack (see [[Audio (Engine, Game)|Audio]]).
-* **Channels:** when the player's region has several channels, the client shows the list from the directory and lets the player pick one; a move made by the coordinator shows a notice, the channel symbol blinking ([[Automatic simulations and channels (Engine, Platform)#Dynamic channels per region|Dynamic channels]]).
+* **Channels:** when the game allows switching by hand, the client shows the region's channels from the directory and lets the player pick one; a move made by the coordinator shows a notice (RunicGame's idea: the channel symbol blinks) ([[Automatic simulations and channels (Engine, Platform)#Channels per region|Channels]]).
 * **Development builds:** the ImGui overlay shows layer toggles, view modes, a metrics page, an input page and a command console (DEV-1, DEV-2, DEV-3); it never ships. The editor attaches to a client the way it attaches to a server (see [[Tools (Engine)#Inspection and live editing|Inspection and live editing]]).
 * **Single-player:** `RunicClient --local` (and a game's single-player mode) runs the simulation inside the client process over the loopback transport, with the same code as the server.
