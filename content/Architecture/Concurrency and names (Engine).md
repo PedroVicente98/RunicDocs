@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 How work crosses threads, how every name is chosen, and the glossary of the names the API uses. Decided on 5, 8 and 9 December 2026. Each name of the API also gets a short definition in its header comment, and each module's README a glossary of its own names. The threading model itself is in [[Simulation core clock and threads (Engine)]].
@@ -49,7 +49,7 @@ Decided on 5 December 2026, with a name review in slice 0 while the rewrite alre
 | "safe point" (LayerStack, threading model) | EndOfFrame, TickBoundary, SyncPoint | Says when |
 | Diagnostics layer (Network) | AttachChannel | Says what it is |
 | Inspection providers; WorldInspector, PhysicsInspector | Inspector for the data, in the module, and Panel for the screen, in the editor, both registered in Core: EntityWorldInspector and PhysicsInspector, EntityWorldPanel and PhysicsPanel; "Provider" goes (decided 9 December 2026) | Data and screen are different things with different owners |
-| EventHub | Open | It holds a simulation's event buffers and the sequence of their IDs; "hub" doesn't say that, and SimulationEvents didn't fit either ([[Open questions#Engine|Open questions]]) |
+| EventHub | Kept (owner, 10 December 2026) | `Runic::Events::EventHub`, in the Events module: one per simulation, holding its event buffers and the sequence their IDs come from; the Simulation flushes it at its barriers |
 
 **They stay:** ECS::EntityWorld (Flecs' world), WorldRegistry and WorldInfo (they register worlds, which are spaces with a Core ID) and PhysicsBridge (bridge is the industry's word). The preview branch's headers declare 339 types, counted at d6f7e8e, GodotBridge's and GodotTools' included, which leave with Godot.
 

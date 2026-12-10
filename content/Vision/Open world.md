@@ -6,7 +6,7 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 The map is very large and dense, and everything in it is interactable: ruins, magical places, floating islands, desolate places and hard mobs. The inspiration comes from Tales of Demons and Gods (without separate dimensions as a theme) and from Crimson Desert's feeling of exploration and nature. Sailing and exploring are the central activities.
@@ -40,13 +40,13 @@ The main world is one continuous map: the surface, with at least three continent
 
 ### Crowded regions and channels
 
-Decided on 9 December 2026. The world stays one world, and a crowded region opens channels: copies of the region that open and close with the number of players, so a busy place never slows everyone down.
+An idea for RunicGame, a work in progress like the rest of the Vision (9 and 10 December 2026). The Platform offers channels per region as a mechanism each game sets up: none, a fixed number, or dynamic. For RunicGame the idea is dynamic channels: copies of a crowded region that open and close with the number of players, so a busy place never slows everyone down.
 
 * **One channel until it fills.** A region has a single channel until the load needs more; then a second opens, and so on. When the crowd thins, empty channels close.
-* **The player picks.** The channel list shows as many channels as the region has, one when there is one and three when there are three, and the player can switch to any of them.
+* **Switching by hand is possible.** The channel list can show the region's channels and let the player switch; how freely is still open (below).
 * **Moves never touch a fight.** When a new channel opens, the game moves some players who are not interacting with anyone: from different guilds and groups, with no friendship ties. A moved player sees a notice, the channel symbol blinking. Nobody in a fight is moved, and neither is anyone with a visible link to it: a friend, a guild member, the party, the party of a guild member, someone they are interacting with, or someone close by. Leaving a fight moves nobody by itself.
-* **A fight too big for one channel** slows down a little for everyone in it, as in EVE Online, while everyone not linked to it moves to another channel.
-* **Open:** a free channel list lets players switch channels to hunt a rare spawn (proposals: a cooldown between changes, rare spawns counted per region).
+* **A fight too big for one channel:** everyone not in the fight moves to another channel, and the fight's channel slows down a little if it still needs to, as in EVE Online.
+* **Open:** switching channels to hunt a rare spawn (proposals: a cooldown between changes, rare spawns counted per region).
 
 How the Engine and the Platform do it is in [[Automatic simulations and channels (Engine, Platform)]].
 

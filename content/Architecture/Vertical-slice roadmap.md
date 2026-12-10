@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Each slice is small, ends in something runnable and testable, and adds one piece of this architecture on top of the previous ones. The Packages column names the work packages each slice needs (defined in [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]]); a slice is done when those packages are merged and its runnable result passes. This roadmap replaced v4's on 9 December 2026, when the Engine became standalone ([[Standalone runtime and editor (Engine)]]): 82 Engine slices in ten phases plus an open-ended expansion, and a Game track of 24 slices that follows the Engine and never blocks it.
@@ -16,13 +16,15 @@ Each slice is small, ends in something runnable and testable, and adds one piece
 * **Record the hours of every slice** from slice 2 on; they recalibrate the rest of the plan.
 * **Phases are tags too** (decided 9 December 2026): each slice's Development note is tagged phase/a to phase/k and its issues are labeled phase:A to phase:K, next to their slice label; a Game-track slice takes the phase of the latest Engine slice it follows.
 
-### Before Phase A · Close the preview branch
+### Phase A starts · Close the preview branch
 
-Phase A starts from main, so the preview branch (slices 1 to 11 of v4) closes first, with Godot still in it:
+Decided on 10 December 2026: Phase A includes closing the preview branch, so the whole phase is done in one go, on its own branch.
 
-1. **The mirrored-placements fix,** on the preview branch: a mirrored placement cooks its own collision instead of being refused (slice 9 of v4, D6), with acceptance tests. The Cooker links no Godot, so the fix carries over to slice 12 unchanged.
-2. **Slice checks for slices 1 to 11,** in order, then the merge into main: fast-forward or a merge commit, never a squash; issues closed and notes regenerated.
-3. **The GitHub issues move to the new numbering** before the Development notes are regenerated from them ([[RunicGame — Development]]). Done on 9 December 2026, ahead of the slice checks: every slice and package of this roadmap has its issue. The issues of v4's Godot packages and of the v4 slices this roadmap rebuilds keep their v4 numbers with the label v4, which the Development notes skip; the open ones close at the preview's slice checks.
+1. **Slices 1 to 11 of v4 merge as they are.** The owner reviewed them on the preview branch (10 December 2026), so they merge into main with Godot still in them: fast-forward or a merge commit, never a squash, in RunicEngine and on RunicGame's matching branches. Their v4-labeled issues close as done, and the Development notes are regenerated.
+2. **Phase A works on its own branch,** `phase/a` in each repository it touches, cut from main after the merge. Inside it the slice pipeline's order holds: the slices in order, each package contract first, one commit per package named after it, and a note per slice in the branch's `phase-a/` folder, as the preview did.
+3. **The mirrored-placements fix comes first,** while the Godot reader still exists: a mirrored placement cooks its own collision instead of being refused (slice 9 of v4, D6), with acceptance tests. The Cooker's part carries over to slice 12 unchanged, and the rule for reading a mirrored transform goes into the contracts of SCENE-1 and IMP-1.
+4. **The GitHub issues already follow the new numbering** (9 December 2026): every slice and package of this roadmap has its issue, labeled with its slice and its phase. The issues of v4's Godot packages and of the v4 slices this roadmap rebuilds keep their v4 numbers with the label v4, which the Development notes skip.
+5. **The threading design is delivered during Phase A:** the Engine's threads, the Platform's and how a game interacts with them and configures them, iterated with the owner until approved. Its first version comes before the MainThreadQueue's contract in slice 1.
 
 The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c is 24, 11d is 25 and 11e is 27. The old slice 12, the transport, is now 30, and the old 13, with the development attach, is 31; slice 12 here is the standalone import and first cook. None of the five is built on Godot first, so no work is done twice, and all five still come before the network.
 
@@ -159,7 +161,7 @@ The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c 
 | 66. Play configurations across simulations | One button starts both simulations and their clients | Multi-simulation play configurations | PLAY-3 | Engine | 36 (part) | Added |
 | 67. Cross-border combat | An attack across the border lands once; a sequence, a quest and a mid-charge ability survive handoff | Foreign interactions, foreign combat, sequence and quest handoff | DSIM-4, CMB-8, FLOW-3, QST-3 | Engine | 37 | Same |
 | 68. Battle scale | 200, then 500 bots; labels fall back to the batched path | Parallel replication, budgets, degradation order, AI at scale, batched world UI, RunicBot | NET-6, AI-6, UI-3, CLI-9, SIM-14 | Engine | 38 | Godot replaced |
-| 68a. Dynamic channels | A crowded test region opens a second channel and unlinked players move to it with a notice, while nobody linked to a fight moves; the channel list lets a player pick; a fight past the limit slows its channel's tick while unlinked players move out | Channels per region, movable-player reports, time dilation | PCHN-1, SIM-15 | Engine, Platform | — | New |
+| 68a. Channels | Test worlds run with no channels, with a fixed number and with dynamic channels; in dynamic mode a crowded test region opens a second channel and moves only movable players with a notice; switching by hand works when the game allows it; a fight past the limit gets the overload policy the world sets (moves, time dilation or both) | Channel modes and policies, link reports, time dilation | PCHN-1, SIM-15 | Engine, Platform | — | New |
 | 69. Operations | Fleets on Agones, the Platform's web console with Grafana plugged in, staging attach and the remote environment with live coding; the local cluster with kind or k3d | Staging attach, the plugin's lifecycle, metrics export, infrastructure, the console | NET-11, PBND-2, PBND-3, PINF-2, EDT-19, SIM-7, PBND-5, PCON-1 | Engine, Platform | 39 | Changed |
 | 69a. Nakama and session fleets | A group formed by Nakama receives a fleet simulation through Runic's FleetManager; login comes from the Platform's accounts | Nakama as a Platform plugin, session fleets | PCS-4, PNKM-1 | Platform | 44+ | New |
 | 69b. Integrity | The simulation measures input rhythm, routes and reaction per player and flags suspects with test rules; the Platform crosses the history and puts accounts in the console's review queue | Live bot and macro measures, the integrity mechanism, the review queue | CMB-9, PINT-1 | Engine, Platform | 39 | New |

@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Clients talk directly to their simulation through the Engine's transport interface, implemented in the Engine's Network on GameNetworkingSockets (decided 9 December 2026: the transport, tickets and links moved from the Platform, so the Engine runs any online game on its own); the player's own actions feel instant through prediction that runs the game's shared code, plus an input queue.
@@ -37,7 +37,7 @@ Runic::Network encodes every message on the realtime connection, envelope includ
 
 3. The simulation checks the ticket locally (signature, expiry and key ID against the configured public keys), with no service call in the hot path.
 
-4. The WorldSession survives handoffs: one authoritative connection plus up to three candidate connections near borders. A move to another channel of the region is a transfer like a handoff, announced to the player ([[Automatic simulations and channels (Engine, Platform)#Dynamic channels per region|Dynamic channels]]).
+4. The WorldSession survives handoffs: one authoritative connection plus up to three candidate connections near borders. A move to another channel of the region, when the game uses channels, is a transfer like a handoff, announced to the player ([[Automatic simulations and channels (Engine, Platform)#Channels per region|Channels]]).
 
 | Traffic | Delivery |
 | :---- | :---- |

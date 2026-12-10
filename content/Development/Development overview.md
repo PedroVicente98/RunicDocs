@@ -3,7 +3,7 @@ title: "Development overview"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 Every slice of [[RunicGame — Development]], shown in full in its own box, in roadmap order.
@@ -150,7 +150,7 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 
 ![[Slice 68 · Battle scale]]
 
-![[Slice 68a · Dynamic channels]]
+![[Slice 68a · Channels]]
 
 ![[Slice 69 · Operations]]
 

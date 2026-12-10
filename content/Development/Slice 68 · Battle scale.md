@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "I"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/181"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-10"
 ---
 
 **Slice:** 68 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#181](https://github.com/PedroVicente98/RunicEngine/issues/181)
 
-← [[Slice 67 · Cross-border combat]] · [[RunicGame — Development|All slices]] · [[Slice 68a · Dynamic channels]] →
+← [[Slice 67 · Cross-border combat]] · [[RunicGame — Development|All slices]] · [[Slice 68a · Channels]] →
 
 **Runnable result:** 200, then 500 bots; labels fall back to the batched path
 
