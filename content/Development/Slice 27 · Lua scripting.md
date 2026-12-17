@@ -13,7 +13,7 @@ owners: "Engine"
 phase: "C"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/334"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-17"
 ---
 
 **Slice:** 27 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#334](https://github.com/PedroVicente98/RunicEngine/issues/334)
@@ -33,7 +33,7 @@ modified: "2026-12-09"
 - [ ] **SCR-1** · Lua runtime · [RunicEngine#242](https://github.com/PedroVicente98/RunicEngine/issues/242) · not started
     - Lua runtime: one Lua VM per simulation, run on the simulation thread; the Lua version pinned with the build; a sandboxed environment (no io, os, load, debug or package); a memory cap per VM through its allocator; an instruction budget per call through the count hook; errors isolated per entry and logged with the script, line and entity
     - **Done when:** A runaway loop is stopped within its budget and logged while the tick completes; a script cannot reach io, os or load; a script error fails only its own entry
-    - **Needs:** [[Slice 8 · Moving entities|SIM-2]], [[Slice 12 · Import and first cook|CNT-1]]
+    - **Needs:** [[Slice 8 · Moving entities|SIM-2]], [[Slice 9 · Editor shell|CNT-1]]
 - [ ] **SCR-2** · Core bindings · [RunicEngine#243](https://github.com/PedroVicente98/RunicEngine/issues/243) · not started
     - Core bindings: Entity, GlobalEntity and WorldPosition as opaque handles that keep their C++ type rules (a Lua integer never stands in for them); component fields read and written by name through their field descriptions; states read and changed through the states API; Lua functions run on facts (a state entered, a volume entered) and at a low rate; development commands and scripted test scenarios in Lua; structural changes queued as commands; state between calls only in components
     - **Done when:** A script that reacts to a trigger volume’s entry changes a component field and a state, and the same change made in C++ lands on the same tick; a script cannot reach Flecs or Jolt

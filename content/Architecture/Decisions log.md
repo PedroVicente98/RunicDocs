@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-10"
+modified: "2026-12-17"
 ---
 
 | Area | Decision |
@@ -37,6 +37,7 @@ modified: "2026-12-10"
 | Rendering | Godot's renderer copied once from 4.7.2-stable and rewritten in Runic types (Runic::Renderer, no RenderingServer API); the presenter hands change lists straight to storage and never reads Physics; positions 64-bit per cell, no rebase; physics debug drawing is the renderer's debug layer fed by plain geometry that Physics extracts; debug layers first, the production look later (5 December 2026) |
 | UI | RmlUi for all player UI, on screen and in the world, behind Runic::UI with batched drawing by default and the TextServer as its font engine; name plates in three bands (live document, atlas plate, MSDF label); a movable HUD; the development overlay and the editor in ImGui (5 to 8 December 2026) |
 | Monitoring | The Platform's web console is the operations screen, with Nakama, Agones, Grafana dashboards, servers, services and the review queue plugged in through the Control API; live inspection through the RunicEditor; servers never link presentation (9 December 2026; replaces Grafana as the single panel) |
+| Phase A order | CNT-1 moves from slice 12 to slice 9, because SCENE-1 needs it; until ECS-3 describes component fields, each component a scene saves registers its own save and load functions. G2 links the game's Editor module into the RunicEditor built in RunicGame's tree; loading and reloading game modules stay with GMOD-1 (17 December 2026) |
 | Tools | The RunicEditor is the Engine's own editor in ImGui; the Importer and the Cooker run inside it or headless as runic-cook; the AI and animation editors are panels in it (5 December 2026) |
 | Audio | Client presentation only; semantic sound-effect routing for developers; players customize only the soundtrack through presets, albums and radio-style playback; the server has no audio dependency |
 | Water | Queryable, streamed water field; buoyancy separate from movement; no fluid simulation; static water never replicated per tick |
