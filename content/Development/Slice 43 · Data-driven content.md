@@ -13,7 +13,7 @@ owners: "Engine"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/163"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-17"
 ---
 
 **Slice:** 43 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#163](https://github.com/PedroVicente98/RunicEngine/issues/163)
@@ -33,7 +33,7 @@ modified: "2026-12-09"
 - [ ] **CNT-2** · Versioned schemas, validation, loading, live-reload hooks · [RunicEngine#55](https://github.com/PedroVicente98/RunicEngine/issues/55) · not started
     - Versioned schemas, validation, loading, live-reload hooks
     - **Done when:** A changed definition reloads without a restart
-    - **Needs:** [[Slice 12 · Import and first cook|CNT-1]], [[Slice 16 · Live inspection and editing|CORE-9]]
+    - **Needs:** [[Slice 9 · Editor shell|CNT-1]], [[Slice 16 · Live inspection and editing|CORE-9]]
 - [ ] **COOK-2** · Validation of data-driven definitions · [RunicEngine#56](https://github.com/PedroVicente98/RunicEngine/issues/56) · not started
     - Validation of data-driven definitions
     - **Done when:** Invalid definitions fail the cook with clear errors
