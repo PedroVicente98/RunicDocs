@@ -16,16 +16,16 @@ These questions were collected on 13 November 2026 from the repositories' former
 | Question | Decided in |
 | :---- | :---- |
 | The detailed threading design: the Engine's threads, the Platform's and how a game interacts with them and configures them, with the code, every game operation and the directional diagram | Delivered during Phase A and iterated with the owner until approved; the first version before the MainThreadQueue's contract (slice 1) |
-| Animation with Flecs: open until enough is known after the owner's study; until then the recommendation holds (the graph as data, parameters from components, evaluation on the client), and slice 23 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 23's kickoff |
-| The UI targets (a 500-element HUD in at most 10 draw calls) and the UI's optimizations (batching, LOD, atlas plates) | Measured and decided in slice 19 |
+| Animation with Flecs: open until enough is known after the owner's study; until then the recommendation holds (the graph as data, parameters from components, evaluation on the client), and slice 32 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 32's kickoff |
+| The UI targets (a 500-element HUD in at most 10 draw calls) and the UI's optimizations (batching, LOD, atlas plates) | Measured and decided in slice 28 |
 | The title bar on native Wayland: read GLFW's internals at the pinned version, or apply a patch | EDT-1 contract session (slice 9) |
 | What comes in from Godot 4.8 stable, once it ships ([[Godot-derived code (Engine)#Later Godot versions|Later Godot versions]]) | Owner, when 4.8 stable ships |
-| Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 27), the editor's palettes and the Cooker can use them before GameplayFlow (slice 55). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 27) |
+| Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 26), the editor's palettes and the Cooker can use them before GameplayFlow (slice 55). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 26) |
 | GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay's catalog row allows only Simulation and Environment: confirm that they arrive through Simulation's public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
 | The MoveTo and MoveGoal contract between Navigation and AI | NAV-1 contract session, with AI-2 |
 | How development builds turn on Jolt's debug renderer, which the build configures off | PHYS-3 contract session (slice 11) |
 | The shape of the override operation ENV-5 receives through the service port's inbox | PBND-4 (slice 57) and PCS-3 (slice 75) |
-| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 27) |
+| Lua 5.4 or 5.5 for the scripting runtime, and the C++ binding (a library such as sol2, if it supports the chosen version, or bindings written on the Lua C API) | SCR-1 contract session (slice 26) |
 | Whether a predicted script hook may also run on the client (the same bytecode on both sides, kept simple, corrected by the server), or scripts stay server-only | SCR-6, when the expansion slices are planned |
 
 ### Platform

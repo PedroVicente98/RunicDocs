@@ -6,17 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/d"
+  - "phase/e"
 slice: "G3"
 status: "Not started"
 owners: "Game"
-phase: "D"
+phase: "E"
 issue: "https://github.com/PedroVicente98/RunicGame/issues/58"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** G3 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#58](https://github.com/PedroVicente98/RunicGame/issues/58)
+**Slice:** G3 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#58](https://github.com/PedroVicente98/RunicGame/issues/58)
 
 ← [[Slice G2 · RunicGame as a project]] · [[RunicGame — Development|All slices]] · [[Slice G4 · Character attributes]] →
 

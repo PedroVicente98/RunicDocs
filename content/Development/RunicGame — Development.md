@@ -3,12 +3,12 @@ title: "RunicGame — Development"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-12-17"
+modified: "2026-12-18"
 ---
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
 
-**Progress:** 0 of 107 slices done · 0 of 296 packages done (Engine 0 of 228, Platform 0 of 24, Game 0 of 44) · 3 packages ready to start: BUILD-1, BUILD-2, MATH-1.
+**Progress:** 0 of 108 slices done · 0 of 296 packages done (Engine 0 of 228, Platform 0 of 24, Game 0 of 44) · 3 packages ready to start: BUILD-1, BUILD-2, MATH-1.
 
 **By phase:** [A](tags/phase/a) · [B](tags/phase/b) · [C](tags/phase/c) · [D](tags/phase/d) · [E](tags/phase/e) · [F](tags/phase/f) · [G](tags/phase/g) · [H](tags/phase/h) · [I](tags/phase/i) · [J](tags/phase/j) · [K](tags/phase/k). Each slice note is tagged with its phase; a Game-track slice takes the phase of the Engine slice it follows.
 
@@ -30,37 +30,38 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 13 · Worker pool]] · 0/2 packages · Engine
 - [ ] [[Slice 14 · Spatial index]] · 0/1 packages · Engine
 
-### Phase B · Godot parity (15–23)
+### Phase B · Engine essentials (15–20)
 
-- [ ] [[Slice 15 · Scenarios]] · 0/5 packages · Engine
-- [ ] [[Slice 16 · Live inspection and editing]] · 0/7 packages · Engine
-- [ ] [[Slice 17 · Editor essentials]] · 0/1 packages · Engine
-- [ ] [[Slice 18 · Lighting and effects]] · 0/2 packages · Engine
-- [ ] [[Slice 19 · 2D canvas, text and UI]] · 0/3 packages · Engine
-- [ ] [[Slice 20 · World UI]] · 0/3 packages · Engine
-- [ ] [[Slice 21 · Sound and music]] · 0/3 packages · Engine
-- [ ] [[Slice 22 · Meshes and terrain]] · 0/1 packages · Engine
-- [ ] [[Slice 23 · Animated characters]] · 0/6 packages · Engine
+- [ ] [[Slice 15 · Editor essentials]] · 0/1 packages · Engine
+- [ ] [[Slice 16 · Scenarios]] · 0/5 packages · Engine
+- [ ] [[Slice 17 · Live inspection and editing]] · 0/7 packages · Engine
+- [ ] [[Slice 18 · Transport]] · 0/3 packages · Engine
+- [ ] [[Slice 19 · Replication and attach]] · 0/4 packages · Engine
+- [ ] [[Slice 20 · Play from the editor]] · 0/2 packages · Engine
 
-### Phase C · Foundations and the first additions (24–29)
+### Phase C · Foundations and the first additions (21–26)
 
+- [ ] [[Slice 21 · Volumes and queries]] · 0/5 packages · Engine
+- [ ] [[Slice 22 · Game modules]] · 0/1 packages · Engine
+- [ ] [[Slice 22a · Online interfaces]] · 0/3 packages · Engine
+- [ ] [[Slice 23 · Camera system]] · 0/2 packages · Engine
 - [ ] [[Slice 24 · Cells in the simulation]] · 0/3 packages · Engine
-- [ ] [[Slice 25 · Volumes and queries]] · 0/5 packages · Engine
-- [ ] [[Slice 26 · Entity API]] · 0/1 packages · Engine
-- [ ] [[Slice 27 · Lua scripting]] · 0/3 packages · Engine
-- [ ] [[Slice 28 · Camera system]] · 0/2 packages · Engine
-- [ ] [[Slice 29 · Play configurations and game modules]] · 0/2 packages · Engine
+- [ ] [[Slice 25 · Entity API]] · 0/1 packages · Engine
+- [ ] [[Slice 26 · Lua scripting]] · 0/3 packages · Engine
 
-### Phase D · Network and play (30–34)
+### Phase D · Godot parity (27–32)
 
-- [ ] [[Slice 30 · Transport and online interfaces]] · 0/6 packages · Engine
-- [ ] [[Slice 31 · Replication and attach]] · 0/4 packages · Engine
-- [ ] [[Slice 32 · Multiplayer play mode]] · 0/1 packages · Engine
+- [ ] [[Slice 27 · Lighting and effects]] · 0/2 packages · Engine
+- [ ] [[Slice 28 · 2D canvas, text and UI]] · 0/3 packages · Engine
+- [ ] [[Slice 29 · World UI]] · 0/4 packages · Engine
+- [ ] [[Slice 30 · Sound and music]] · 0/3 packages · Engine
+- [ ] [[Slice 31 · Meshes and terrain]] · 0/1 packages · Engine
+- [ ] [[Slice 32 · Animated characters]] · 0/6 packages · Engine
+
+### Phase E · Prediction and gameplay APIs on test content (33–44)
+
 - [ ] [[Slice 33 · Prediction]] · 0/4 packages · Engine
 - [ ] [[Slice 34 · Prediction of other entities and rollback]] · 0/1 packages · Engine
-
-### Phase E · Gameplay APIs on test content (35–44)
-
 - [ ] [[Slice 35 · Character state]] · 0/1 packages · Engine
 - [ ] [[Slice 36 · Tag requirements]] · 0/1 packages · Engine
 - [ ] [[Slice 37 · Ability toolkit]] · 0/2 packages · Engine
@@ -76,7 +77,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 
 - [ ] [[Slice 45 · World partitions]] · 0/8 packages · Engine
 - [ ] [[Slice 46 · Data layers]] · 0/1 packages · Engine
-- [ ] [[Slice 47 · Streamed world on screen]] · 0/3 packages · Engine
+- [ ] [[Slice 47 · Streamed world on screen]] · 0/2 packages · Engine
 - [ ] [[Slice 48 · PCG and the override layer]] · 0/3 packages · Engine
 - [ ] [[Slice 49 · Interest]] · 0/4 packages · Engine
 - [ ] [[Slice 50 · Night on screen]] · 0/3 packages · Engine
@@ -96,11 +97,11 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice 57 · Quests]] · 0/5 packages · Engine, Platform
 - [ ] [[Slice 58 · Navigation and spawning]] · 0/3 packages · Engine
 - [ ] [[Slice 59 · AI brains]] · 0/2 packages · Engine
-- [ ] [[Slice 60 · AI editor]] · 0/2 packages · Engine
+- [ ] [[Slice 60 · AI editor]] · 0/3 packages · Engine
 - [ ] [[Slice 61 · AI state layer]] · 0/1 packages · Engine
 - [ ] [[Slice 62 · Smart-object slots]] · 0/2 packages · Engine
 - [ ] [[Slice 63 · Perception at night]] · 0/2 packages · Engine
-- [ ] [[Slice 64 · Reactive combat]] · 0/2 packages · Engine
+- [ ] [[Slice 64 · Reactive combat]] · 0/1 packages · Engine
 
 ### Phase I · Distributed simulation and scale (65–69)
 
@@ -132,7 +133,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 
 - [ ] [[Slice G1 · RunicGame on the Engine]] · 0/1 packages · Game · phase A
 - [ ] [[Slice G2 · RunicGame as a project]] · 0/1 packages · Game · phase A
-- [ ] [[Slice G3 · RunicGame's movement and prediction]] · 0/1 packages · Game · phase D
+- [ ] [[Slice G3 · RunicGame's movement and prediction]] · 0/1 packages · Game · phase E
 - [ ] [[Slice G4 · Character attributes]] · 0/1 packages · Game · phase E
 - [ ] [[Slice G5 · First skills and relations]] · 0/2 packages · Game · phase E
 - [ ] [[Slice G6 · Damage types and conditions]] · 0/1 packages · Game · phase E
@@ -142,7 +143,7 @@ The development plan: the slices of the [[Vertical-slice roadmap]] and the packa
 - [ ] [[Slice G10 · Arena prototype]] · 0/1 packages · Game · phase E
 - [ ] [[Slice G11 · Camera rules]] · 0/1 packages · Game · phase E
 - [ ] [[Slice G12 · First world UI]] · 0/1 packages · Game · phase E
-- [ ] [[Slice G13 · Soundtrack and audio content]] · 0/1 packages · Game · phase B
+- [ ] [[Slice G13 · Soundtrack and audio content]] · 0/1 packages · Game · phase D
 - [ ] [[Slice G14 · Visibility rules]] · 0/1 packages · Game · phase F
 - [ ] [[Slice G15 · Characters, inventory and loot]] · 0/3 packages · Game · phase G
 - [ ] [[Slice G16 · First encounter]] · 0/1 packages · Game · phase H

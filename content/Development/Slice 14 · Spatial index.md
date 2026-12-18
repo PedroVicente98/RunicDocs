@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "A"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/154"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 **Slice:** 14 · **Phase:** [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|A · Slices 0 to 11 without Godot (0–14)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#154](https://github.com/PedroVicente98/RunicEngine/issues/154)
 
-← [[Slice 13 · Worker pool]] · [[RunicGame — Development|All slices]] · [[Slice 15 · Scenarios]] →
+← [[Slice 13 · Worker pool]] · [[RunicGame — Development|All slices]] · [[Slice 15 · Editor essentials]] →
 
 **Runnable result:** 3D cells, volumes and membership drawn; queries visualized
 

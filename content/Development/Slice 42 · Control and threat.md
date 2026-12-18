@@ -13,10 +13,10 @@ owners: "Engine"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/162"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** 42 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#162](https://github.com/PedroVicente98/RunicEngine/issues/162)
+**Slice:** 42 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 2 · **Owners:** Engine · **Issue:** [RunicEngine#162](https://github.com/PedroVicente98/RunicEngine/issues/162)
 
 ← [[Slice 41 · Defense primitives]] · [[RunicGame — Development|All slices]] · [[Slice 43 · Data-driven content]] →
 

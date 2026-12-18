@@ -3,7 +3,7 @@ title: "Development overview"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-12-10"
+modified: "2026-12-18"
 ---
 
 Every slice of [[RunicGame — Development]], shown in full in its own box, in roadmap order.
@@ -38,41 +38,43 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 
 ![[Slice 14 · Spatial index]]
 
-![[Slice 15 · Scenarios]]
+![[Slice 15 · Editor essentials]]
 
-![[Slice 16 · Live inspection and editing]]
+![[Slice 16 · Scenarios]]
 
-![[Slice 17 · Editor essentials]]
+![[Slice 17 · Live inspection and editing]]
 
-![[Slice 18 · Lighting and effects]]
+![[Slice 18 · Transport]]
 
-![[Slice 19 · 2D canvas, text and UI]]
+![[Slice 19 · Replication and attach]]
 
-![[Slice 20 · World UI]]
+![[Slice 20 · Play from the editor]]
 
-![[Slice 21 · Sound and music]]
+![[Slice 21 · Volumes and queries]]
 
-![[Slice 22 · Meshes and terrain]]
+![[Slice 22 · Game modules]]
 
-![[Slice 23 · Animated characters]]
+![[Slice 22a · Online interfaces]]
+
+![[Slice 23 · Camera system]]
 
 ![[Slice 24 · Cells in the simulation]]
 
-![[Slice 25 · Volumes and queries]]
+![[Slice 25 · Entity API]]
 
-![[Slice 26 · Entity API]]
+![[Slice 26 · Lua scripting]]
 
-![[Slice 27 · Lua scripting]]
+![[Slice 27 · Lighting and effects]]
 
-![[Slice 28 · Camera system]]
+![[Slice 28 · 2D canvas, text and UI]]
 
-![[Slice 29 · Play configurations and game modules]]
+![[Slice 29 · World UI]]
 
-![[Slice 30 · Transport and online interfaces]]
+![[Slice 30 · Sound and music]]
 
-![[Slice 31 · Replication and attach]]
+![[Slice 31 · Meshes and terrain]]
 
-![[Slice 32 · Multiplayer play mode]]
+![[Slice 32 · Animated characters]]
 
 ![[Slice 33 · Prediction]]
 

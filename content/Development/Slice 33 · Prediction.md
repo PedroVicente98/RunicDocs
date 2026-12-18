@@ -6,19 +6,19 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/d"
+  - "phase/e"
 slice: "33"
 status: "Not started"
 owners: "Engine"
-phase: "D"
+phase: "E"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/157"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** 33 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#157](https://github.com/PedroVicente98/RunicEngine/issues/157)
+**Slice:** 33 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 4 · **Owners:** Engine · **Issue:** [RunicEngine#157](https://github.com/PedroVicente98/RunicEngine/issues/157)
 
-← [[Slice 32 · Multiplayer play mode]] · [[RunicGame — Development|All slices]] · [[Slice 34 · Prediction of other entities and rollback]] →
+← [[Slice 32 · Animated characters]] · [[RunicGame — Development|All slices]] · [[Slice 34 · Prediction of other entities and rollback]] →
 
 **Runnable result:** Movement stays responsive under the 150 ms preset, proven with a test Shared module
 
@@ -41,7 +41,7 @@ modified: "2026-12-09"
 - [ ] **NET-3** · Prediction and reconciliation · [RunicEngine#41](https://github.com/PedroVicente98/RunicEngine/issues/41) · not started
     - Prediction and reconciliation: input history, replay, blend or snap
     - **Done when:** Movement stays responsive under simulated lag; corrections show in the debug view
-    - **Needs:** [[Slice 31 · Replication and attach|NET-2]], SIM-4
+    - **Needs:** [[Slice 19 · Replication and attach|NET-2]], SIM-4
 - [ ] **CLI-3** · Prediction layer driving the prediction subset and reconciliation each… · [RunicEngine#39](https://github.com/PedroVicente98/RunicEngine/issues/39) · not started
     - Prediction layer driving the prediction subset and reconciliation each frame
     - **Done when:** The local player moves at once and corrects on server state

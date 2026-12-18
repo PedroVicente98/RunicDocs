@@ -1,30 +1,32 @@
 ---
-title: "Slice 17 · Editor essentials"
+title: "Slice 15 · Editor essentials"
 aliases:
-  - "Slice 17"
+  - "Slice 15"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
   - "phase/b"
-slice: "17"
+slice: "15"
 status: "Not started"
 owners: "Engine"
 phase: "B"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/327"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 17 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#327](https://github.com/PedroVicente98/RunicEngine/issues/327)
+**Slice:** 15 · **Phase:** [[Vertical-slice roadmap#Phase B · Engine essentials (15–20)|B · Engine essentials (15–20)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#327](https://github.com/PedroVicente98/RunicEngine/issues/327)
 
-← [[Slice 16 · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 18 · Lighting and effects]] →
+← [[Slice 14 · Spatial index]] · [[RunicGame — Development|All slices]] · [[Slice 16 · Scenarios]] →
 
 **Runnable result:** Undo and redo, multi-select, gizmos with snapping, saved layouts, shortcuts, file dialogs and an asset browser with thumbnails
 
 **Proves:** The command-based undo stack and the editor's everyday tools
 
 **Kind:** New
+
+**Before 18 Dec 2026:** 17
 
 ### Packages
 

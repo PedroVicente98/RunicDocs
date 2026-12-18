@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "C"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/331"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** 24 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#331](https://github.com/PedroVicente98/RunicEngine/issues/331)
+**Slice:** 24 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (21–26)|C · Foundations and the first additions (21–26)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#331](https://github.com/PedroVicente98/RunicEngine/issues/331)
 
-← [[Slice 23 · Animated characters]] · [[RunicGame — Development|All slices]] · [[Slice 25 · Volumes and queries]] →
+← [[Slice 23 · Camera system]] · [[RunicGame — Development|All slices]] · [[Slice 25 · Entity API]] →
 
 **Runnable result:** The client walks a cooked folder drawn as grey shaded collision; RunicServer, the editor and the client load cooked cells through one streaming path; ECS removal hooks
 

@@ -13,10 +13,10 @@ owners: "Game"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicGame/issues/62"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** G7 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#62](https://github.com/PedroVicente98/RunicGame/issues/62)
+**Slice:** G7 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#62](https://github.com/PedroVicente98/RunicGame/issues/62)
 
 ← [[Slice G6 · Damage types and conditions]] · [[RunicGame — Development|All slices]] · [[Slice G8 · Combat prototype]] →
 

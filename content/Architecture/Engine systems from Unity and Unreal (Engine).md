@@ -5,10 +5,10 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-Ten systems added on 3 December 2026 from the comparison with Unity and Unreal, plus PCG, each a slice of its own after Godot parity ([[Vertical-slice roadmap]]). Each section follows the same order: what it is, what was already planned, what is added, who owns what, how it connects and a worked example. The examples use neutral test content; RunicGame's versions are slices of the Game track.
+Ten systems added on 3 December 2026 from the comparison with Unity and Unreal, plus PCG, each a slice of its own, placed where its dependencies allow ([[Vertical-slice roadmap]]; since 18 December 2026 the play configurations, game modules and the camera come before Godot parity). Each section follows the same order: what it is, what was already planned, what is added, who owns what, how it connects and a worked example. The examples use neutral test content; RunicGame's versions are slices of the Game track.
 
 | System | What it is | Slices |
 | :---- | :---- | :---- |
@@ -31,8 +31,8 @@ One button starts a whole local MMO from a saved play configuration: several sim
 
 **Already planned:**
 
-- The development attach (NET-7, EDT-13, slice 31): the editor attaches to the server and to each client and edits them live.
-- BUILD-3 (slice 15): named scenarios start servers and clients together, and CTest runs them headless.
+- The development attach (NET-7, EDT-13, slice 19): the editor attaches to the server and to each client and edits them live.
+- BUILD-3 (slice 16): named scenarios start servers and clients together, and CTest runs them headless.
 - The v4 Run button: compile what changed, cook what changed, keep the local services up, connect a development client with a development ticket.
 - Live attach (NET-7) and staging attach (NET-11), RunicBot, and simulated lag as a test condition of NET-3.
 

@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 RunicEngine takes Godot's renderer, text, audio, animation graph and a few pieces of node code once, from Godot 4.7.2-stable (commit ed1daf0b), and rewrites each file in Runic types as it comes in. Algorithms, logic and structure stay; everything that talks to the rest of the Engine is in Runic types, in one well-delimited part of the module. No Godot core, translation layer or sync tool exists at any point. Decided between 3 and 8 December 2026 ([[Standalone runtime and editor (Engine)]]).
@@ -73,7 +73,7 @@ Measured on a 2-core 2.3 GHz Xeon VM; a current desktop probably takes half the 
 | One worker pool: Core's pool runs culling and command recording | No second thread pool competing for cores | Fewer threads than cores |
 | A renderer context passed in, instead of Godot's RSG globals (542 uses) | No hidden global state | Correctness, not speed |
 
-**The condition of the rewrite** is keeping what makes Godot fast: its copy-on-write Vector becomes pass-by-reference, spans or moves; RID_Owner becomes a chunked handle pool with generations; StringName becomes an interned name. Done naively, the rewrite gets slower: copying 1.2 MB into a std::vector cost 56 µs. Effects that snap to the world grid, such as GI cascades and shadow texels, receive the camera's cell as well as its offset; that is the hardest part of the change, so slice 18 carries it with its own reference scenes.
+**The condition of the rewrite** is keeping what makes Godot fast: its copy-on-write Vector becomes pass-by-reference, spans or moves; RID_Owner becomes a chunked handle pool with generations; StringName becomes an interned name. Done naively, the rewrite gets slower: copying 1.2 MB into a std::vector cost 56 µs. Effects that snap to the world grid, such as GI cascades and shadow texels, receive the camera's cell as well as its offset; that is the hardest part of the change, so slice 27 carries it with its own reference scenes.
 
 ### The rewrite, by kind of reference
 
@@ -99,7 +99,7 @@ About 13,000 uses follow a fixed pattern and are rewritten by rule, then reviewe
 3. **The design changes ride the rewrite:** cells relative to the camera, change lists, no command queue and the shared pool land in their rungs, each with a benchmark.
 4. **Shaders stay Godot's.** The GLSL keeps its code; only includes and the C++ that loads it change. Materials keep Godot's shading language, so Godot's shader knowledge and samples still apply.
 
-The rungs are slices 2 to 5, 8, 18 and 19 of the [[Vertical-slice roadmap]].
+The rungs are slices 2 to 5, 8, 27 and 28 of the [[Vertical-slice roadmap]].
 
 ### Credit and license
 

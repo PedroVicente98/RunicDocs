@@ -1,24 +1,24 @@
 ---
-title: "Slice 25 · Volumes and queries"
+title: "Slice 21 · Volumes and queries"
 aliases:
-  - "Slice 25"
+  - "Slice 21"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
   - "phase/c"
-slice: "25"
+slice: "21"
 status: "Not started"
 owners: "Engine"
 phase: "C"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/332"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 25 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|C · Foundations and the first additions (24–29)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#332](https://github.com/PedroVicente98/RunicEngine/issues/332)
+**Slice:** 21 · **Phase:** [[Vertical-slice roadmap#Phase C · Foundations and the first additions (21–26)|C · Foundations and the first additions (21–26)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#332](https://github.com/PedroVicente98/RunicEngine/issues/332)
 
-← [[Slice 24 · Cells in the simulation]] · [[RunicGame — Development|All slices]] · [[Slice 26 · Entity API]] →
+← [[Slice 20 · Play from the editor]] · [[RunicGame — Development|All slices]] · [[Slice 22 · Game modules]] →
 
 **Runnable result:** A capsule walks into a trigger volume and its entry and exit facts fire; a blocking volume stops it; a sensor on a moving platform reports its riders; rays and shape casts hit bodies and characters; the World dock lists volumes and who is inside them
 
@@ -27,6 +27,8 @@ modified: "2026-12-09"
 **Was (v4 number):** 11d
 
 **Kind:** Same
+
+**Before 18 Dec 2026:** 25
 
 ### Packages
 

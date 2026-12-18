@@ -1,24 +1,24 @@
 ---
-title: "Slice 15 · Scenarios"
+title: "Slice 16 · Scenarios"
 aliases:
-  - "Slice 15"
+  - "Slice 16"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
   - "phase/b"
-slice: "15"
+slice: "16"
 status: "Not started"
 owners: "Engine"
 phase: "B"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/325"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 15 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#325](https://github.com/PedroVicente98/RunicEngine/issues/325)
+**Slice:** 16 · **Phase:** [[Vertical-slice roadmap#Phase B · Engine essentials (15–20)|B · Engine essentials (15–20)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#325](https://github.com/PedroVicente98/RunicEngine/issues/325)
 
-← [[Slice 14 · Spatial index]] · [[RunicGame — Development|All slices]] · [[Slice 16 · Live inspection and editing]] →
+← [[Slice 15 · Editor essentials]] · [[RunicGame — Development|All slices]] · [[Slice 17 · Live inspection and editing]] →
 
 **Runnable result:** Every check of slices 0 to 14 runs by name, headless in CTest and from the editor's Play menu; key interactions (hold, tap, N taps, repeat) with timed scripted keys; the overlay's metrics and input pages; each key's local name, the input API with contexts and the controls editor; the test project holds content only
 
@@ -27,6 +27,8 @@ modified: "2026-12-09"
 **Was (v4 number):** 11a
 
 **Kind:** Godot replaced
+
+**Before 18 Dec 2026:** 15
 
 ### Packages
 

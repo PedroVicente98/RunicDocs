@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 How RunicGame's content is made: the art direction and its budgets, and a pipeline where a small set of human-made base models becomes many variants through scripts and recipes, so one or two developers can produce a vertical slice. Merged from [[RunicGame — Appendix Content Pipeline and Art Direction|RunicGame — Appendix: Content Pipeline and Art Direction]] (26 to 30 October 2026); the rendering, lighting and animation decisions of 9 November are in [[Rendering, lighting and visibility (Engine, Game)]], and the art direction players see is in [[Business model, launch, visuals and audio#Visuals|Visuals]]. Items are labeled Decision, Proposal, Open or Dropped; numbers are examples for tuning. In short: World of Warcraft's identity (color, readable shapes, armor design) on bodies with near-real proportions like Black Desert's, at a fidelity between World of Warcraft and ArcheAge.
@@ -281,7 +281,7 @@ Four noise layers over half of a 1080p screen are about 300M operations per fram
 * One ship with its stations.
 * The wolf and the goblin.
 
-The Blender side can start before slices 22 (meshes and terrain) and 23 (animated characters) of the roadmap. Until REN-12, assets use the standard material from Godot's renderer in Runic types, which the proposed texture approach already fits.
+The Blender side can start before slices 31 (meshes and terrain) and 32 (animated characters) of the roadmap. Until REN-12, assets use the standard material from Godot's renderer in Runic types, which the proposed texture approach already fits.
 
 ### Requirements by repository
 

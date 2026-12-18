@@ -1,24 +1,24 @@
 ---
-title: "Slice 22 · Meshes and terrain"
+title: "Slice 31 · Meshes and terrain"
 aliases:
-  - "Slice 22"
+  - "Slice 31"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/b"
-slice: "22"
+  - "phase/d"
+slice: "31"
 status: "Not started"
 owners: "Engine"
-phase: "B"
+phase: "D"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/330"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 22 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#330](https://github.com/PedroVicente98/RunicEngine/issues/330)
+**Slice:** 31 · **Phase:** [[Vertical-slice roadmap#Phase D · Godot parity (27–32)|D · Godot parity (27–32)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#330](https://github.com/PedroVicente98/RunicEngine/issues/330)
 
-← [[Slice 21 · Sound and music]] · [[RunicGame — Development|All slices]] · [[Slice 23 · Animated characters]] →
+← [[Slice 30 · Sound and music]] · [[RunicGame — Development|All slices]] · [[Slice 32 · Animated characters]] →
 
 **Runnable result:** The cook's meshes and Terrain3D's clipmaps drawn far from the origin, from loose cooked files
 
@@ -27,6 +27,8 @@ modified: "2026-12-09"
 **Was (v4 number):** 22
 
 **Kind:** Godot replaced
+
+**Before 18 Dec 2026:** 22
 
 ### Packages
 

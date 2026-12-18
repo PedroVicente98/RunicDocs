@@ -13,7 +13,7 @@ owners: "Engine, Platform"
 phase: "I"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/182"
 created: "2026-12-09"
-modified: "2026-12-10"
+modified: "2026-12-18"
 ---
 
 **Slice:** 69 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 8 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#182](https://github.com/PedroVicente98/RunicEngine/issues/182)
@@ -33,7 +33,7 @@ modified: "2026-12-10"
 - [ ] **NET-11** · Staging attach · [RunicEngine#250](https://github.com/PedroVicente98/RunicEngine/issues/250) · not started
     - Staging attach: the attach channel authenticated for staging servers (credentials, encryption, a record of who did what) and a list of many servers to pick from; never compiled into production
     - **Done when:** Attaching to a staging server succeeds with credentials and fails without them; a production build has no endpoint
-    - **Needs:** [[Slice 31 · Replication and attach|NET-7]]
+    - **Needs:** [[Slice 19 · Replication and attach|NET-7]]
 - [ ] **PBND-2** · The plugin's lifecycle layer · [RunicEngine#309](https://github.com/PedroVicente98/RunicEngine/issues/309) · not started
     - The plugin's lifecycle layer: Agones SDK ready, health and shutdown, plus a local stub mode for development without Agones
     - **Done when:** Against the Agones local SDK server the layer reports Ready, sends health pings and drains on shutdown; the stub mode runs with no Agones
@@ -49,7 +49,7 @@ modified: "2026-12-10"
 - [ ] **EDT-19** · Staging attach docks · [RunicEngine#293](https://github.com/PedroVicente98/RunicEngine/issues/293) · not started
     - Staging attach docks: credentials and a server picker over many staging servers
     - **Done when:** The editor attaches to a staging server with credentials and is refused without them
-    - **Needs:** [[Slice 31 · Replication and attach|EDT-13]], NET-11
+    - **Needs:** [[Slice 19 · Replication and attach|EDT-13]], NET-11
 - [ ] **SIM-7** · Behavior counters flushed through the service port · [RunicEngine#191](https://github.com/PedroVicente98/RunicEngine/issues/191) · not started
     - Behavior counters: modules and the project register small per-player counters (histograms, counts, route fingerprints). The Simulation keeps them in fixed memory and flushes one compact summary per player per interval through the service port. Enqueue only; when the queue is full the oldest summaries are dropped and counted.
     - **Done when:** Summaries flush on the interval with no measurable tick cost, and a RunicBot session shows in them

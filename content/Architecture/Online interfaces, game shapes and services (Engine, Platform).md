@@ -6,14 +6,14 @@ tags:
   - "repo/platform"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 The difference between an online game and an MMO is how many simulations exist and whether they talk to each other. The Engine supports three shapes natively through interfaces it owns, with a Local backend that needs nothing else; the Platform is the backend that adds accounts, persistence, matchmaking and scale. Decided on 8 and 9 December 2026 (see [[Engine, Platform and the game project (Engine, Platform, Game)]]).
 
 ### Online interfaces
 
-Runic::Online (ONL-1, slice 30) defines what a game uses online, as interfaces with no transport or database behind them:
+Runic::Online (ONL-1, slice 22a) defines what a game uses online, as interfaces with no transport or database behind them:
 
 | Interface | What it does | Local backend | RunicPlatform plugin |
 | :---- | :---- | :---- | :---- |

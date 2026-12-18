@@ -13,7 +13,7 @@ owners: "Engine"
 phase: "I"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/181"
 created: "2026-12-09"
-modified: "2026-12-10"
+modified: "2026-12-18"
 ---
 
 **Slice:** 68 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#181](https://github.com/PedroVicente98/RunicEngine/issues/181)
@@ -41,7 +41,7 @@ modified: "2026-12-10"
 - [ ] **UI-3** · Batched world UI and mode fallbacks · [RunicEngine#270](https://github.com/PedroVicente98/RunicEngine/issues/270) · not started
     - Batched world UI and mode fallbacks: name plates rendered to an atlas and drawn batched, bars as instanced quads; widgets move between live, atlas, MSDF and hidden by distance, count and battle budgets
     - **Done when:** 500 name plates draw in one call and the frame budget holds in a 500-player fight
-    - **Needs:** [[Slice 20 · World UI|UI-2]]
+    - **Needs:** [[Slice 29 · World UI|UI-2]]
 - [ ] **CLI-9** · RunicBot: the client runtime without presentation · [RunicEngine#112](https://github.com/PedroVicente98/RunicEngine/issues/112) · not started
     - RunicBot: the client runtime without presentation, many bot sessions per process, a simple brain (walk, fight, follow a quest)
     - **Done when:** One process holds hundreds of bots against a local server; no presentation module is linked

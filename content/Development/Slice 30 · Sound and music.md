@@ -1,24 +1,24 @@
 ---
-title: "Slice 21 · Sound and music"
+title: "Slice 30 · Sound and music"
 aliases:
-  - "Slice 21"
+  - "Slice 30"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/b"
-slice: "21"
+  - "phase/d"
+slice: "30"
 status: "Not started"
 owners: "Engine"
-phase: "B"
+phase: "D"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/168"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 21 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#168](https://github.com/PedroVicente98/RunicEngine/issues/168)
+**Slice:** 30 · **Phase:** [[Vertical-slice roadmap#Phase D · Godot parity (27–32)|D · Godot parity (27–32)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#168](https://github.com/PedroVicente98/RunicEngine/issues/168)
 
-← [[Slice 20 · World UI]] · [[RunicGame — Development|All slices]] · [[Slice 22 · Meshes and terrain]] →
+← [[Slice 29 · World UI]] · [[RunicGame — Development|All slices]] · [[Slice 31 · Meshes and terrain]] →
 
 **Runnable result:** Sound and music through Godot's AudioServer in Runic types, with 3D attenuation; WAV, Ogg Vorbis and MP3 streams; the audio dock with bus meters
 
@@ -27,6 +27,8 @@ modified: "2026-12-09"
 **Was (v4 number):** 24
 
 **Kind:** Godot replaced
+
+**Before 18 Dec 2026:** 21
 
 ### Packages
 

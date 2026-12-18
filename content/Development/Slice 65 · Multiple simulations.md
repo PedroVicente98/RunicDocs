@@ -13,7 +13,7 @@ owners: "Engine, Platform"
 phase: "I"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/179"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 **Slice:** 65 · **Phase:** [[Vertical-slice roadmap#Phase I · Distributed simulation and scale (65–69)|I · Distributed simulation and scale (65–69)]] · **Status:** Not started · **Packages done:** 0 of 7 · **Owners:** Engine, Platform · **Issue:** [RunicEngine#179](https://github.com/PedroVicente98/RunicEngine/issues/179)
@@ -45,7 +45,7 @@ modified: "2026-12-09"
 - [ ] **NET-5** · Simulation links · [RunicEngine#106](https://github.com/PedroVicente98/RunicEngine/issues/106) · not started
     - Simulation links: ghost deltas and transfer messages encoded with the snapshot codec over simulation-to-simulation connections
     - **Done when:** Ghosts stay in sync across a border under packet loss; a message with a stale epoch is dropped
-    - **Needs:** [[Slice 31 · Replication and attach|NET-2]], DSIM-2
+    - **Needs:** [[Slice 19 · Replication and attach|NET-2]], DSIM-2
 - [ ] **PCS-2** · World Coordinator · [RunicPlatform#18](https://github.com/PedroVicente98/RunicPlatform/issues/18) · not started
     - World Coordinator: worlds and region map, neighbor topology, handoff candidates, the world epoch
     - **Done when:** The Coordinator names the candidates for a border
@@ -53,7 +53,7 @@ modified: "2026-12-09"
 - [ ] **PTR-3** · Candidate connections · [RunicEngine#255](https://github.com/PedroVicente98/RunicEngine/issues/255) · not started
     - Candidate connections (up to three), promotion, simulation-to-simulation links, in the Engine's Network
     - **Done when:** Promotion happens with no loading screen
-    - **Needs:** [[Slice 30 · Transport and online interfaces|PTR-2]], DSIM-3
+    - **Needs:** [[Slice 22a · Online interfaces|PTR-2]], DSIM-3
 - [ ] **PTR-4** · Simulation links chosen by locality · [RunicEngine#256](https://github.com/PedroVicente98/RunicEngine/issues/256) · not started
     - Simulation links chosen by locality: an in-memory queue in one process, a local socket or shared-memory channel on one machine, GameNetworkingSockets between machines, in the Engine's Network
     - **Done when:** The same transfer test passes on every channel with identical results; the link picks its channel from the peers’ placement

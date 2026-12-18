@@ -13,10 +13,10 @@ owners: "Game"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicGame/issues/40"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** G10 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#40](https://github.com/PedroVicente98/RunicGame/issues/40)
+**Slice:** G10 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#40](https://github.com/PedroVicente98/RunicGame/issues/40)
 
 ← [[Slice G9 · Skills, items and effects as data]] · [[RunicGame — Development|All slices]] · [[Slice G11 · Camera rules]] →
 

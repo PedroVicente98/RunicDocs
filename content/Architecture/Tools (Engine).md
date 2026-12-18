@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 The RunicEditor is the Engine's own editor, an ImGui application ([[Standalone runtime and editor (Engine)#The editor|The editor]]); the Importer and the Cooker run inside it, or headless as runic-cook on build machines. None of them is ever distributed to players. This note covers what the tools show and how content gets authored; the editor's shell, windows and play configurations are in [[Standalone runtime and editor (Engine)]].
@@ -16,7 +16,7 @@ The RunicEditor is the Engine's own editor, an ImGui application ([[Standalone r
 * **The editor's world.** Opening a scene loads it into a local ECS world ([[Scenes, prefabs and the project file (Engine)]]). Every edit is a command with undo, and saving writes the scene back. The viewport draws that world through the same presenter path as the client, so what you see while editing is what the client draws.
 * **Runic tools:** markers as components (volumes, spawn areas, interactables, routes, colliders, water bodies, regions), inspectors generated from schemas for Runic data files, region tools, the "see what the server sees" layer, assistants that generate code, play configurations and Simulate.
 * **Docks:** world, ECS and physics Panels with editable component fields and states, a metrics dock with a CPU trace window, and a command console; the behavior-tree and animation editors on imgui-node-editor with live debugging; a resolver debugger that shows which rules applied to a hit and why it landed or missed.
-* **Live attach** to any development process, servers and clients alike (a local socket, from slice 31: NET-7, EDT-13), and to staging servers (authenticated, slice 69: NET-11, EDT-19), through the process's attach channel: the editor lists the Inspectors the process offers, opens Panels for them, draws the server's debug shapes in the viewport and in the server view, and sends edits back as development commands (see [[#Inspection and live editing]]).
+* **Live attach** to any development process, servers and clients alike (a local socket, from slice 19: NET-7, EDT-13), and to staging servers (authenticated, slice 69: NET-11, EDT-19), through the process's attach channel: the editor lists the Inspectors the process offers, opens Panels for them, draws the server's debug shapes in the viewport and in the server view, and sends edits back as development commands (see [[#Inspection and live editing]]).
 * **The game's code** is loaded by the editor as game modules (GMOD-1), so the editor knows every game component and tool from the game's own code; a rebuilt module reloads with the editor open ([[Engine, Platform and the game project (Engine, Platform, Game)#The game project|The game project]]).
 * **One look.** Every panel takes the theme through the EditorUI panel API, so no tool styles itself; game tools added by the game's Editor module look like the rest of the editor. Player UI follows the same rule with the project's own RCSS styles.
 * **The Platform area,** with the RunicPlatform plugin enabled, shows environments, services, facts, data and simulations ([[Development environments and the Platform console (Engine, Platform)]]).

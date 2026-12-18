@@ -5,13 +5,13 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-10"
+modified: "2026-12-18"
 ---
 
-Each slice is small, ends in something runnable and testable, and adds one piece of this architecture on top of the previous ones. The Packages column names the work packages each slice needs (defined in [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]]); a slice is done when those packages are merged and its runnable result passes. This roadmap replaced v4's on 9 December 2026, when the Engine became standalone ([[Standalone runtime and editor (Engine)]]): 82 Engine slices in ten phases plus an open-ended expansion, and a Game track of 24 slices that follows the Engine and never blocks it.
+Each slice is small, ends in something runnable and testable, and adds one piece of this architecture on top of the previous ones. The Packages column names the work packages each slice needs (defined in [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]]); a slice is done when those packages are merged and its runnable result passes. This roadmap replaced v4's on 9 December 2026, when the Engine became standalone ([[Standalone runtime and editor (Engine)]]): 83 Engine slices in ten phases plus an open-ended expansion, and a Game track of 24 slices that follows the Engine and never blocks it.
 
-* **Numbers are new** and run in dependency order; Was gives the v4 number, and "(part)" marks a slice split out of a v4 slice. The five slices the architecture of 8 and 9 December added carry a letter (52a, 65a, 68a, 69a, 69b), so nothing else was renumbered.
-* **Kind:** Same (v4's slice unchanged; in Phase A, already built on the preview branch); Godot replaced (the same goal, standalone code); New (a rung of the Godot rewrite, or new Engine or Platform work); Added (a Unity or Unreal addition, always a slice of its own, after Godot parity or after the slice it extends; see [[Engine systems from Unity and Unreal (Engine)]]); Game moved out (its Game packages went to the Game track); Changed (its packages moved between the Engine and the Platform).
+* **The order is a suggestion** (owner, 18 December 2026): it is the best order known today and changes when development calls for it. Only the packages' Needs bind: a slice moves up when its packages' Needs are met, and a package it needs moves up with it. Numbers follow the current order; Was gives the v4 number, Before 18 Dec 2026 the number before that day's re-plan (Phases B to D), and "(part)" marks a slice split out of another. A letter marks a slice added without renumbering the rest: the five slices the architecture of 8 and 9 December added (52a, 65a, 68a, 69a, 69b) and the online interfaces split out on 18 December (22a).
+* **Kind:** Same (v4's slice unchanged; in Phase A, already built on the preview branch); Godot replaced (the same goal, standalone code); New (a rung of the Godot rewrite, or new Engine or Platform work); Added (a Unity or Unreal addition, always a slice of its own, placed where its dependencies allow; see [[Engine systems from Unity and Unreal (Engine)]]); Game moved out (its Game packages went to the Game track); Changed (its packages moved between the Engine and the Platform).
 * **Every Engine slice proves itself with test content** in RunicServer, RunicClient and the test project; the Game's version of the same feature is a Game-track slice right after it ([[Engine, Platform and the game project (Engine, Platform, Game)#Engine and game boundary|Engine and game boundary]]). The Engine and its tools come first ([[Principles and performance targets]], principle 10).
 * **Record the hours of every slice** from slice 2 on; they recalibrate the rest of the plan.
 * **Phases are tags too** (decided 9 December 2026): each slice's Development note is tagged phase/a to phase/k and its issues are labeled phase:A to phase:K, next to their slice label; a Game-track slice takes the phase of the latest Engine slice it follows.
@@ -26,7 +26,7 @@ Decided on 10 December 2026: Phase A includes closing the preview branch, so the
 4. **The GitHub issues already follow the new numbering** (9 December 2026): every slice and package of this roadmap has its issue, labeled with its slice and its phase. The issues of v4's Godot packages and of the v4 slices this roadmap rebuilds keep their v4 numbers with the label v4, which the Development notes skip.
 5. **The threading design is delivered during Phase A:** the Engine's threads, the Platform's and how a game interacts with them and configures them, iterated with the owner until approved. Its first version comes before the MainThreadQueue's contract in slice 1.
 
-The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c is 24, 11d is 25 and 11e is 27. The old slice 12, the transport, is now 30, and the old 13, with the development attach, is 31; slice 12 here is the standalone import and first cook. None of the five is built on Godot first, so no work is done twice, and all five still come before the network.
+The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c is 24, 11d is 25 and 11e is 27. The old slice 12, the transport, is now 30, and the old 13, with the development attach, is 31; slice 12 here is the standalone import and first cook. None of the five is built on Godot first, so no work is done twice, and all five still come before the network. The re-plan of 18 December 2026 renumbered them again (Phase B).
 
 ### Phase A · Slices 0 to 11 without Godot (0–14)
 
@@ -50,53 +50,56 @@ The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c 
 | 13. Worker pool | The same scene with several workers gives identical results | Phases on workers, per-worker buffers, deterministic merge, Jolt on the worker pool | PHYS-4, SIM-3 | Engine | 10 | Same |
 | 14. Spatial index | 3D cells, volumes and membership drawn; queries visualized | Spatial index and queries | WORLD-2 | Engine | 11 | Same |
 
-### Phase B · Godot parity (15–23)
+### Phase B · Engine essentials (15–20)
+
+**Gate:** The editor edits a test scene with undo, runs every check by name, and plays it as a server and clients it starts, pauses, steps, inspects and edits live, with every process listed.
+
+Re-planned on 18 December 2026 (owner): the editor's everyday tools first, then the scenarios, then live editing and the server and clients the editor starts and controls; the foundations come next and Godot parity after them. The old slice 29 was split (PLAY-1 here, GMOD-1 in slice 22) and so was the old 30 (the transport here, the online interfaces in slice 22a); PLAY-1 and the old 32's PLAY-2 are one slice. The Before column gives each slice's number before that day.
+
+| Slice | Runnable result | Proves | Packages | Owner | Was | Kind | Before 18 Dec 2026 |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| 15. Editor essentials | Undo and redo, multi-select, gizmos with snapping, saved layouts, shortcuts, file dialogs and an asset browser with thumbnails | The command-based undo stack and the editor's everyday tools | EDT-22 | Engine | — | New | 17 |
+| 16. Scenarios | Every check of slices 0 to 14 runs by name, headless in CTest and from the editor's Play menu; key interactions (hold, tap, N taps, repeat) with timed scripted keys; the overlay's metrics and input pages; each key's local name, the input API with contexts and the controls editor; the test project holds content only | Named scenarios, the Engine test project, input interactions and contexts, overlay pages, start failures as results | BUILD-3, CLI-10, DEV-2, APP-2, EDT-24 | Engine | 11a | Godot replaced | 15 |
+| 17. Live inspection and editing | A component field or a state edited in the local world's World dock changes at the next tick; the metrics dock shows the local simulation and memory per module; a command typed in the console applies; tick rates come from the project's settings | Component field descriptions, state listing, development commands, Inspectors and Panels, a configurable clock | CORE-9, ECS-3, SIM-9, SIM-10, SIM-13, EDT-18, DEV-3 | Engine | 11b | Godot replaced | 16 |
+| 18. Transport | RunicClient reaches RunicServer over GameNetworkingSockets, now in the Engine's Network, as separate processes and through the network conditioner | Transport interface, the GameNetworkingSockets transport, the network conditioner | NET-1, PTR-1, NET-12 | Engine | 12 (part) | Changed | 30 (part) |
+| 19. Replication and attach | Two clients see each other move; the editor attaches to the server and to each client, edits them live, and pauses, resumes and steps them | Snapshots, quantization, interpolation, the attach channel, the attach docks, development pause and steps | SIM-6, NET-2, NET-7, EDT-13 | Engine | 13 | Godot replaced | 31 |
+| 20. Play from the editor | One button starts a named set of servers and clients on one machine, with network presets; the toolbar's Play, Pause and Step drive them together; the editor lists every process of the session with its state and log, and stops it; Simulate runs the open scene with the attach and clients, through the menus or straight into the game; a crashed play process shows its stack in the Problems panel | Play configurations, multiplayer play, sessions, Simulate, crash reports | PLAY-1, PLAY-2 | Engine | 11a (part), 13 (part) | Added | 29 (part), 32 |
+
+### Phase C · Foundations and the first additions (21–26)
+
+**Gate:** Volumes, game modules, cells, the entity API and Lua work on test content; local tickets guard the connection, and the camera frames it.
+
+| Slice | Runnable result | Proves | Packages | Owner | Was | Kind | Before 18 Dec 2026 |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| 21. Volumes and queries | A capsule walks into a trigger volume and its entry and exit facts fire; a blocking volume stops it; a sensor on a moving platform reports its riders; rays and shape casts hit bodies and characters; the World dock lists volumes and who is inside them | Volume categories and authored IDs, volume bodies and volume facts, the runtime spatial index, gameplay queries, characters seen by sensors | WORLD-4, SIM-12, PHYS-5, PHYS-6, SIM-11 | Engine | 11d | Same | 25 |
+| 22. Game modules | The game's modules load into the editor and the programs and reload after a C++ change | GameModule loading and reload | GMOD-1 | Engine | 11a (part) | Added | 29 (part) |
+| 22a. Online interfaces | The online interfaces start with the Local backend, which issues and verifies local tickets; a client finds a server through a file or the local network and is refused with a forged ticket; the integrity channel is ready for an optional client anticheat | The connect-ticket format, OnlineBackend and the Local backend, the integrity channel | PTR-2, ONL-1, NET-9 | Engine | 12 (part) | Changed | 30 (part) |
+| 23. Camera system | Shots, brain and blends; a camera per movement mode; collision and bounds; an impulse from a test trigger | Camera shots as definitions, the camera brain | CAM-1, CAM-2 | Engine | — | Added | 28 |
+| 24. Cells in the simulation | The client walks a cooked folder drawn as grey shaded collision; RunicServer, the editor and the client load cooked cells through one streaming path; ECS removal hooks | Cell streaming through content handlers, component lifecycle hooks, the Engine's physics-geometry extractor | ECS-4, CLI-11, STREAM-1 | Engine | 11c | Same | — |
+| 25. Entity API | Entity kinds, rare components, query kinds and guard-rail metrics, on top of ECS-4's hooks | The entity API's guard rails | ECS-5 | Engine | — | New | 26 |
+| 26. Lua scripting | A Lua script reacts to a trigger volume and changes a component and a state; editing it while RunicServer runs changes the behavior at the next tick; a runaway script is stopped and logged without stalling the tick; the editor shows a script error with its file and line | Lua VM per simulation, sandbox and budgets, the core bindings, development reload, annotations | SCR-1, SCR-2, SCR-3 | Engine | 11e | Same | 27 |
+
+### Phase D · Godot parity (27–32)
 
 **Gate:** Every job Godot did for the Engine has a first Runic version: a lit, animated test scene with UI, labels and sound, edited with undo.
 
-| Slice | Runnable result | Proves | Packages | Owner | Was | Kind |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| 15. Scenarios | Every check of slices 0 to 14 runs by name, headless in CTest and from the editor's Play menu; key interactions (hold, tap, N taps, repeat) with timed scripted keys; the overlay's metrics and input pages; each key's local name, the input API with contexts and the controls editor; the test project holds content only | Named scenarios, the Engine test project, input interactions and contexts, overlay pages, start failures as results | BUILD-3, CLI-10, DEV-2, APP-2, EDT-24 | Engine | 11a | Godot replaced |
-| 16. Live inspection and editing | A component field or a state edited in the local world's World dock changes at the next tick; the metrics dock shows the local simulation and memory per module; a command typed in the console applies; tick rates come from the project's settings | Component field descriptions, state listing, development commands, Inspectors and Panels, a configurable clock | CORE-9, ECS-3, SIM-9, SIM-10, SIM-13, EDT-18, DEV-3 | Engine | 11b | Godot replaced |
-| 17. Editor essentials | Undo and redo, multi-select, gizmos with snapping, saved layouts, shortcuts, file dialogs and an asset browser with thumbnails | The command-based undo stack and the editor's everyday tools | EDT-22 | Engine | — | New |
-| 18. Lighting and effects | Godot's lights, shadows, sky, fog, GI, SSAO, SSR, glow, tonemapping and TAA on reference scenes, each matching Godot's image; world-snapped effects get the camera's cell; GPU time per pass, the effects' view modes and the material editor | The Effects rung, camera cells in grid-snapped effects, GPU timing | REN-6, EDT-25 | Engine | — | New |
-| 19. 2D canvas, text and UI | Godot's canvas renderer and TextServer in Runic types; an RmlUi test screen bound to a view model; translated strings; Runic::UI draws batched, with the TextServer as RmlUi's font engine, and the UI targets are measured | The Canvas rung, the TextServer, the Runic::UI layer over RmlUi, the batching backend | REN-7, TXT-1, UI-1 | Engine | 19 | Godot replaced |
-| 20. World UI | Anchored MSDF labels and diegetic RmlUi panels; a test notice board accepts clicks; the HUD layout mode moves, snaps and saves widgets | World anchors, labels from Label3D and Sprite3D code, panels in render targets, the movable HUD | CLI-6, UI-2, UI-4 | Engine | 23a | Godot replaced |
-| 21. Sound and music | Sound and music through Godot's AudioServer in Runic types, with 3D attenuation; WAV, Ogg Vorbis and MP3 streams; the audio dock with bus meters | The audio rung (mixer, buses, effects, drivers, streams), MusicDirector, soundtrack settings | AUD-1, AUD-2, AUD-3 | Engine | 24 | Godot replaced |
-| 22. Meshes and terrain | The cook's meshes and Terrain3D's clipmaps drawn far from the origin, from loose cooked files | Mesh render data, the Terrain rung, camera-relative cells at distance | REN-8 | Engine | 22 | Godot replaced |
-| 23. Animated characters | Godot's AnimationTree ported: the graph as data, parameters from components, evaluation in systems on the client; the graph editor and clip events; it may change or split at its kickoff | Animation graph and mixer, skinned extraction and rendering, skeleton and clip import, the animation editor | ANIM-1, CLI-5, REN-9, COOK-5, IMP-2, EDT-23 | Engine | 23 | Godot replaced |
+| Slice | Runnable result | Proves | Packages | Owner | Was | Kind | Before 18 Dec 2026 |
+| :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
+| 27. Lighting and effects | Godot's lights, shadows, sky, fog, GI, SSAO, SSR, glow, tonemapping and TAA on reference scenes, each matching Godot's image; world-snapped effects get the camera's cell; GPU time per pass, the effects' view modes and the material editor | The Effects rung, camera cells in grid-snapped effects, GPU timing | REN-6, EDT-25 | Engine | — | New | 18 |
+| 28. 2D canvas, text and UI | Godot's canvas renderer and TextServer in Runic types; an RmlUi test screen bound to a view model; translated strings; Runic::UI draws batched, with the TextServer as RmlUi's font engine, and the UI targets are measured | The Canvas rung, the TextServer, the Runic::UI layer over RmlUi, the batching backend | REN-7, TXT-1, UI-1 | Engine | 19 | Godot replaced | 19 |
+| 29. World UI | Anchored MSDF labels and diegetic RmlUi panels; a test notice board accepts clicks; the HUD layout mode moves, snaps and saves widgets | The RenderData scene kinds (moved up from slice 47 for the world anchors), world anchors, labels from Label3D and Sprite3D code, panels in render targets, the movable HUD | CORE-4, CLI-6, UI-2, UI-4 | Engine | 23a | Godot replaced | 20 |
+| 30. Sound and music | Sound and music through Godot's AudioServer in Runic types, with 3D attenuation; WAV, Ogg Vorbis and MP3 streams; the audio dock with bus meters | The audio rung (mixer, buses, effects, drivers, streams), MusicDirector, soundtrack settings | AUD-1, AUD-2, AUD-3 | Engine | 24 | Godot replaced | 21 |
+| 31. Meshes and terrain | The cook's meshes and Terrain3D's clipmaps drawn far from the origin, from loose cooked files | Mesh render data, the Terrain rung, camera-relative cells at distance | REN-8 | Engine | 22 | Godot replaced | 22 |
+| 32. Animated characters | Godot's AnimationTree ported: the graph as data, parameters from components, evaluation in systems on the client; the graph editor and clip events; it may change or split at its kickoff | Animation graph and mixer, skinned extraction and rendering, skeleton and clip import, the animation editor | ANIM-1, CLI-5, REN-9, COOK-5, IMP-2, EDT-23 | Engine | 23 | Godot replaced | 23 |
 
-### Phase C · Foundations and the first additions (24–29)
+### Phase E · Prediction and gameplay APIs on test content (33–44)
 
-**Gate:** The entity API, cells, volumes and Lua work on test content; the camera frames it, and one button plays it.
+**Gate:** Two clients play together under lag with prediction, and every combat mechanism works with neutral content.
 
 | Slice | Runnable result | Proves | Packages | Owner | Was | Kind |
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| 24. Cells in the simulation | The client walks a cooked folder drawn as grey shaded collision; RunicServer, the editor and the client load cooked cells through one streaming path; ECS removal hooks | Cell streaming through content handlers, component lifecycle hooks, the Engine's physics-geometry extractor | ECS-4, CLI-11, STREAM-1 | Engine | 11c | Same |
-| 25. Volumes and queries | A capsule walks into a trigger volume and its entry and exit facts fire; a blocking volume stops it; a sensor on a moving platform reports its riders; rays and shape casts hit bodies and characters; the World dock lists volumes and who is inside them | Volume categories and authored IDs, volume bodies and volume facts, the runtime spatial index, gameplay queries, characters seen by sensors | WORLD-4, SIM-12, PHYS-5, PHYS-6, SIM-11 | Engine | 11d | Same |
-| 26. Entity API | Entity kinds, rare components, query kinds and guard-rail metrics, on top of ECS-4's hooks | The entity API's guard rails | ECS-5 | Engine | — | New |
-| 27. Lua scripting | A Lua script reacts to a trigger volume and changes a component and a state; editing it while RunicServer runs changes the behavior at the next tick; a runaway script is stopped and logged without stalling the tick; the editor shows a script error with its file and line | Lua VM per simulation, sandbox and budgets, the core bindings, development reload, annotations | SCR-1, SCR-2, SCR-3 | Engine | 11e | Same |
-| 28. Camera system | Shots, brain and blends; a camera per movement mode; collision and bounds; an impulse from a test trigger | Camera shots as definitions, the camera brain | CAM-1, CAM-2 | Engine | — | Added |
-| 29. Play configurations and game modules | One button starts a named set of simulations and clients on one machine; the game's modules load into the editor and the programs and reload after a C++ change | Play configurations, GameModule loading and reload | PLAY-1, GMOD-1 | Engine | 11a (part) | Added |
-
-### Phase D · Network and play (30–34)
-
-**Gate:** Two clients play together under lag, from one button.
-
-| Slice | Runnable result | Proves | Packages | Owner | Was | Kind |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| 30. Transport and online interfaces | RunicClient reaches RunicServer over GameNetworkingSockets, now in the Engine's Network, with the network conditioner; the online interfaces start with the Local backend, which issues and verifies local tickets; the integrity channel is ready for an optional client anticheat | Transport interface, the GameNetworkingSockets transport, the connect-ticket format, OnlineBackend and the Local backend | NET-1, NET-12, PTR-1, PTR-2, ONL-1, NET-9 | Engine | 12 | Changed |
-| 31. Replication and attach | Two clients see each other move; the editor attaches to the server and to each client and edits them live | Snapshots, quantization, interpolation, the attach channel, the attach docks | SIM-6, NET-2, NET-7, EDT-13 | Engine | 13 | Godot replaced |
-| 32. Multiplayer play mode | A play configuration starts a server and several clients with network presets; Simulate runs the open scene with the attach and clients, through the menus or straight into the game; a crashed play process shows its stack in the Problems panel | Multiplayer play configurations, Simulate, crash reports | PLAY-2 | Engine | 13 (part) | Added |
 | 33. Prediction | Movement stays responsive under the 150 ms preset, proven with a test Shared module | Shared-code prediction, reconciliation, movement modes | SIM-4, GPL-1, NET-3, CLI-3 | Engine | 14 | Game moved out |
 | 34. Prediction of other entities and rollback | A pushed crate and a grabbed dummy switch to predicted and back; a refused grab rolls back; predicted components roll back on their own | Prediction modes per entity, prediction switching, generic rollback | NET-13 | Engine | — | Added |
-
-### Phase E · Gameplay APIs on test content (35–44)
-
-**Gate:** Every combat mechanism works with neutral content.
-
-| Slice | Runnable result | Proves | Packages | Owner | Was | Kind |
-| :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | 35. Character state | A dummy has test attributes, pools and modifiers | Attribute API, modifiers, pools and the lifecycle API | GPL-2 | Engine | 15 | Game moved out |
 | 36. Tag requirements | A requirement block gates an action; a renamed tag still works | Tag requirements as data, renames with a redirect | TAG-1 | Engine | 15 (part) | Added |
 | 37. Ability toolkit | A test swing and a test projectile hit a dummy | Phase timelines, target slots, hit queries, ServerTime hits, the relation hook | CMB-1, CMB-2 | Engine | 16 | Game moved out |
@@ -116,7 +119,7 @@ The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c 
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
 | 45. World partitions | Walk across regions authored as Runic scenes, into a cave and up a cliff; terrain brushes retouch the terrain | World cooking from region scenes, packages, activation streaming, region tools, the Script component, terrain brushes | WORLD-3, ASSET-2, STREAM-2, COOK-3, EDT-7, EDT-8, EDT-17, EDT-27 | Engine | 21 | Godot replaced |
 | 46. Data layers | A test layer switches a scene's content when its flag flips | Data layers in three states, with their dock | LAYER-1 | Engine | 21 (part) | Added |
-| 47. Streamed world on screen | Cells' meshes and terrain drawn from client packages | Mesh render data and extractor, presenter instances, client packages | CORE-4, CLI-4, COOK-4 | Engine | 22 | Godot replaced |
+| 47. Streamed world on screen | Cells' meshes and terrain drawn from client packages | The mesh-instance extractor on the RenderData scene kinds of slice 29, presenter instances, client packages | CLI-4, COOK-4 | Engine | 22 | Godot replaced |
 | 48. PCG and the override layer | A test region's dressing comes from a graph in the Cooker; edits survive regeneration; the client grows grass | PCG graphs as data, the override layer, client-side grass | PCG-1, PCG-2, EDT-21 | Engine | — | Added |
 | 49. Interest | Interest with a test visibility function | Environment clock, light, visibility tiers, priority budgets, detail levels and focus | ENV-1, PRC-1, PRC-2, NET-4 | Engine | 25 | Game moved out |
 | 50. Night on screen | Darkness zones and night lighting | Light, environment and volume render data, extractors, lights and fog on the renderer | CORE-5, CLI-7, REN-10 | Engine | 25a | Godot replaced |
@@ -144,11 +147,11 @@ The review of 1 December 2026 gets new numbers: 11a is slice 15, 11b is 16, 11c 
 | 57. Quests | A persistent test quest driven by facts; a Lua condition passes the same tests as its C++ version | Quest runtime and API, NATS in the SDK and in the plugin's service port, Lua entries behind the registries | QST-1, QST-2, PSDK-3, PBND-4, SCR-5 | Engine, Platform | 30 | Game moved out |
 | 58. Navigation and spawning | Navigation and spawning across cells | Spawns, Recast cooking, Detour runtime | GPL-6, COOK-6, NAV-1 | Engine | 31 | Same |
 | 59. AI brains | A test NPC patrols, chases and returns | BehaviorTree.CPP adapter, intents, the command bridge | AI-1, AI-2 | Engine | 32 | Same |
-| 60. AI editor | Trees in a node editor; a live NPC inspected | The AI editor on imgui-node-editor, live debugging | EDT-11, EDT-12 | Engine | 35 | Godot replaced |
+| 60. AI editor | Trees in a node editor; a live NPC inspected | The AI editor on imgui-node-editor, live debugging, AI instrumentation (moved up from slice 64: the live debugger needs it) | EDT-11, EDT-12, AI-5 | Engine | 35 | Godot replaced |
 | 61. AI state layer | Routine, Alert, Combat and Return over the trees, edited in the AI editor | The state layer over behavior trees | AI-7 | Engine | 32 (part) | Added |
 | 62. Smart-object slots | Test NPCs sit, browse a stall and gather to watch an incident; a player and an NPC never take one seat | Slots with the interactions' reservation | AI-8, GPL-9 | Engine | — | Added |
 | 63. Perception at night | Perception at night with a test profile | Perception radii, AI lifecycle | PRC-3, AI-3 | Engine | 33 | Game moved out |
-| 64. Reactive combat | Reactive combat, with its trace | Reactive combat, AI instrumentation | AI-4, AI-5 | Engine | 34 | Same |
+| 64. Reactive combat | Reactive combat, with its trace | Reactive combat | AI-4 | Engine | 34 | Same |
 
 ### Phase I · Distributed simulation and scale (65–69)
 
@@ -204,9 +207,9 @@ Each Game slice starts after the Engine slices it needs (the After column) and n
 | G8. Combat prototype | The acceptance list below, with the HUD in RmlUi | Game systems end to end, the Game's crowd control, the first game UI | GSH-5, GCL-1 | Game | 19 | Slice 42 |
 | G9. Skills, items and effects as data | RunicGame's skills, items and effects as data with live reload | Game content on the registries and schemas | GCNT-1 | Game | 20 | Slices 43 and 44 |
 | G10. Arena prototype | Three classes fight 3v3 | Class variety on the combat systems, classes and skill trees as data | GSH-6 | Game | 20a | G8 and G9 |
-| G11. Camera rules | A shot per movement mode and combat framing | The Game's camera shots on the camera system | GCL-5 | Game | — | Slice 28 and G8 |
-| G12. First world UI | Names over heads, a prompt and a notice board | The Game's world UI | GCL-3 | Game | 23a | Slice 20 and G8 |
-| G13. Soundtrack and audio content | The soundtrack screens and the audio content | The Game's audio on the audio rung | GCL-2 | Game | 24 | Slices 19 and 21 |
+| G11. Camera rules | A shot per movement mode and combat framing | The Game's camera shots on the camera system | GCL-5 | Game | — | Slice 23 and G8 |
+| G12. First world UI | Names over heads, a prompt and a notice board | The Game's world UI | GCL-3 | Game | 23a | Slice 29 and G8 |
+| G13. Soundtrack and audio content | The soundtrack screens and the audio content | The Game's audio on the audio rung | GCL-2 | Game | 24 | Slices 28 and 30 |
 | G14. Visibility rules | RunicGame's visibility function on the interest system | The Game's visibility tiers | GSRV-10 | Game | 25 | Slice 49 |
 | G15. Characters, inventory and loot | Characters, inventory and loot in the Go services of Services/ | Character and Inventory services, loot grants | GSVC-1, GSVC-2, GSRV-1 | Game | 27, 28 | Slices 52 and 53 |
 | G16. First encounter | A boss phase and a cutscene | Encounters on GameplayFlow and cutscene shots | GSRV-2 | Game | 29 | Slices 55 and 56 |

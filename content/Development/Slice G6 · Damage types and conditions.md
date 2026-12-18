@@ -13,10 +13,10 @@ owners: "Game"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicGame/issues/61"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** G6 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#61](https://github.com/PedroVicente98/RunicGame/issues/61)
+**Slice:** G6 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Game · **Issue:** [RunicGame#61](https://github.com/PedroVicente98/RunicGame/issues/61)
 
 ← [[Slice G5 · First skills and relations]] · [[RunicGame — Development|All slices]] · [[Slice G7 · Defense]] →
 

@@ -13,10 +13,10 @@ owners: "Engine"
 phase: "E"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/342"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** 44 · **Phase:** [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|E · Gameplay APIs on test content (35–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#342](https://github.com/PedroVicente98/RunicEngine/issues/342)
+**Slice:** 44 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#342](https://github.com/PedroVicente98/RunicEngine/issues/342)
 
 ← [[Slice 43 · Data-driven content]] · [[RunicGame — Development|All slices]] · [[Slice 45 · World partitions]] →
 

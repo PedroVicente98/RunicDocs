@@ -1,24 +1,24 @@
 ---
-title: "Slice 19 · 2D canvas, text and UI"
+title: "Slice 28 · 2D canvas, text and UI"
 aliases:
-  - "Slice 19"
+  - "Slice 28"
 tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/b"
-slice: "19"
+  - "phase/d"
+slice: "28"
 status: "Not started"
 owners: "Engine"
-phase: "B"
+phase: "D"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/329"
-created: "2026-12-09"
-modified: "2026-12-09"
+created: "2026-12-18"
+modified: "2026-12-18"
 ---
 
-**Slice:** 19 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#329](https://github.com/PedroVicente98/RunicEngine/issues/329)
+**Slice:** 28 · **Phase:** [[Vertical-slice roadmap#Phase D · Godot parity (27–32)|D · Godot parity (27–32)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#329](https://github.com/PedroVicente98/RunicEngine/issues/329)
 
-← [[Slice 18 · Lighting and effects]] · [[RunicGame — Development|All slices]] · [[Slice 20 · World UI]] →
+← [[Slice 27 · Lighting and effects]] · [[RunicGame — Development|All slices]] · [[Slice 29 · World UI]] →
 
 **Runnable result:** Godot's canvas renderer and TextServer in Runic types; an RmlUi test screen bound to a view model; translated strings; Runic::UI draws batched, with the TextServer as RmlUi's font engine, and the UI targets are measured
 
@@ -27,6 +27,8 @@ modified: "2026-12-09"
 **Was (v4 number):** 19
 
 **Kind:** Godot replaced
+
+**Before 18 Dec 2026:** 19
 
 ### Packages
 

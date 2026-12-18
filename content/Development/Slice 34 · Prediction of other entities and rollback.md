@@ -6,17 +6,17 @@ tags:
   - "development"
   - "slice"
   - "progress/not-started"
-  - "phase/d"
+  - "phase/e"
 slice: "34"
 status: "Not started"
 owners: "Engine"
-phase: "D"
+phase: "E"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/338"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
-**Slice:** 34 · **Phase:** [[Vertical-slice roadmap#Phase D · Network and play (30–34)|D · Network and play (30–34)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#338](https://github.com/PedroVicente98/RunicEngine/issues/338)
+**Slice:** 34 · **Phase:** [[Vertical-slice roadmap#Phase E · Prediction and gameplay APIs on test content (33–44)|E · Prediction and gameplay APIs on test content (33–44)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#338](https://github.com/PedroVicente98/RunicEngine/issues/338)
 
 ← [[Slice 33 · Prediction]] · [[RunicGame — Development|All slices]] · [[Slice 35 · Character state]] →
 

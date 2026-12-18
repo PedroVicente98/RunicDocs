@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 Geometry answers spatial questions; Flecs answers what entities are, how they relate and which rules apply.
@@ -99,7 +99,7 @@ The outliner, the inspector and the attach docks list placed and data entities o
 | Category | Use for | Storage | Fragments | ns per change |
 | :---- | :---- | :---- | :---- | :---- |
 | Plain component | Dense data every entity of a kind has: velocity, a movement state | Flecs table, the default | Only when added or removed | 65 to 71 to add or remove, at the barrier |
-| Rare component (new) | Data few entities have, or that comes and goes often | Flecs DontFragment, outside the table; its queries are slower | No | Measured in slice 26 |
+| Rare component (new) | Data few entities have, or that comes and goes often | Flecs DontFragment, outside the table; its queries are slower | No | Measured in slice 25 |
 | Hot flag | Stunned, Mounted, InCombat | Toggle bit | No | 43 to 69 |
 | Relation, many targets | MountedOn(horse): thousands of possible horses | Exclusive, kept beside the table | No | 168 to 179 |
 | Relation, few targets | A team, a faction: a handful of targets | Exclusive; entities with one target stored together | Yes | 179 to 201 |
@@ -110,7 +110,7 @@ The outliner, the inspector and the attach docks list placed and data entities o
 
 Why it matters: in the ECS-2 benchmark, 2,000 entities changing 8 states per tick cost 0.84 to 1.28 ms as hot flags. As raw tags they cost 2.6 to 4.5 ms and split the entities across 256 tables, which every later query must visit.
 
-**Transform.** WorldTransform holds a 64-bit position and a 32-bit rotation; sizes, offsets and directions stay 32-bit. The renderer receives positions per cell, relative to the camera ([[Godot-derived code (Engine)#Translating versus rewriting the run-time cost|Godot-derived code]]). Attachments, such as a sword on a hand, arrive with animation (slice 23) as a parent relation plus a 32-bit local offset.
+**Transform.** WorldTransform holds a 64-bit position and a 32-bit rotation; sizes, offsets and directions stay 32-bit. The renderer receives positions per cell, relative to the camera ([[Godot-derived code (Engine)#Translating versus rewriting the run-time cost|Godot-derived code]]). Attachments, such as a sword on a hand, arrive with animation (slice 32) as a parent relation plus a 32-bit local offset.
 
 **Queries.** There are three kinds, and the API names which one you use:
 
@@ -134,7 +134,7 @@ Queries filtered by a hot flag or a relation, so a system walks only the entitie
 
 **Raw Flecs.** ECSNative stays the escape hatch: linked privately, listed at configure, never in a public header. When the same native use appears twice, it becomes a Runic API.
 
-**New work:** ECS-4 (slice 24) brings the removal hooks, which replace the physics bridge's count check. ECS-5 (slice 26) adds entity kinds, rare components, query kinds and the guard rails on top.
+**New work:** ECS-4 (slice 24) brings the removal hooks, which replace the physics bridge's count check. ECS-5 (slice 25) adds entity kinds, rare components, query kinds and the guard rails on top.
 
 ### Flecs rules
 

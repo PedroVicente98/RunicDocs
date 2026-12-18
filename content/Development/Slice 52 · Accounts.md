@@ -13,7 +13,7 @@ owners: "Engine, Platform"
 phase: "G"
 issue: "https://github.com/PedroVicente98/RunicPlatform/issues/31"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 **Slice:** 52 · **Phase:** [[Vertical-slice roadmap#Phase G · Services and delivery (51–54)|G · Services and delivery (51–54)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine, Platform · **Issue:** [RunicPlatform#31](https://github.com/PedroVicente98/RunicPlatform/issues/31)
@@ -37,7 +37,7 @@ modified: "2026-12-09"
 - [ ] **PCS-1** · Accounts and entitlements, GlobalPlayerId issue, login, connect tickets… · [RunicPlatform#13](https://github.com/PedroVicente98/RunicPlatform/issues/13) · not started
     - Accounts and entitlements, GlobalPlayerId issue, login, connect tickets signed with rotating keys whose public halves the simulations load
     - **Done when:** Login returns a signed ticket the simulation accepts
-    - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]], [[Slice 30 · Transport and online interfaces|PTR-2]]
+    - **Needs:** [[Slice 51 · Service foundation and the plugin|PSDK-2]], [[Slice 22a · Online interfaces|PTR-2]]
 - [ ] **PBND-1** · The plugin's service port · [RunicEngine#308](https://github.com/PedroVicente98/RunicEngine/issues/308) · not started
     - The plugin's service port: the Engine service port's backend with asynchronous gRPC calls; completions queued for the TickBoundary
     - **Done when:** A slow service never delays a tick

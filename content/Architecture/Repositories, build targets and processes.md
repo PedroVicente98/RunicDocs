@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-17"
+modified: "2026-12-18"
 ---
 
 Three repositories and three products: the RunicEngine is the editor, the runtime and the tools; the RunicPlatform is the online backend; a game such as RunicGame is a project the editor opens. The server never links rendering, player UI or editor code. Who owns what, and why, is in [[Engine, Platform and the game project (Engine, Platform, Game)]]; this note holds the build targets and the processes.
@@ -20,7 +20,7 @@ Three repositories and three products: the RunicEngine is the editor, the runtim
 
 No submodules: the project names the Engine version it wants and, for a source build, the Engine's path; Services/go.mod names the Go SDK version; for daily work the three repositories are sibling checkouts, with a CMake option for the plugin's C++ client SDK and a go.work for the Go SDK ([[Engine, Platform and the game project (Engine, Platform, Game)#Repositories and versions|Repositories and versions]]). The Engine pins its third-party libraries in external/ with SHA-256 and uses them as released.
 
-**The module tables below are the code's catalogs.** CI in each repository compares its CMake catalog with its table here (`checks.catalog_sync`), so each table keeps describing the code as it is, and the slice that changes a catalog changes its table in the same change: slice 0 did it for the Engine; G1 and G2 for RunicGame (GAME-0, GAME-1), and slices 30, 51 and 52 for the Platform's C++ (the transport moves to the Engine, the server bindings to the plugin). The layout they move to follows each table.
+**The module tables below are the code's catalogs.** CI in each repository compares its CMake catalog with its table here (`checks.catalog_sync`), so each table keeps describing the code as it is, and the slice that changes a catalog changes its table in the same change: slice 0 did it for the Engine; G1 and G2 for RunicGame (GAME-0, GAME-1), and slices 18, 22a, 51 and 52 for the Platform's C++ (the transport moves to the Engine, the server bindings to the plugin). The layout they move to follows each table.
 
 ### Engine modules
 
@@ -101,7 +101,7 @@ Each Game library target is created by the first package that writes into it (de
 
 ### Platform modules (Platform)
 
-The catalog of RunicPlatform's code today; slices 30, 51 and 52 move its C++ out (the transport and links to the Engine's Network, the server bindings to the Engine's RunicPlatform plugin), after which the Platform includes no Engine header.
+The catalog of RunicPlatform's code today; slices 18, 22a, 51 and 52 move its C++ out (the transport and links to the Engine's Network, the server bindings to the Engine's RunicPlatform plugin), after which the Platform includes no Engine header.
 
 | Module | Contains | Depends on | Packages |
 | :---- | :---- | :---- | :---- |
