@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (see [[About the Architecture]])
@@ -22,6 +22,7 @@ Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (se
   - [[Principles and performance targets#Planning budgets|Planning budgets]]
 - [[Engine, Platform and the game project (Engine, Platform, Game)]]
   - [[Engine, Platform and the game project (Engine, Platform, Game)#Three products|Three products]]
+  - [[Engine, Platform and the game project (Engine, Platform, Game)#Open core, paid tools and the marketplace|Open core, paid tools and the marketplace]]
   - [[Engine, Platform and the game project (Engine, Platform, Game)#Where each thing lives|Where each thing lives]]
   - [[Engine, Platform and the game project (Engine, Platform, Game)#The game project|The game project]]
   - [[Engine, Platform and the game project (Engine, Platform, Game)#Programs and names|Programs and names]]
