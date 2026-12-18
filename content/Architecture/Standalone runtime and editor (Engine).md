@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 RunicEngine is a standalone engine: no Godot runtime, editor, project format or build. Godot's code is copied once, from 4.7.2-stable (commit ed1daf0b), and rewritten in Runic types where it saves work ([[Godot-derived code (Engine)]]). Decided between 3 and 9 December 2026; the v4 design, in which Godot rendered, owned the window and was the editor, is in the archived [[Godot integration (Engine)]].
@@ -91,7 +91,8 @@ Decided on 6 December 2026. The editor never runs the game's rules in its own pr
 The RunicEditor is an ImGui application that owns its window, viewports and docks. It keeps every v4 tool and rebuilds what Godot's editor gave for free.
 
 * **Shell and styling.** ImGui's docking branch, pinned like the other libraries, under a thin Runic::EditorUI layer: theme tokens (colors, rounding, spacing, borders, fonts, sizes), an icon font and a panel API. A panel declares its title, icon, menu entries and contents; the shell lays it out and saves the layout. The theme is applied to every panel, always, in the code every panel shares, so no panel styles itself.
-* **Theme.** A JSON theme file with the tokens; the default is ImGui's dark style plus a light one; fonts are ImGui's default or TTF and OTF files named in the theme. A screen to edit the theme comes before the Engine is distributed.
+* **Theme.** A JSON theme file with the tokens; fonts are ImGui's default or TTF and OTF files named in the theme. The default since 18 December 2026 is **Stone**, the colors of Bearded Theme Monokai Stone (the owner's VS Code theme: the base #2A2D33 and the Monokai accents), flat and lightly rounded like VS Code; ImGui's dark style and a light one stay, and more themes follow. A screen to edit the theme comes before the Engine is distributed.
+* **Usability rules** (the owner, 18 December 2026). Information text (logs, values, paths, IDs) can be selected and copied with the mouse and Ctrl+C, as in the editors on the market; button, menu and tab labels cannot. Paths are picked in the system's file dialogs, and typing one stays possible. A setting has a sensible default and sits under Advanced instead of being asked up front (a new project's game namespace is "game"). No window draws past its edges: the shell keeps a growing window inside the screen. Something opened by mistake says what it is and offers the right action (a template opened as a project offers New from it).
 * **Windows, docking and multi-viewport,** on by default (decided 5 and 8 December 2026). A panel dragged out of the main window becomes an OS window created by ImGui's SDL3 backend; the main window alone has the menus and the custom title bar. Every OS window has its own swapchain, as Godot's RenderingDevice already presents to several windows. A dock-space API gives named layouts saved per user, "open in a new window" on any panel and one layout per workflow (scene, animation, AI, data).
 * **Viewports.** Each scene viewport is a render target with its own camera shown as an ImGui image; the scene can be open in several windows and viewports at once. Each extra view draws the scene again on the GPU, so unfocused views may run at a lower rate or resolution (a proposal).
 * **On Linux,** ImGui's SDL3 backend turns multi-viewport off on native Wayland: it allows viewports only on SDL's Windows, macOS and X11 drivers. XWayland decides only that: the editor asks SDL for its X11 driver first, so with XWayland SDL runs on X11 and ImGui turns viewports on; without it, SDL falls back to Wayland and panels dock but stay inside the main window. Clients keep SDL's default, which prefers native Wayland.

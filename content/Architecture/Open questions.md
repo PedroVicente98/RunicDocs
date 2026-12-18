@@ -35,6 +35,19 @@ These questions were collected on 13 November 2026 from the repositories' former
 | The channel numbers: cost X, the forced-move limit and the lowest dilation rate, placeholder values in settings until tested | Tests in slice 68a |
 | The edge in front of the simulations (relays against DDoS, or a gateway), re-evaluated against direct connection | When the launch plan is made (PINF-3) |
 
+### Business model of the Engine and the Platform
+
+The owner's model of 18 December 2026 ([[Engine, Platform and the game project (Engine, Platform, Game)#Open core, paid tools and the marketplace|Open core, paid tools and the marketplace]]); the owner is still working it out, so every row waits for the owner.
+
+| Question | Decided in |
+| :---- | :---- |
+| Which tools are paid and which stay open (the bot swarm is the first example; the line between "a game needs it to ship" and "a richer tool") | Owner |
+| The plans and their prices: Engine, Platform, the bundle, team plans; below the market | Owner |
+| How a paid module plugs in: a private repository found by the build (a folder the catalog reads, a plugin like RunicPlatform's, a package), and how its version follows the Engine's | Owner, then a contract session before the first paid module |
+| How a licence is checked (the Platform's entitlements, offline use, what happens when a subscription ends) | Owner, with the Platform's auth service |
+| The marketplace for templates and game modules: what is sold first (combat, quests, navigation, advanced water), its format, how a module declares what Engine version it needs | Owner |
+| The website that sells and manages subscriptions on the Platform's backend: its scope and when it is built | Owner |
+
 ### Game: areas the architecture does not name yet
 
 RunicGame::Shared and RunicGame::Server list some contents without an area (see [[Repositories, build targets and processes#Game modules|Game modules]]); until the owner names one, each is hosted where the table says.

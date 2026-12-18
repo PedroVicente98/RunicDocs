@@ -5,11 +5,17 @@ tags:
 source: "RunicGame — Complete MMORPG Vision"
 source_url: "https://docs.google.com/document/d/1BgyjnLHmloU-AswLXJO2lkD7R-jxIFSedYrKTsCNnqk/edit"
 created: "2026-10-13"
-modified: "2026-12-10"
+modified: "2026-12-18"
 ---
 
-> [!warning] Work in progress: everything here can change
-> The Vision is a set of theoretical ideas, open to change until each one is implemented and tested (decided 9 December 2026). The priority is a solid Engine with no conflicts; the Vision is polished once the Engine is done. Being redefined now: the faction system, and RunicGame's PvE and PvP model, which is open; the idea kept for now puts PvP at the center, with the open world always PvP and PvE only in instances ([[Factions, PvP and crime]]).
+> [!warning] The Vision is experimental: the focus is the Engine
+> The game's vision is still being orchestrated; the focus now is the Engine (the owner, 18 December 2026). Everything in the Vision is 100% experimental: ideas and hypotheses, an abstract picture of the game. Nothing is decided until the game is actually being made; only then does it become concrete, because development finds what does not work as imagined, polishes it into the game it should be and redirects the vision.
+>
+> **What the Vision is for.** Ideas keep coming while the Engine is built. Each one is written down here and checked against the Engine: whether it is technically possible, and if not, what the Engine would need or how the idea adapts. The Engine's goal stays extreme performance.
+>
+> **Conflicts.** Conflicts between ideas are recorded, but resolving them now is not a priority: many are not real conflicts, and how they behave in the game is unknown until it is played.
+>
+> Being redefined now: the faction system, and RunicGame's PvE and PvP model, which is open; the idea kept for now puts PvP at the center, with the open world always PvP and PvE only in instances ([[Factions, PvP and crime]]).
 
 Updated 30 October 2026 · Pedro. Rewritten in English from the Portuguese version of 13 October 2026, with every conflict recorded in [[RunicGame — Ideias]] resolved.
 

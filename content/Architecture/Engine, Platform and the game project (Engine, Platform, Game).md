@@ -7,7 +7,7 @@ tags:
   - "repo/game"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-18"
 ---
 
 Three products with clear owners: the RunicEngine runs any online game on its own, the RunicPlatform puts a game at scale, and a game is a project that the engine's editor opens. Decided on 8 and 9 December 2026, when the Engine became standalone (see [[Standalone runtime and editor (Engine)]]); it replaces the v4 wiring in which RunicGame was a superproject and the Platform implemented Engine interfaces.
@@ -46,6 +46,17 @@ flowchart LR
 * **They fit through Engine interfaces.** The Engine defines the online interfaces (accounts, directory, matchmaking, tickets, the service port, the coordinator link) and ships a Local implementation. The RunicPlatform plugin, inside the Engine, is the other implementation: the shape of Unreal's Online Services, with its Null plugin on one side and EOS on the other.
 * **The editor is the panel of the whole MMO.** Play starts servers, clients and bots; the Platform area starts the Platform locally (as processes or on a cluster), connects to a remote environment, shows services, facts, data and simulations, and allows live coding on remote simulations (see [[Development environments and the Platform console (Engine, Platform)]]).
 * **Simulations are automatic.** The developer declares each world's shape and a few hints; the coordinator splits and merges parts by load, and a crowded region gets channels (see [[Automatic simulations and channels (Engine, Platform)]]).
+
+### Open core, paid tools and the marketplace
+
+Decided by the owner on 18 December 2026, with every detail still open ([[Open questions#Business model of the Engine and the Platform|Open questions]]). It changes how the Engine and the Platform are sold, not what RunicGame sells to players ([[Business model, launch, visuals and audio]] stays the game's).
+
+* **Open core.** The Engine and the Platform stay open source (MIT) with everything a game needs to run: the runtime, the editor, the Importer and the Cooker, the SDKs, the services and their tools. Nothing a game needs to ship is behind a payment.
+* **Paid tools.** A subscription unlocks the more complex tools, which add to the open ones instead of replacing them. Examples the owner gave: in the Engine, a **bot swarm** (the open Engine starts bots, several client instances; the paid tool sends many, measures them and shows them in one screen: the list of bots, any bot's view rendered on click, its metrics and finer control, instead of many client windows); in the Platform, **dashboards and panels** with finer control of the infrastructure, richer user metrics, automated deploys and other automation and visualization.
+* **Subscriptions.** One for the Engine, one for the Platform, a bundle of both (the ecosystem), and team plans later. Prices are to be set, below the market: these are entry tools, and each paid tool is one already built for the project, packaged as a module.
+* **Paid modules plug in, they are not a fork.** The paid tools live in a private repository that plugs into the Engine (or the Platform) at build time, the way the RunicPlatform plugin does: the open code never depends on them, and they are never a copy of the open code that would have to be kept in step. How the build finds them and how a licence is checked are open.
+* **The marketplace.** Game systems are sold as templates and game modules that plug straight into the Engine: for example a combat system, a quest system, navigation, or advanced water (rivers, waves and navigation over them, kept apart from the Engine's base water API if the water system grows too complex). The Engine's test project shows the basic features working, and doubles as the example of how to build with them; complex systems are not given as examples, they are sold.
+* **Services and a website.** The subscriptions map onto Platform services; a website, separate from the Platform but using its backend, sells and manages them. Open: its design, the services involved and how entitlements reach the editor and the build.
 
 ### Where each thing lives
 
