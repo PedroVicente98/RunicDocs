@@ -11,11 +11,12 @@ slice: "47a"
 status: "Not started"
 owners: "Engine"
 phase: "F"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/364"
 created: "2026-12-26"
 modified: "2026-12-26"
 ---
 
-**Slice:** 47a · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 47a · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#364](https://github.com/PedroVicente98/RunicEngine/issues/364)
 
 ← [[Slice 47 · Streamed world on screen]] · [[RunicGame — Development|All slices]] · [[Slice 48 · PCG and the override layer]] →
 
@@ -27,15 +28,15 @@ modified: "2026-12-26"
 
 ### Packages
 
-- [ ] **REN-15** · GPU-driven culling: culling and indirect draws in compute with two-phase Hi-Z occlusion, beside Godot's CPU culling, which stays as the reference · no issue · not started
+- [ ] **REN-15** · GPU-driven culling · [RunicEngine#358](https://github.com/PedroVicente98/RunicEngine/issues/358) · not started
     - GPU-driven culling: culling and indirect draws in compute with two-phase Hi-Z occlusion, beside Godot's CPU culling, which stays as the reference
     - **Done when:** The visible image matches CPU culling's; the gain in the test city and forest is recorded; off, the renderer behaves as Godot's
     - **Needs:** [[Slice 14b · The Godot port|REN-6]], [[Slice 22 · Meshes and terrain|REN-8]]
-- [ ] **REN-16** · Cached shadow maps: the shadows of static geometry are kept between frames and only what moved is drawn again · no issue · not started
+- [ ] **REN-16** · Cached shadow maps · [RunicEngine#359](https://github.com/PedroVicente98/RunicEngine/issues/359) · not started
     - Cached shadow maps: the shadows of static geometry are kept between frames and only what moved is drawn again
     - **Done when:** Shadows match the uncached image; the GPU time saved in the test city is recorded; off, the renderer behaves as Godot's
     - **Needs:** [[Slice 14b · The Godot port|REN-6]], [[Slice 22 · Meshes and terrain|REN-8]]
-- [ ] **REN-17** · Upscalers beyond Godot's: DLSS, XeSS and newer FSR behind Godot's upscaler interface, on the motion vectors TAA uses; libraries used as released, each optional, with its license checked before it ships · no issue · not started
+- [ ] **REN-17** · DLSS, XeSS and newer FSR · [RunicEngine#360](https://github.com/PedroVicente98/RunicEngine/issues/360) · not started
     - Upscalers beyond Godot's: DLSS, XeSS and newer FSR behind Godot's upscaler interface, on the motion vectors TAA uses; libraries used as released, each optional, with its license checked before it ships
     - **Done when:** Each upscaler turns on where the GPU supports it and off everywhere else; the reference scenes run without them
     - **Needs:** [[Slice 14b · The Godot port|REN-6]]

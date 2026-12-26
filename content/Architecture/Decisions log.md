@@ -132,6 +132,7 @@ modified: "2026-12-26"
 | Event hub | EventHub stays the name: `Runic::Events::EventHub`, one per simulation, holding its event buffers and their ID sequence (owner, 10 December 2026) |
 | Phase A start | The owner reviewed v4's slices 1 to 11 on the preview branch: they merge into main as they are, Phase A works on its own branch and starts with the mirrored-placements fix (10 December 2026, [[Vertical-slice roadmap#Phase A starts · Close the preview branch|Phase A starts]]) |
 | Threading design | Delivered during Phase A, for the Engine, the Platform and how a game interacts and configures, and iterated with the owner until approved; the first version before the MainThreadQueue's contract (10 December 2026) |
+| Continuous development | A phase is built from one prompt that also resumes it, with the state in the phase's branch and the owner's review at the phase's gate; Phase B is the first after Phase A ([[Continuous development (Engine)]], 26 December 2026) |
 | Open now | The detailed threading design, delivered during Phase A; animation with Flecs, open until slice 23 with the recommendation holding until then; and RunicGame's channel hopping, PvE and PvP model and faction system, in the Vision; questions packages and the owner still have to settle are in [[Open questions]] |
 
 ---

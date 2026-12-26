@@ -50,7 +50,7 @@ modified: "2026-12-26"
     - More platforms: macOS on Metal and Windows on Direct3D 12, from Godot's drivers
     - **Done when:** Defined when the platforms are planned
     - **Needs:** [[Slice 2 · Render device|REN-1]]
-- [ ] **REN-18** · Ray-traced GI as an optional Ultra setting, on the device's ray tracing ported in REN-6 · no issue · not started
+- [ ] **REN-18** · Ray-traced GI · [RunicEngine#361](https://github.com/PedroVicente98/RunicEngine/issues/361) · not started
     - Ray-traced GI as an optional Ultra setting, on the device's ray tracing ported in REN-6
     - **Done when:** Defined when it is planned
     - **Needs:** [[Slice 47a · Graphics beyond Godot|REN-15]]

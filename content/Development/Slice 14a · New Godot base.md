@@ -11,11 +11,12 @@ slice: "14a"
 status: "Not started"
 owners: "Engine"
 phase: "B"
+issue: "https://github.com/PedroVicente98/RunicEngine/issues/362"
 created: "2026-12-26"
 modified: "2026-12-26"
 ---
 
-**Slice:** 14a · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|B · Godot parity (14a–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine
+**Slice:** 14a · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|B · Godot parity (14a–23)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#362](https://github.com/PedroVicente98/RunicEngine/issues/362)
 
 ← [[Slice 14 · Spatial index]] · [[RunicGame — Development|All slices]] · [[Slice 14b · The Godot port]] →
 
@@ -27,15 +28,15 @@ modified: "2026-12-26"
 
 ### Packages
 
-- [ ] **MATH-2** · Runic::Math on Godot 4.8: the 4.7.2 to 4.8 changes of the geometry files in its Origin table; origin lines and table updated · no issue · not started
+- [ ] **MATH-2** · Math on Godot 4.8 · [RunicEngine#353](https://github.com/PedroVicente98/RunicEngine/issues/353) · not started
     - Runic::Math on Godot 4.8: the 4.7.2 to 4.8 changes of the geometry files in its Origin table; origin lines and table updated
     - **Done when:** The convention and geometry tests pass; every derived file names 4.8-stable (6b1d992)
     - **Needs:** [[Slice 0 · Build without Godot|MATH-1]]
-- [ ] **REN-14** · The renderer on Godot 4.8: the 4.7.2 to 4.8 changes of every file in the renderer's Origin table (device, graph, Vulkan driver, shader language, storage, scene, scene shader, debug view modes), sorted into fix, performance, feature and refactor; the reference scenes rendered again by 4.8 · no issue · not started
+- [ ] **REN-14** · The renderer on Godot 4.8 · [RunicEngine#354](https://github.com/PedroVicente98/RunicEngine/issues/354) · not started
     - The renderer on Godot 4.8: the 4.7.2 to 4.8 changes of every file in the renderer's Origin table (device, graph, Vulkan driver, shader language, storage, scene, scene shader, debug view modes), sorted into fix, performance, feature and refactor; the reference scenes rendered again by 4.8
     - **Done when:** The first lit scene matches Godot 4.8's image within the tolerance; the validation layers are clean; every derived file names 4.8-stable (6b1d992)
     - **Needs:** [[Slice 8 · Moving entities|REN-5]], MATH-2
-- [ ] **IMP-3** · The Importer on Godot 4.8: the 4.7.2 to 4.8 changes of the Image code and the other files in its Origin table · no issue · not started
+- [ ] **IMP-3** · The Importer on Godot 4.8 · [RunicEngine#355](https://github.com/PedroVicente98/RunicEngine/issues/355) · not started
     - The Importer on Godot 4.8: the 4.7.2 to 4.8 changes of the Image code and the other files in its Origin table
     - **Done when:** The Importer's tests pass; every derived file names 4.8-stable (6b1d992); importing the test project again reports what changed
     - **Needs:** [[Slice 12 · Import and first cook|IMP-1]]

@@ -553,6 +553,8 @@ Claude Code builds the roadmap one slice at a time, and each slice one package a
 
 4. **Slice check** (once per slice). The runnable result is shown (by you, when it needs a window); pull requests from the slice branches run CI with both compilers; the branches merge into main in Needs order; the slice issue closes and the Development notes are regenerated. What later slices need to know goes into their packages’ issues and, when it changes the plan, into this vault.
 
+**A continuous run** (decided 26 December 2026) builds a whole phase from one prompt: the same steps in the same order, with the owner's approvals gathered at the phase's gate. Its rules, state and prompt are in [[Continuous development (Engine)]].
+
 Small packages, with a few hundred lines and no new public types, may combine the contract and implementation sessions.
 
 When a slice’s packages share one subsystem closely (networking, for example), the kickoff writes the contracts of all of them in one design pass, reviewed together as one set, and each contract session only adjusts its own package’s contract before its implementation. A walking skeleton (a thin end-to-end version of the whole slice first) is not used: it needs placeholders in other modules and throwaway code, and risky integrations are retired by spikes first, as GDT-1 retired LibGodot in v4.
@@ -615,6 +617,8 @@ RULES
 | A — vertical proof | The smallest real implementation that proves the module’s boundaries inside a roadmap slice | Every package starts here |
 | B — generalize | Broader interface and data coverage once a second real consumer exists | When a later slice needs more |
 | C — harden | Performance, scale, recovery, tooling, compatibility and adversarial tests | Battle scale, operations and pre-launch slices |
+
+**Modules ported from Godot are the exception to Stage A** (decided 26 December 2026): they come in whole, one to one, whatever the first consumer needs ([[Godot-derived code (Engine)#One to one]]).
 
 A consumer never waits for its dependency to reach Stage C; vertical slices validate the architecture first, then it is generalized and hardened.
 

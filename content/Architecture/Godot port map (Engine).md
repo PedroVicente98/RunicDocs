@@ -1,0 +1,467 @@
+---
+title: "Godot port map (Engine)"
+tags:
+  - "architecture"
+  - "repo/engine"
+source: "RunicEngine — Technical Architecture"
+created: "2026-12-26"
+modified: "2026-12-26"
+---
+
+Every Godot file of the ported modules, where it goes and which package brings it, so nothing is skipped in silence. The [[Godot parity table (Engine)]] says which techniques the Engine has; this map says which files they come from. The rules are in [[Godot-derived code (Engine)#One to one|One to one]] and the run that follows this map is in [[Continuous development (Engine)]].
+
+Made on 26 December 2026 from Godot 4.8-stable (6b1d992), its diff against 4.7.2-stable (ed1daf0b) and the origin lines of RunicEngine's branch stage-a-part-2 (225572a).
+
+* **Lines** count the .cpp and .h (or .glsl) together in 4.8, comments included. **4.8 diff** is what changed since 4.7.2.
+* **Runic today** is the file that already derives from it; it does not mean the file is complete. **Goes to** is the folder; the package's contract sets the file names.
+* **A package closes only when each of its files is read whole** and every function in it is ported, named in the parity table, or left out with a reason in the module's ARCHITECTURE.md.
+* A Godot file found on the way that has no row here gets one.
+
+### Slice 14a: files Phase A derived from
+
+Port the diff of each file, where Runic took the code it touches. Files with no change only get the new origin line.
+
+| Godot file | 4.8 diff | Runic file | Package |
+| :---- | ----: | :---- | :---- |
+| `core/io/image.cpp` | +406 −171 | `Importer/Source/Images/Image.cpp` | IMP-3 |
+| `core/io/image.h` | +45 −16 | `Importer/Public/Image.hpp` | IMP-3 |
+| `core/math/aabb.cpp` | +1 −1 | `Math/Source/Geometry/AABB.cpp` | MATH-2 |
+| `core/math/aabb.h` | +6 −2 | `Math/Public/AABB.hpp` | MATH-2 |
+| `core/math/basis.cpp` | +4 −4 | `Math/Source/Geometry/Basis.cpp` | MATH-2 |
+| `core/math/basis.h` | +1 −1 | `Math/Public/Basis.hpp` | MATH-2 |
+| `core/math/math_funcs.h` | +96 −74 | `Math/Source/Geometry/MathFunctions.cpp` | MATH-2 |
+| `core/math/projection.cpp` | +113 −1 | `Math/Public/Frustum.hpp`, `Math/Source/Geometry/Frustum.cpp`, `Renderer/Source/Scene/SceneMath.hpp` | REN-14 |
+| `core/math/rect2.h` | +28 −0 | `Math/Public/Rect.hpp`, `Math/Source/Geometry/Rect.cpp` | MATH-2 |
+| `core/string/ustring.cpp` | +112 −97 | `Renderer/Source/Shaders/ShaderStrings.cpp` | REN-14 |
+| `core/string/ustring.h` | +50 −35 | `Renderer/Source/Shaders/ShaderStrings.hpp` | REN-14 |
+| `drivers/png/png_driver_common.cpp` | +4 −1 | `Importer/Source/Images/ImageLoaders.cpp` | IMP-3 |
+| `drivers/vulkan/rendering_context_driver_vulkan.cpp` | +3 −0 | `Renderer/Source/Drivers/Vulkan/VulkanContext.cpp` | REN-14 |
+| `drivers/vulkan/rendering_device_driver_vulkan.cpp` | +118 −21 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp` | REN-14 |
+| `drivers/vulkan/rendering_device_driver_vulkan.h` | +4 −1 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` | REN-14 |
+| `editor/import/3d/resource_importer_scene.cpp` | +146 −80 | `Importer/Source/Gltf/GltfImport.cpp` | IMP-3 |
+| `modules/etcpak/image_compress_etcpak.cpp` | +10 −14 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
+| `scene/resources/material.cpp` | +81 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | +230 −80 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
+| `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | +39 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/renderer_compositor_rd.cpp` | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/shader_rd.cpp` | +37 −21 | `Renderer/Source/Shaders/ShaderTemplate.cpp` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/area_lights_inc.glsl` | +3 −3 | `Renderer/Source/Shaders/Scene/area_lights_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl` | +6 −46 | `Renderer/Source/Shaders/BuiltIn/integrate_dfg.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl` | +180 −87 | `Renderer/Source/Shaders/Scene/forward_clustered/scene_forward_clustered.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered_inc.glsl` | +28 −8 | `Renderer/Source/Shaders/Scene/forward_clustered/scene_forward_clustered_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/light_data_inc.glsl` | +2 −1 | `Renderer/Source/Shaders/Scene/light_data_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/scene_data_inc.glsl` | +10 −6 | `Renderer/Source/Shaders/Scene/scene_data_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/scene_forward_gi_inc.glsl` | +2 −2 | `Renderer/Source/Shaders/Scene/scene_forward_gi_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl` | +11 −13 | `Renderer/Source/Shaders/Scene/scene_forward_lights_inc.glsl` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | +42 −8 | `Renderer/Source/Scene/RenderForwardClustered.cpp`, `Renderer/Source/Scene/SceneCull.cpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` | +45 −5 | `Renderer/Source/Shaders/MaterialShader.cpp`, `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/material_storage.h` | +5 −0 | `Renderer/Source/Scene/SceneMath.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp` | +74 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp` | +11 −0 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/texture_storage.cpp` | +287 −72 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` | REN-14 |
+| `servers/rendering/renderer_scene_cull.cpp` | +115 −89 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp` | REN-14 |
+| `servers/rendering/rendering_device.cpp` | +414 −132 | `Renderer/Source/Device/RenderDevice.cpp` | REN-14 |
+| `servers/rendering/rendering_device.h` | +29 −5 | `Renderer/Source/Device/DeviceResources.hpp` | REN-14 |
+| `servers/rendering/rendering_device_driver.h` | +15 −2 | `Renderer/Source/Device/DeviceDriver.hpp` | REN-14 |
+| `servers/rendering/rendering_device_graph.cpp` | +59 −8 | `Renderer/Source/Device/RenderGraph.cpp` | REN-14 |
+| `servers/rendering/rendering_device_graph.h` | +9 −1 | `Renderer/Source/Device/RenderGraph.hpp` | REN-14 |
+| `servers/rendering/rendering_server.cpp` | +26 −3 | `Renderer/Source/Storage/MeshStorage.cpp` | REN-14 |
+| `servers/rendering/rendering_shader_container.cpp` | +51 −18 | `Renderer/Source/Shaders/ShaderReflection.cpp` | REN-14 |
+| `servers/rendering/shader_compiler.cpp` | +52 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp` | REN-14 |
+| `servers/rendering/shader_compiler.h` | +3 −0 | `Renderer/Source/Shaders/ShaderCompiler.hpp` | REN-14 |
+| `servers/rendering/shader_language.cpp` | +286 −193 | `Renderer/Source/Shaders/ShaderLanguage.cpp` | REN-14 |
+| `servers/rendering/shader_language.h` | +26 −8 | `Renderer/Source/Shaders/ShaderLanguage.hpp` | REN-14 |
+| `servers/rendering/shader_preprocessor.cpp` | +48 −38 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp` | REN-14 |
+| `servers/rendering/shader_types.cpp` | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp` | REN-14 |
+
+**50 files changed** (+3,405 −1,469); 19 did not: `plane.cpp`, `plane.h`, `vector3.cpp`, `rendering_context_driver_vulkan.h`, `register_types.cpp`, `tone_mapper.cpp`, `blit.glsl`, `cluster_data_inc.glsl`, `decal_data_inc.glsl`, `tonemap.glsl`, `half_inc.glsl`, `oct_inc.glsl`, `scene_forward_aa_inc.glsl`, `scene_forward_vertex_lights_inc.glsl`, `shader_expression.cpp`, `shader_expression.h`, `shader_types.h`, `shader_warnings.cpp`, `shader_warnings.h`.
+
+**New in 4.8 with no Phase A file** (screen-space contact shadows, multi-bounce AO, texture streaming, trails, bicubic filtering) comes in slice 14b with its checkpoint, not in 14a. A diff that touches a ported file only to call one of them waits for that checkpoint.
+
+### Slice 14b: whole modules
+
+| Part | Files or pairs | Lines in 4.8 |
+| :---- | ----: | ----: |
+| REN-6 · checkpoint 1 · Device, shaders and storage | 62 | 95,707 |
+| REN-6 · checkpoint 2 · Scene culling | 6 | 10,041 |
+| REN-6 · checkpoint 3 · Clusters, lights and shadows | 13 | 7,931 |
+| REN-6 · checkpoint 4 · Sky, fog and GI | 26 | 18,470 |
+| REN-6 · checkpoint 5 · Effects, antialiasing and upscaling | 61 | 16,603 |
+| REN-6 · checkpoint 6 · Decals, particles, skeletons, trails, streaming | 13 | 11,001 |
+| REN-6 · checkpoint 7 · Ubershaders and pipeline compiles | 2 | 373 |
+| REN-7 · 2D canvas | 7 | 9,466 |
+| TXT-1 · Text | 10 | 16,279 |
+| AUD-3 · Server and streams | 20 | 10,931 |
+| AUD-3 · Effects | 19 | 5,855 |
+| AUD-3 · Drivers | 4 | 3,553 |
+| ANIM-1 · Animation | 9 | 19,929 |
+| IMP-4 · Mesh LODs at import | 1 | 1,725 |
+| **Total** | **253** | **227,864** |
+
+The lines are what has to be read, not what has to be written: Godot's API, bindings and comments shrink on the way, and slices 2 to 5 already ported part of checkpoint 1.
+
+#### REN-6 · checkpoint 1 · Device, shaders and storage
+
+Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/Source/Storage`, `Renderer/Source/Scene`, `Renderer/Source/Shaders`. Large files are shared: `render_forward_clustered`, `mesh_storage`, `texture_storage`, `material_storage` and `renderer_scene_render_rd` start here, and each later checkpoint adds the parts it needs. `area_lights` and probes live in `light_storage` (checkpoint 3); decals in `texture_storage` (checkpoint 6).
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `drivers/vulkan/godot_vulkan` | 44 | — | — |
+| `drivers/vulkan/rendering_context_driver_vulkan` | 1,323 | +3 −0 | `Renderer/Source/Drivers/Vulkan/VulkanContext.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
+| `drivers/vulkan/rendering_device_driver_vulkan` | 8,441 | +122 −22 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` |
+| `drivers/vulkan/rendering_shader_container_vulkan` | 189 | +7 −3 | — |
+| `drivers/vulkan/vulkan_hooks` | 98 | — | — |
+| `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
+| `servers/rendering/instance_uniforms` | 256 | — | — |
+| `servers/rendering/multi_uma_buffer` | 417 | — | — |
+| `servers/rendering/renderer_compositor` | 165 | — | — |
+| `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered` | 6,338 | +255 −85 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
+| `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered` | 1,481 | +45 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` |
+| `servers/rendering/renderer_rd/framebuffer_cache_rd` | 386 | — | — |
+| `servers/rendering/renderer_rd/pipeline_cache_rd` | 220 | — | — |
+| `servers/rendering/renderer_rd/renderer_compositor_rd` | 573 | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` |
+| `servers/rendering/renderer_rd/renderer_scene_render_rd` | 2,294 | +28 −42 | — |
+| `servers/rendering/renderer_rd/shader_rd` | 1,545 | +41 −21 | `Renderer/Source/Shaders/ShaderTemplate.cpp` |
+| `servers/rendering/renderer_rd/shaders/blit.glsl` | 191 | — | `Renderer/Source/Shaders/BuiltIn/blit.glsl` |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl` | 43 | — | — |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl` | 116 | +6 −46 | `Renderer/Source/Shaders/BuiltIn/integrate_dfg.glsl` |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered.glsl` | 3,226 | +180 −87 | `Renderer/Source/Shaders/Scene/forward_clustered/scene_forward_clustered.glsl` |
+| `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered_inc.glsl` | 533 | +28 −8 | `Renderer/Source/Shaders/Scene/forward_clustered/scene_forward_clustered_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/half_inc.glsl` | 43 | — | `Renderer/Source/Shaders/Scene/half_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/oct_inc.glsl` | 51 | — | `Renderer/Source/Shaders/Scene/oct_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/samplers_inc.glsl` | 12 | — | — |
+| `servers/rendering/renderer_rd/shaders/scene_data_inc.glsl` | 88 | +10 −6 | `Renderer/Source/Shaders/Scene/scene_data_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/tex_blit.glsl` | 131 | +5 −2 | — |
+| `servers/rendering/renderer_rd/storage_rd/forward_id_storage` | 66 | — | — |
+| `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Scene/SceneMath.hpp`, `Renderer/Source/Shaders/MaterialShader.cpp`, `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | — |
+| `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — |
+| `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | — |
+| `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
+| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
+| `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | — |
+| `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
+| `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | — |
+| `servers/rendering/rendering_context_driver` | 382 | — | — |
+| `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Source/Device/DeviceResources.hpp`, `Renderer/Source/Device/RenderDevice.cpp` |
+| `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | — |
+| `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.hpp` |
+| `servers/rendering/rendering_device_enums` | 46 | — | — |
+| `servers/rendering/rendering_device_graph` | 3,853 | +68 −9 | `Renderer/Source/Device/RenderGraph.cpp`, `Renderer/Source/Device/RenderGraph.hpp` |
+| `servers/rendering/rendering_server_enums` | 959 | +15 −1 | — |
+| `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Shaders/ShaderReflection.cpp` |
+| `servers/rendering/rendering_shader_library` | 54 | — | — |
+| `servers/rendering/shader_compiler` | 1,858 | +55 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp`, `Renderer/Source/Shaders/ShaderCompiler.hpp` |
+| `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` |
+| `servers/rendering/shader_include_db` | 167 | — | — |
+| `servers/rendering/shader_language` | 13,631 | +312 −201 | `Renderer/Source/Shaders/ShaderLanguage.cpp`, `Renderer/Source/Shaders/ShaderLanguage.hpp` |
+| `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp` |
+| `servers/rendering/shader_types` | 626 | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp`, `Renderer/Source/Shaders/ShaderTypes.hpp` |
+| `servers/rendering/shader_warnings` | 242 | — | `Renderer/Source/Shaders/ShaderWarnings.cpp`, `Renderer/Source/Shaders/ShaderWarnings.hpp` |
+| `servers/rendering/storage/material_storage` | 104 | — | — |
+| `servers/rendering/storage/mesh_storage` | 789 | +7 −2 | — |
+| `servers/rendering/storage/render_data` | 89 | — | — |
+| `servers/rendering/storage/render_scene_buffers` | 197 | — | — |
+| `servers/rendering/storage/render_scene_data` | 94 | — | — |
+| `servers/rendering/storage/texture_storage` | 218 | +4 −0 | — |
+| `servers/rendering/storage/utilities` | 261 | — | — |
+| `servers/rendering/storage/variant_converters` | 320 | — | — |
+
+#### REN-6 · checkpoint 2 · Scene culling
+
+Goes to `Renderer/Source/Scene`. Mesh LOD selection and the instancing of repeated elements are in `render_forward_clustered` (listed in checkpoint 1); they are ported and checked here.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `core/math/dynamic_bvh` | 922 | +128 −120 | — |
+| `modules/raycast/raycast_occlusion_cull` | 868 | — | — |
+| `servers/rendering/renderer_geometry_instance` | 302 | +1 −1 | — |
+| `servers/rendering/renderer_scene_cull` | 6,005 | +127 −98 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp` |
+| `servers/rendering/renderer_scene_occlusion_cull` | 437 | — | — |
+| `servers/rendering/rendering_light_culler` | 1,507 | +35 −124 | — |
+
+#### REN-6 · checkpoint 3 · Clusters, lights and shadows
+
+Goes to `Renderer/Source/Scene`, `Renderer/Source/Storage`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `servers/rendering/renderer_rd/cluster_builder_rd` | 1,030 | — | — |
+| `servers/rendering/renderer_rd/shaders/area_lights_inc.glsl` | 397 | +3 −3 | `Renderer/Source/Shaders/Scene/area_lights_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/cluster_data_inc.glsl` | 3 | — | `Renderer/Source/Shaders/Scene/cluster_data_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/cluster_debug.glsl` | 115 | — | — |
+| `servers/rendering/renderer_rd/shaders/cluster_render.glsl` | 163 | +29 −30 | — |
+| `servers/rendering/renderer_rd/shaders/cluster_store.glsl` | 119 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/cube_to_dp.glsl` | 81 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/shadow_frustum.glsl` | 41 | — | — |
+| `servers/rendering/renderer_rd/shaders/light_data_inc.glsl` | 93 | +2 −1 | `Renderer/Source/Shaders/Scene/light_data_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl` | 1,451 | +11 −13 | `Renderer/Source/Shaders/Scene/scene_forward_lights_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/scene_forward_vertex_lights_inc.glsl` | 83 | — | `Renderer/Source/Shaders/Scene/scene_forward_vertex_lights_inc.glsl` |
+| `servers/rendering/renderer_rd/storage_rd/light_storage` | 4,138 | +51 −9 | `Renderer/Source/Scene/RenderForwardClustered.cpp`, `Renderer/Source/Scene/SceneCull.cpp` |
+| `servers/rendering/storage/light_storage` | 217 | +4 −0 | — |
+
+#### REN-6 · checkpoint 4 · Sky, fog and GI
+
+Goes to `Renderer/Source/Environment`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `scene/resources/3d/sky_material` | 1,078 | — | — |
+| `servers/rendering/environment/renderer_fog` | 54 | — | — |
+| `servers/rendering/environment/renderer_gi` | 92 | — | — |
+| `servers/rendering/renderer_rd/environment/fog` | 1,608 | — | — |
+| `servers/rendering/renderer_rd/environment/gi` | 5,181 | +32 −22 | — |
+| `servers/rendering/renderer_rd/environment/sky` | 2,088 | +218 −162 | — |
+| `servers/rendering/renderer_rd/shaders/effects/cube_to_octmap.glsl` | 39 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/octmap_downsampler.glsl` | 78 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/octmap_filter.glsl` | 258 | +2 −2 | — |
+| `servers/rendering/renderer_rd/shaders/effects/octmap_roughness.glsl` | 87 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/octmap_roughness_inc.glsl` | 49 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/gi.glsl` | 789 | +3 −3 | — |
+| `servers/rendering/renderer_rd/shaders/environment/sdfgi_debug.glsl` | 183 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/sdfgi_debug_probes.glsl` | 243 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/sdfgi_direct_light.glsl` | 575 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/sdfgi_integrate.glsl` | 621 | +3 −3 | — |
+| `servers/rendering/renderer_rd/shaders/environment/sdfgi_preprocess.glsl` | 1,064 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/sky.glsl` | 318 | +3 −1 | — |
+| `servers/rendering/renderer_rd/shaders/environment/volumetric_fog.glsl` | 303 | +3 −3 | — |
+| `servers/rendering/renderer_rd/shaders/environment/volumetric_fog_process.glsl` | 889 | +3 −4 | — |
+| `servers/rendering/renderer_rd/shaders/environment/voxel_gi.glsl` | 710 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/voxel_gi_debug.glsl` | 184 | — | — |
+| `servers/rendering/renderer_rd/shaders/environment/voxel_gi_sdf.glsl` | 180 | — | — |
+| `servers/rendering/renderer_rd/shaders/giprobe_write.glsl` | 275 | — | — |
+| `servers/rendering/renderer_rd/shaders/scene_forward_gi_inc.glsl` | 242 | +2 −2 | `Renderer/Source/Shaders/Scene/scene_forward_gi_inc.glsl` |
+| `servers/rendering/storage/environment_storage` | 1,282 | — | — |
+
+#### REN-6 · checkpoint 5 · Effects, antialiasing and upscaling
+
+Goes to `Renderer/Source/Effects`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `servers/rendering/renderer_rd/effects/bokeh_dof` | 623 | — | — |
+| `servers/rendering/renderer_rd/effects/copy_effects` | 1,887 | +4 −11 | — |
+| `servers/rendering/renderer_rd/effects/debug_effects` | 475 | — | — |
+| `servers/rendering/renderer_rd/effects/fsr` | 201 | — | — |
+| `servers/rendering/renderer_rd/effects/fsr2` | 1,076 | — | — |
+| `servers/rendering/renderer_rd/effects/luminance` | 371 | — | — |
+| `servers/rendering/renderer_rd/effects/motion_vectors_store` | 157 | — | — |
+| `servers/rendering/renderer_rd/effects/resolve` | 252 | — | — |
+| `servers/rendering/renderer_rd/effects/roughness_limiter` | 140 | — | — |
+| `servers/rendering/renderer_rd/effects/smaa` | 383 | +8 −4 | — |
+| `servers/rendering/renderer_rd/effects/spatial_upscaler` | 45 | — | — |
+| `servers/rendering/renderer_rd/effects/ss_effects` | 2,538 | +196 −0 | — |
+| `servers/rendering/renderer_rd/effects/taa` | 190 | — | — |
+| `servers/rendering/renderer_rd/effects/tone_mapper` | 619 | — | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
+| `servers/rendering/renderer_rd/effects/vrs` | 230 | +4 −4 | — |
+| `servers/rendering/renderer_rd/shaders/bicubic_filter_inc.glsl` | 58 | +58 −0 | — |
+| `servers/rendering/renderer_rd/shaders/effects/bokeh_dof.glsl` | 230 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/bokeh_dof_inc.glsl` | 42 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/copy.glsl` | 294 | +2 −2 | — |
+| `servers/rendering/renderer_rd/shaders/effects/copy_to_fb.glsl` | 194 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_accumulate_pass.glsl` | 8 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_autogen_reactive_pass.glsl` | 8 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_compute_luminance_pyramid_pass.glsl` | 7 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_depth_clip_pass.glsl` | 8 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_lock_pass.glsl` | 7 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_rcas_pass.glsl` | 7 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_reconstruct_previous_depth_pass.glsl` | 8 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr2/fsr2_tcr_autogen_pass.glsl` | 8 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/fsr_upscale.glsl` | 175 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/luminance_reduce.glsl` | 82 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/motion_vector_inc.glsl` | 6 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/motion_vectors.glsl` | 98 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/motion_vectors_store.glsl` | 32 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/resolve.glsl` | 236 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/roughness_limiter.glsl` | 70 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_contact_shadows.glsl` | 235 | +235 −0 | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_reflection.glsl` | 329 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_reflection_downsample.glsl` | 59 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_reflection_filter.glsl` | 131 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_reflection_hiz.glsl` | 45 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/screen_space_reflection_resolve.glsl` | 99 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/smaa_blending.glsl` | 145 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/smaa_edge_detection.glsl` | 120 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/smaa_weight_calculation.glsl` | 376 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/specular_merge.glsl` | 80 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ss_effects_downsample.glsl` | 224 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssao.glsl` | 481 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssao_blur.glsl` | 154 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssao_importance_map.glsl` | 123 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssao_interleave.glsl` | 119 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssil.glsl` | 440 | +2 −2 | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssil_blur.glsl` | 144 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssil_importance_map.glsl` | 125 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/ssil_interleave.glsl` | 122 | +1 −1 | — |
+| `servers/rendering/renderer_rd/shaders/effects/subsurface_scattering.glsl` | 189 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/taa_resolve.glsl` | 385 | — | — |
+| `servers/rendering/renderer_rd/shaders/effects/tonemap.glsl` | 955 | — | `Renderer/Source/Shaders/BuiltIn/tonemap.glsl` |
+| `servers/rendering/renderer_rd/shaders/effects/vrs.glsl` | 93 | — | — |
+| `servers/rendering/renderer_rd/shaders/scene_forward_aa_inc.glsl` | 58 | — | `Renderer/Source/Shaders/Scene/scene_forward_aa_inc.glsl` |
+| `servers/rendering/storage/camera_attributes_storage` | 316 | — | — |
+| `servers/rendering/storage/compositor_storage` | 291 | — | — |
+
+#### REN-6 · checkpoint 6 · Decals, particles, skeletons, trails, streaming
+
+Goes to `Renderer/Source/Storage`, `Renderer/Source/Effects`. From `trail_3d` and `line_base_3d` the mesh and update code comes over, not the nodes.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `modules/texture_streaming/texture_streaming` | 1,571 | +1571 −0 | — |
+| `scene/3d/line_base_3d` | 120 | +120 −0 | — |
+| `scene/3d/trail_3d` | 1,259 | +1259 −0 | — |
+| `scene/resources/particle_process_material` | 3,432 | +19 −8 | — |
+| `servers/rendering/renderer_rd/effects/sort_effects` | 186 | — | — |
+| `servers/rendering/renderer_rd/shaders/decal_data_inc.glsl` | 17 | — | `Renderer/Source/Shaders/Scene/decal_data_inc.glsl` |
+| `servers/rendering/renderer_rd/shaders/effects/sort.glsl` | 205 | — | — |
+| `servers/rendering/renderer_rd/shaders/particles.glsl` | 678 | — | — |
+| `servers/rendering/renderer_rd/shaders/particles_copy.glsl` | 354 | +8 −4 | — |
+| `servers/rendering/renderer_rd/shaders/scene_forward_streaming_inc.glsl` | 24 | +24 −0 | — |
+| `servers/rendering/renderer_rd/shaders/skeleton.glsl` | 313 | — | — |
+| `servers/rendering/renderer_rd/storage_rd/particles_storage` | 2,699 | +16 −10 | — |
+| `servers/rendering/storage/particles_storage` | 143 | — | — |
+
+#### REN-6 · checkpoint 7 · Ubershaders and pipeline compiles
+
+Goes to `Renderer/Source/Shaders`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `servers/rendering/renderer_rd/pipeline_deferred_rd` | 131 | — | — |
+| `servers/rendering/renderer_rd/pipeline_hash_map_rd` | 242 | — | — |
+
+#### REN-7 · 2D canvas
+
+Goes to `Renderer/Source/Canvas`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `servers/rendering/renderer_canvas_cull` | 3,260 | — | — |
+| `servers/rendering/renderer_canvas_render` | 699 | +1 −3 | — |
+| `servers/rendering/renderer_rd/renderer_canvas_render_rd` | 4,135 | +6 −3 | — |
+| `servers/rendering/renderer_rd/shaders/canvas.glsl` | 860 | — | — |
+| `servers/rendering/renderer_rd/shaders/canvas_occlusion.glsl` | 130 | — | — |
+| `servers/rendering/renderer_rd/shaders/canvas_sdf.glsl` | 179 | — | — |
+| `servers/rendering/renderer_rd/shaders/canvas_uniforms_inc.glsl` | 203 | — | — |
+
+#### TXT-1 · Text
+
+Goes to `Text/Source`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `core/string/optimized_translation` | 465 | +55 −43 | — |
+| `core/string/translation` | 387 | — | — |
+| `core/string/translation_domain` | 678 | — | — |
+| `core/string/translation_server` | 964 | — | — |
+| `modules/text_server_adv/icu_data/icudata_stub` | 63 | — | — |
+| `modules/text_server_adv/script_iterator` | 273 | +2 −0 | — |
+| `modules/text_server_adv/text_server_adv` | 9,684 | +106 −21 | — |
+| `modules/text_server_adv/thorvg_svg_in_ot` | 456 | +2 −0 | — |
+| `servers/text/text_server` | 3,180 | +13 −5 | — |
+| `servers/text/text_server_dummy` | 129 | +1 −0 | — |
+
+#### AUD-3 · Server and streams
+
+Goes to `Audio/Source/Server`. From `audio_stream_player_3d` only the attenuation, panning and Doppler math comes over, not the node. Generator, polyphonic, randomizer and microphone streams wait for the owner ([[Godot parity table (Engine)#Next to the ported modules]]).
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `modules/mp3/audio_stream_mp3` | 511 | +25 −32 | — |
+| `modules/vorbis/audio_stream_ogg_vorbis` | 914 | +6 −17 | — |
+| `scene/3d/audio_stream_player_3d` | 1,204 | +31 −33 | — |
+| `scene/resources/audio/audio_stream` | 576 | +576 −0 | — |
+| `scene/resources/audio/audio_stream_generator` | 354 | +354 −0 | — |
+| `scene/resources/audio/audio_stream_microphone` | 238 | +238 −0 | — |
+| `scene/resources/audio/audio_stream_polyphonic` | 491 | +491 −0 | — |
+| `scene/resources/audio/audio_stream_randomizer` | 560 | +560 −0 | — |
+| `scene/resources/audio/audio_stream_wav` | 1,572 | +1572 −0 | — |
+| `servers/audio/audio_bus_layout` | 229 | +229 −0 | — |
+| `servers/audio/audio_driver` | 424 | +424 −0 | — |
+| `servers/audio/audio_driver_dummy` | 235 | +1 −1 | — |
+| `servers/audio/audio_effect` | 122 | +2 −2 | — |
+| `servers/audio/audio_filter_sw` | 385 | — | — |
+| `servers/audio/audio_frame` | 152 | +152 −0 | — |
+| `servers/audio/audio_rb_resampler` | 446 | +2 −2 | — |
+| `servers/audio/audio_server` | 2,371 | +142 −609 | — |
+| `servers/audio/audio_server_constants` | 46 | +46 −0 | — |
+| `servers/audio/audio_server_enums` | 57 | +57 −0 | — |
+| `servers/audio/audio_server_types` | 44 | +44 −0 | — |
+
+#### AUD-3 · Effects
+
+Goes to `Audio/Source/Effects`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `servers/audio/effects/audio_effect_amplify` | 151 | — | — |
+| `servers/audio/effects/audio_effect_capture` | 218 | +1 −1 | — |
+| `servers/audio/effects/audio_effect_chorus` | 493 | +5 −5 | — |
+| `servers/audio/effects/audio_effect_compressor` | 317 | +3 −20 | — |
+| `servers/audio/effects/audio_effect_delay` | 440 | +2 −2 | — |
+| `servers/audio/effects/audio_effect_distortion` | 273 | +2 −2 | — |
+| `servers/audio/effects/audio_effect_eq` | 234 | +1 −1 | — |
+| `servers/audio/effects/audio_effect_filter` | 356 | +14 −0 | — |
+| `servers/audio/effects/audio_effect_hard_limiter` | 248 | +1 −1 | — |
+| `servers/audio/effects/audio_effect_limiter` | 212 | — | — |
+| `servers/audio/effects/audio_effect_panner` | 140 | +12 −2 | — |
+| `servers/audio/effects/audio_effect_phaser` | 264 | +5 −5 | — |
+| `servers/audio/effects/audio_effect_pitch_shift` | 483 | +1 −1 | — |
+| `servers/audio/effects/audio_effect_record` | 391 | +2 −2 | — |
+| `servers/audio/effects/audio_effect_reverb` | 296 | — | — |
+| `servers/audio/effects/audio_effect_spectrum_analyzer` | 357 | — | — |
+| `servers/audio/effects/audio_effect_stereo_enhance` | 228 | — | — |
+| `servers/audio/effects/eq_filter` | 299 | — | — |
+| `servers/audio/effects/reverb_filter` | 455 | +1 −1 | — |
+
+#### AUD-3 · Drivers
+
+Goes to `Audio/Source/Drivers`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `drivers/alsa/audio_driver_alsa` | 448 | +4 −5 | — |
+| `drivers/coreaudio/audio_driver_coreaudio` | 926 | +83 −14 | — |
+| `drivers/pulseaudio/audio_driver_pulseaudio` | 997 | +10 −5 | — |
+| `drivers/wasapi/audio_driver_wasapi` | 1,182 | +61 −60 | — |
+
+#### ANIM-1 · Animation
+
+Goes to `Animation/Source`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `scene/animation/animation_blend_space_1d` | 792 | +8 −0 | — |
+| `scene/animation/animation_blend_space_2d` | 1,183 | +48 −1 | — |
+| `scene/animation/animation_blend_tree` | 2,511 | +70 −0 | — |
+| `scene/animation/animation_mixer` | 3,143 | +35 −18 | — |
+| `scene/animation/animation_node_state_machine` | 2,268 | +1 −1 | — |
+| `scene/animation/animation_tree` | 1,754 | +43 −20 | — |
+| `scene/animation/easing_equations` | 444 | — | — |
+| `scene/resources/animation` | 7,582 | +559 −159 | — |
+| `scene/resources/animation_library` | 252 | +1 −1 | — |
+
+#### IMP-4 · Mesh LODs at import
+
+Goes to `Importer/Source/Gltf`.
+
+| Godot file | Lines | 4.8 diff | Runic today |
+| :---- | ----: | ----: | :---- |
+| `scene/resources/3d/importer_mesh` | 1,725 | +1 −5 | — |
+
+### Files not taken
+
+| Godot files | Why |
+| :---- | :---- |
+| `core/string/optimized_translation.compat.inc`, `core/string/translation_server.compat.inc`, `scene/3d/audio_stream_player_3d.compat.inc`, `scene/animation/animation_blend_space_1d.compat.inc`, `scene/animation/animation_blend_space_2d.compat.inc`, `scene/animation/animation_mixer.compat.inc`, `scene/animation/animation_node_extension`, `scene/animation/animation_player.compat.inc`, `scene/animation/animation_tree.compat.inc`, `scene/resources/animation.compat.inc`, `scene/resources/audio/audio_stream_polyphonic.compat.inc`, `servers/audio/effects/audio_effect_spectrum_analyzer.compat.inc`, `…/renderer_rd/storage_rd/render_scene_buffers_rd.compat.inc`, `…/rendering_device.compat.inc`, `…/storage/render_data_extension`, `servers/text/text_server.compat.inc`, `servers/text/text_server_extension` | Not taken: script compatibility and extensions |
+| `drivers/alsa/asound-so_wrap`, `drivers/pulseaudio/pulse-so_wrap` | Not taken: generated loaders of the system libraries; the contract decides whether to link, load or generate them again |
+| `modules/text_server_adv/register_types`, `modules/texture_streaming/register_types` | Not taken: module registration |
+| `scene/animation/animation_player`, `scene/animation/root_motion_view`, `scene/animation/tween` | Not taken: nodes; the AnimationMixer and the graph carry the runtime |
+| `…/dummy/environment/fog`, `…/dummy/environment/gi`, `…/dummy/rasterizer_canvas_dummy`, `…/dummy/rasterizer_dummy`, `…/dummy/rasterizer_scene_dummy`, `…/dummy/storage/light_storage`, `…/dummy/storage/material_storage`, `…/dummy/storage/mesh_storage`, `…/dummy/storage/particles_storage`, `…/dummy/storage/texture_storage`, `…/dummy/storage/utilities` | Not taken: the headless build links no renderer |
+| `…/renderer_rd/effects/metal_fx` | Later: Metal (77+) |
+| `…/renderer_rd/forward_mobile/render_forward_mobile`, `…/renderer_rd/forward_mobile/scene_shader_forward_mobile`, `…/renderer_rd/shaders/effects/blur_raster.glsl`, `…/renderer_rd/shaders/effects/blur_raster_inc.glsl`, `…/renderer_rd/shaders/effects/bokeh_dof_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster_inc.glsl`, `…/renderer_rd/shaders/effects/octmap_downsampler_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_filter_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_roughness_raster.glsl`, `…/renderer_rd/shaders/effects/resolve_raster.glsl`, `…/renderer_rd/shaders/effects/tonemap_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile_inc.glsl` | Excluded: the Mobile renderer |
+| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique |
+
+`…/` is `servers/rendering/`.

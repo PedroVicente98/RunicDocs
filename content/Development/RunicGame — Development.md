@@ -8,7 +8,7 @@ modified: "2026-12-26"
 
 The development plan: the slices of the [[Vertical-slice roadmap]] and the packages of [[Modules, work packages and the implementation contract (Engine, Platform, Game)|Modules and work packages]], with their status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame ([GitHub Project](https://github.com/users/PedroVicente98/projects/7)). A slice is small, ends in something runnable and testable, and is done when its packages are merged and its result passes. Each slice note lists its packages; [[Development overview]] shows them all on one page.
 
-**Progress:** 0 of 110 slices done · 0 of 305 packages done (Engine 0 of 228, no issue 0 of 9, Platform 0 of 24, Game 0 of 44) · 3 packages ready to start: BUILD-1, BUILD-2, MATH-1.
+**Progress:** 0 of 110 slices done · 0 of 305 packages done (Engine 0 of 237, Platform 0 of 24, Game 0 of 44) · 3 packages ready to start: BUILD-1, BUILD-2, MATH-1.
 
 **By phase:** [A](tags/phase/a) · [B](tags/phase/b) · [C](tags/phase/c) · [D](tags/phase/d) · [E](tags/phase/e) · [F](tags/phase/f) · [G](tags/phase/g) · [H](tags/phase/h) · [I](tags/phase/i) · [J](tags/phase/j) · [K](tags/phase/k). Each slice note is tagged with its phase; a Game-track slice takes the phase of the Engine slice it follows.
 

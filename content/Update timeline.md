@@ -12,7 +12,10 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 26 December 2026
 
-- **The Godot port replanned on Godot 4.8: whole modules in slices 14a and 14b, a parity table, techniques beyond Godot in 47a (owner, 26 December 2026)**
+- **Continuous development: one prompt that builds a whole phase and resumes it, the Godot port map file by file, and the replan's GitHub issues (owner, 26 December 2026)**
+    - Added: [[Continuous development (Engine)]], [[Godot port map (Engine)]]
+    - Changed: [[Decisions log]], [[Godot-derived code (Engine)]], [[Modules, work packages and the implementation contract (Engine, Platform, Game)]], [[RunicEngine — Technical Architecture]]; 7 generated Development notes
+- **The Godot port replanned on Godot 4.8: whole modules in slices 14a and 14b, a parity table, techniques beyond Godot in 47a (owner, 26 December 2026)** · [4d559db](https://github.com/PedroVicente98/RunicDocs/commit/4d559dbcf296afc809a39df22fafafc04fe7a486)
     - Added: [[Godot parity table (Engine)]]; 5 generated Development notes
     - Changed: [[Content pipeline and art direction (Game)]], [[Decisions log]], [[Godot-derived code (Engine)]], [[Modules, work packages and the implementation contract (Engine, Platform, Game)]], [[Open questions]], [[Repositories, build targets and processes]], [[RunicEngine — Technical Architecture]], [[Tools (Engine)]], [[UI, input and animation (Engine)]], [[Vertical-slice roadmap]]; 19 generated Development notes
     - Removed: 2 generated Development notes

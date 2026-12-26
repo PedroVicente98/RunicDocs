@@ -14,7 +14,7 @@ RunicEngine takes Godot's renderer, text, audio, animation graph and a few piece
 
 Decided by the owner on 26 December 2026: **a module is ported whole, with Godot's own implementations.** A simplified stand-in doesn't count as ported.
 
-* **A technique may be missing only if the owner excluded it, with a reason.** The [[Godot parity table (Engine)]] lists every technique with its Godot file, its Runic file and its status. A port package closes only when its rows are up to date.
+* **A technique may be missing only if the owner excluded it, with a reason.** The [[Godot parity table (Engine)]] lists every technique with its Godot file, its Runic file and its status, and the [[Godot port map (Engine)]] every file. A port package closes only when its rows are up to date.
 * **Excluded:** the Mobile renderer and the Compatibility renderer (the game is desktop only, on Forward+), XR (desktop only) and VisualShader (materials are edited as shader text). Metal, Direct3D 12 and the lightmapper are not excluded; they wait in slice 77+.
 * **The design changes below stay:** 64-bit positions per cell, change lists straight into storage, Core's worker pool and no global state. They change how data reaches Godot's algorithms, never which algorithms run.
 * **Techniques from other engines come on top,** after parity (slice 47a), each with a switch and off in the reference scenes.

@@ -30,7 +30,7 @@ modified: "2026-12-26"
 
 ### Packages
 
-- [ ] **ANIM-2** · The graph in the ECS: parameters bound to components (movement mode, attack phase and its start tick, flags); evaluation in a system on the client in chunks of 256 on the worker pool; clip events as cues. The decision may change at slice 23's kickoff · no issue · not started
+- [ ] **ANIM-2** · The animation graph in the ECS · [RunicEngine#357](https://github.com/PedroVicente98/RunicEngine/issues/357) · not started
     - The graph in the ECS: parameters bound to components (movement mode, attack phase and its start tick, flags); evaluation in a system on the client in chunks of 256 on the worker pool; clip events as cues. The decision may change at slice 23's kickoff
     - **Done when:** A test character walks, runs and attacks in phases from the ECS state; a client that joins late fast-forwards an attack to its phase; poses reach the renderer through the change lists
     - **Needs:** [[Slice 14b · The Godot port|ANIM-1]], [[Slice 13 · Worker pool|SIM-3]]
