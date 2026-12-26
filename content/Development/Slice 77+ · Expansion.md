@@ -13,14 +13,14 @@ owners: "All"
 phase: "K"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/190"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
-**Slice:** 77+ · **Phase:** [[Vertical-slice roadmap#Phase K · Expansion (77+)|K · Expansion (77+)]] · **Status:** Not started · **Packages done:** 0 of 27 · **Owners:** All · **Issue:** [RunicEngine#190](https://github.com/PedroVicente98/RunicEngine/issues/190)
+**Slice:** 77+ · **Phase:** [[Vertical-slice roadmap#Phase K · Expansion (77+)|K · Expansion (77+)]] · **Status:** Not started · **Packages done:** 0 of 28 · **Owners:** All · **Issue:** [RunicEngine#190](https://github.com/PedroVicente98/RunicEngine/issues/190)
 
 ← [[Slice 76 · Living world]] · [[RunicGame — Development|All slices]] · [[Slice G1 · RunicGame on the Engine]] →
 
-**Runnable result:** Housing, economy, instances, the shop island, the sky world and world transitions, busy-area partitions, crafting, labor and professions, exploration XP, castles, collections, rankings, flight, aerial combat and climbing, launch phases; the production look on the Runic renderer, with Godot's shader baker and lightmapper rewritten when needed; macOS on Metal and Windows on Direct3D 12; the edge layer with relays against DDoS, re-evaluated before launch; the Launcher template and the Examples project
+**Runnable result:** Housing, economy, instances, the shop island, the sky world and world transitions, busy-area partitions, crafting, labor and professions, exploration XP, castles, collections, rankings, flight, aerial combat and climbing, launch phases; the production look on the Runic renderer, with Godot's shader baker and lightmapper rewritten when needed; macOS on Metal and Windows on Direct3D 12; ray-traced GI; the edge layer with relays against DDoS, re-evaluated before launch; the Launcher template and the Examples project
 
 **Proves:** The same boundaries, reused
 
@@ -43,13 +43,17 @@ modified: "2026-12-09"
     - **Done when:** A character moves between two worlds with its checkpointed state, and the old simulation keeps no copy
     - **Needs:** [[Slice 30 · Transport and online interfaces|NET-1]], [[Slice 52 · Accounts|SIM-5]], [[Slice 52 · Accounts|PCS-1]]
 - [ ] **REN-12** · Production look on the Runic renderer · [RunicEngine#265](https://github.com/PedroVicente98/RunicEngine/issues/265) · not started
-    - Production look on the Runic renderer: materials, terrain, water shading, VFX and decals fed by RenderData; Godot's shader baker and lightmapper rewritten when needed; Game render features as materials and presenter hooks
+    - Production look on the Runic renderer: the Game's materials, terrain look, water shading, VFX and decals fed by RenderData (the decals and particles themselves are ported in REN-6); Godot's shader baker and lightmapper rewritten when needed; Game render features as materials and presenter hooks
     - **Done when:** Defined when a substantial game slice justifies it
     - **Needs:** [[Slice 22 · Meshes and terrain|REN-8]]
 - [ ] **REN-13** · More platforms · [RunicEngine#266](https://github.com/PedroVicente98/RunicEngine/issues/266) · not started
     - More platforms: macOS on Metal and Windows on Direct3D 12, from Godot's drivers
     - **Done when:** Defined when the platforms are planned
     - **Needs:** [[Slice 2 · Render device|REN-1]]
+- [ ] **REN-18** · Ray-traced GI as an optional Ultra setting, on the device's ray tracing ported in REN-6 · no issue · not started
+    - Ray-traced GI as an optional Ultra setting, on the device's ray tracing ported in REN-6
+    - **Done when:** Defined when it is planned
+    - **Needs:** [[Slice 47a · Graphics beyond Godot|REN-15]]
 - [ ] **CORE-7** · RenderData effect kinds · [RunicEngine#136](https://github.com/PedroVicente98/RunicEngine/issues/136) · not started
     - RenderData effect kinds: particles, decals, trails
     - **Done when:** Defined when the production look is planned

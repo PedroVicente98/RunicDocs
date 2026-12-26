@@ -5,10 +5,19 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
-RunicEngine takes Godot's renderer, text, audio, animation graph and a few pieces of node code once, from Godot 4.7.2-stable (commit ed1daf0b), and rewrites each file in Runic types as it comes in. Algorithms, logic and structure stay; everything that talks to the rest of the Engine is in Runic types, in one well-delimited part of the module. No Godot core, translation layer or sync tool exists at any point. Decided between 3 and 8 December 2026 ([[Standalone runtime and editor (Engine)]]).
+RunicEngine takes Godot's renderer, text, audio, animation graph and a few pieces of node code and rewrites each file in Runic types as it comes in. The base is Godot 4.8-stable (commit 6b1d992) since 26 December 2026: Phase A was ported from 4.7.2-stable (ed1daf0b) and slice 14a brings it to 4.8. Algorithms, logic and structure stay; everything that talks to the rest of the Engine is in Runic types, in one well-delimited part of the module. No Godot core, translation layer or sync tool exists at any point. Decided between 3 and 8 December 2026 ([[Standalone runtime and editor (Engine)]]).
+
+### One to one
+
+Decided by the owner on 26 December 2026: **a module is ported whole, with Godot's own implementations.** A simplified stand-in doesn't count as ported.
+
+* **A technique may be missing only if the owner excluded it, with a reason.** The [[Godot parity table (Engine)]] lists every technique with its Godot file, its Runic file and its status. A port package closes only when its rows are up to date.
+* **Excluded:** the Mobile renderer and the Compatibility renderer (the game is desktop only, on Forward+), XR (desktop only) and VisualShader (materials are edited as shader text). Metal, Direct3D 12 and the lightmapper are not excluded; they wait in slice 77+.
+* **The design changes below stay:** 64-bit positions per cell, change lists straight into storage, Core's worker pool and no global state. They change how data reaches Godot's algorithms, never which algorithms run.
+* **Techniques from other engines come on top,** after parity (slice 47a), each with a switch and off in the reference scenes.
 
 ### The boundary of every derived module
 
@@ -35,11 +44,11 @@ Decided on 5 December 2026: a new module in Foundation, below Core (MATH-1, slic
 
 ### What we take
 
-| From Godot 4.7.2 | What it does | Lands in | C++ lines |
+| From Godot | What it does | Lands in | C++ lines (measured in 4.7.2) |
 | :---- | :---- | :---- | :---- |
 | RenderingDevice, its render graph and the Vulkan driver | GPU buffers, textures, pipelines, barriers and submission | Renderer › Device | 31,474 |
 | Shader language, preprocessor and compiler | Godot's shading language compiled to SPIR-V; materials keep Godot's shader syntax | Renderer › Shaders | 20,624 |
-| Scene renderer | Culling, occlusion, clustered lights, the Forward+ and mobile paths | Renderer › Scene | 30,254 |
+| Scene renderer | Culling, occlusion, clustered lights, the Forward+ path; the count includes the Mobile path, which is excluded | Renderer › Scene | 30,254 |
 | Storage | Meshes, materials, textures, lights, decals, particles, render targets | Renderer › Storage | 26,715 |
 | Environment and effects | Sky, fog, volumetric fog, GI, SSAO, SSIL, SSR, glow, tonemap, TAA, FSR, depth of field | Renderer › Effects | 18,380 |
 | 2D canvas renderer | Sprites, shapes and text in 2D | Renderer › Canvas | 8,093 |
@@ -73,7 +82,7 @@ Measured on a 2-core 2.3 GHz Xeon VM; a current desktop probably takes half the 
 | One worker pool: Core's pool runs culling and command recording | No second thread pool competing for cores | Fewer threads than cores |
 | A renderer context passed in, instead of Godot's RSG globals (542 uses) | No hidden global state | Correctness, not speed |
 
-**The condition of the rewrite** is keeping what makes Godot fast: its copy-on-write Vector becomes pass-by-reference, spans or moves; RID_Owner becomes a chunked handle pool with generations; StringName becomes an interned name. Done naively, the rewrite gets slower: copying 1.2 MB into a std::vector cost 56 µs. Effects that snap to the world grid, such as GI cascades and shadow texels, receive the camera's cell as well as its offset; that is the hardest part of the change, so slice 18 carries it with its own reference scenes.
+**The condition of the rewrite** is keeping what makes Godot fast: its copy-on-write Vector becomes pass-by-reference, spans or moves; RID_Owner becomes a chunked handle pool with generations; StringName becomes an interned name. Done naively, the rewrite gets slower: copying 1.2 MB into a std::vector cost 56 µs. Effects that snap to the world grid, such as GI cascades and shadow texels, receive the camera's cell as well as its offset; that is the hardest part of the change, so slice 14b carries it with its own reference scenes.
 
 ### The rewrite, by kind of reference
 
@@ -95,26 +104,60 @@ About 13,000 uses follow a fixed pattern and are rewritten by rule, then reviewe
 ### How the rewrite proceeds
 
 1. **Lowest layer first:** the device, then shaders, then storage and the scene renderer, then effects, then the canvas. Each file enters the Engine already in Runic types; nothing ever includes Godot's core.
-2. **Godot itself is the reference.** Each rung has reference scenes built twice, in RunicEngine and in the official Godot 4.7.2 binary, with the same meshes, lights and camera. The images must match within a small tolerance; a mismatch points at the files just rewritten.
+2. **Godot itself is the reference.** Each rung has reference scenes built twice, in RunicEngine and in the official Godot binary of the base version (4.7.2 in Phase A, 4.8 from slice 14a), with the same meshes, lights and camera. The images must match within a small tolerance; a mismatch points at the files just rewritten.
 3. **The design changes ride the rewrite:** cells relative to the camera, change lists, no command queue and the shared pool land in their rungs, each with a benchmark.
 4. **Shaders stay Godot's.** The GLSL keeps its code; only includes and the C++ that loads it change. Materials keep Godot's shading language, so Godot's shader knowledge and samples still apply.
 
-The rungs are slices 2 to 5, 8, 18 and 19 of the [[Vertical-slice roadmap]].
+The first rungs were slices 2 to 5 and 8 of the [[Vertical-slice roadmap]]; the rest comes in slices 14a and 14b.
+
+### The port in one slice
+
+Decided by the owner on 26 December 2026, when Godot 4.8 was out: the mapped modules come in together instead of a rung per slice.
+
+**Slice 14a, the 4.8 base.** Phase A stays done. The 4.7.2 to 4.8 diff of every file in the Origin tables is sorted and ported (MATH-2, REN-14, IMP-3), and the reference scenes are rendered again in 4.8. The port starts only after this, so nothing is ported from two versions.
+
+**Slice 14b, the port.** One branch and one gate, with one package per module. Text, audio and animation depend on neither the renderer nor each other, so they can run in parallel with it; the canvas comes after the renderer and the text.
+
+| Package | Module | Checkpoints inside the package, each with its reference |
+| :---- | :---- | :---- |
+| REN-6 | 3D renderer | 1. The rest of the device and storage. 2. Scene culling: BVH, threads, occlusion, visibility ranges, LOD, instancing, the light culler. 3. Clusters, every light and shadow mode. 4. Sky, fog, volumetric fog and GI. 5. Screen-space effects, tonemapping, antialiasing and upscaling. 6. Decals, probes, particles, skeletons, trails and texture streaming. 7. Ubershaders and background pipeline compiles |
+| REN-7 | 2D canvas | Culling and batching; 2D lights, shadows and SDF |
+| TXT-1 | Text | Shaping and fallback; glyph rendering and MSDF; the TranslationServer |
+| AUD-3 | Audio | Server, buses and streams; the 17 effects; one checkpoint per driver |
+| ANIM-1 | Animation | Tracks and the mixer; the graph |
+| IMP-4 | Importer | Mesh LODs and shadow meshes, which the renderer's LOD selection needs |
+
+* **Checkpoints are not slices.** They are commits inside the package with their own reference scenes, so a wrong image points at the last step and the review never faces the whole port at once.
+* **Culling per cell.** Godot keeps one pair of trees per scenario, in 32-bit positions. Runic keeps Godot's DynamicBVH unchanged, with one pair per cell and positions local to the cell, which keeps 64-bit precision with no rebase. A tree's root bounds hold everything in its cell, objects larger than the cell included; culling and pairing test the root bounds of the cells first.
+* **Gate:** the parity table has no unexplained gap; the reference scenes match Godot 4.8; culling and frame time at 50,000 instances are recorded beside Godot 4.8's in the same scene.
 
 ### Credit and license
 
 Godot's MIT license asks that its copyright and permission notice be included in all copies or substantial portions of the software; a README mention alone does not meet that. Decided on 5 December 2026: use the license properly, with credit in the code.
 
-1. **Every derived file keeps Godot's whole header,** with both copyrights and the MIT permission, plus one origin line: `// Runic: derived from Godot Engine 4.7.2-stable (ed1daf0b), servers/audio/audio_server.cpp; modified.`
+1. **Every derived file keeps Godot's whole header,** with both copyrights and the MIT permission, plus one origin line: `// Runic: derived from Godot Engine 4.8-stable (6b1d992), servers/audio/audio_server.cpp; modified.`
 2. **THIRD_PARTY_NOTICES.md** at the root holds Godot's full notice, the COPYRIGHT.txt entries for the parts used, and the licenses of Terrain3D and every library.
 3. **Each module's README has an Origin table:** Runic file, Godot file, version and commit. A manual port starts from it.
-4. **The root README gets a "Third-party code" section** naming Godot 4.7.2-stable, what was taken and why.
+4. **The root README gets a "Third-party code" section** naming the Godot version of the base (4.7.2-stable until slice 14a, then 4.8-stable), what was taken and why.
 5. **What ships carries the notices:** a licenses file next to every executable, the editor's Help › About, and the game's credits or legal screen.
 6. **Godot's name and logo are trademarks.** "Contains code derived from the Godot Engine" is fine; naming the product after Godot or using its logo is not.
 
 ### Later Godot versions
 
-Nothing follows Godot automatically, and nothing is a scheduled slice. Decided on 8 December 2026: when a Godot stable release comes out, in any slice, the changes in the modules we brought over (renderer, audio and the others) are listed and the owner chooses what comes in.
+Nothing follows Godot automatically. Decided on 8 December 2026: when a Godot stable release comes out, the changes in the modules we brought over (renderer, audio and the others) are listed and the owner chooses what comes in. For 4.8 the owner chose all of it, as the new base (26 December 2026).
 
-* **Godot 4.8.** RC1 came out on 27 November 2026 with features frozen. Measured between 4.7.2-stable and Godot's master of 2 December 2026, which already called itself 4.8 rc, in the areas we copy: the renderer (servers/rendering and drivers/vulkan) changed in 134 files, +4,139 and −1,837 lines, about 4% of the 136,854 lines we take; audio, TextServer and animation in 55 files, +1,991 and −2,496. The final 4.8 may differ slightly.
-* **How a version comes in.** When the stable tag exists: list the diff of the files in each module's Origin table; sort each change into fix, performance, new feature or refactor; port in Runic types, smallest first, each rung with its reference scenes rendered again in the official binary; update the Origin tables and the files' origin lines to the new version and commit. New features (4.8's RC1 notes mention texture streaming by mip level and Trail3D) are planned like any slice.
+* **Godot 4.8-stable came out on 10 December 2026** (commit 6b1d992). Measured against 4.7.2-stable, C++, shaders and build files included:
+
+| Area | Files | Added | Removed |
+| :---- | ----: | ----: | ----: |
+| servers/rendering | 127 | 4,002 | 1,811 |
+| drivers/vulkan | 5 | 132 | 25 |
+| core/math | 51 | 1,250 | 1,126 |
+| servers/audio (part of the removed lines moved to scene/resources/audio) | 33 | 1,104 | 2,227 |
+| modules/text\_server\_adv | 6 | 120 | 24 |
+| scene/animation | 15 | 264 | 86 |
+| The files Phase A derived code from: 50 of 69 changed | 50 | 3,405 | 1,469 |
+
+* The last row is an upper limit for slice 14a: Phase A took only parts of some of those files.
+* **New in 4.8 for us:** texture streaming by mip level, screen-space contact shadows, multi-bounce ambient occlusion, Trail3D, specular light in directional lightmaps, makima interpolation in animation. They are rows of the [[Godot parity table (Engine)]].
+* **How a version comes in.** List the diff of the files in each module's Origin table; sort each change into fix, performance, new feature or refactor; port in Runic types, smallest first, with the reference scenes rendered again in the official binary; update the Origin tables, the files' origin lines, the notices and the parity table to the new version and commit.

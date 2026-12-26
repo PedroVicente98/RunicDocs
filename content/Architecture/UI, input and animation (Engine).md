@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-10"
+modified: "2026-12-26"
 ---
 
 Player UI on RmlUi behind a Runic layer, input on SDL3 with Godot's InputMap design, and Godot's AnimationTree ported into the ECS. Decided between 5 and 8 December 2026; the window and input library is SDL3 since 10 December 2026, replacing GLFW ([[Decisions log]]). What the game's UI shows and how its HUD looks is the Game's ([[Render data, extraction and world UI (Engine, Game)#World UI diegetic first, with fallbacks|World UI]]).
@@ -38,7 +38,7 @@ Decided on 6 December 2026: an API with contexts now, starting with one context,
 
 ### Animation
 
-Decided on 8 December 2026, as recommended: Godot's graph becomes data, its parameters come from components and evaluation runs on the client. The decision may change after the owner's study of Flecs with the AnimationTree, at slice 23's kickoff ([[Open questions#Engine|Open questions]]). A state has transitions and an attack has stages that the ECS state alone does not describe; the ECS state stays in charge.
+Decided on 8 December 2026, as recommended: Godot's graph becomes data, its parameters come from components and evaluation runs on the client. How the graph binds to the ECS may change after the owner's study of Flecs with the AnimationTree, at slice 23's kickoff ([[Open questions#Engine|Open questions]]). A state has transitions and an attack has stages that the ECS state alone does not describe; the ECS state stays in charge.
 
 | Godot 4.7.2 part | What it is | Lines |
 | :---- | :---- | :---- |
@@ -53,4 +53,4 @@ Decided on 8 December 2026, as recommended: Godot's graph becomes data, its para
 * **Clip events.** Footsteps, sounds and sparks as marks on the clip's timeline, which become cues on the client, on the model of Godot's method tracks.
 * **The editor.** State machine and blend tree editors in ImGui with imgui-node-editor (the AI editor's library), and a live view of an entity's graph with its current state and weights (EDT-23).
 * **2D later.** Neither the graph nor its evaluation depends on 3D; only applying the pose to a skeleton does, so the door to 2D stays open.
-* **Size.** About 9,200 lines of runtime to port (graph and mixer), plus parts of Animation, and the editor rebuilt. Slice 23 is much larger than a simple evaluator's; whether it splits into runtime and editor is decided at its kickoff.
+* **Size.** About 9,200 lines of runtime to port (graph and mixer), plus parts of Animation, and the editor rebuilt. The port comes in slice 14b (ANIM-1), with no ECS binding; slice 23 binds it to components (ANIM-2) and builds the editor, and whether slice 23 splits is decided at its kickoff.

@@ -4,7 +4,7 @@ tags:
   - "architecture"
 source: "RunicEngine — Technical Architecture"
 created: "2026-11-13"
-modified: "2026-12-10"
+modified: "2026-12-26"
 ---
 
 Questions the architecture leaves open, in one place. Each one names where it gets decided: a work package’s contract session, or the owner. When a question is decided, write the answer into the note it belongs to (and the [[Decisions log]] when it is a decision of its own), then delete it here. On 9 December 2026 six were closed by the standalone engine and the architecture review: networking without the Platform, the inspection design (Inspector and Panel), engine code inside the editor (game modules), the Go module path, the layering of Spatial, Physics and Simulation, and stable IDs for markers (scene entities have stable IDs). The same day the owner closed Nakama's question (Nakama is used) and kept the game's questions on channels and PvP in the Vision; on 10 December the owner kept EventHub as the event hub's name, set when the threading design is delivered, and moved the window to SDL3, which closed the question of the title bar on native Wayland (SDL3's hit test covers it). Questions about the game’s design itself stay in the [[RunicGame — Complete MMORPG Vision|Vision]], which marks its proposals ([[Recorded decisions and next steps#Being defined (Open)|Being defined]]).
@@ -18,7 +18,8 @@ These questions were collected on 13 November 2026 from the repositories' former
 | The detailed threading design: the Engine's threads, the Platform's and how a game interacts with them and configures them, with the code, every game operation and the directional diagram | Delivered during Phase A and iterated with the owner until approved; the first version before the MainThreadQueue's contract (slice 1) |
 | Animation with Flecs: open until enough is known after the owner's study; until then the recommendation holds (the graph as data, parameters from components, evaluation on the client), and slice 23 may split into runtime and editor ([[UI, input and animation (Engine)#Animation|Animation]]) | Slice 23's kickoff |
 | The UI targets (a 500-element HUD in at most 10 draw calls) and the UI's optimizations (batching, LOD, atlas plates) | Measured and decided in slice 19 |
-| What comes in from Godot 4.8 stable, once it ships ([[Godot-derived code (Engine)#Later Godot versions|Later Godot versions]]) | Owner, when 4.8 stable ships |
+| Godot parts next to the ported modules that no plan names: skeleton modifiers and IK, the interactive music streams, the randomizer and generator streams, Theora video ([[Godot parity table (Engine)#Next to the ported modules|Parity table]]) | Owner, before slice 14b |
+| Whether a culling tree pair covers one 64 m render cell or a block of them: at long draw distances single cells mean tens of thousands of trees | REN-6's contract, by measurement |
 | Where the vocabulary registries (actions, conditions and triggers with their parameter schemas) live, so that Lua (slice 27), the editor's palettes and the Cooker can use them before GameplayFlow (slice 55). Proposal: Content holds the generic entry registry; GameplayFlow, Quest, Combat and AI define their entry kinds | SCR-2 contract session (slice 27) |
 | GPL-1 uses CharacterVirtual (Physics), GPL-2 uses ContentId (Content) and GPL-5 emits facts (Events), while Gameplay's catalog row allows only Simulation and Environment: confirm that they arrive through Simulation's public headers, or widen the row | GPL-1, GPL-2 and GPL-5 contract sessions |
 | The MoveTo and MoveGoal contract between Navigation and AI | NAV-1 contract session, with AI-2 |

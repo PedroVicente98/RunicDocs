@@ -3,7 +3,7 @@ title: "Development overview"
 tags:
   - "development"
 created: "2026-11-03"
-modified: "2026-12-10"
+modified: "2026-12-26"
 ---
 
 Every slice of [[RunicGame — Development]], shown in full in its own box, in roadmap order.
@@ -38,15 +38,19 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 
 ![[Slice 14 · Spatial index]]
 
+![[Slice 14a · New Godot base]]
+
+![[Slice 14b · The Godot port]]
+
 ![[Slice 15 · Scenarios]]
 
 ![[Slice 16 · Live inspection and editing]]
 
 ![[Slice 17 · Editor essentials]]
 
-![[Slice 18 · Lighting and effects]]
+![[Slice 18 · Material editor]]
 
-![[Slice 19 · 2D canvas, text and UI]]
+![[Slice 19 · UI layer]]
 
 ![[Slice 20 · World UI]]
 
@@ -103,6 +107,8 @@ Every slice of [[RunicGame — Development]], shown in full in its own box, in r
 ![[Slice 46 · Data layers]]
 
 ![[Slice 47 · Streamed world on screen]]
+
+![[Slice 47a · Graphics beyond Godot]]
 
 ![[Slice 48 · PCG and the override layer]]
 

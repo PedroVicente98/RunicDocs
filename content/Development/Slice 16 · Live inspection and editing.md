@@ -13,10 +13,10 @@ owners: "Engine"
 phase: "B"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/326"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
-**Slice:** 16 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 7 · **Owners:** Engine · **Issue:** [RunicEngine#326](https://github.com/PedroVicente98/RunicEngine/issues/326)
+**Slice:** 16 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|B · Godot parity (14a–23)]] · **Status:** Not started · **Packages done:** 0 of 7 · **Owners:** Engine · **Issue:** [RunicEngine#326](https://github.com/PedroVicente98/RunicEngine/issues/326)
 
 ← [[Slice 15 · Scenarios]] · [[RunicGame — Development|All slices]] · [[Slice 17 · Editor essentials]] →
 

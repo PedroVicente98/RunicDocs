@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "B"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/327"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
-**Slice:** 17 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#327](https://github.com/PedroVicente98/RunicEngine/issues/327)
+**Slice:** 17 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|B · Godot parity (14a–23)]] · **Status:** Not started · **Packages done:** 0 of 1 · **Owners:** Engine · **Issue:** [RunicEngine#327](https://github.com/PedroVicente98/RunicEngine/issues/327)
 
-← [[Slice 16 · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 18 · Lighting and effects]] →
+← [[Slice 16 · Live inspection and editing]] · [[RunicGame — Development|All slices]] · [[Slice 18 · Material editor]] →
 
 **Runnable result:** Undo and redo, multi-select, gizmos with snapping, saved layouts, shortcuts, file dialogs and an asset browser with thumbnails
 

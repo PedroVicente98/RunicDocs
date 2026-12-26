@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "F"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/165"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
 **Slice:** 47 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#165](https://github.com/PedroVicente98/RunicEngine/issues/165)
 
-← [[Slice 46 · Data layers]] · [[RunicGame — Development|All slices]] · [[Slice 48 · PCG and the override layer]] →
+← [[Slice 46 · Data layers]] · [[RunicGame — Development|All slices]] · [[Slice 47a · Graphics beyond Godot]] →
 
 **Runnable result:** Cells' meshes and terrain drawn from client packages
 

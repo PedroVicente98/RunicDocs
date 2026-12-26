@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
 The RunicEditor is the Engine's own editor, an ImGui application ([[Standalone runtime and editor (Engine)#The editor|The editor]]); the Importer and the Cooker run inside it, or headless as runic-cook on build machines. None of them is ever distributed to players. This note covers what the tools show and how content gets authored; the editor's shell, windows and play configurations are in [[Standalone runtime and editor (Engine)]].
@@ -36,9 +36,9 @@ The screens live in three places. In the client, the development overlay in ImGu
 | Screen | Where | Data from | Slice | Packages |
 | :---- | :---- | :---- | :---- | :---- |
 | Debug layers | Overlay and the editor's viewport | Client, editor | 5 | REN-4, DEV-1 |
-| Renderer view modes (wireframe, overdraw, lighting and others) | Viewport menu and overlay | Renderer | 5; 18 | REN-4, REN-6 |
+| Renderer view modes (wireframe, overdraw, lighting and others) | Viewport menu and overlay | Renderer | 5; 14b | REN-4, REN-6 |
 | Client metrics: frame, presenter, extractors; later network and prediction | Overlay | Client | 15; 31; 33 | DEV-2 |
-| GPU time per pass | Overlay and Metrics dock | Renderer | 18 | REN-6 |
+| GPU time per pass | Overlay and Metrics dock | Renderer | 14b | REN-6 |
 | CPU timeline per thread | Trace window in the Metrics dock; Tracy for detailed captures, development builds only | Any process | 6 | DEV-4 |
 | Live input: actions, interactions, times | Overlay | Input map | 15 | CLI-10 |
 | Command console | Overlay and editor | Any process | 16 | SIM-9, DEV-3, EDT-18 |
@@ -50,8 +50,8 @@ The screens live in three places. In the client, the development overlay in ImGu
 | Prediction: corrections, predicted against authoritative | Overlay and dock | Client | 33; 34 | CLI-3, NET-13 |
 | Volumes and who is inside them | World dock and debug layer | Servers and clients | 25 | SIM-11 |
 | Cells and streaming | Dock and debug layer | Servers and clients | 24; 45 | STREAM-1, STREAM-2 |
-| Audio: buses and meters | Audio dock | Client, editor | 21 | AUD-3 |
-| Animation: the live graph, state and weights | Animation dock | Client, editor | 23 | ANIM-1, EDT-23 |
+| Audio: buses and meters | Audio dock | Client, editor | 21 | AUD-1 |
+| Animation: the live graph, state and weights | Animation dock | Client, editor | 23 | ANIM-2, EDT-23 |
 | HUD layout | Layout mode in the client and the editor | UI | 20 | UI-4 |
 | Resolver debugger: which rules applied to a hit | Dock | Attach | 39 | EDT-5 |
 | Data: schema inspectors, table view, curves, references | Inspector and Data dock | Data/ | 43; 44 | EDT-6, DATA-1 |
@@ -64,12 +64,12 @@ The screens live in three places. In the client, the development overlay in ImGu
 
 ### What comes with Godot's code
 
-Tools that exist in the code copied from Godot 4.7.2 and only need a screen ([[Godot-derived code (Engine)]]):
+Tools that exist in the code copied from Godot and only need a screen ([[Godot-derived code (Engine)]]):
 
 | Tool | Where it comes from | Where it shows | Slice |
 | :---- | :---- | :---- | :---- |
-| 28 view modes: unshaded, lighting only, overdraw, wireframe, normals, shadow atlas, SSAO, SSIL, GI, light clusters, occluders, motion vectors, LOD off and others | The RenderingServer's debug-draw enum, implemented in the renderer | The viewport menu and an overlay page | 5; 18 |
-| GPU time per pass | RenderingDevice's capture\_timestamp | Metrics dock and overlay | 18 |
+| 28 view modes: unshaded, lighting only, overdraw, wireframe, normals, shadow atlas, SSAO, SSIL, GI, light clusters, occluders, motion vectors, LOD off and others | The RenderingServer's debug-draw enum, implemented in the renderer | The viewport menu and an overlay page | 5; 14b |
+| GPU time per pass | RenderingDevice's capture\_timestamp | Metrics dock and overlay | 14b |
 | GPU names and labels | set\_resource\_name and draw\_command\_begin\_label | Readable RenderDoc captures and Vulkan validation layers | 2 |
 | Draw counters: objects, primitives and draw calls per pass | The renderer's RenderInfo | Overlay | 5 |
 | Shader errors with their line | Godot's shader compiler | The Problems panel and the material editor | 3 |

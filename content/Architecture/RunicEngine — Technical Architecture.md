@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
 Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (see [[About the Architecture]])
@@ -57,14 +57,21 @@ Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (se
   - [[Standalone runtime and editor (Engine)#Play configurations and Simulate|Play configurations and Simulate]]
   - [[Standalone runtime and editor (Engine)#From creating a project to shipping a patch|From creating a project to shipping a patch]]
 - [[Godot-derived code (Engine)]]
+  - [[Godot-derived code (Engine)#One to one|One to one]]
   - [[Godot-derived code (Engine)#The boundary of every derived module|The boundary of every derived module]]
   - [[Godot-derived code (Engine)#RunicMath|Runic::Math]]
   - [[Godot-derived code (Engine)#What we take|What we take]]
   - [[Godot-derived code (Engine)#Translating versus rewriting the run-time cost|Translating versus rewriting: the run-time cost]]
   - [[Godot-derived code (Engine)#The rewrite, by kind of reference|The rewrite, by kind of reference]]
   - [[Godot-derived code (Engine)#How the rewrite proceeds|How the rewrite proceeds]]
+  - [[Godot-derived code (Engine)#The port in one slice|The port in one slice]]
   - [[Godot-derived code (Engine)#Credit and license|Credit and license]]
   - [[Godot-derived code (Engine)#Later Godot versions|Later Godot versions]]
+- [[Godot parity table (Engine)]]
+  - [[Godot parity table (Engine)#3D renderer|3D renderer]]
+  - [[Godot parity table (Engine)#Canvas, text, audio and animation|Canvas, text, audio and animation]]
+  - [[Godot parity table (Engine)#Foundation and importer|Foundation and importer]]
+  - [[Godot parity table (Engine)#Next to the ported modules|Next to the ported modules]]
 - [[Application and LayerStack (Engine)]]
   - [[Application and LayerStack (Engine)#Entry point|Entry point]]
   - [[Application and LayerStack (Engine)#Loop policies|Loop policies]]
@@ -379,7 +386,7 @@ Oct 14, 2026 · Pedro · version 5 on 9 December 2026: the standalone engine (se
 - [[Vertical-slice roadmap]]
   - [[Vertical-slice roadmap#Phase A starts · Close the preview branch|Phase A starts · Close the preview branch]]
   - [[Vertical-slice roadmap#Phase A · Slices 0 to 11 without Godot (0–14)|Phase A · Slices 0 to 11 without Godot (0–14)]]
-  - [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|Phase B · Godot parity (15–23)]]
+  - [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|Phase B · Godot parity (14a–23)]]
   - [[Vertical-slice roadmap#Phase C · Foundations and the first additions (24–29)|Phase C · Foundations and the first additions (24–29)]]
   - [[Vertical-slice roadmap#Phase D · Network and play (30–34)|Phase D · Network and play (30–34)]]
   - [[Vertical-slice roadmap#Phase E · Gameplay APIs on test content (35–44)|Phase E · Gameplay APIs on test content (35–44)]]

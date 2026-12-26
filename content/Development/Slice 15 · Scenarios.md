@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "B"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/325"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
-**Slice:** 15 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (15–23)|B · Godot parity (15–23)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#325](https://github.com/PedroVicente98/RunicEngine/issues/325)
+**Slice:** 15 · **Phase:** [[Vertical-slice roadmap#Phase B · Godot parity (14a–23)|B · Godot parity (14a–23)]] · **Status:** Not started · **Packages done:** 0 of 5 · **Owners:** Engine · **Issue:** [RunicEngine#325](https://github.com/PedroVicente98/RunicEngine/issues/325)
 
-← [[Slice 14 · Spatial index]] · [[RunicGame — Development|All slices]] · [[Slice 16 · Live inspection and editing]] →
+← [[Slice 14b · The Godot port]] · [[RunicGame — Development|All slices]] · [[Slice 16 · Live inspection and editing]] →
 
 **Runnable result:** Every check of slices 0 to 14 runs by name, headless in CTest and from the editor's Play menu; key interactions (hold, tap, N taps, repeat) with timed scripted keys; the overlay's metrics and input pages; each key's local name, the input API with contexts and the controls editor; the test project holds content only
 

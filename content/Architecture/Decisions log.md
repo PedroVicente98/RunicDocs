@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-10"
+modified: "2026-12-26"
 ---
 
 | Area | Decision |
@@ -34,7 +34,7 @@ modified: "2026-12-10"
 | Services split | Platform: core services (accounts, directory, coordinator, allocator, session fleets, directives, admission), Nakama for matchmaking and social, the integrity mechanism, the Control API and console, Go SDK and C++ client SDK, item ledger and wallets as mechanisms; Game: character, inventory rules, economy, trade, guild, mail, housing, rankings, quest progress, world events and routines, and its integrity rules and weights |
 | Item grades | A data table; adding or removing grades needs no code |
 | Inventory | Slots only; expansions paid in game currency |
-| Rendering | Godot's renderer copied once from 4.7.2-stable and rewritten in Runic types (Runic::Renderer, no RenderingServer API); the presenter hands change lists straight to storage and never reads Physics; positions 64-bit per cell, no rebase; physics debug drawing is the renderer's debug layer fed by plain geometry that Physics extracts; debug layers first, the production look later (5 December 2026) |
+| Rendering | Godot's renderer copied once and rewritten in Runic types, one to one, from 4.8-stable (Phase A from 4.7.2; 26 December 2026) (Runic::Renderer, no RenderingServer API); the presenter hands change lists straight to storage and never reads Physics; positions 64-bit per cell, no rebase; physics debug drawing is the renderer's debug layer fed by plain geometry that Physics extracts; debug layers first, the production look later (5 December 2026) |
 | UI | RmlUi for all player UI, on screen and in the world, behind Runic::UI with batched drawing by default and the TextServer as its font engine; name plates in three bands (live document, atlas plate, MSDF label); a movable HUD; the development overlay and the editor in ImGui (5 to 8 December 2026) |
 | Monitoring | The Platform's web console is the operations screen, with Nakama, Agones, Grafana dashboards, servers, services and the review queue plugged in through the Control API; live inspection through the RunicEditor; servers never link presentation (9 December 2026; replaces Grafana as the single panel) |
 | Tools | The RunicEditor is the Engine's own editor in ImGui; the Importer and the Cooker run inside it or headless as runic-cook; the AI and animation editors are panels in it (5 December 2026) |
@@ -99,7 +99,8 @@ modified: "2026-12-10"
 | Third-party libraries | Used as released: pinned with SHA-256, never modified, integrated through their own interfaces; only Godot's code is copied and rewritten, with credit (5 December 2026) |
 | Math | Runic::Math below Core: GLM types under Runic names and Runic geometry, with each type's row or column convention written in it; no other module has math of its own (MATH-1, 5 December 2026) |
 | Code from Godot | Algorithms, logic and structure stay; everything that talks to the rest of the Engine is in Runic types in Source/Boundary/, checked by an include rule; MIT credit in every file, in THIRD_PARTY_NOTICES.md, in each module's Origin table and in Help › About (5 December 2026) |
-| Later Godot versions | Nothing automatic and no scheduled slice: when a stable release comes out, its changes in the modules brought over are listed and the owner chooses what comes in; the copy starts from 4.7.2-stable (8 December 2026) |
+| Later Godot versions | Nothing automatic: when a stable release comes out, its changes in the modules brought over are listed and the owner chooses what comes in (8 December 2026). Godot 4.8-stable is the new base, all of it, through slice 14a (26 December 2026) |
+| Godot parity | Modules are ported whole, with Godot's own implementations; a technique may be missing only if the owner excluded it, with a reason, in the [[Godot parity table (Engine)]]. Excluded: the Mobile and Compatibility renderers, XR, VisualShader. The whole port is slice 14b; slices 18 to 23 keep Runic's own work; techniques from other engines come after parity, switchable, in slice 47a (26 December 2026) |
 | Platforms | Vulkan on Linux and Windows first; Metal on macOS and Direct3D 12 on Windows in the expansion, from Godot's drivers (5 December 2026) |
 | Text, audio and import | The TextServer ported, also as RmlUi's font engine; the AudioServer ported with its buses, effects, drivers and the WAV, Ogg Vorbis and MP3 streams; glTF through fastgltf and meshoptimizer, keeping Godot's conventions; Terrain3D's mesher and shader without its node (5 December 2026) |
 | Animation | Godot's AnimationTree ported: the graph as data, parameters from components, evaluation on the client in ECS systems; clip events as cues; the decision may change after the owner's study of Flecs with the AnimationTree (8 December 2026) |

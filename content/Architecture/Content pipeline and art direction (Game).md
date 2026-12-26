@@ -6,7 +6,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-11-16"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
 How RunicGame's content is made: the art direction and its budgets, and a pipeline where a small set of human-made base models becomes many variants through scripts and recipes, so one or two developers can produce a vertical slice. Merged from [[RunicGame — Appendix Content Pipeline and Art Direction|RunicGame — Appendix: Content Pipeline and Art Direction]] (26 to 30 October 2026); the rendering, lighting and animation decisions of 9 November are in [[Rendering, lighting and visibility (Engine, Game)]], and the art direction players see is in [[Business model, launch, visuals and audio#Visuals|Visuals]]. Items are labeled Decision, Proposal, Open or Dropped; numbers are examples for tuning. In short: World of Warcraft's identity (color, readable shapes, armor design) on bodies with near-real proportions like Black Desert's, at a fidelity between World of Warcraft and ArcheAge.
@@ -288,7 +288,7 @@ The Blender side can start before slices 22 (meshes and terrain) and 23 (animate
 #### Engine
 
 * Blender export helper grown into a game-agnostic build tool: recipe runner for headless Blender, validation with budgets read from project settings, attachment-point and collision naming, hit-marker export.
-* Skinned characters (ANIM-1, COOK-5, CLI-5, REN-9): one skeleton per creature family, twist and corrective bones computed at runtime, animation update rates by distance, attachment points for weapons, cloak and back slot.
+* Skinned characters (ANIM-1, ANIM-2, COOK-5, CLI-5, REN-9): one skeleton per creature family, twist and corrective bones computed at runtime, animation update rates by distance, attachment points for weapons, cloak and back slot.
 * Presenter (REN-8): instanced draws with per-instance color and texture-layer data, one mesh per resource state, impostors for distant vegetation, merged meshes and small texture versions for distant characters.
 * Production look (REN-12): shader layers for weather and biome driven by environment data.
 * Map marker import: painted layers, points, areas and paths cooked into volumes, routes and placed objects, with a validation step that lists missing or broken markers.

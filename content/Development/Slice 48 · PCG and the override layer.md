@@ -13,12 +13,12 @@ owners: "Engine"
 phase: "F"
 issue: "https://github.com/PedroVicente98/RunicEngine/issues/344"
 created: "2026-12-09"
-modified: "2026-12-09"
+modified: "2026-12-26"
 ---
 
 **Slice:** 48 · **Phase:** [[Vertical-slice roadmap#Phase F · World and presentation (45–50)|F · World and presentation (45–50)]] · **Status:** Not started · **Packages done:** 0 of 3 · **Owners:** Engine · **Issue:** [RunicEngine#344](https://github.com/PedroVicente98/RunicEngine/issues/344)
 
-← [[Slice 47 · Streamed world on screen]] · [[RunicGame — Development|All slices]] · [[Slice 49 · Interest]] →
+← [[Slice 47a · Graphics beyond Godot]] · [[RunicGame — Development|All slices]] · [[Slice 49 · Interest]] →
 
 **Runnable result:** A test region's dressing comes from a graph in the Cooker; edits survive regeneration; the client grows grass
 

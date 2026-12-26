@@ -43,7 +43,7 @@ tools/                                        the split script, the move tool, t
 | Folder | Notes |
 | :--- | ---: |
 | `Vision/` | 32 |
-| `Architecture/` | 35 |
+| `Architecture/` | 45 |
 | `Ideias/` | 109 |
 | `Development/` | 59 |
 | `Visualizations/` | 6 |

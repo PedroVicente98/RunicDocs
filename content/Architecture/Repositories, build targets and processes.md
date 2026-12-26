@@ -5,7 +5,7 @@ tags:
 source: "RunicEngine — Technical Architecture"
 source_url: "https://docs.google.com/document/d/1GOCAfCfUjXrdDzDlcPFirDjGKZ6h20uFtqAEfqHy-dA/edit"
 created: "2026-10-14"
-modified: "2026-12-10"
+modified: "2026-12-26"
 ---
 
 Three repositories and three products: the RunicEngine is the editor, the runtime and the tools; the RunicPlatform is the online backend; a game such as RunicGame is a project the editor opens. The server never links rendering, player UI or editor code. Who owns what, and why, is in [[Engine, Platform and the game project (Engine, Platform, Game)]]; this note holds the build targets and the processes.
@@ -85,7 +85,7 @@ The planned layout of the Engine after slice 0 ([[Standalone runtime and editor 
 | Presentation | Runic::UI | Runic::UI over RmlUi: screens, view models, world panels, the HUD layout, batched drawing ([[UI, input and animation (Engine)]]) | Renderer, Text, Client | no | UI-1 to UI-4 |
 | Presentation | Runic::Client | As in the catalog, over the Window and the Renderer instead of Godot | As in the catalog, plus Window | no | CLI-1 to CLI-11 |
 | Presentation | Runic::Camera | Shots, the camera brain, cutscene shots | Client, Physics | no | CAM-1 to CAM-3 |
-| Presentation | Runic::Animation | Godot's AnimationTree and mixer in Runic types, evaluated in ECS systems | Core, Assets, ECS, Simulation | no | ANIM-1 |
+| Presentation | Runic::Animation | Godot's AnimationTree and mixer in Runic types, evaluated in ECS systems | Core, Assets, ECS, Simulation | no | ANIM-1, ANIM-2 |
 | Presentation | Runic::Audio | Backend interface, buses, MusicDirector; Godot's AudioServer, drivers and streams behind it | Core, Assets | no | AUD-1 to AUD-3 |
 | Presentation | Runic::DevOverlay | ImGui overlay, pages, console, CPU trace; development builds only | Application, Window, Renderer | no | DEV-1 to DEV-4 |
 | Tools | Runic::Importer | glTF, images, fonts and audio into runtime data; .runicmeta per asset | Core, Content, Assets | tool | IMP-1, IMP-2 |
