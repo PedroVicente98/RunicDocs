@@ -92,7 +92,7 @@ What the Engine has of each Godot technique, one row each. The rule is in [[Godo
 | Technique | Godot 4.8 file | Runic file | Status | Slice |
 | :---- | :---- | :---- | :---- | :---- |
 | AABB, Plane, Frustum, Rect, Basis, approximate comparison | `core/math/aabb.cpp`, `core/math/plane.cpp`, `core/math/projection.cpp`, `core/math/rect2.h`, `core/math/rect2.cpp`, `core/math/basis.cpp`, `core/math/math_funcs.h` | `Engine/Foundation/Math/` (`Public/AABB.hpp`, `Plane.hpp`, `Frustum.hpp`, `Rect.hpp`, `Basis.hpp`, `Approx.hpp`, `Source/Geometry/`) | Partial (Runic::Math, on 4.8 since MATH-2): the functions the Engine uses, with 4.8's changes to them, `intersects_ray` and `from_points`; Rect2's `intersection_transformed` and `intersects_transformed` wait for `Transform2D` (the Canvas rung or UI-1); Math's ARCHITECTURE.md lists every 4.8 change and what came of it | 0, 14a |
-| Image: formats, mipmaps, compression | `core/io/image.cpp` | — | Partial (Runic::Importer): no resize yet; the CPU compressors stand in for the GPU one | 12, 14a |
+| Image: formats, mipmaps, compression | `core/io/image.cpp` | — | Partial (Runic::Importer), on 4.8 since IMP-3, resize included: no crop, blit, rotate, roughness mipmaps or decompression yet; the CPU compressors stand in for the GPU one | 12, 14a |
 | Mesh LODs and shadow meshes at import | `scene/resources/3d/importer_mesh.cpp` | — | Missing | 14b |
 
 ### Next to the ported modules

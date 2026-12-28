@@ -23,7 +23,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Godot file | 4.8 diff | Runic file | Package |
 | :---- | ----: | :---- | :---- |
-| `core/io/image.cpp` | +406 −171 | `Importer/Source/Images/Image.cpp` | IMP-3 |
+| `core/io/image.cpp` | +406 −171 | `Importer/Source/Images/Image.cpp`, `Importer/Source/Images/ImageResize.cpp` (from IMP-3: `resize`) | IMP-3 |
 | `core/io/image.h` | +45 −16 | `Importer/Public/Image.hpp` | IMP-3 |
 | `core/math/aabb.cpp` | +1 −1 | `Math/Source/Geometry/AABB.cpp` | MATH-2 |
 | `core/math/aabb.h` | +6 −2 | `Math/Public/AABB.hpp` | MATH-2 |
@@ -40,7 +40,11 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `drivers/vulkan/rendering_device_driver_vulkan.cpp` | +118 −21 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp` | REN-14 |
 | `drivers/vulkan/rendering_device_driver_vulkan.h` | +4 −1 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` | REN-14 |
 | `editor/import/3d/resource_importer_scene.cpp` | +146 −80 | `Importer/Source/Gltf/GltfImport.cpp` | IMP-3 |
+| `editor/import/resource_importer_texture.cpp` | +63 −34 | `Importer/Source/Cache/Importer.cpp` (its steps, no code copied) | IMP-3 |
+| `modules/astcenc/image_compress_astcenc.cpp` | +53 −29 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
+| `modules/cvtt/image_compress_cvtt.cpp` | +6 −7 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
 | `modules/etcpak/image_compress_etcpak.cpp` | +10 −14 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
+| `modules/jpg/image_loader_libjpeg_turbo.cpp` | +6 −0 | `Importer/Source/Images/ImageLoaders.cpp` | IMP-3 |
 | `scene/resources/material.cpp` | +81 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | +230 −80 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | +39 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` | REN-14 |
