@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 28 December 2026
 
-- **Active development: REN-6 checkpoint 1, step 3 so far (Godot's whole device written, not yet built); decisions D50 to D64, problems P15 to P22**
+- **Active development: REN-6 checkpoint 1, step 3 done (Godot's whole device and graph); decisions D65 to D78, problems P23 to P32**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 checkpoint 1, step 3 so far (Godot's whole device written, not yet built); decisions D50 to D64, problems P15 to P22** · [9514b65](https://github.com/PedroVicente98/RunicDocs/commit/9514b650d1585d2d6234b9c23cb8bcc499bd8fed)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 checkpoint 1, step 2 done (Godot's Vulkan driver whole); decisions D42 to D49, problems P11 to P14** · [c3677ef](https://github.com/PedroVicente98/RunicDocs/commit/c3677ef50c627ce55e282c97e2c209b0b84973d2)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]

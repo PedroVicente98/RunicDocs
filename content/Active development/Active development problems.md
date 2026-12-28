@@ -16,11 +16,7 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 #### P14 · Origin notes on two lines in files outside the step
 
-*28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module).
-
-#### P20 · Step 3 builds only with every caller moved
-
-*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's device replaces Phase A's device and graph with Godot's API, so the Renderer's storage, scene and tests, the DevOverlay, the editor's ImGui renderer and the programs move to it in the same commit (as P5). **Where it stands:** Godot's whole `rendering_device.cpp`, the graph and the uniform set cache are written and compile (RunicEngine `phase/b` 25a70c6, `phase-b/wip-ren6-step3/`); the public facade and the callers are next.
+*28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched; 31 remain, 27 in the Renderer (most of them the shaders step 4 touches) and 4 in the Importer. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
 
 ### Bugs found in Godot
 
@@ -49,6 +45,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P19 · Ray tracing and compute read the bound uniform set without a check
 
 *28 December 2026, REN-6 checkpoint 1, step 3.* `raytracing_list_trace_rays` and `compute_list_dispatch` read each bound uniform set from its owner and use it without checking that it still exists (it was checked when it was bound). **Kept as Godot has them.**
+
+#### P26 · Godot 4.8's graph still has the gap EDT-1 fixed
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot gives a write's memory dependency to the first reader only; a later reader that depends on less sorts into an earlier level, ahead of the barrier. Phase A found it in slice 9 (EDT-1) on the editor's two screens, and Godot 4.8's graph, ported whole, has it again: `RenderGraphTest.EveryReaderOfAWriteWaitsForItEvenWhenReorderedFirst` failed. It breaks a test, so the port keeps Runic's fix ([[Active development decisions#D69 · The graph keeps EDT-1's fix and leaves REN-4's out|D69]]); it is a candidate for a report to Godot.
+
+#### P31 · Godot's default depth texture holds a half float in a unorm format
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's `TextureStorage` writes `Math::make_half_float(1.0f)` (`0x3C00`) into each texel of its default depth texture, whose format is `D16_UNORM`, so the texture reads about 0.234, not 1.0. No test reads it; it is kept, as Godot has it ([[Active development decisions#D78 · The default depth texture's value is a constant|D78]]).
 
 ### Conflicts between the plan and what was found
 
@@ -94,6 +98,38 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *28 December 2026, step 2.* Joining the wrapped origin notes with one pattern also joined lines in 21 committed files it should not have touched (`ScreenBlit.cpp`, the shader headers…). They were restored from git before anything was committed, and only the step's files were joined, each checked by eye.
 
+#### P20 · Step 3 builds only with every caller moved
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's device replaces Phase A's device and graph with Godot's API, so the Renderer's storage, scene and tests, the DevOverlay, the editor's ImGui renderer and the programs move to it in the same commit (as P5). **Done:** the unbuilt parts waited in `phase-b/wip-ren6-step3/` (RunicEngine 25a70c6); the public API, the callers and the tests followed, and the step is one commit, RunicEngine 3e7d3e9 ([[Active development decisions#D65 · The callers move to Godot's API in the same step|D65]]).
+
+#### P23 · The debug layer drew a stream's first frame with the wrong primitive
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's draw checks refused the debug layer's first frame of each stream ("Vertex amount (998) must be a multiple of the amount of vertices required by the render primitive (3)", "Too few vertices (2)"): Phase A's `DebugLayerRenderer` set a surface's primitive, then uploaded it, and the upload freed the old surface, which reset the primitive, so lines were drawn as triangles for one frame. Phase A's device did not check. **Done:** the primitive is set after the upload.
+
+#### P24 · Godot takes no initial data for a depth attachment
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* The texture storage made its default depth texture with its data, which Godot's device refuses ("Textures created as depth attachments can't be initialized with data directly"), so the debug layer, the presenter and the scene renderer failed to start. **Done:** the texture is made empty and then updated, as Godot's `TextureStorage` does ([[Active development decisions#D78 · The default depth texture's value is a constant|D78]]).
+
+#### P25 · A specialization constant of the wrong type
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's device checks a specialization constant's type against the shader's; the scene shader's point-size constant was given as an integer, where Godot's `sc_emulate_point_size` is a boolean, and the device reported it 139 times in one run. **Done:** a boolean, as Godot gives it.
+
+#### P27 · The graph's tests assumed Phase A's barriers
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot 4.8's graph puts a barrier from no access before a resource's first use, which Phase A's graph left out, so the graph's tests that count levels and barriers failed. **Done:** they record a past frame first, and a new test shows the first use's barrier ([[Active development decisions#D70 · The graph's tests read the levels from Godot's labels|D70]]).
+
+#### P28 · Godot counts the frames it flushes
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's frame count includes the frames the device begins when it flushes all frames, on a swap chain's creation and on a resize, so the screen tests, the editor's on-screen test and RunicClient's "60 frames drawn" check were one or two frames off. **Done:** the tests count Godot's flush frames, and the programs count the frames they present ([[Active development decisions#D72 · The programs count the frames they draw|D72]]); RunicClient's check also wanted the screen line Phase A's device printed, which RunicClient now prints itself.
+
+#### P29 · A test's counter raced
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* The first run on the three presets failed 2 of 803 tests on each: RunicClient's frame check (P28) and `PagedAllocator.ThreadSafeAllocatorServesManyThreads`, whose count of live objects was a plain integer that many threads changed. The allocator was right; the test raced. **Done:** the counter is atomic; Core's tests pass under ThreadSanitizer with no report.
+
+#### P30 · Godot license headers that lost a line
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Before the step's commit, a scan of every derived file's license header found 8 of the step's new files without the header's first line and with a stray file name in it (a template slip), and MATH-2's `Approx.hpp` with a second file name; the scan written next found step 2's 14 driver files without the header's closing line and two files with a blank line before their line of origin. **Done:** all fixed (RunicEngine 3e7d3e9 and 7e6b826), and the scan is now a test ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -108,5 +144,9 @@ Code the run replaced, and code it wrote twice.
 
 #### P22 · The driver's bookkeeping back on Godot's paged pool
 
-*28 December 2026, REN-6 checkpoint 1, step 3.* Step 2 allocated the Vulkan driver's buffer, texture, shader and other infos with `new` and `delete` (D36), since Godot's `PagedAllocator` was not in Core. Step 3 brings it into Core (D59), so the driver goes back to Godot's pool ([[Active development decisions#D63 · The driver's bookkeeping goes back to Godot's paged pool|D63]]). **Where it stands:** in step 3.
+*28 December 2026, REN-6 checkpoint 1, step 3.* Step 2 allocated the Vulkan driver's buffer, texture, shader and other infos with `new` and `delete` (D36), since Godot's `PagedAllocator` was not in Core. Step 3 brings it into Core (D59), so the driver goes back to Godot's pool ([[Active development decisions#D63 · The driver's bookkeeping goes back to Godot's paged pool|D63]]). **Done** in RunicEngine 3e7d3e9.
+
+#### P32 · Phase A's device and graph give way to Godot's
+
+*REN-6 checkpoint 1, step 3, done on 28 December 2026 (RunicEngine 3e7d3e9).* Phase A's `RenderDevice.cpp` (1,903 lines), `DeviceResources.hpp`, its public device header and `RenderGraph` (1,547 lines), ported in slices 2 to 4 from parts of Godot 4.7.2 and moved to 4.8 in REN-14, are replaced by Godot 4.8's whole `rendering_device` and `rendering_device_graph`, with Godot's public API (D55); Phase A's creation specs and `ShaderReflection` go (D75), and its handle pool moves to the storage until steps 5 and 6 (D73). Every caller and test moved with it (D65).
 

@@ -456,3 +456,115 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's main instance is its singleton device with a main window: it prints the header, keeps the pipeline cache and may not `submit` or `sync`. Runic has no singleton, so a device made for a window is the main instance (two at once would both be). The spec's `pipelineCachePath` is the folder Godot calls `user://vulkan/`, and the file is named as Godot names it, `pipelines.<rendering method>.<device>[.editor].cache` (the spec gains Godot's rendering method, `forward_plus` by default). Phase A's pipeline cache test moves to an offscreen window.
 * **Alternatives.** Every device the program makes as a main instance: devices without a window would keep the cache too, which Godot never does.
 * **Cost of changing it.** One condition.
+
+#### D65 · The callers move to Godot's API in the same step
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The DevOverlay's ImGui renderer, the editor's ImGui renderer and shell, RunicClient and the RunicEditor move to Godot's device API in the step's commit (RunicEngine 3e7d3e9), because the step replaces Phase A's API and every commit builds and passes ([[Active development problems#P20 · Step 3 builds only with every caller moved|P20]]). These are changes outside the Renderer in a Renderer package; each module's `ARCHITECTURE.md` records its part.
+* **Alternatives.** A layer keeping Phase A's API on top of Godot's: a second API to keep and to remove later, and callers that do not show Godot's. Stopping for the owner: the run's rule lets a change that can be undone go ahead, recorded.
+* **Cost of changing it.** None: each caller's change can be read on its own in the commit.
+
+#### D66 · The ImGui renderers draw an index array per command
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `draw_list_draw` takes no index offset, so both ImGui renderers make an index array per ImGui command over the frame's index buffer (Godot's `index_array_create`, at the command's offset, with its count) and free them at the next upload. Each renderer makes a pipeline per framebuffer format, the first time a target of that format draws, with one color attachment.
+* **Alternatives.** An index buffer per command: more buffers and uploads. Index arrays kept across frames by offset and count: fewer creations, and a cache to empty whenever the buffer grows.
+* **Cost of changing it.** Local to the two renderers.
+
+#### D67 · The forward renderer's passes on Godot 4.8's device calls
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The forward renderer's passes begin their draw lists with Godot 4.8's draw flags: the shadow atlas clears depth inside its rectangle (a `Rect2i`), the depth prepass clears everything, the opaque pass clears color, the alpha and tonemap passes load. The tonemapper makes its pipeline per framebuffer format, as Godot's `PipelineCacheRD` does, so a target of any format can be tonemapped.
+* **Alternatives.** One tonemap pipeline for the render target's format, as Phase A had: a target of another format would need its own path.
+* **Cost of changing it.** None: steps 5 and 6 port Godot's storage and scene renderer whole.
+
+#### D68 · A few helpers beside Godot's public API
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The public `RenderDevice` adds to Godot's API only what Runic's callers need and Godot gets elsewhere: `Create` (whose window becomes Godot's main window), `WindowCreate` and `WindowDestroy` (D52), `ValidationMessages` with `ValidationReport.enabled` (whether the validation layer is checking), `CreateLocalDevice`, `SetEngineFramesDrawn` (D61), and the free functions `FreeRidIfValid` (frees an id Godot's `*_is_valid` says is live), `SpanOfOne`, `BytesOf` and `BytesOfValue` (where Godot builds a `VectorView` or a `PackedByteArray`).
+* **Alternatives.** Each caller writing these out: the same lines in every caller.
+* **Cost of changing it.** None.
+
+#### D69 · The graph keeps EDT-1's fix and leaves REN-4's out
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot 4.8's graph has the gap Phase A fixed in EDT-1: it gives a write's memory dependency to the first reader only, and a later reader that depends on less sorts into an earlier level, ahead of that barrier. `RenderGraphTest.EveryReaderOfAWriteWaitsForItEvenWhenReorderedFirst` fails without the fix, so the fix stays ([[Active development problems#P26 · Godot 4.8's graph still has the gap EDT-1 fixed|P26]]). Phase A's REN-4 change (a frame's first use of a resource waits on the previous frame's write) is not brought back: Godot gives the buffers it rewrites every frame a copy per frame, and with the validation layer's synchronization checks on, no test shows a hazard without it.
+* **Alternatives.** Godot's graph unchanged: the test fails, and the editor's two screens read an uploaded index buffer with no barrier. REN-4's change kept as well: a change to Godot's algorithm that no test needs.
+* **Cost of changing it.** REN-4's change is eight lines, if steps 5 and 6 find a buffer rewritten every frame without Godot's copies.
+
+#### D70 · The graph's tests read the levels from Godot's labels
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's graph has no statistics API; when a label was pushed, it names each level it records ("name (L<n>) (Kinds)"), so the graph's tests count the levels and their kinds from the recording driver's label calls. A test helper records a past frame first, so the trackers are past their first use, as in a running program, and a new test shows the first use's barrier from no access.
+* **Alternatives.** A Runic statistics accessor on the graph: a change to Godot's class for the tests alone.
+* **Cost of changing it.** The tests' helpers.
+
+#### D71 · Windowless tests submit and sync; the pipeline cache's tests open an offscreen window
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** A device made without a window is not Godot's main instance and may submit and sync (D64), so the windowless GPU tests submit and sync, or read data back (Godot's `texture_get_data` and `buffer_get_data` flush first). Only a main instance keeps the pipeline cache, so its tests open an offscreen SDL window and check the file Godot writes, `pipelines.<rendering method>.<device>.cache`.
+* **Alternatives.** A test-only switch letting a windowless device keep the cache: a branch Godot does not have.
+* **Cost of changing it.** The tests.
+
+#### D72 · The programs count the frames they draw
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `get_frames_drawn` counts every frame the device begins, the frames it flushes when a swap chain is made or resized included. RunicClient and the editor count the frames they present for their exit line ("RUNIC: renderer: 60 frames drawn"), and RunicClient logs its screen's size once, after the first prepare has made the swap chain (Phase A's device printed it).
+* **Alternatives.** The programs' checks on Godot's count: the number would depend on how many resizes a run sees.
+* **Cost of changing it.** A counter per program.
+
+#### D73 · Phase A's handle pool stays for the storage until steps 5 and 6
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The device's resources are Godot's RIDs in `RidOwner` pools (D51). Phase A's `HandlePool` no longer serves the device, but the Renderer's texture, mesh and material storage still keep their records in it, so it moves from `Source/Device/` to `Source/Storage/` until steps 5 and 6 port Godot's storage, which uses `RID_Owner`.
+* **Alternatives.** Moving the storage onto `RidOwner` now: rewriting code that steps 5 and 6 replace with Godot's.
+* **Cost of changing it.** None: it goes in steps 5 and 6.
+
+#### D74 · The editor's other windows count up from the main window's id
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The editor's main window is the device's `kMainWindowId` (Godot's `MAIN_WINDOW_ID`), and each window ImGui opens beside it takes the next id (`kMainWindowId + 1` onward), made and freed with `WindowCreate` and `WindowDestroy`.
+* **Alternatives.** ImGui's own viewport ids: hashes, where Godot's window ids are small numbers counted from the main window's.
+* **Cost of changing it.** One counter.
+
+#### D75 · Material shaders hand their SPIR-V to Godot's shader creation
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Phase A's `ShaderReflection` (slice 2's part of Godot's shader container) is removed: the device reflects a shader through the driver's shader container, as Godot's `shader_create_from_spirv` does, so a material shader's result gives its SPIR-V stages (`MaterialShaderResult::SpirvStages`), and tests read a shader's reflection from the container.
+* **Alternatives.** Keeping Phase A's reflection beside the container's: two reflections of every shader.
+* **Cost of changing it.** None.
+
+#### D76 · The files that take Godot's macros carry its license
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `ErrorChecks.hpp` (Godot's error macros and their texts, from `error_macros.h` and `error_list.cpp`) and `ProfileZones.hpp` (Godot's grouped zones, from `profiling.h`) carry Godot's MIT header and a line of origin, as every derived file does: their bodies are Runic's, but their interface and texts are Godot's.
+* **Alternatives.** Treating them as Runic's own code: Godot's texts would be copied without its notice.
+* **Cost of changing it.** Two headers.
+
+#### D77 · A scan keeps Godot's license headers whole
+
+*28 December 2026, after REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `cmake/checks/GodotHeaderScan.cmake` fails on a derived file whose license header or line of origin is missing or changed (`checks.godot_header_broken` on a fixture, `checks.repository_godot_headers` on the repository: 111 derived files), after three kinds of broken headers were found ([[Active development problems#P30 · Godot license headers that lost a line|P30]]). It accepts an origin line the formatter wrapped, which its package joins later ([[Active development problems#P14 · Origin notes on two lines in files outside the step|P14]]). RunicEngine 7e6b826.
+* **Alternatives.** Reading each header by eye before a commit: what missed the three.
+* **Cost of changing it.** One script and two tests to remove.
+
+#### D78 · The default depth texture's value is a constant
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `TextureStorage` fills its default depth texture with `Math::make_half_float(1.0f)`; the port writes the value as a named constant (`kHalfFloatOne`, `0x3C00`) until a port needs Godot's conversion itself, which then replaces it. Godot writes this half float into a 16-bit unorm texture, which is kept ([[Active development problems#P31 · Godot's default depth texture holds a half float in a unorm format|P31]]).
+* **Alternatives.** Porting `make_half_float` into Math now: a Math change for one constant.
+* **Cost of changing it.** One line.
