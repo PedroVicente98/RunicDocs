@@ -454,7 +454,9 @@ Goes to `Importer/Source/Gltf`.
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
-| `scene/resources/3d/importer_mesh` | 1,725 | +1 −5 | — |
+| `scene/resources/3d/importer_mesh` | 1,725 | +1 −5 | `Importer/Public/ImporterMesh.hpp`, `Importer/Source/Gltf/ImporterMesh.cpp` (IMP-4) |
+
+Two small parts come from elsewhere, so that a glTF reaches ImporterMesh as Godot hands it over and its LODs are kept as an ArrayMesh keeps them: the unused-vertex removal of `modules/gltf/gltf_document.cpp` (Runic reads glTF with fastgltf, not with Godot's glTF module) in `Importer/Source/Gltf/GltfImport.cpp`, and the LOD rules of `servers/rendering/rendering_server.cpp` (`mesh_create_surface_data_from_arrays`) as `LodsAsStored`.
 
 ### Files not taken
 
