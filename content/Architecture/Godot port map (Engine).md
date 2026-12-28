@@ -111,11 +111,11 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
-| `drivers/vulkan/godot_vulkan` | 44 | — | — |
+| `drivers/vulkan/godot_vulkan` | 44 | — | `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_context_driver_vulkan` | 1,323 | +3 −0 | `Renderer/Source/Drivers/Vulkan/VulkanContext.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_device_driver_vulkan` | 8,441 | +122 −22 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` |
-| `drivers/vulkan/rendering_shader_container_vulkan` | 189 | +7 −3 | — |
-| `drivers/vulkan/vulkan_hooks` | 98 | — | — |
+| `drivers/vulkan/rendering_shader_container_vulkan` | 189 | +7 −3 | `Renderer/Source/Drivers/Vulkan/VulkanShaderContainer.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanShaderContainer.hpp` |
+| `drivers/vulkan/vulkan_hooks` | 98 | — | `Renderer/Source/Drivers/Vulkan/VulkanHooks.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanHooks.hpp` |
 | `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
 | `servers/rendering/instance_uniforms` | 256 | — | — |
 | `servers/rendering/multi_uma_buffer` | 417 | — | — |
@@ -149,14 +149,14 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | — |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
 | `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | — |
-| `servers/rendering/rendering_context_driver` | 382 | — | — |
+| `servers/rendering/rendering_context_driver` | 382 | — | `Renderer/Source/Device/ContextDriver.cpp`, `Renderer/Source/Device/ContextDriver.hpp` |
 | `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Source/Device/DeviceResources.hpp`, `Renderer/Source/Device/RenderDevice.cpp` |
 | `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | `Renderer/Public/RenderDeviceTypes.hpp`, `Renderer/Source/Device/DeviceCommons.cpp` |
-| `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.hpp` |
+| `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.cpp`, `Renderer/Source/Device/DeviceDriver.hpp` |
 | `servers/rendering/rendering_device_enums` | 46 | — | `Renderer/Public/RenderDevice.hpp` (DeviceKind) |
 | `servers/rendering/rendering_device_graph` | 3,853 | +68 −9 | `Renderer/Source/Device/RenderGraph.cpp`, `Renderer/Source/Device/RenderGraph.hpp` |
 | `servers/rendering/rendering_server_enums` | 959 | +15 −1 | — |
-| `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Shaders/ShaderReflection.cpp` |
+| `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Device/ShaderContainer.cpp`, `Renderer/Source/Device/ShaderContainer.hpp`, `Renderer/Source/Shaders/ShaderReflection.cpp` (slice 2's part, until step 3) |
 | `servers/rendering/rendering_shader_library` | 54 | — | — |
 | `servers/rendering/shader_compiler` | 1,858 | +55 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp`, `Renderer/Source/Shaders/ShaderCompiler.hpp` |
 | `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` |

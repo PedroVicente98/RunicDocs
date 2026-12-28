@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-18"
+modified: "2026-12-28"
 ---
 
 RunicEngine is a standalone engine: no Godot runtime, editor, project format or build. Godot's code is copied once, from 4.7.2-stable (commit ed1daf0b), and rewritten in Runic types where it saves work ([[Godot-derived code (Engine)]]). Decided between 3 and 9 December 2026; the v4 design, in which Godot rendered, owned the window and was the editor, is in the archived [[Godot integration (Engine)]].
@@ -68,8 +68,9 @@ RunicEngine/
     TestProject/      the Engine test project: content and scenarios only
   cmake/              build helpers, the module catalog, Dependencies.cmake (pins with SHA-256)
   external/           pinned libraries: Flecs, Jolt, GLM, SDL3, ImGui (docking), volk, VMA, glslang,
-                      SPIRV-Reflect, HarfBuzz, FreeType, ICU, msdfgen, RmlUi, fastgltf,
-                      meshoptimizer, GameNetworkingSockets, Tracy (development only)
+                      SPIRV-Reflect, Vulkan-Utility-Libraries, zstd, smol-v, re-spirv, HarfBuzz,
+                      FreeType, ICU, msdfgen, RmlUi, fastgltf, meshoptimizer, GameNetworkingSockets,
+                      Tracy (development only)
   preview/  scripts/
   CMakeLists.txt  CMakePresets.json  README.md  LICENSE  THIRD_PARTY_NOTICES.md
 ```

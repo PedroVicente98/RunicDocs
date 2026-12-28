@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-09"
-modified: "2026-12-26"
+modified: "2026-12-28"
 ---
 
 RunicEngine takes Godot's renderer, text, audio, animation graph and a few pieces of node code and rewrites each file in Runic types as it comes in. The base is Godot 4.8-stable (commit 6b1d992) since 26 December 2026: Phase A was ported from 4.7.2-stable (ed1daf0b) and slice 14a brings it to 4.8. Algorithms, logic and structure stay; everything that talks to the rest of the Engine is in Runic types, in one well-delimited part of the module. No Godot core, translation layer or sync tool exists at any point. Decided between 3 and 8 December 2026 ([[Standalone runtime and editor (Engine)]]).
@@ -61,7 +61,7 @@ Decided on 5 December 2026: a new module in Foundation, below Core (MATH-1, slic
 | TranslationServer and Image | UI string translation; image formats and mipmaps for the Importer | UI, Importer | 787 + 4,804 |
 | Terrain3D (MIT, not Godot) | Clipmap terrain mesher and shader | Renderer › Terrain | Not measured |
 
-**Left behind:** Godot's core (Object, ClassDB, Variant, its containers, strings and math), scenes and nodes, the editor, GDScript, physics, navigation, the display server and export; from input, only the InputMap's design and useful pieces. In the renderer folder, the RenderingServer's public RID API, its command wrapper, script bindings and dummy renderer stay out: 24 files, 10,201 lines. The libraries Godot bundles (glslang, SPIRV-Reflect, VMA, volk, HarfBuzz, FreeType, ICU, msdfgen) come from their own releases, pinned in external/.
+**Left behind:** Godot's core (Object, ClassDB, Variant, its containers, strings and math), scenes and nodes, the editor, GDScript, physics, navigation, the display server and export; from input, only the InputMap's design and useful pieces. In the renderer folder, the RenderingServer's public RID API, its command wrapper, script bindings and dummy renderer stay out: 24 files, 10,201 lines. The libraries Godot bundles (glslang, SPIRV-Reflect, VMA, volk, the Vulkan-Utility-Libraries, zstd, smol-v, re-spirv, HarfBuzz, FreeType, ICU, msdfgen) come from their own releases, pinned in external/; where Godot patches one, the patch's effect is reproduced through the library's public interface, never by editing it (REN-6 checkpoint 1, step 2: VMA's lazily allocated bytes and allocation count).
 
 ### Translating versus rewriting: the run-time cost
 
