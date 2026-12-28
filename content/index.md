@@ -7,7 +7,7 @@ tags:
 cssclasses:
   - "home-dashboard"
 created: "2026-11-03"
-modified: "2026-12-09"
+modified: "2026-12-28"
 ---
 
 The RunicGame and RunicEngine design documentation, kept as Markdown. It started on 2026-11-03 as an export of
@@ -48,6 +48,13 @@ the documents in the [RunicMMOEngine Drive folder](https://drive.google.com/driv
 > - [[Slice 0 · Build without Godot|Slice 0]]: where it starts
 > - By phase: [A](tags/phase/a) · [B](tags/phase/b) · [C](tags/phase/c) · [D](tags/phase/d) · [E](tags/phase/e) · [F](tags/phase/f) · [G](tags/phase/g) · [H](tags/phase/h) · [I](tags/phase/i) · [J](tags/phase/j) · [K](tags/phase/k)
 > - [GitHub Project](https://github.com/users/PedroVicente98/projects/7)
+
+> [!example] Active development
+> What the Engine run is building right now, live: its state, timeline, decisions with their alternatives, problems,
+> metrics and commits.
+>
+> - [[Active development]]: where it is and what comes next
+> - [[Active development state|State]] · [[Active development timeline|Timeline]] · [[Active development decisions|Decisions]] · [[Active development problems|Problems]] · [[Active development metrics|Metrics]] · [[Active development commits|Commits]]
 
 > [!note] Lore and quests
 > In the RunicGame repository.

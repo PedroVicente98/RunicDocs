@@ -1,0 +1,270 @@
+---
+title: "Active development decisions"
+tags:
+  - "active-development"
+created: "2026-12-28"
+modified: "2026-12-28"
+---
+
+Every decision the run took without the owner, numbered so that commits and other notes can cite them (D12). Each says what was decided, the alternatives considered and why they were not taken, and what changing it later would cost. All are provisional: the owner can reverse any of them. When RunicDocs is silent the run decides in this order: what RunicDocs recommends, then what Godot does, then what is easiest to undo ([Continuous development › Decisions during the run](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Architecture/Continuous%20development%20%28Engine%29.md#decisions-during-the-run)).
+
+The decisions of 26 to 28 December 2026 that came before this folder were kept as one-line Open items in `phase-b/README.md` ([[Active development state#Open items for the owner]]); they are written out here with their alternatives. New ones are added at the end of their group.
+
+### The run
+
+#### D1 · What came into phase/b
+
+*28 December 2026, at the run's start.*
+
+* **Decided.** RunicDocs' `phase/b` was cut from `docs/godot-4.8-port` and took the owner's unpushed commits of 10 to 18 December: the Engine and Game module tables, Phase A's order with CNT-1 in slice 9, EDT-3's Runic::Inspector, open core and the editor's look and usability. Where they met the plan of 26 December, its wording won (SDL3, ANIM-2). RunicEngine's `phase/b` took the owner's requests of 18 December that were committed and not pushed: DEV-4's readable trace, `preview/` removed, SIM-1's pause and single steps, EDT-1's fonts and tool strip, the RunicEditor's Play, Pause and Step.
+* **Left out.** The re-plan of 18 December (RunicDocs 9ab1be6: Engine essentials first, with transport, replication and play from the editor in slices 18 to 20) and the slice-number fixes that followed it (RunicEngine 2c89d99, RunicGame 8d7556e, RunicPlatform 49086cc).
+* **Alternatives.** Taking the re-plan too: not taken, because the plan of 26 December, written later by the owner, sets another order and is the one the run's prompt follows. Taking none of the unpushed commits: not taken, because `checks.catalog_sync` fails against the published docs without the module tables.
+* **Cost of changing it.** The re-plan is first a RunicDocs change (the order of slices 15 to 23). Its commits are kept on `phase/a` in RunicDocs and RunicEngine ([[Active development branches]]).
+
+#### D2 · The reference tools are private copies
+
+* **Decided.** Godot's references render with the Xvfb and lavapipe copies that Phase A unpacked and checked (`~/.cache/runic-xvfb`, `~/.cache/runic-lavapipe`), since `setup.sh` finds neither installed and installing needs sudo.
+* **Alternatives.** System packages: they need the owner's password. References rendered on the GPU only: another machine could not reproduce them.
+* **Cost of changing it.** None: `setup.sh` can install them later; the images do not change.
+
+#### D3 · Three branches per repository
+
+*28 December 2026, 13:58, by the owner's order. The record, with every SHA, is in [[Active development branches]].*
+
+* **Decided.** In RunicEngine, `phase/a` moved to the end of `stage-a-part-2` (2c89d99: all of Phase A, with its six unpushed commits) and was pushed. In RunicDocs, `phase/a` was created at the owner's local `main` (9ab1be6: Phase A's ten unpushed commits, the re-plan included) and pushed. Every other branch was deleted after checking that `phase/a` or `phase/b` holds all of its commits. The `layout` branch, whose four commits neither holds, became the tag `archive/layout`. Pull requests #200 and #201 (RunicEngine) and #8 and #9 (RunicDocs) were closed with a comment, since deleting their branches closes them anyway.
+* **Alternatives.** `phase/a` at the old local `phase/a` (dbcaa4f): not taken, it lacks Phase A's slices 10 to 14. Pushing RunicEngine's local `main`, 87 commits ahead of GitHub: not taken, the run never pushes `main`, and those commits are on GitHub in `phase/a`. Pushing RunicDocs' ten Phase A commits to `main`: not taken, the owner opened `main` to this folder only. Deleting `layout` without a tag: not taken, it would lose four commits.
+* **Cost of changing it.** A deleted branch comes back from its SHA in one command; the tag becomes a branch the same way.
+
+#### D4 · Unbuilt work is committed where no build reads it
+
+* **Decided.** A step that does not build yet is committed under `phase-b/wip-<package>/`: its new parts as files, its changes to existing files as one patch. The step's own commit applies the patch and removes the folder.
+* **Alternatives.** A branch named after the package, as the Continuous development note says: excluded by the owner's three branches. A commit of the unbuilt code in place: it would break the rule that every commit builds and passes, and bisecting. Leaving it uncommitted until it builds: hours of work would exist on one disk, and the owner asked for everything pushed.
+* **Cost of changing it.** None.
+
+#### D5 · The live view is a folder on RunicDocs main, partly generated
+
+* **Decided.** `content/Active development/` on `main`. [[Active development state]] and [[Active development commits]] are generated by `tools/build_active_development.py` from the repositories, so they cannot drift from the run's state file and from git; the timeline, the decisions, the problems, the metrics and the branches are written by the run at every step.
+* **Alternatives.** Everything written by hand: a second copy of the state table would drift from the first. Only a link to `phase-b/README.md` on GitHub: the owner asked for the folder to hold everything. A GitHub Project board: it holds no decisions or alternatives, and sits outside the docs.
+* **Cost of changing it.** None.
+
+#### D6 · The 500-player battle benchmark
+
+* **Decided.** It opens the branch cut after the Godot port (D9), as that branch's first package. It runs headless on the Simulation, ECS and Physics modules as they are then (Flecs systems in many granular phases, cached queries, Jolt bodies and characters), with movement and abilities as the benchmark's own systems where the Engine has no gameplay API yet, and it records tick time per phase, query times and memory at 500 players and above.
+* **Alternatives.** Now, between two steps of the port: not taken, because the owner ordered the port first and the Engine's APIs after it, and the benchmark measures that side. With slice 68 (battle scale), where the roadmap puts large battles: too late for a measurement the owner wants as a foundation. Inside slice 14b's check: it measures nothing the port touches.
+* **Cost of changing it.** None: it reads only Simulation, ECS and Physics, so it can move earlier at any time.
+
+#### D7 · Ray tracing
+
+* **Decided.** Godot 4.8 has ray tracing in its RenderingDevice only: acceleration structures (BLAS, TLAS), ray-tracing pipelines, shader binding tables and trace commands; no renderer effect of 4.8 uses them (checked in its source on 28 December 2026). The port brings all of that, on in every build (Godot leaves it out only on macOS and iOS, which Runic does not build), in REN-6 checkpoint 1: the driver in step 2, the device in step 3, `ShaderRD`'s ray-tracing shaders in step 4. Ray-traced effects (shadows, reflections, global illumination) are Runic's own techniques, on the branch after the port, where the plan puts techniques beyond Godot.
+* **Alternatives.** Ray-traced effects inside the port: not taken, the port is one to one and Godot has none. Leaving ray tracing out until the plan names it: not taken, the owner asked for it.
+* **Cost of changing it.** None.
+
+#### D8 · Godot parts no plan names
+
+* **Decided.** Skeleton modifiers and IK, the interactive music streams, the randomizer and generator streams and Theora video were left out until the owner answered (the Godot parity table, Next to the ported modules). The owner's "100% of Godot" answers it: they are ported after ANIM-1, at the end of slice 14b, each with its rows added to the port map when it starts. Theora brings libtheora and libogg, which Godot itself uses, under a BSD license.
+* **Alternatives.** Leaving them out: against "100%". Porting them on the branch after the port: they belong to modules the port is already in (Animation, Audio), so they go while those modules are open.
+* **Cost of changing it.** Time: roughly 20,000 more lines of Godot to read.
+
+#### D9 · The branch after the port
+
+* **Decided.** When the port map has no file left, a branch `engine/after-port` is cut from `phase/b`, and the rest of the Engine goes on there; `phase/b` stays as the finished port. The Active development folder follows the new branch.
+* **Alternatives.** `phase/c`: wrong, since slices 15 to 23 still belong to Phase B. Going on in `phase/b`: against the owner's order. A name per slice: against the three branches.
+* **Cost of changing it.** A rename.
+
+### Slice 14a
+
+#### D10 · MATH-2 in one commit
+
+* **Decided.** Contract and code in one commit (e0ba5f0).
+* **Alternatives.** The contract first, then the code, as the loop says: the package is small and its contract does not build without its code.
+* **Cost of changing it.** None.
+
+#### D11 · REN-14 in two commits
+
+* **Decided.** The shaders, the scene data and the references (a6a8a40), then the shader language, the device and the docs (701bf0c); each passes the `debug` tests alone.
+* **Alternatives.** One commit: too large to read. One commit per Godot file: they don't build alone.
+* **Cost of changing it.** None.
+
+#### D12 · Godot 4.8's number printing is not taken
+
+* **Decided.** Godot 4.8 prints a shader's float constants with a new third-party library (`num_scientific`, grisu2); Runic's `ShaderStrings` already prints the shortest text that reads back as the same float (`std::format`). The two can differ in notation, never in value.
+* **Alternatives.** Taking grisu2: one more library for the same values.
+* **Cost of changing it.** One library and one function.
+
+#### D13 · IMP-3 ported Image::resize whole
+
+* **Decided.** Godot 4.8's three compressors resize a first level that is not whole blocks (nearest filter); Phase A had no resize, so all of `Image::resize` was ported, beyond the diff.
+* **Alternatives.** Porting only the nearest filter: a stand-in, which the one-to-one rule forbids.
+* **Cost of changing it.** One file, `ImageResize.cpp`.
+
+#### D14 · The texture import keeps Godot 4.8's defaults
+
+* **Decided.** 4.8 adds `compress/high_quality_mode` (the ASTC profile) and `mipmaps/preserve_alpha_test_coverage` with its threshold; the `.runicmeta` has no such settings, so the Importer uses the automatic profile and keeps no coverage.
+* **Alternatives.** Adding the settings now: the plan's file format (Scenes, prefabs and the project file) doesn't have them.
+* **Cost of changing it.** Two `.runicmeta` fields.
+
+#### D15 · The import cache's format 2
+
+* **Decided.** 4.8's compressors write other bytes (BC1 and ETC1 no longer dither), so the cache's format went to 2 and every asset imports once more.
+* **Alternatives.** Keeping format 1: caches with 4.7.2's bytes would be read as 4.8's.
+* **Cost of changing it.** None.
+
+### Slice 14b
+
+#### D16 · IMP-4 is the Importer's half of mesh LODs
+
+* **Decided.** IMP-4 writes LODs and shadow meshes into the import cache, bit for bit with Godot 4.8; the renderer picks among them in REN-6 (`render_forward_clustered`, checkpoint 1, checked in checkpoint 2); cooked meshes carry LODs in REN-8, client packages in COOK-4.
+* **Alternatives.** Changing `CookedMesh` and the Cooker now so that they carry LODs: another module's interface inside an Importer package.
+* **Cost of changing it.** The interface change, when REN-8 comes.
+
+#### D17 · The mesh import keeps Godot 4.8's defaults
+
+* **Decided.** LODs on, shadow meshes on, a 20° normal merge angle.
+* **Alternatives.** `.runicmeta` settings per file (Godot also has them per mesh): not in the plan's format yet.
+* **Cost of changing it.** Three `.runicmeta` fields.
+
+#### D18 · Visual surfaces are imported as Godot imports them
+
+* **Decided.** For its LODs to be Godot's, a visual surface is no longer welded (IMP-1 welded it; Godot's glTF import never welds), its vertices are in `optimize_indices`' order, and its normals are normalized again only when the node's transform turns them. Collision is unchanged.
+* **Alternatives.** Keeping IMP-1's weld: the LODs would no longer match Godot's bit for bit.
+* **Cost of changing it.** The bit-for-bit match.
+
+#### D19 · ImporterMesh.cpp without floating-point contraction
+
+* **Decided.** Godot's x86-64 build has no fused multiply-add; the references match with and without it (measured), and the flag keeps Godot's arithmetic by construction.
+* **Alternatives.** Allowing contraction: matches today, by luck of the data.
+* **Cost of changing it.** One line of the Importer's CMakeLists.txt.
+
+#### D20 · The import cache's format 3
+
+* **Decided.** Meshes gained LODs and shadow surfaces, so every asset imports again once.
+* **Alternatives.** None that keeps old caches correct.
+* **Cost of changing it.** None.
+
+#### D21 · REN-6 checkpoint 1 in seven steps
+
+* **Decided.** About 50,000 lines of Godot; each step (the state's Next step) is its own commit that builds and passes; the reference scenes and the comparison close the checkpoint.
+* **Alternatives.** One commit for the whole checkpoint: a commit too large to review or bisect. Steps can be squashed only by the owner (no force-push in a run).
+* **Cost of changing it.** None.
+
+#### D22 · The AMD integrated-GPU allocation count is not ported
+
+* **Decided.** Godot sets `VMA_ALLOCATOR_CREATE_IGNORE_MAX_MEMORY_ALLOCATION_COUNT_BIT` on integrated AMD GPUs (GH-125146), a flag that exists only in Godot's own patch to VMA. Third-party code is never edited, and Runic's VMA is the pinned 3.5.0 download, so the flag is not set; the code says so where Godot sets it.
+* **Alternatives.** A VMA release with such a flag: none known. Godot's patch applied at fetch time: an edit of third-party code. With nothing, integrated AMD GPUs may fail allocations past the driver's count.
+* **Cost of changing it.** One line, if VMA gains the flag.
+
+#### D23 · CORE-4's world anchors come forward to slice 20
+
+* **Decided.** CLI-6 (slice 20) needs CORE-4's world anchors, which the plan puts in slice 47; only that part comes forward.
+* **Alternatives.** Moving CLI-6 after slice 47: the world UI would wait 27 slices.
+* **Cost of changing it.** None.
+
+#### D24 · One BVH pair per 64 m cell is measured before it is kept
+
+* **Decided.** At long draw distances one BVH pair per cell could mean tens of thousands of trees; REN-6 checkpoint 2 measures it against blocks of cells at 1, 5 and 10 km and keeps the faster one.
+* **Alternatives.** Choosing now: there is no measurement yet.
+* **Cost of changing it.** None until checkpoint 2.
+
+#### D25 · Four new pinned libraries, at Godot 4.8's versions
+
+*REN-6 checkpoint 1, step 2.*
+
+* **Decided.** zstd (BSD-3), smol-v (MIT), re-spirv (MIT) and Vulkan-Utility-Libraries (Apache-2.0, for `vk_enum_string_helper.h`), each pinned with its SHA-256 at the version Godot 4.8 carries in `thirdparty/`. The Renderer's row of the Engine modules table gains them.
+* **Alternatives.** Newer releases: the port would run on other code than Godot's. Copying Godot's `thirdparty/` folders: third-party code comes as pinned downloads, never copied.
+* **Cost of changing it.** One pin each.
+
+#### D26 · The shader container comes in step 2
+
+* **Decided.** `rendering_shader_container` was planned for step 3, but the Vulkan driver's `shader_create_from_container` reads it, and a driver method needs what it reads in the same commit; so it comes in step 2, with `rendering_shader_container_vulkan`.
+* **Alternatives.** A stub until step 3: a stand-in, which the one-to-one rule forbids.
+* **Cost of changing it.** None.
+
+#### D27 · Godot's build switches become constants, and its debug-only parts are in every build
+
+* **Decided.** Godot's `#define` switches become named constants with Godot's values (`kRespvEnabled`, `kPrintNativeCommands`, `kVulkanRaytracingEnabled` and the others), so their code is compiled and checked in every build. What Godot keeps only in debug or dev builds is in every build: the breadcrumb buffer that finds the command a lost device stopped at, the check that a persistent buffer isn't mapped twice in a frame, the memory tracking (switched on at run time, as Godot's `--extra-gpu-memory-tracking`), and the transient-texture errors.
+* **Alternatives.** Preprocessor switches as in Godot: code that is never compiled breaks silently. Debug-only parts only in debug builds: the release build is where a lost device must be explained.
+* **Cost of changing it.** A few bytes per object and one buffer; each switch is one constant.
+
+#### D28 · Debug utils are always requested
+
+* **Decided.** Godot enables `VK_EXT_debug_utils` only in verbose mode or dev builds, because third-party layers spam users with messages; Runic always asks for it: object names and labels for tools, and the messenger that the tests' validation report needs.
+* **Alternatives.** Godot's rule: the tests could not require zero validation errors in a release build.
+* **Cost of changing it.** One condition.
+
+#### D29 · The surface's extensions come from the window
+
+* **Decided.** Godot's platform subclasses of the context (X11, Wayland, Windows…) name the surface extension and make the surface; in Runic the SDL3 window does both (Window's boundary), and the context takes the extensions from the window's spec.
+* **Alternatives.** Porting Godot's platform subclasses: Runic's window is SDL3, not Godot's display servers.
+* **Cost of changing it.** None.
+
+#### D30 · The Vulkan version follows Godot
+
+* **Decided.** The application asks for Vulkan 1.2 unless the instance only has 1.0, and the device's features are checked as Godot checks them; Phase A's own floor of 1.2 is gone.
+* **Alternatives.** Keeping the 1.2 floor: devices Godot runs on would be refused.
+* **Cost of changing it.** One check.
+
+#### D31 · Runic's validation report stays
+
+* **Decided.** Phase A's `ValidationReport` (the count of validation-layer messages the tests require to be zero) is kept next to Godot's messenger, which still prints them.
+* **Alternatives.** Only Godot's messenger: the tests would lose their check.
+* **Cost of changing it.** None.
+
+#### D32 · The public VertexAttribute and SpecializationConstant stay until step 3
+
+* **Decided.** The driver interface takes Godot's types in step 2; the public render-device types that the rest of the Engine uses change with the device, in step 3.
+* **Alternatives.** Changing the public API in step 2: the device that uses it is step 3's.
+* **Cost of changing it.** None.
+
+#### D33 · VMA is built as Godot builds it
+
+* **Decided.** VMA calls the global Vulkan functions volk loaded (`VMA_STATIC_VULKAN_FUNCTIONS`, Godot's volk build); its Win32 external memory is left out, as in Godot's build files; Godot's `_DEBUG` checks in VMA are not turned on.
+* **Alternatives.** VMA's own function loading: another path than Godot's.
+* **Cost of changing it.** Two definitions.
+
+#### D34 · Godot's project settings become constants
+
+* **Decided.** The settings the driver reads (the descriptors per pool, the zstd level, the pipeline cache's options…) are named constants at Godot's defaults; Runic has no project-settings module yet.
+* **Alternatives.** A settings module now: outside the package.
+* **Cost of changing it.** Each constant becomes a read when settings exist.
+
+#### D35 · Android's parts are not ported
+
+* **Decided.** Swappy frame pacing and the Android-only fields of the driver are left out: Android is not a target of the plan. `SwapChainSetMaxFps` stays, empty, since Godot uses it only for Swappy.
+* **Alternatives.** Porting them unbuilt: code no build compiles.
+* **Cost of changing it.** One function and a few fields, if Android becomes a target.
+
+#### D36 · Godot's PagedAllocator becomes new and delete
+
+* **Decided.** The driver's objects (buffers, textures, shaders, pipelines' infos) are allocated with `new` and `delete`.
+* **Alternatives.** Porting `PagedAllocator` from Godot's core: another module (Core). Core's pool: a later change, measured.
+* **Cost of changing it.** One allocator per object type.
+
+#### D37 · The missing-features alert becomes an error
+
+* **Decided.** Godot shows an alert when the device lacks required features; Runic returns the message to the caller, which reports it.
+* **Alternatives.** An SDL message box from the Renderer: the Renderer does not own the window's dialogs.
+* **Cost of changing it.** One call.
+
+#### D38 · RenderPassClearValue is a union with named members
+
+* **Decided.** Godot's depth and stencil sit in an anonymous struct, which `-Wpedantic` refuses; here they are `depthStencil.depth` and `depthStencil.stencil`, with the same layout as `VkClearValue` (checked at compile time).
+* **Alternatives.** Turning the warning off for the file: the build uses `-Wpedantic` everywhere.
+* **Cost of changing it.** None.
+
+#### D39 · Godot's ERR_SKIP becomes kSwapChainSkipped
+
+* **Decided.** A swap chain is not made while the surface has no area (a minimized window); the failure carries the message `kSwapChainSkipped`, which the caller compares.
+* **Alternatives.** A new result type: `Core::Result` has no codes.
+* **Cost of changing it.** One constant.
+
+#### D40 · Each Godot function keeps its own body
+
+* **Decided.** Each Godot function is ported with its own body, as Godot writes it, even where two look alike (binding uniform sets for render and for compute differ only in the bind point); a helper exists only where Godot has one, or where a Godot macro or template has no Runic equivalent (`ALLOCA` storage, `STEPIFY`, `ARRAY_SIZE`). Godot's `hash_murmur3_buffer` is ported next to its only user, the pipeline cache.
+* **Alternatives.** Shared helpers for look-alike code: shorter, but the port could no longer be read side by side with Godot's file, which is how it is checked. murmur3 in Core: a second module in one package.
+* **Cost of changing it.** None.
+
+#### D41 · Layered windows are off
+
+* **Decided.** Godot's `OS::is_layered_allowed` (windows transparent to the desktop) is `kLayeredAllowed = false`: Runic's windows are never layered.
+* **Alternatives.** Reading it from the window: no Runic window is layered.
+* **Cost of changing it.** One constant.

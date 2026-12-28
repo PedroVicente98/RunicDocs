@@ -27,6 +27,7 @@ content/                                      ← the Obsidian vault (open this 
 │   ├── NAV-01 Naval Raid.md                  one note per idea ID, text unchanged; the ID is its alias
 │   └── Archived and Discarded ideas.md
 ├── Development/                              the slices checklist and one note per slice (generated, see below)
+├── Active development/                       the Engine run of now, live: state, timeline, decisions, problems, metrics, commits (see below)
 ├── Visualizations/                           interactive pages, each shown in a note (see below)
 ├── Archive/                                  the original appendices and compiles, unchanged, even after they are merged
 ├── Lore/                                     one note linking to the RunicGame repository — never delete this folder
@@ -46,6 +47,7 @@ tools/                                        the split script, the move tool, t
 | `Architecture/` | 35 |
 | `Ideias/` | 109 |
 | `Development/` | 59 |
+| `Active development/` | 7 |
 | `Visualizations/` | 6 |
 | `Archive/` | 8 |
 | `Lore/`, `Quest Design/` | 1 each |
@@ -98,6 +100,25 @@ status from the GitHub issues of RunicEngine, RunicPlatform and RunicGame (throu
 repositories). A package is done when its issue is closed, and a slice when its issue is closed. To change a slice or a
 package, change the Architecture (and its issue), then run the script; it warns when a package has no issue or an
 issue has no package.
+
+## Active development
+
+`content/Active development/` shows the Engine's development run as it happens, so that work done without the owner
+watching can be followed live and reviewed afterwards (decided by the owner on 28 December 2026): what is being done,
+what is done and what comes next, every decision with the alternatives it left out, the problems and rewrites, the
+metrics, and every commit with its files. The run updates it at every step and pushes it to `main`.
+
+Two of its notes are generated; don't edit them by hand:
+
+```bash
+git -C ../RunicEngine fetch && git fetch
+python3 tools/build_active_development.py
+```
+
+It writes **Active development state** from the run's state file (RunicEngine's `phase-b/README.md` on the run's
+branch) and **Active development commits** from the git history of the run's branches in both repositories, read from
+the local clones next to each other. The deploy workflow doesn't run it (it has no RunicEngine clone), so the notes are
+committed as generated. The run's branches are the `RUNS` table at the top of the script.
 
 ## Update timeline
 
