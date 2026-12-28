@@ -151,9 +151,9 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | — |
 | `servers/rendering/rendering_context_driver` | 382 | — | — |
 | `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Source/Device/DeviceResources.hpp`, `Renderer/Source/Device/RenderDevice.cpp` |
-| `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | — |
+| `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | `Renderer/Public/RenderDeviceTypes.hpp`, `Renderer/Source/Device/DeviceCommons.cpp` |
 | `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.hpp` |
-| `servers/rendering/rendering_device_enums` | 46 | — | — |
+| `servers/rendering/rendering_device_enums` | 46 | — | `Renderer/Public/RenderDevice.hpp` (DeviceKind) |
 | `servers/rendering/rendering_device_graph` | 3,853 | +68 −9 | `Renderer/Source/Device/RenderGraph.cpp`, `Renderer/Source/Device/RenderGraph.hpp` |
 | `servers/rendering/rendering_server_enums` | 959 | +15 −1 | — |
 | `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Shaders/ShaderReflection.cpp` |
