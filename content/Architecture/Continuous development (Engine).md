@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-26"
+modified: "2026-12-28"
 ---
 
 How Claude Code builds a whole phase from one prompt. The owner sends the prompt below to start, and the same prompt again to resume after any interruption; everything a session needs to know is in the repositories, never in the conversation. Decided by the owner on 26 December 2026, on the model of Phase A, which ran the same way.
@@ -35,6 +35,16 @@ pull request, never force-push.
 Keep the state table current, so this same prompt resumes the work. When you stop,
 tell me what is done, what is measured, what waits for me, and why you stopped.
 ```
+
+### The owner's directive of 28 December 2026
+
+On 28 December 2026 the owner widened the run (the message was in Portuguese; this is its content in English). Where it differs from the rest of this note, it wins:
+
+* **No stop until the owner says so.** The run goes on through the whole Godot port, ray tracing included, then cuts a new branch from `phase/b` and goes on with the rest of the Engine, its APIs and foundation, in the roadmap's order. Running out of credit is a pause: the run resumes when it returns. The phase's gate and the stop before ANIM-2 are no longer stops: the run decides how the animation graph binds to the ECS, and records it.
+* **The run takes every decision** and records each with the alternatives it considered and did not take: in RunicDocs' `main` › Active development › Active development decisions, and as before under Open items in `phase-b/README.md`.
+* **Three branches per repository:** `main`, `phase/a` (the finished Phase A) and `phase/b`; the others were removed on 28 December 2026 (Active development › Active development branches). Work that does not build yet is committed under `phase-b/wip-<package>/`, where no build reads it, instead of on a package branch. All work is committed and pushed.
+* **Active development, a folder on RunicDocs' `main`,** shows the run live and keeps what is needed to review it afterwards: the state, what is done and what comes next with its commits and files, the timeline, the decisions, the problems, conflicts and rewrites, and the metrics. The run updates it at every step.
+* **A 500-player battle benchmark:** many entities and Jolt bodies, players moving and using abilities, the Flecs systems in many granular phases with fast queries; no network yet. It opens the new branch.
 
 ### What the run covers
 
