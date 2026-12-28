@@ -16,11 +16,11 @@ What the Engine has of each Godot technique, one row each. The rule is in [[Godo
 
 | Technique | Godot 4.8 file | Runic file | Status | Slice |
 | :---- | :---- | :---- | :---- | :---- |
-| Rendering device: buffers, textures, pipelines, draw and compute lists, frames in flight | `servers/rendering/rendering_device.cpp` | `Device/RenderDevice.cpp` | Partial: no texture slices, transfer workers or linear uniform-set pools | 2, 14b |
+| Rendering device: buffers, textures, pipelines, draw and compute lists, frames in flight | `servers/rendering/rendering_device.cpp` | `Device/RenderDevice.cpp` | Partial (on 4.8 since REN-14, with the texture-type check of uniform sets): no texture slices, transfer workers, GPU-mappable buffers or linear uniform-set pools | 2, 14b |
 | Render graph | `servers/rendering/rendering_device_graph.cpp` | `Device/RenderGraph.cpp` | Partial: no secondary command buffers, discardable attachments or timestamps | 2, 14b |
-| Vulkan driver | `drivers/vulkan/rendering_device_driver_vulkan.cpp` | `Drivers/Vulkan/VulkanDriver.cpp` | Partial: Linux only; no dynamic buffers, immutable samplers or fault reports | 2, 14b |
+| Vulkan driver | `drivers/vulkan/rendering_device_driver_vulkan.cpp` | `Drivers/Vulkan/VulkanDriver.cpp` | Partial (on 4.8 since REN-14): Linux only; no dynamic buffers, immutable samplers or fault reports; no AMD allocation-count flag (it needs Godot's patch to VMA, an open item in RunicEngine's phase-b/README.md) | 2, 14b |
 | Ray tracing on the device (acceleration structures, pipelines) | `servers/rendering/rendering_device.cpp` | — | Missing | 14b |
-| Shader language, preprocessor, compiler | `servers/rendering/shader_language.cpp`, `servers/rendering/shader_preprocessor.cpp`, `servers/rendering/shader_compiler.cpp` | `Shaders/ShaderLanguage.cpp`, `Shaders/ShaderPreprocessor.cpp`, `Shaders/ShaderCompiler.cpp` | Partial: no global shader uniforms, no code completion | 3, 14b |
+| Shader language, preprocessor, compiler | `servers/rendering/shader_language.cpp`, `servers/rendering/shader_preprocessor.cpp`, `servers/rendering/shader_compiler.cpp` | `Shaders/ShaderLanguage.cpp`, `Shaders/ShaderPreprocessor.cpp`, `Shaders/ShaderCompiler.cpp` | Partial (on 4.8 since REN-14): no global shader uniforms, no code completion | 3, 14b |
 | Shader variants and their cache on disk | `servers/rendering/renderer_rd/shader_rd.cpp` | `Shaders/ShaderTemplate.cpp` | Partial: no disk cache or groups | 3, 14b |
 | Ubershaders and background pipeline compiles | `servers/rendering/renderer_rd/pipeline_hash_map_rd.h`, `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | — | Missing | 14b |
 | Global and per-instance shader uniforms | `servers/rendering/renderer_rd/storage_rd/material_storage.cpp`, `servers/rendering/instance_uniforms.cpp` | — | Missing | 14b |
@@ -37,9 +37,9 @@ What the Engine has of each Godot technique, one row each. The rule is in [[Godo
 | Mesh LOD by screen size | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | — | Missing | 14b |
 | Instancing of repeated elements; multimesh | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp`, `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp` | — | Missing | 14b |
 | Light culler for shadow casters | `servers/rendering/rendering_light_culler.cpp` | — | Missing | 14b |
-| Forward+ passes: depth prepass, opaque, alpha | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | `Scene/RenderForwardClustered.cpp` | Ported from 4.7.2 | 4, 14a |
+| Forward+ passes: depth prepass, opaque, alpha | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | `Scene/RenderForwardClustered.cpp` | Ported (on 4.8 since REN-14) | 4, 14a |
 | Light clusters | `servers/rendering/renderer_rd/cluster_builder_rd.cpp` | — | Missing: an empty cluster is bound | 14b |
-| Directional light with one shadow | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | `Scene/RenderForwardClustered.cpp` | Ported from 4.7.2 | 4, 14a |
+| Directional light with one shadow | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | `Scene/RenderForwardClustered.cpp` | Ported (on 4.8 since REN-14) | 4, 14a |
 | Directional shadow splits (2 and 4) | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp`, `servers/rendering/renderer_scene_cull.cpp` | — | Missing | 14b |
 | Omni, spot and area lights with their shadow atlas | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | — | Missing | 14b |
 | Soft shadows, light projectors | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp`, `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | — | Missing | 14b |

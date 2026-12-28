@@ -257,7 +257,7 @@ Goes to `Renderer/Source/Effects`.
 | `servers/rendering/renderer_rd/effects/taa` | 190 | — | — |
 | `servers/rendering/renderer_rd/effects/tone_mapper` | 619 | — | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
 | `servers/rendering/renderer_rd/effects/vrs` | 230 | +4 −4 | — |
-| `servers/rendering/renderer_rd/shaders/bicubic_filter_inc.glsl` | 58 | +58 −0 | — |
+| `servers/rendering/renderer_rd/shaders/bicubic_filter_inc.glsl` | 58 | +58 −0 | `Renderer/Source/Shaders/Scene/bicubic_filter_inc.glsl` (from REN-14: the 4.8 scene shader includes it; lightmaps use it in 14b) |
 | `servers/rendering/renderer_rd/shaders/effects/bokeh_dof.glsl` | 230 | — | — |
 | `servers/rendering/renderer_rd/shaders/effects/bokeh_dof_inc.glsl` | 42 | — | — |
 | `servers/rendering/renderer_rd/shaders/effects/copy.glsl` | 294 | +2 −2 | — |
@@ -319,7 +319,7 @@ Goes to `Renderer/Source/Storage`, `Renderer/Source/Effects`. From `trail_3d` an
 | `servers/rendering/renderer_rd/shaders/effects/sort.glsl` | 205 | — | — |
 | `servers/rendering/renderer_rd/shaders/particles.glsl` | 678 | — | — |
 | `servers/rendering/renderer_rd/shaders/particles_copy.glsl` | 354 | +8 −4 | — |
-| `servers/rendering/renderer_rd/shaders/scene_forward_streaming_inc.glsl` | 24 | +24 −0 | — |
+| `servers/rendering/renderer_rd/shaders/scene_forward_streaming_inc.glsl` | 24 | +24 −0 | `Renderer/Source/Shaders/Scene/scene_forward_streaming_inc.glsl` (from REN-14: the 4.8 scene shader includes it; streaming is REN-6 checkpoint 6) |
 | `servers/rendering/renderer_rd/shaders/skeleton.glsl` | 313 | — | — |
 | `servers/rendering/renderer_rd/storage_rd/particles_storage` | 2,699 | +16 −10 | — |
 | `servers/rendering/storage/particles_storage` | 143 | — | — |
