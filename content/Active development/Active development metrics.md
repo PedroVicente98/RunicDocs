@@ -16,11 +16,11 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | :--- | ---: | ---: | ---: | ---: | :--- |
 | IMP-4 · Mesh LODs at import | 1 | 1,725 | 1,725 | +1,853 −42 | 011df2a |
 | REN-6 checkpoint 1, step 1 · The device's common types | 2 | 2,223 | 2,223 | +2,433 −284 | c77dc3e |
-| REN-6 checkpoint 1, step 2 · The driver interface and the Vulkan driver | 8 | 12,886 | (11,635) | (6,944 in the driver's parts, +4,838 −526 in the other files) | in progress |
+| REN-6 checkpoint 1, step 2 · The driver interface and the Vulkan driver | 8 | 12,886 | 12,886 | +14,170 −2,534 | 0d57f3b |
 | The rest of REN-6 checkpoint 1 | 52 | 80,598 | 0 | | |
 | REN-6 checkpoints 2 to 7 | 121 | 64,419 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
-| **Slice 14b** | **253** | **227,864** | **3,948 (15,583 read, 6.8%)** | | |
+| **Slice 14b** | **253** | **227,864** | **16,834 (7.4%)** | | |
 
 Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here.
 
@@ -33,6 +33,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 28 December, 08:07 | 0881ea8 | The run's start: `debug` before any change | 753 of 753 (the editor's viewport test aside, P1) | 0 |
 | 28 December, 09:07 | d48dd71 | Slice 14a's check: the seven presets | all | 0 |
 | 28 December, 09:57 | c77dc3e | REN-6 checkpoint 1, step 1 | 781 of 781 on each of the three presets | 0 |
+| 28 December, 15:03 | 0d57f3b | REN-6 checkpoint 1, step 2 | 781 of 781 on each of the three presets | 0 |
 
 ### Measurements against Godot
 
@@ -47,7 +48,8 @@ The run's state file keeps them; this is its table, as it is now.
 | Slice 14a (MATH-2, REN-14, IMP-3, the check) | 28 December, 07:56 to 09:07 | The plan and Godot's references were made on 26 December |
 | IMP-4 | 28 December, 09:07 to 09:36 | |
 | REN-6 checkpoint 1, step 1 | 28 December, 09:36 to 09:57 | |
-| REN-6 checkpoint 1, step 2 | 28 December, from 09:57 (stopped 10:43 to 13:52 by the usage limit) | In progress |
+| REN-6 checkpoint 1, step 2 | 28 December, 09:57 to 15:03 (stopped 10:43 to 13:52 by the usage limit) | |
+| REN-6 checkpoint 1, step 3 | 28 December, from 15:03 | In progress |
 
 ### The 500-player battle
 

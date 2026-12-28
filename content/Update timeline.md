@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 28 December 2026
 
-- **Active development: the Engine run shown live (state, timeline, decisions with their alternatives, problems, metrics, commits, branches), at the owner's request (28 December 2026)**
+- **Active development: REN-6 checkpoint 1, step 2 done (Godot's Vulkan driver whole); decisions D42 to D49, problems P11 to P14**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: the Engine run shown live (state, timeline, decisions with their alternatives, problems, metrics, commits, branches), at the owner's request (28 December 2026)** · [9b1eb66](https://github.com/PedroVicente98/RunicDocs/commit/9b1eb663430a62162f3df1fb7f54fbf6e25eca62)
     - Added: [[Active development branches]], [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]], [[Active development]]
     - Changed: [[index]]
 

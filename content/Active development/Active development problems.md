@@ -14,6 +14,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *28 December 2026.* `programs.runic_editor_viewports` timed out on the run's first check: the session was locked, so the compositor presented no frames to the editor's X11 window. It passed in Phase A. While presentation blocks, the editor also ignores SIGTERM (only SIGKILL stops it). **Where it stands:** recorded in the state's Open items; the run's checks pass with the desktop unlocked; the SIGTERM part is looked at with the render thread.
 
+#### P14 · Origin notes on two lines in files outside the step
+
+*28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module).
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -50,13 +54,25 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *28 December 2026, step 2.* Godot's driver includes `vk_enum_string_helper.h` (Vulkan-Utility-Libraries), and re-spirv needs SPIRV-Headers. **Done:** a pinned recipe for Vulkan-Utility-Libraries; re-spirv takes SPIRV-Headers from the copy SPIRV-Reflect already brings, so no second copy is fetched ([[Active development decisions#D25 · Four new pinned libraries, at Godot 4.8's versions|D25]]).
 
+#### P11 · The first run on Godot's driver: 47 of 781 tests failing
+
+*28 December 2026, step 2.* With the driver, the device and the graph built, the `debug` tests with the GPU and the validation layer required failed 47 of 781. Four causes, each fixed as Godot does or recorded: the device asked for surface extensions without a window ([[Active development decisions#D48 · A device without a window asks for no surface extension|D48]]); buffers lacked the copy usages Godot's buffer functions give ([[Active development decisions#D49 · Every buffer is a copy source and destination|D49]]); the pipeline cache was saved without querying its size first, so Godot's driver serialized from an empty buffer and crashed ([[Active development decisions#D43 · The pipeline cache follows Godot|D43]]); and the device was destroyed while the last present was still queued, which the validation layer reported for the swap chain and a semaphore: the device now ends as Godot's `finalize` does, submitting the frame and waiting for it (`_flush_and_stall_for_all_frames`), and `Flush` is the same function. After: 781 of 781 on `debug`, `ci-gcc` and `ci-clang`, no warning.
+
+#### P12 · Generated test stubs came out wrong in four places
+
+*28 December 2026, step 2.* The recording driver of the graph's tests implements all 138 methods of Godot's driver interface; their stubs were generated from `DeviceDriver.hpp`, and the generator misread the declarations that follow a method with a body. Four stubs (`BufferGetDeviceAddress`, `SwapChainFree`, `UniformSetFree`, `CommandInsertBreadcrumb`) were written by hand.
+
+#### P13 · A fix of origin notes touched committed files
+
+*28 December 2026, step 2.* Joining the wrapped origin notes with one pattern also joined lines in 21 committed files it should not have touched (`ScreenBlit.cpp`, the shader headers…). They were restored from git before anything was committed, and only the step's files were joined, each checked by eye.
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
 
 #### P9 · Phase A's Vulkan driver gives way to Godot's
 
-*REN-6 checkpoint 1, step 2, in progress.* Phase A's `VulkanDriver` (ported in slices 2 to 4 from parts of Godot 4.7.2) is replaced by Godot 4.8's whole `rendering_device_driver_vulkan`; `DeviceDriver.hpp` grows to Godot's whole `RenderingDeviceDriver` interface, the context to Godot's `RenderingContextDriverVulkan`, and the swap chain's extension goes back to Godot's "required" (Phase A had made it optional).
+*REN-6 checkpoint 1, step 2, done on 28 December 2026 (RunicEngine 0d57f3b).* Phase A's `VulkanDriver` (ported in slices 2 to 4 from parts of Godot 4.7.2) is replaced by Godot 4.8's whole `rendering_device_driver_vulkan`; `DeviceDriver.hpp` grows to Godot's whole `RenderingDeviceDriver` interface, the context to Godot's `RenderingContextDriverVulkan`, and the swap chain's extension goes back to Godot's "required" (Phase A had made it optional; a device without a window asks for none: [[Active development decisions#D48 · A device without a window asks for no surface extension|D48]]).
 
 #### P10 · Two helpers written back as Godot has them
 

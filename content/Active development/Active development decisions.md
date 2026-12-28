@@ -149,6 +149,8 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 
 #### D22 · The AMD integrated-GPU allocation count is not ported
 
+*Replaced on 28 December 2026 by [[#D45 · Godot's patches to VMA through VMA's public interface|D45]], which ports it.*
+
 * **Decided.** Godot sets `VMA_ALLOCATOR_CREATE_IGNORE_MAX_MEMORY_ALLOCATION_COUNT_BIT` on integrated AMD GPUs (GH-125146), a flag that exists only in Godot's own patch to VMA. Third-party code is never edited, and Runic's VMA is the pinned 3.5.0 download, so the flag is not set; the code says so where Godot sets it.
 * **Alternatives.** A VMA release with such a flag: none known. Godot's patch applied at fetch time: an edit of third-party code. With nothing, integrated AMD GPUs may fail allocations past the driver's count.
 * **Cost of changing it.** One line, if VMA gains the flag.
@@ -268,3 +270,67 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's `OS::is_layered_allowed` (windows transparent to the desktop) is `kLayeredAllowed = false`: Runic's windows are never layered.
 * **Alternatives.** Reading it from the window: no Runic window is layered.
 * **Cost of changing it.** One constant.
+
+#### D42 · No dynamic depth bias
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Phase A's `DrawListSetDepthBias` and `RenderPipelineSpec::depthBias` are removed: Godot's driver has no command for a dynamic depth bias (a pipeline's rasterization state holds its bias), and nothing in the Engine called them.
+* **Alternatives.** Keeping them as a Runic addition: it needs an interface method and a dynamic state Godot does not have, for no caller.
+* **Cost of changing it.** One command in the driver and one dynamic state, if a technique needs it.
+
+#### D43 · The pipeline cache follows Godot
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** The pipeline cache is made only when the device has a `pipelineCachePath` (Godot's `pipeline_cache_enabled`); `DeviceInfo::pipelineCacheSize` (Godot's `pipeline_cache_size`: the cache's bytes at startup, then when last saved) replaces Phase A's `pipelineCacheBytesLoaded`; it is saved at the end only when it has grown, after querying its size, as Godot's `update_pipeline_cache` does. Its test checks Godot's meaning: an empty cache has its header's size, and a foreign or broken file starts an empty one.
+* **Alternatives.** Keeping Phase A's field: a number Godot does not have, and the save without the size query broke on Godot's driver, which serializes the size the query set.
+* **Cost of changing it.** One field and its test.
+
+#### D44 · Godot's pipeline statistics are ported, off
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Godot's `RECORD_PIPELINE_STATISTICS` (a CSV line per pipeline: name, hash, stage, specialization, glslang, re-spirv, time) is the constant `kRecordPipelineStatistics`, off as in Godot, with Godot's file and columns; its code is compiled in every build (D27).
+* **Alternatives.** Leaving the `#if` block out: a part of Godot's file not ported.
+* **Cost of changing it.** None.
+
+#### D45 · Godot's patches to VMA through VMA's public interface
+
+*28 December 2026, REN-6 checkpoint 1, step 2. Replaces [[#D22 · The AMD integrated-GPU allocation count is not ported|D22]].*
+
+* **Decided.** Godot patches its copy of VMA twice for the driver; Runic's VMA is the pinned 3.5.0 download and third-party code is never edited, so each patch's effect is made through VMA's public interface. Patch 0003 (`vmaCalculateLazilyAllocatedBytes`) is the same sum from `vmaCalculateStatistics` over the memory types that are lazily allocated. Patch 0004 (`VMA_ALLOCATOR_CREATE_IGNORE_MAX_MEMORY_ALLOCATION_COUNT_BIT`, GH-125146) skips VMA's one check of `maxMemoryAllocationCount` on integrated AMD GPUs: VMA is built without that check (`VMA_DEBUG_DONT_EXCEED_MAX_MEMORY_ALLOCATION_COUNT 0`), and the `vkAllocateMemory` and `vkFreeMemory` the driver gives VMA make the same check, per device, unless the device is an integrated AMD GPU. VMA's other use of the count (it stops preferring dedicated allocations past three quarters of it) stays, as with Godot's patch.
+* **Alternatives.** Godot's patches applied at fetch time: an edit of third-party code. A VMA release with the flag: none has it (3.5.0 is the newest). Nothing (D22): integrated AMD GPUs could fail allocations past the driver's count, and the lazily allocated memory would read 0.
+* **Cost of changing it.** Two functions and a definition (`VulkanDriver.cpp`, `VulkanMemoryAllocator.cpp`).
+
+#### D46 · The device keeps its API on Godot's driver until step 3
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Step 2 replaces the driver whole, and the device (`RenderDevice`, Godot's `rendering_device`, step 3) keeps its public API: inside, it now does what Godot's `initialize` and `_execute_frame` do (the GPU choice with the type score and `RUNIC_GPU`, a main queue and a present queue when no family presents, a semaphore per frame for the separate present queue), makes shaders through the driver's shader container and its bytes (`shader_compile_binary_from_spirv`, then `shader_create_from_bytecode`), and calls Godot's driver for uniform sets, render passes, pipelines (a vertex format per layout) and screens. It still reflects shaders with slice 2's `ShaderReflection.cpp` for its own layout.
+* **Alternatives.** Porting the device whole in the same step: 14,700 more lines of Godot in a step that could not be checked in pieces (P5).
+* **Cost of changing it.** None: step 3 replaces this code with Godot's.
+
+#### D47 · A screen's image count is the count the device asked for
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Godot's driver does not report how many images a swap chain has; `ScreenInfo::imageCount` records the count the device asks for (the frames in flight and one more, Godot's desired count).
+* **Alternatives.** A driver method that returns the count: not in Godot's interface. Dropping the field: the client and the tests print it.
+* **Cost of changing it.** One field.
+
+#### D48 · A device without a window asks for no surface extension
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Godot always has a window, so it always asks for `VK_KHR_swapchain` (required) and `VK_EXT_swapchain_colorspace`. Runic's tests and tools make devices without a window, where the context asks for no surface extension (D29), and both extensions need `VK_KHR_surface`: the validation layer reports them. The device asks for the swap chain extension, and the context for the color spaces, only when surfaces are enabled.
+* **Alternatives.** Always asking for `VK_KHR_surface` too: a headless machine may have no surface extension at all. Keeping Godot's requests: a validation error in every test without a window.
+* **Cost of changing it.** Two conditions.
+
+#### D49 · Every buffer is a copy source and destination
+
+*28 December 2026, REN-6 checkpoint 1, step 2.*
+
+* **Decided.** Godot's buffer functions (`vertex_buffer_create`, `storage_buffer_create`…) give every buffer the transfer-from and transfer-to usages, since the device's updates and reads go through staging copies; the step-2 device gives them to every buffer it makes, until step 3 brings those functions.
+* **Alternatives.** Phase A's usages per kind of buffer: the validation layer reports copies into buffers without the usage.
+* **Cost of changing it.** None: step 3 replaces it.
