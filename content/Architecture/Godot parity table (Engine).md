@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-26"
+modified: "2026-12-28"
 ---
 
 What the Engine has of each Godot technique, one row each. The rule is in [[Godot-derived code (Engine)#One to one|One to one]]: a module is ported whole, and a row may stay missing only if the owner excluded it, with a reason. The table started on 26 December 2026 from RunicEngine's branch stage-a-part-2 (commit 225572a) and Godot 4.8-stable (6b1d992). The package that ports a technique updates its row in the same change; a technique found in a ported Godot file that has no row gets one.
@@ -91,7 +91,7 @@ What the Engine has of each Godot technique, one row each. The rule is in [[Godo
 
 | Technique | Godot 4.8 file | Runic file | Status | Slice |
 | :---- | :---- | :---- | :---- | :---- |
-| AABB, Plane, Frustum, Rect, Basis | `core/math/aabb.cpp`, `core/math/plane.cpp`, `core/math/projection.cpp`, `core/math/rect2.h`, `core/math/basis.cpp` | — | Ported from 4.7.2 (Runic::Math) | 0, 14a |
+| AABB, Plane, Frustum, Rect, Basis, approximate comparison | `core/math/aabb.cpp`, `core/math/plane.cpp`, `core/math/projection.cpp`, `core/math/rect2.h`, `core/math/rect2.cpp`, `core/math/basis.cpp`, `core/math/math_funcs.h` | `Engine/Foundation/Math/` (`Public/AABB.hpp`, `Plane.hpp`, `Frustum.hpp`, `Rect.hpp`, `Basis.hpp`, `Approx.hpp`, `Source/Geometry/`) | Partial (Runic::Math, on 4.8 since MATH-2): the functions the Engine uses, with 4.8's changes to them, `intersects_ray` and `from_points`; Rect2's `intersection_transformed` and `intersects_transformed` wait for `Transform2D` (the Canvas rung or UI-1); Math's ARCHITECTURE.md lists every 4.8 change and what came of it | 0, 14a |
 | Image: formats, mipmaps, compression | `core/io/image.cpp` | — | Partial (Runic::Importer): no resize yet; the CPU compressors stand in for the GPU one | 12, 14a |
 | Mesh LODs and shadow meshes at import | `scene/resources/3d/importer_mesh.cpp` | — | Missing | 14b |
 

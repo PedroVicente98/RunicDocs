@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-26"
+modified: "2026-12-28"
 ---
 
 Every Godot file of the ported modules, where it goes and which package brings it, so nothing is skipped in silence. The [[Godot parity table (Engine)]] says which techniques the Engine has; this map says which files they come from. The rules are in [[Godot-derived code (Engine)#One to one|One to one]] and the run that follows this map is in [[Continuous development (Engine)]].
@@ -29,9 +29,10 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `core/math/aabb.h` | +6 −2 | `Math/Public/AABB.hpp` | MATH-2 |
 | `core/math/basis.cpp` | +4 −4 | `Math/Source/Geometry/Basis.cpp` | MATH-2 |
 | `core/math/basis.h` | +1 −1 | `Math/Public/Basis.hpp` | MATH-2 |
-| `core/math/math_funcs.h` | +96 −74 | `Math/Source/Geometry/MathFunctions.cpp` | MATH-2 |
+| `core/math/math_funcs.h` | +96 −74 | `Math/Public/Approx.hpp` (from MATH-2; was `Math/Source/Geometry/MathFunctions.cpp`) | MATH-2 |
 | `core/math/projection.cpp` | +113 −1 | `Math/Public/Frustum.hpp`, `Math/Source/Geometry/Frustum.cpp`, `Renderer/Source/Scene/SceneMath.hpp` | REN-14 |
 | `core/math/rect2.h` | +28 −0 | `Math/Public/Rect.hpp`, `Math/Source/Geometry/Rect.cpp` | MATH-2 |
+| `core/math/rect2.cpp` | +152 −0 | `Math/Source/Geometry/Rect.cpp` (from MATH-2: `intersects_ray`) | MATH-2 |
 | `core/string/ustring.cpp` | +112 −97 | `Renderer/Source/Shaders/ShaderStrings.cpp` | REN-14 |
 | `core/string/ustring.h` | +50 −35 | `Renderer/Source/Shaders/ShaderStrings.hpp` | REN-14 |
 | `drivers/png/png_driver_common.cpp` | +4 −1 | `Importer/Source/Images/ImageLoaders.cpp` | IMP-3 |
