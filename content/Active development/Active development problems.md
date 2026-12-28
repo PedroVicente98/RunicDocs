@@ -18,6 +18,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module).
 
+#### P20 · Step 3 builds only with every caller moved
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Godot's device replaces Phase A's device and graph with Godot's API, so the Renderer's storage, scene and tests, the DevOverlay, the editor's ImGui renderer and the programs move to it in the same commit (as P5). **Where it stands:** Godot's whole `rendering_device.cpp`, the graph and the uniform set cache are written and compile (RunicEngine `phase/b` 25a70c6, `phase-b/wip-ren6-step3/`); the public facade and the callers are next.
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -25,6 +29,26 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P3 · Godot leaks re-spirv's shader modules when a pipeline fails
 
 *28 December 2026, REN-6 checkpoint 1, step 2.* In `render_pipeline_create`, the shader modules re-spirv makes for a specialized pipeline are destroyed only after a successful `vkCreateGraphicsPipelines`; both early returns (the Adreno 660 workaround and the error) skip it, and the next call clears the list, so those modules are never destroyed. The port first destroyed them on every path; it was put back as Godot has it, with a comment at the place. **Where it stands:** ported as it is. If a test ever creates a pipeline that fails, the validation layer reports the modules at device destruction; the fix is three lines.
+
+#### P15 · Godot reads a uniform set's callback after freeing it
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* In `_free_internal`, Godot frees the uniform set's RID, then reads `invalidated_callback` from the element it just destroyed (its pool keeps the memory, so it reads the old values). **Done:** the port reads the callback and its data before freeing the RID and calls it at the same point: the same values, without reading a destroyed element.
+
+#### P16 · Godot returns error codes as values
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Four functions return an error code where their caller expects a value: `screen_get_pre_rotation_degrees` returns `ERR_CANT_CREATE` (20) as degrees when the window has no swap chain, `hit_sbt_range_alloc` returns `ERR_UNAVAILABLE` (2) as a range, and `draw_list_begin_for_screen` and `framebuffer_format_create_empty` return 0 instead of `INVALID_ID` on failure. **Kept as Godot has them**, by the rule.
+
+#### P17 · Two of Godot's cache keys ignore a field
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* The vertex format cache's key compares and hashes the attributes without their `binding`, and the framebuffer format cache's order ignores `depth_resolve_attachment`: two formats that differ only there share an entry. **Kept as Godot has them.**
+
+#### P18 · Godot's render pass creation and unremapped attachments
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* `_render_pass_create` sets a resolve attachment's load operation by its unremapped index before checking whether it is unused (an unused one indexes past the list: Godot's `LocalVector` crashes, and so does the port, with the same check), and pushes the preserve attachments and the fragment density map reference without remapping them. **Kept as Godot has them.**
+
+#### P19 · Ray tracing and compute read the bound uniform set without a check
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* `raytracing_list_trace_rays` and `compute_list_dispatch` read each bound uniform set from its owner and use it without checking that it still exists (it was checked when it was bound). **Kept as Godot has them.**
 
 ### Conflicts between the plan and what was found
 
@@ -39,6 +63,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P5 · A step of the port that cannot build in pieces
 
 *28 December 2026, REN-6 checkpoint 1, step 2.* The driver interface and Godot's Vulkan driver (7,605 lines) only build together: an interface method needs its driver in the same commit. So the step builds only once the whole driver is written, and its work spends hours unbuilt. **Done:** the driver is written in parts in Godot's order, each part checked against Godot's section before the next; the unbuilt parts are committed where no build reads them ([[Active development decisions#D4 · Unbuilt work is committed where no build reads it|D4]]).
+
+#### P21 · The plan puts the uniform set cache in step 5; the device needs it in step 3
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Step 5 (storage) lists the uniform-set, framebuffer and pipeline caches, but Godot's `texture_replace_rid` in the device calls the uniform set cache. **Done:** the cache comes in step 3 ([[Active development decisions#D62 · Godot's uniform set cache comes forward, without a singleton|D62]]); the framebuffer and pipeline caches stay in step 5.
 
 ### Solved
 
@@ -77,3 +105,8 @@ Code the run replaced, and code it wrote twice.
 #### P10 · Two helpers written back as Godot has them
 
 *28 December 2026, step 2.* The port first had a helper for binding uniform sets, shared by render and compute, and one for re-spirv's specialization, believed to be shared with `compute_pipeline_create`. Both were rewritten inline, as Godot has them: the two binding functions are separate in Godot, and Godot's compute pipeline has no re-spirv step at all (found when its section was read) ([[Active development decisions#D40 · Each Godot function keeps its own body|D40]]).
+
+#### P22 · The driver's bookkeeping back on Godot's paged pool
+
+*28 December 2026, REN-6 checkpoint 1, step 3.* Step 2 allocated the Vulkan driver's buffer, texture, shader and other infos with `new` and `delete` (D36), since Godot's `PagedAllocator` was not in Core. Step 3 brings it into Core (D59), so the driver goes back to Godot's pool ([[Active development decisions#D63 · The driver's bookkeeping goes back to Godot's paged pool|D63]]). **Where it stands:** in step 3.
+

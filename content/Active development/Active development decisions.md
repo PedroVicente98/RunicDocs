@@ -237,6 +237,8 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 
 #### D36 · Godot's PagedAllocator becomes new and delete
 
+*Replaced on 28 December 2026 by [[#D63 · The driver's bookkeeping goes back to Godot's paged pool|D63]], once step 3 brought Godot's `PagedAllocator` into Core.*
+
 * **Decided.** The driver's objects (buffers, textures, shaders, pipelines' infos) are allocated with `new` and `delete`.
 * **Alternatives.** Porting `PagedAllocator` from Godot's core: another module (Core). Core's pool: a later change, measured.
 * **Cost of changing it.** One allocator per object type.
@@ -334,3 +336,123 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's buffer functions (`vertex_buffer_create`, `storage_buffer_create`…) give every buffer the transfer-from and transfer-to usages, since the device's updates and reads go through staging copies; the step-2 device gives them to every buffer it makes, until step 3 brings those functions.
 * **Alternatives.** Phase A's usages per kind of buffer: the validation layer reports copies into buffers without the usage.
 * **Cost of changing it.** None: step 3 replaces it.
+
+#### D50 · Step 3 lands as one commit; its parts wait on phase/b as files
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's device (`rendering_device`, 12,650 lines with its header) and its graph (`rendering_device_graph`, 3,853) replace Phase A's device and graph together, and every caller of the device moves to Godot's API in the same commit; until it builds, the parts are committed under `phase-b/wip-ren6-step3/`, which no build reads (as step 2, D4).
+* **Alternatives.** A device and a graph committed separately: neither builds without the other. Keeping Phase A's API in front of Godot's class: a second API to maintain, and not Godot's.
+* **Cost of changing it.** None.
+
+#### D51 · Godot's RID and RID_Owner whole in Core, with typed handles
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** RunicDocs › Godot-derived code makes RID and RID_Owner "typed handles with a generation, in chunked pools as fast as RID_Owner": `Core::Rid` is Godot's RID whole, `Core::TypedRid<Tag>` names its kind (explicit from a `Rid`, a `Rid` wherever Godot takes any id), and `RidOwner`, `RidPtrOwner` and `RidAlloc` are Godot's pools whole (chunks that never move, a free list, a validator per element as its generation), with Godot's tests. Core is their home, as Godot's `core/templates` (the text and audio ports share them). The device's handles keep Phase A's names (`BufferId`, `TextureId`, `ShaderId`…). The validators come from one process-wide atomic counter, as Godot's `base_id`.
+* **Alternatives.** A Renderer-private copy: the text and audio ports would need another. A counter per pool instead of the process-wide one: a constructor argument per pool, and ids no longer unique across pools.
+* **Cost of changing it.** The counter: one argument per pool.
+
+#### D52 · Screens are keyed by Godot's window ids
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The device's screens use Godot's `WindowId` and the device hands a window's surface to the context (`WindowCreate`, `WindowDestroy`), which Godot's display server does; Runic has no display server holding the context.
+* **Alternatives.** Screens keyed by Phase A's `ScreenId`: not Godot's API.
+* **Cost of changing it.** Two functions.
+
+#### D53 · Godot's Rect2i becomes Math::Rect2i
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `Rect2i` (core/math/rect2i) is ported whole into Math, which owns the math types; Phase A's `PixelRect` and `Region` go.
+* **Alternatives.** A Renderer-private rectangle: the text, UI and audio ports would need another.
+* **Cost of changing it.** None.
+
+#### D54 · Godot's worker-pool tasks run on Core's worker pool
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** The graph's secondary command buffers and the pipeline cache's save, which Godot runs on its `WorkerThreadPool`, are jobs on the `Core::WorkerPool` the spec gives; without one they run on the calling thread.
+* **Alternatives.** A thread of the device's own: a second pool beside Core's.
+* **Cost of changing it.** None.
+
+#### D55 · The public device is Godot's API, forwarding to Godot's whole class
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `Runic::Renderer::RenderDevice` (public) offers Godot's public functions in Runic names and types and forwards each to `Detail::RenderingDevice`, Godot's whole class, private to the Renderer. Phase A's creation specs (`BufferSpec`, `TextureSpec`, `RenderPipelineSpec`…) go. Godot's script bindings (`_bind_methods`, the `RD*` wrappers, the `*_bind_compat_*` functions) stay out (RunicDocs › Godot-derived code › Left behind).
+* **Alternatives.** One class with its state behind a pointer: every Godot body rewritten to reach its state through it. Godot's class itself public: its driver-side types would reach the public header.
+* **Cost of changing it.** None.
+
+#### D56 · Godot's error macros become the Renderer's error checks
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `ERR_FAIL_*`, `ERR_CONTINUE`, `ERR_PRINT`, `WARN_PRINT` and `CRASH_*` become the Renderer's `RUNIC_ERR_*` (`Source/Device/ErrorChecks.hpp`), one line each as Godot writes them, logging Godot's text with the file's area; Godot's error codes become `Core::Result` errors with Godot's text.
+* **Alternatives.** Each check written out as an if, a log and a return (step 2's style): about 750 checks, three times the lines, and the port no longer reads side by side with Godot. A Core port of Godot's `error_macros.h`: Godot's core is left behind.
+* **Cost of changing it.** None.
+
+#### D57 · Godot's shader include database and glslang entry point
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `ShaderIncludeDB` is ported (`Source/Shaders/ShaderIncludeDb`) with Godot's process-wide registry; the GLSL compiler gains Godot's `compile_glslang_shader` (language and SPIR-V versions from the driver's container format, debug information from the spec).
+* **Alternatives.** A registry the device owns: Godot's includes are registered before any device exists.
+* **Cost of changing it.** The registry: one object to pass.
+
+#### D58 · Godot's settings come from the device's spec
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** What Godot's device reads from its project settings, command line, OS and Engine singleton is a `RenderDeviceSpec` field with Godot's default (frame queue size, staging buffer sizes, timestamp count, pipeline cache…); `GODOT_RG_REORDER` and `GODOT_RG_FULL_BARRIERS` are `RUNIC_RG_REORDER` and `RUNIC_RG_FULL_BARRIERS`, read as Phase A reads `RUNIC_GPU`. Godot's `get_singleton` is not ported: the program owns its devices.
+* **Alternatives.** A settings registry the device reads: Runic's settings are typed values a program passes.
+* **Cost of changing it.** None.
+
+#### D59 · Godot's MurmurHash3 helpers, PagedAllocator and SpinLock join Core
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `hash_murmur3_one_32`, `hash_murmur3_one_64` and `hash_fmix32` (`Core/Public/HashFunctions.hpp`), `PagedAllocator` and `SpinLock` are ported into Core beside RID (D51): Godot's uniform set cache, its driver and its scene code use them. Their tests check Godot's hash values and the pool under eight threads. The device first had the hashes in its own file; Math's `Rect2i` keeps a private copy (Math cannot depend on Core).
+* **Alternatives.** Copies in each file that hashes: the same code in many places. Core's own pools: not Godot's costs.
+* **Cost of changing it.** None.
+
+#### D60 · Godot's grouped profiler zones on Core's zones
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's `GodotProfileZoneGroupedFirst`, `GodotProfileZoneGrouped` and `GodotProfileZoneGroupedEndEarly` become the Renderer's `RUNIC_RENDER_ZONE_GROUPED*` (`Source/Device/ProfileZones.hpp`) on Core's zones: one zone per group at a time, each ending where the next begins, shown in the CPU timeline and in Tracy in development builds. The zones are named after the Runic calls they time.
+* **Alternatives.** A grouped zone in Core's `CpuTimeline.hpp`: a change to Core for one module's use.
+* **Cost of changing it.** Ten lines moved, one include per user.
+
+#### D61 · The frame number for timestamps comes from the caller
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot tags each frame's timestamps with `Engine::get_frames_drawn`; the device takes it from its caller (`SetEngineFramesDrawn`), since Runic has no Engine singleton.
+* **Alternatives.** The device's own count of frames: a different number from the one the profiler shows.
+* **Cost of changing it.** One line.
+
+#### D62 · Godot's uniform set cache comes forward, without a singleton
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** `UniformSetCacheRD`, planned for step 5, is ported now (`Source/Storage/UniformSetCacheRd`), because the device's `texture_replace_rid` calls it. It registers itself with its device (Godot's singleton), each entry knows its cache so the invalidation callback needs no global, and the device checks that a cache exists (Godot's always does). Its script binding (`get_cache_array`) stays out.
+* **Alternatives.** Leaving `texture_replace_rid` without the cache until step 5: a stand-in. A singleton as in Godot: RunicDocs' no-singleton rule.
+* **Cost of changing it.** None.
+
+#### D63 · The driver's bookkeeping goes back to Godot's paged pool
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Replaces D36. Godot's driver keeps its buffer, texture, shader and other infos in one `PagedAllocator` of `VersatileResource`; step 2 used `new` and `delete`, because the pool was not in Core. Now that it is (D59), `VersatileResourceTemplate` is ported into the driver interface and the Vulkan driver uses it as Godot does.
+* **Alternatives.** Keeping `new` and `delete`: a heap allocation per resource, not Godot's costs (RunicDocs › Godot-derived code: containers keep Godot's costs).
+* **Cost of changing it.** None.
+
+#### D64 · A device made for a window is Godot's main instance
+
+*28 December 2026, REN-6 checkpoint 1, step 3.*
+
+* **Decided.** Godot's main instance is its singleton device with a main window: it prints the header, keeps the pipeline cache and may not `submit` or `sync`. Runic has no singleton, so a device made for a window is the main instance (two at once would both be). The spec's `pipelineCachePath` is the folder Godot calls `user://vulkan/`, and the file is named as Godot names it, `pipelines.<rendering method>.<device>[.editor].cache` (the spec gains Godot's rendering method, `forward_plus` by default). Phase A's pipeline cache test moves to an offscreen window.
+* **Alternatives.** Every device the program makes as a main instance: devices without a window would keep the cache too, which Godot never does.
+* **Cost of changing it.** One condition.
