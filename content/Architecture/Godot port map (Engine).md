@@ -118,7 +118,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `drivers/vulkan/vulkan_hooks` | 98 | — | `Renderer/Source/Drivers/Vulkan/VulkanHooks.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanHooks.hpp` |
 | `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
 | `servers/rendering/instance_uniforms` | 256 | — | — |
-| `servers/rendering/multi_uma_buffer` | 417 | — | — |
+| `servers/rendering/multi_uma_buffer` | 417 | — | `Renderer/Source/Device/MultiUmaBuffer.hpp` |
 | `servers/rendering/renderer_compositor` | 165 | — | — |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered` | 6,338 | +255 −85 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered` | 1,481 | +45 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` |
@@ -146,21 +146,21 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
 | `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
-| `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | — |
+| `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
 | `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | — |
 | `servers/rendering/rendering_context_driver` | 382 | — | `Renderer/Source/Device/ContextDriver.cpp`, `Renderer/Source/Device/ContextDriver.hpp` |
-| `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Source/Device/DeviceResources.hpp`, `Renderer/Source/Device/RenderDevice.cpp` |
+| `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Public/RenderDevice.hpp`, `Renderer/Source/Device/RenderDevice.cpp`, `Renderer/Source/Device/RenderingDevice.cpp`, `Renderer/Source/Device/RenderingDevice.hpp` |
 | `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | `Renderer/Public/RenderDeviceTypes.hpp`, `Renderer/Source/Device/DeviceCommons.cpp` |
 | `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.cpp`, `Renderer/Source/Device/DeviceDriver.hpp` |
 | `servers/rendering/rendering_device_enums` | 46 | — | `Renderer/Public/RenderDevice.hpp` (DeviceKind) |
 | `servers/rendering/rendering_device_graph` | 3,853 | +68 −9 | `Renderer/Source/Device/RenderGraph.cpp`, `Renderer/Source/Device/RenderGraph.hpp` |
 | `servers/rendering/rendering_server_enums` | 959 | +15 −1 | — |
-| `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Device/ShaderContainer.cpp`, `Renderer/Source/Device/ShaderContainer.hpp`, `Renderer/Source/Shaders/ShaderReflection.cpp` (slice 2's part, until step 3) |
-| `servers/rendering/rendering_shader_library` | 54 | — | — |
+| `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Device/ShaderContainer.cpp`, `Renderer/Source/Device/ShaderContainer.hpp` |
+| `servers/rendering/rendering_shader_library` | 54 | — | `Renderer/Source/Device/RenderingShaderLibrary.hpp` |
 | `servers/rendering/shader_compiler` | 1,858 | +55 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp`, `Renderer/Source/Shaders/ShaderCompiler.hpp` |
 | `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` |
-| `servers/rendering/shader_include_db` | 167 | — | — |
+| `servers/rendering/shader_include_db` | 167 | — | `Renderer/Source/Shaders/ShaderIncludeDb.cpp`, `Renderer/Source/Shaders/ShaderIncludeDb.hpp` |
 | `servers/rendering/shader_language` | 13,631 | +312 −201 | `Renderer/Source/Shaders/ShaderLanguage.cpp`, `Renderer/Source/Shaders/ShaderLanguage.hpp` |
 | `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp` |
 | `servers/rendering/shader_types` | 626 | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp`, `Renderer/Source/Shaders/ShaderTypes.hpp` |
