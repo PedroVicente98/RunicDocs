@@ -12,7 +12,11 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: REN-6 step 6 in six parts (D125); the scene renderer's data storages come forward (D126)**
+- **Active development: REN-6 step 6, part 2 done (RunicEngine f089b82); D125 changed (the environment moves in part 4)**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development state]], [[Active development timeline]]
+- **Active development timeline: the split's entry has its real times (16:14 to 16:20)** · [5971ab3](https://github.com/PedroVicente98/RunicDocs/commit/5971ab3eb06baa18c0f61fb02f70bd423de7c532)
+    - Changed: [[Active development timeline]]
+- **Active development: REN-6 step 6 in six parts (D125); the scene renderer's data storages come forward (D126)** · [601a035](https://github.com/PedroVicente98/RunicDocs/commit/601a035199a97859f97474df8768ebf80b4315e7)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 step 6, part 1 done (the scene shader on Godot's pipeline hash map), decisions D123 and D124, problems P69 to P72** · [9c1fbcd](https://github.com/PedroVicente98/RunicDocs/commit/9c1fbcd483b7fd6212b879496e1413a4391e469a)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
