@@ -744,3 +744,35 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** `texture_create_from_native_handle` wraps a native image in a device texture (`texture_create_from_extension`) and `texture_rd_initialize` makes its views. When the image's format has an sRGB view (RGBA8, and the BC, ETC2 and ASTC families), that view hands Vulkan a `VkImageViewUsageCreateInfo` whose usage is 0, which the validation layer reports: Godot's Vulkan driver fills that usage from the image's creation info, which it never fills for an image it did not make. The run note keeps a Godot bug and notes it unless it breaks a test; the texture storage's test wraps an R8 image, which has no sRGB view, and the bug is recorded ([[Active development problems#P43 · Godot's texture storage: native images, debug usage, 3D layers|P43]]) and named in the Renderer's `ARCHITECTURE.md`. Runic has no caller of native handles yet (Godot's are XR and external plugins). RunicEngine 03e0a72.
 * **Alternatives.** Fixing the driver: `texture_create_from_extension` records the usage the device was given, a change to Godot's driver code that no reference scene checks. Testing the RGBA8 path and fixing it: the same fix, with the test that shows it.
 * **Cost of changing it.** One function in the Vulkan driver and a test.
+
+#### D101 · The render targets' canvas SDF and back buffer effects wait for their modules
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4.*
+
+* **Decided.** Godot's render targets make and process their signed distance field with the canvas's SDF shader (`RenderTargetSDF`, `canvas_sdf.glsl`, built in the storage's constructor), and copy, clear and blur their back buffer with the copy effects. The port map puts `canvas_sdf.glsl` with REN-7 (the 2D canvas) and `copy_effects` with checkpoint 5, so D90's rule holds them there: `_render_target_allocate_sdf`, `render_target_get_sdf_framebuffer`, `render_target_sdf_process` and the shader's making and freeing come with REN-7; `render_target_copy_to_back_buffer`, `render_target_clear_back_buffer` and `render_target_gen_back_buffer_mipmaps` with checkpoint 5. Everything else of the render targets is here, the SDF's rect, flags, settings and dummy texture included, and each deferred function has a comment where Godot has it. Godot's header declares `render_target_get_back_buffer_uniform_set(RID, RID)`, which Godot defines nowhere; it is not ported. RunicEngine 1e21e81.
+* **Alternatives.** Bringing `canvas_sdf.glsl` forward now, as part 4 brings RenderSceneBuffersRD's helpers ([[Active development decisions#D102 · RenderSceneBuffersRD's MSAA helpers come forward|D102]]): a shader and its pipelines with no caller until the canvas draws its light occluders, tested alone. Waiting with all of the render targets until checkpoint 5: Phase A's render targets would stay through four more checkpoints.
+* **Cost of changing it.** None to undo; REN-7 and checkpoint 5 add their functions where the comments stand.
+
+#### D102 · RenderSceneBuffersRD's MSAA helpers come forward
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4.*
+
+* **Decided.** `render_target_get_nearest_supported_msaa` calls `RenderSceneBuffersRD::get_nearest_supported_msaa`, which calls the class's static `msaa_to_samples` and `samples_to_msaa`: three functions of part 7's file. They come now into `Storage/RenderSceneBuffersRd`, the file part 7 completes, with Godot's origin, as step 3 brought the uniform set cache forward ([[Active development problems#P21 · The plan puts the uniform set cache in step 5; the device needs it in step 3|P21]]). Godot's static reads the device's singleton; here it is given the device. Godot's `print_verbose` when MSAA falls back logs at the debug level, as part 2's decompressors' timings do. RunicEngine 1e21e81.
+* **Alternatives.** Static helpers inside the texture storage: Godot's functions in another class, to move again in part 7. Leaving `render_target_get_nearest_supported_msaa` out until part 7: the render targets would not be whole, and no render target could ask for MSAA.
+* **Cost of changing it.** None: part 7 adds the rest of the class around them.
+
+#### D103 · The framebuffer cache is given to the texture storage
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4.*
+
+* **Decided.** Godot's `RenderTarget::get_framebuffer` reads `FramebufferCacheRD::get_singleton()`. Part 1 made the cache an object the renderer context holds ([[Active development decisions#D89 · The storage's singletons become the renderer context|D89]]); the scene renderer now holds one, before its texture storage, and builds the storage over the device and the cache (`TextureStorage(RenderingDevice &, FramebufferCacheRd &)`); `RenderTarget::GetFramebuffer` takes the cache. The cache goes after the storage, so the render targets' framebuffers are freed before it counts what is still in use. RunicEngine 1e21e81.
+* **Alternatives.** The storage owning a cache of its own: Godot has one cache for the whole renderer (the effects and the scene renderer ask it for framebuffers too), and two caches would make two framebuffers of the same textures. A global: against RunicDocs' rule (no singletons).
+* **Cost of changing it.** One constructor parameter.
+
+#### D104 · The scene renderer frees what its users leave
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4.*
+
+* **Decided.** Godot's RenderingServer leaves freeing to its users and reports at exit the RIDs nobody freed. Phase A's scene renderer freed its users' textures and render targets with itself; part 3 moved the textures to Godot's RIDs and lost that, so the scene renderer's tests that keep a texture to the end reported it leaked ([[Active development problems#P47 · Part 4's first build and tests|P47]]). The scene renderer now keeps the RIDs of the textures and render targets it made for its users and frees what is left when it goes: after the materials and passes that use them, before the storage (a member between the two). Its `Free` of a handle it does not know does nothing, as Phase A's did. RunicEngine 1e21e81.
+* **Alternatives.** Godot's way: every user frees all it made, and a leak is reported at exit; every test and program would gain frees for a report that says nothing about the port. Freeing in the scene renderer's destructor: before the materials whose uniform sets use the textures.
+* **Cost of changing it.** One member and its use in five functions.

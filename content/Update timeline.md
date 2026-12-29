@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: REN-6 checkpoint 1, step 5, part 3 of 7 done (Godot's texture storage, its textures); decisions D96 to D100, problems P43 to P45**
+- **Active development: REN-6 checkpoint 1, step 5, part 4 of 7 done (Godot's render targets); decisions D101 to D104, problems P46 to P48**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 checkpoint 1, step 5, part 3 of 7 done (Godot's texture storage, its textures); decisions D96 to D100, problems P43 to P45** · [30e0fc9](https://github.com/PedroVicente98/RunicDocs/commit/30e0fc9837052b2e773ab15174a24324d088ae3f)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 checkpoint 1, step 5, part 2 of 7 done (Godot's Image in Core, Godot's decompressors); decisions D91 to D95, problems P41 and P42** · [7c75997](https://github.com/PedroVicente98/RunicDocs/commit/7c75997b1940010fc76f7f4ac4dcd3bf672c818b)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]

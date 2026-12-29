@@ -98,6 +98,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * `texture_debug_usage` never sets each `TextureInfo`'s `texture`.
 * `texture_3d_initialize` never sets the texture's `layers` (a 3D texture reports 0 layers where Godot's other initializers set 1).
 
+#### P46 · Godot's render targets: an unset view count, a kept override, an unchecked free
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4. Ported as they are and noted in the Renderer's `ARCHITECTURE.md` (RunicEngine 1e21e81).*
+
+* `RenderTarget::view_count` has no initial value and `render_target_create` sets none: a new render target's view count is undefined until `render_target_set_size` sets it (whose comparison reads it only when the size is unchanged).
+* `_clear_render_target` clears the color, depth and velocity overrides and the cached slices, not the velocity depth override.
+* `render_target_free` uses its render target without checking that it exists (only `free()` calls it, after `owns_render_target`).
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -200,6 +208,13 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * The first build failed in five files: `RenderingDevice.hpp`'s default argument `ShaderLanguage::Glsl` named the public enum, which the class `Detail::ShaderLanguage` hides once the texture storage's header brings the device's header after the shader language's. **Done:** the argument names `Renderer::ShaderLanguage`.
 * Three of the new tests assumed what Godot does not do. The default textures cannot be read back: Godot makes them to be sampled and updated only, so the test checks their formats, types and sizes, and the reference scenes check their colours. Godot's table reads a device's R8 texture as `FORMAT_L8` (red seen in every colour channel), not `FORMAT_R8`. A wrapped RGBA8 native image met Godot's bug of [[Active development decisions#D100 · A Godot bug the validation layer reports on wrapped native images is kept|D100]]; the test wraps an R8 image. **Done:** the twelve tests pass with the validation layer (RunicEngine 03e0a72).
 
+#### P47 · Part 4's first build and tests
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4.*
+
+* The first build failed on four lines: the texture storage's own `TextureType` (Godot's `TYPE_2D`, `TYPE_LAYERED`, `TYPE_3D`) hides the device's inside the storage. **Done:** `Renderer::TextureType`, as part 3 writes it.
+* The scene renderer's tests that keep a texture to the end reported it leaked at exit, with its two device textures. Part 3's textures are Godot's RIDs, which Phase A's scene renderer used to free with itself; a leak report fails no test, and part 3's check missed it. **Done:** [[Active development decisions#D104 · The scene renderer frees what its users leave|D104]]; no test reports a leak now but the texture storage's, whose tests fail initializations on purpose (RunicEngine 1e21e81).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -233,3 +248,7 @@ Code the run replaced, and code it wrote twice.
 #### P45 · Phase A's texture storage and Core's half floats give way to Godot's
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 3 (RunicEngine 03e0a72).* Phase A's `TextureStorage` (REN-3: the default textures, RGBA8 2D textures with their sRGB view on its handle pool) is replaced by Godot's, its textures and defaults whole on Godot's RID owners; Phase A's render targets stay until part 4. The scene renderer, the material storage, the forward renderer and the debug layer moved to Godot's names (`texture_rd_get_default`, `DEFAULT_RD_TEXTURE_*`, `texture_get_rd_texture`). Core's own half-float conversions (Phase A's IMP-1, which rounded) give way to Godot's ([[Active development decisions#D98 · Godot's half floats and rotate_90 come into Core|D98]]).
+
+#### P48 · Phase A's render targets give way to Godot's
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 4 (RunicEngine 1e21e81).* Phase A's render targets (REN-3: an RGBA8 color texture and its framebuffer on the storage's handle pool) are replaced by Godot's. The scene renderer makes Godot's render target and sizes it for one view, as Godot's viewports do; the forward renderer keys its render buffers by the render target and makes them again when its size changes, as Godot configures its render buffers again, and its tonemapper writes the render target's framebuffer from the framebuffer cache. The color keeps its RGBA8 format, now with Godot's usage (storage and copy, no update) and its sRGB view possible. Phase A's `Color::srgb_to_linear` (`SceneMath.hpp`, which the lights, the environment and the materials use) computed in float; it now computes as Godot writes it (the offset's sum and scale in double, the power in float), which the HDR clear request needs, and the reference scenes still match.
