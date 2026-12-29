@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: the timeline's entry for RunicEngine 8a60203 at its commit time**
+- **Active development: the owner's word of 29 December 2026, 15:19 (up to slice 20 · World UI, all on phase/b, the owner's review before the merge), decision D122**
+    - Changed: [[Active development branches]], [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development state]], [[Active development timeline]], [[Active development]]
+- **Active development: the timeline's entry for RunicEngine 8a60203 at its commit time** · [48961ac](https://github.com/PedroVicente98/RunicDocs/commit/48961acfb5b99d3bdc1643835c3842c8588094f1)
     - Changed: [[Active development timeline]]
 - **Active development: the state's open item on Godot parts no plan names says what D8 decided (RunicEngine 8a60203)** · [14ca027](https://github.com/PedroVicente98/RunicDocs/commit/14ca0277871d98985fb43f898e2b92dc30dff583)
     - Changed: [[Active development commits]], [[Active development state]], [[Active development timeline]]

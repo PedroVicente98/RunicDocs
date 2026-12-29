@@ -5,7 +5,7 @@ aliases:
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 What Claude Code builds in RunicEngine while the owner isn't watching, so that all of it can be followed live and reviewed afterwards: what is being done now, what is done and what comes next, every decision with the alternatives it left out, the problems and what was rewritten, the measurements, and every commit with its files. The owner asked for it on 28 December 2026. The run updates this folder at every step and pushes it to `main`: GitHub shows it at once, and the site a few minutes later, after it rebuilds.
@@ -49,17 +49,19 @@ The two generated pages come from `tools/build_active_development.py` (see the r
 The owner wrote it in Portuguese; this is its content. It changes the run's stops and adds to its rules (the Continuous development note has it too):
 
 1. **Go on until the owner says stop.** When the credit runs out, wait for it and resume.
-2. **Port 100% of Godot first** (ray tracing included), then cut a new branch from that work for the rest of the Engine: its APIs and foundation, as the slices map them.
+2. **Port 100% of Godot first** (ray tracing included), then cut a new branch from that work for the rest of the Engine: its APIs and foundation, as the slices map them. (On 29 December the owner kept that work on `phase/b`: [[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]].)
 3. **Take every decision**, and record each one with the alternatives considered and not chosen.
 4. **Three branches per repository**, in RunicEngine and RunicDocs: `main`, Phase A's and the current one. Every other branch removed; all work committed and pushed.
 5. **Mark every finished slice where the owner can see it live**, outside the chat: this folder, with what is being done, what is done and what comes next, the commits and files, the decisions, the timeline, the problems, conflicts and rewrites, and the metrics; linked to the slices and notes it touches.
 6. **A high-performance test:** a battle of 500 players with many entities and Jolt bodies, players moving and using abilities, the Flecs systems running in many granular stages and simulating many things, with fast queries; no network yet.
 
-### The owner's stop point of 29 December 2026
+### The owner's word of 29 December 2026
 
-At 09:12 the owner wrote "continue up to material editor": the run goes on through the Godot port and the slices after it up to [Slice 18 · Material editor](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Development/Slice%2018%20%C2%B7%20Material%20editor.md) (EDT-25), and stops there with its report: what is done, what is measured, what waits for the owner and why it stopped.
+At 09:12 the owner wrote "continue up to material editor": the run was to stop after [Slice 18 · Material editor](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Development/Slice%2018%20%C2%B7%20Material%20editor.md) (EDT-25).
+
+At 15:19 the owner moved the stop to [Slice 20 · World UI](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Development/Slice%2020%20%C2%B7%20World%20UI.md), on `phase/b` ([[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]]): the run goes on through the Godot port, the 500-player battle benchmark and slices 15 to 20, and stops there with its report (what is done, what is measured, what waits for the owner and why it stopped). The owner then reviews everything, the port and slices 17 to 20 above all, adjusts case by case, and merges `phase/b` into `main`; until then every decision stays provisional. Two things wait for that end, with the owner at the computer: the editor's viewport test, which needs the desktop session unlocked ([[Active development problems#P1 · The editor's viewport test needs an unlocked desktop|P1]]), and a stray image file at RunicEngine's root, which the owner deletes.
 
 ### What comes next
 
 1. **Slice 14b, the Godot port:** REN-6 in seven checkpoints (device, shaders and storage; scene culling; clusters, lights and shadows; sky, fog and GI; effects, antialiasing and upscaling; decals, particles, skeletons, trails and streaming; ubershaders), then TXT-1 (text), REN-7 (2D canvas), AUD-3 (audio server, effects, drivers) and ANIM-1 (animation): 253 Godot files, about 228,000 lines to read whole. Ray tracing comes with the device (checkpoint 1): Godot 4.8 has it in its RenderingDevice (acceleration structures, ray-tracing pipelines, trace commands) and in no renderer effect ([[Active development decisions#D7 · Ray tracing|D7]]). Then the Godot parts no plan named, which "100%" includes ([[Active development decisions#D8 · Godot parts no plan names|D8]]).
-2. **A new branch cut from `phase/b`** when the port map has no file left ([[Active development decisions#D9 · The branch after the port|D9]]). It opens with the 500-player battle benchmark ([[Active development decisions#D6 · The 500-player battle benchmark|D6]]), then slices 15 to 23 and the Engine's APIs and foundation in the order of the [[Vertical-slice roadmap]], with ray-traced shadows, reflections and global illumination as Runic's own techniques.
+2. **On `phase/b`, after the port** ([[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]], which replaces [[Active development decisions#D9 · The branch after the port|D9]]): the 500-player battle benchmark ([[Active development decisions#D6 · The 500-player battle benchmark|D6]]), then slices 15 to 20 in the order of the [[Vertical-slice roadmap]], and the run's stop after slice 20 · World UI. Ray-traced effects ([[Active development decisions#D7 · Ray tracing|D7]]) come where the plan puts them: ray-traced GI is REN-18, in slice 77+.

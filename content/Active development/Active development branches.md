@@ -3,7 +3,7 @@ title: "Active development branches"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 The branches of RunicEngine and RunicDocs, and what happened to the others. On 28 December 2026 the owner asked for three per repository: `main`, Phase A's, and the one with the current work; every other branch removed, and all work committed and pushed. Why each choice was made, with its alternatives: [[Active development decisions#D3 · Three branches per repository|D3]]. Any deleted branch can be made again from its SHA below (`git branch <name> <sha>`), since GitHub keeps the commits.
@@ -19,7 +19,7 @@ The branches of RunicEngine and RunicDocs, and what happened to the others. On 2
 | RunicDocs | `phase/a` | Phase A's docs: the owner's ten commits of 10 to 18 December that were never pushed, the re-plan of 18 December included | 9ab1be6 |
 | RunicDocs | `phase/b` | Phase B's plan and the port's notes (the parity table, the port map, the slice notes) | moves with the run |
 
-After the Godot port a fourth branch, `engine/after-port`, is cut from `phase/b` for the rest of the Engine ([[Active development decisions#D9 · The branch after the port|D9]]).
+No branch is cut after the Godot port: the owner's word of 29 December 2026 keeps the work on `phase/b` up to slice 20 · World UI, and the owner then reviews it and merges it into `main` ([[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]], which replaces [[Active development decisions#D9 · The branch after the port|D9]]).
 
 ### What happened to the others
 

@@ -78,4 +78,4 @@ The run's state file keeps them; this is its table, as it is now.
 
 ### The 500-player battle
 
-Not run yet: it opens the branch after the port ([[Active development decisions#D6 · The 500-player battle benchmark|D6]]). It will record, at 500 players and above: tick time per Flecs phase, query times, Jolt's step time, memory, and the number of entities and bodies.
+Not run yet: it comes on `phase/b` right after the port, before slice 15 ([[Active development decisions#D6 · The 500-player battle benchmark|D6]], [[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]]). It will record, at 500 players and above: tick time per Flecs phase, query times, Jolt's step time, memory, and the number of entities and bodies.
