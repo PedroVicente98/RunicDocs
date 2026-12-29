@@ -130,6 +130,26 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* A drawable texture blitted (drawn through its mipmap's slice), read back, blitted and read back again: the second blit's slice takes its parent's previous-frame stages (the first readback's copy), but the parent keeps the access it recorded then (a transfer read), and the second readback's barrier of the whole texture names that access with only the draw's stages. The validation layer reports it (VUID-vkCmdPipelineBarrier-pImageMemoryBarriers-02819). It breaks the new storage tests, so **Done:** when a slice takes its parent's previous-frame stages, the parent's access is cleared, and a later barrier of the whole texture takes Godot's own failsafe for an unknown access across slices (the generic memory write); `DeviceResources.ASliceDrawnAfterAReadbackKeepsItsBarriersValid` fails without the change. A candidate for a report to Godot.
 
+#### P57 · Godot's high-quality multimesh interpolation reads and writes past a 2D multimesh's instances
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* `RendererMeshStorage::update_interpolation_frame` (`storage/mesh_storage.cpp`) runs its high quality's swizzle for every multimesh, though a 2D one has eight floats of transform per instance, not twelve: it reads twelve floats from the previous and current ticks and writes twelve, four into the next instance (or its color and custom data), and for the last instance of a multimesh without color or custom data four past the end of both arrays and the result. The interpolated basis is built from the next instance's floats. **Done:** a 2D multimesh lerps at either quality, as its eight floats are lerped at the fast one; a test interpolates two 2D instances at high quality.
+
+#### P58 · Godot's _test_basis takes its normalize flag by value
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* `TransformInterpolator::_test_basis` takes `r_needed_normalize` by value, so `find_method` never learns that the first basis needed normalizing: a scaled first basis and an unscaled second one give slerp, the reverse gives scaled slerp. **Kept as Godot has it**, with a comment in place and a test.
+
+#### P59 · Godot's shadow meshes keep the owners they reset
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* When a shadow mesh gains or loses a surface (`mesh_add_surface`, `mesh_clear`, `mesh_surface_remove`), Godot resets the shadow mesh of each of its owners but keeps them in its `shadow_owners`. An owner freed afterwards does not leave the set (its shadow mesh is already reset), so the shadow mesh's next change writes through a freed owner's pointer; an owner that took another shadow mesh loses it at the old one's next change. The storage tests free in that order, so **Done:** the set is cleared with the reset (each place marked); a test checks that an owner keeps the shadow mesh it takes after a reset.
+
+#### P60 · Godot's uv compression reads a converted array after freeing it
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* `_surface_set_data`'s uv preprocessing for compression takes a pointer into a `Vector<Vector2>` copy that ends with its block. Shared with the caller's array when the uvs are Vector2, it is freed when they were Vector3 and had to be converted, and the loop that follows reads freed memory. **Done:** the converted arrays live as long as their pointers; a test packs Vector3 uvs with compression.
+
+#### P61 · Godot's mesh_add_surface leaks a surface it refuses
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* `mesh_add_surface` makes its `Surface` with `memnew` and its buffers, then refuses a surface with neither vertices nor indices with an error that returns: the surface leaks. **Done:** the surface is a `std::unique_ptr` and is freed; what Godot does otherwise is unchanged.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -247,6 +267,15 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * Seven scene renderer and debug layer tests failed: their `source_color` uniforms were given a `Vec4` or a `Vec3`, which the storage's property type (COLOR) refuses. **Done:** the callers give a `Color` ([[Active development decisions#D112 · The scene path runs on Godot's material storage|D112]]), RunicClient's colors included.
 * Two of the new storage tests assumed what Godot does not do: a texture blit material without a next pass casts shadows ([[Active development problems#P53 · Godot's material_casts_shadows is true for a shader that casts none|P53]]), and an instance's uniforms are listed by their bare names (Godot's GeometryInstance3D adds its prefix). The blit tests met [[Active development problems#P54 · Godot's graph names a texture's stale access after its slice took the previous frame's stages|P54]]. **Done:** the 194 renderer tests pass with the validation layer (RunicEngine c40efbe).
 
+#### P62 · Part 6's first build and tests
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6.*
+
+* The tests called `MeshGetSurface(mesh, 0)`, which Godot's two overloads (the surface data by index, the surface pointer by unsigned index) make ambiguous for a literal. **Done:** the tests read the surface data through a const storage.
+* One test expected a normal without a tangent from arrays; Godot adds the tangent whenever arrays carry a normal, and pads only a surface made without one (as ImmediateMesh makes it). **Done:** the test builds such a surface by hand and checks Godot's padding and its trim; another checks that arrays gain the tangent.
+* `ci-clang` refused one line of the packing: in the double tangents' branch, `Vec3 src(float(p[i * 4]), …)` reads as a function declaration with variable-length array parameters (the most vexing parse), where GCC had taken the expression. **Done:** `static_cast`, and no other declaration in the module has that form.
+* Multimeshes without a mesh printed Godot's "mesh is null" error when their bounds were recomputed. **Done:** the tests give them a mesh, so their logs show only the refusals they test; the 216 renderer tests pass with the validation layer (RunicEngine 434a668).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -288,3 +317,7 @@ Code the run replaced, and code it wrote twice.
 #### P56 · Phase A's material path gives way to Godot's material storage
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* Phase A's `MaterialShader` (REN-2: a material preprocessed, parsed and translated at run time) and Phase A's material storage (REN-3: the default samplers, the global buffer, the parameter check and the uniform buffer filling) give way to Godot's material storage whole; the scene shader's shader and material records leave its handle pools for the storage's RIDs, and the debug layer makes its materials through the storage. `MaterialShader`'s tests translate through Godot's compiler directly. The material parameters' `std::variant` gives way to the typed shader value ([[Active development decisions#D105 · Godot's Variant becomes a typed shader value|D105]]).
+
+#### P63 · Phase A's mesh storage gives way to Godot's
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* Phase A's mesh storage (REN-3: Godot's packing of positions, normals, tangents, uvs and indices on handle-pool records, a vertex layout per surface) and its `VertexStreams` give way to Godot's mesh storage whole; meshes are its RIDs. The scene shader's pipeline key loses its primitive and constant-stream fields for the surface's vertex format and primitive, the forward renderer draws through the storage's vertex and index arrays, culling reads the storage's bounds, the facade's `CreateMesh` packs through the RenderingServer's packing ([[Active development decisions#D113 · Godot's surface arrays become typed vectors|D113]]), and the debug layer's per-frame vertex buffers become mesh surfaces packed as ImmediateMesh packs one. `Render` calls the utilities' `update_dirty_resources` whole.

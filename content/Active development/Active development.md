@@ -55,6 +55,10 @@ The owner wrote it in Portuguese; this is its content. It changes the run's stop
 5. **Mark every finished slice where the owner can see it live**, outside the chat: this folder, with what is being done, what is done and what comes next, the commits and files, the decisions, the timeline, the problems, conflicts and rewrites, and the metrics; linked to the slices and notes it touches.
 6. **A high-performance test:** a battle of 500 players with many entities and Jolt bodies, players moving and using abilities, the Flecs systems running in many granular stages and simulating many things, with fast queries; no network yet.
 
+### The owner's stop point of 29 December 2026
+
+At 09:12 the owner wrote "continue up to material editor": the run goes on through the Godot port and the slices after it up to [Slice 18 · Material editor](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Development/Slice%2018%20%C2%B7%20Material%20editor.md) (EDT-25), and stops there with its report: what is done, what is measured, what waits for the owner and why it stopped.
+
 ### What comes next
 
 1. **Slice 14b, the Godot port:** REN-6 in seven checkpoints (device, shaders and storage; scene culling; clusters, lights and shadows; sky, fog and GI; effects, antialiasing and upscaling; decals, particles, skeletons, trails and streaming; ubershaders), then TXT-1 (text), REN-7 (2D canvas), AUD-3 (audio server, effects, drivers) and ANIM-1 (animation): 253 Godot files, about 228,000 lines to read whole. Ray tracing comes with the device (checkpoint 1): Godot 4.8 has it in its RenderingDevice (acceleration structures, ray-tracing pipelines, trace commands) and in no renderer effect ([[Active development decisions#D7 · Ray tracing|D7]]). Then the Godot parts no plan named, which "100%" includes ([[Active development decisions#D8 · Godot parts no plan names|D8]]).
