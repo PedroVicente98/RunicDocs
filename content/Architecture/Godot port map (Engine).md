@@ -162,7 +162,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` |
 | `servers/rendering/shader_include_db` | 167 | — | `Renderer/Source/Shaders/ShaderIncludeDb.cpp`, `Renderer/Source/Shaders/ShaderIncludeDb.hpp` |
 | `servers/rendering/shader_language` | 13,631 | +312 −201 | `Renderer/Source/Shaders/ShaderLanguage.cpp`, `Renderer/Source/Shaders/ShaderLanguage.hpp` |
-| `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp` |
+| `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp`, `Renderer/Source/Shaders/ShaderPreprocessor.hpp` |
 | `servers/rendering/shader_types` | 626 | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp`, `Renderer/Source/Shaders/ShaderTypes.hpp` |
 | `servers/rendering/shader_warnings` | 242 | — | `Renderer/Source/Shaders/ShaderWarnings.cpp`, `Renderer/Source/Shaders/ShaderWarnings.hpp` |
 | `servers/rendering/storage/material_storage` | 104 | — | — |
