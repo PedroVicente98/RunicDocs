@@ -332,12 +332,12 @@ Goes to `Renderer/Source/Storage`, `Renderer/Source/Effects`. From `trail_3d` an
 
 #### REN-6 · checkpoint 7 · Ubershaders and pipeline compiles
 
-Goes to `Renderer/Source/Shaders`.
+Goes to `Renderer/Source/Shaders`. `pipeline_hash_map_rd` came forward to checkpoint 1 (step 6, part 1) with the scene shader, which keeps its pipelines in one.
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
 | `servers/rendering/renderer_rd/pipeline_deferred_rd` | 131 | — | — |
-| `servers/rendering/renderer_rd/pipeline_hash_map_rd` | 242 | — | — |
+| `servers/rendering/renderer_rd/pipeline_hash_map_rd` | 242 | — | `Renderer/Source/Shaders/PipelineHashMapRd.hpp` |
 
 #### REN-7 · 2D canvas
 
