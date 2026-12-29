@@ -664,3 +664,43 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** The storage (about 18,700 lines of Godot) goes in seven parts, each read whole, built, checked on the three presets and committed on its own, as step 4 went in three: 1. the foundations (the RenderingServer enums, the dependency tracker, the framebuffer and pipeline caches, the forward ids); 2. Godot's `Image` where the runtime reaches it; 3. the texture storage's textures; 4. its render targets; 5. the material storage with the global and instance shader uniforms; 6. the mesh storage with the multimesh interpolation and the surface packing, and the storage's utilities; 7. the render scene buffers and data. The order follows what each part reads. A function of these files that calls a later checkpoint's module (copy effects, lights, fog and GI, decals, particles, skeletons, texture streaming, the canvas) comes with that checkpoint, and the Renderer's `ARCHITECTURE.md` names each.
 * **Alternatives.** One commit for the whole storage: a single unchecked stretch of about 18,700 lines. The parts in Godot's file order: the texture and material storages read each other, so one would wait for the other's commit anyway.
 * **Cost of changing it.** None: the parts are a schedule, not code.
+
+#### D91 · Godot's Image moves to Core
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* **Decided.** Godot's `Image` (`core/io/image`), which IMP-1 and IMP-3 wrote in Runic::Importer, moves to Runic::Core (`Public/Image.hpp`, `Source/Image/`), where Godot keeps it: the texture storage (part 3), the compositor, the scene renderer, GI, sky and the effects read, convert and decompress images at run time, and the Renderer may not link the Importer, a tool that never ships. Part 2 adds what the texture storage calls: `decompress`, `fill`, `convert_ra_rgba8_to_rg`, `validate_3d_image` and its text, and Godot's static mipmap offsets. Its tests move with it; the compression tests stay with the Importer's compressors. A change across three modules (Core, the Importer, the Renderer), recorded here as the run note asks. RunicEngine 02e97d5.
+* **Alternatives.** Runic::Assets, which the Renderer and the Importer may both use: Assets loads cooked data, and Godot's Image is core. A second Image in the Renderer: two copies of Godot's code to keep on 4.8. The Renderer linking the Importer: the catalog forbids it, and a tool would ship.
+* **Cost of changing it.** Moving four files and their includes again.
+
+#### D92 · Godot's decompressors live in the Renderer, and their libraries ship
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* **Decided.** Godot's bcdec, etcpak and astcenc modules set Image's decompress hooks in every build. Here their code is the Renderer's (`Source/ImageCodecs/`), the only runtime module that decompresses (the texture storage, when the device cannot sample a format). bcdec comes pinned at Godot's commit (80859ed, version 0.985, MIT or Unlicense; Godot uses it for the same job, so the rule for new pins allows it); etcpak and astc-encoder, development-only until now (the Importer's compressors), ship with the Renderer; ConvectionKernels stays with the Importer, since Godot decompresses BPTC with bcdec. RunicEngine 02e97d5.
+* **Alternatives.** In Core beside Image, as Godot links them in every build: every program, the servers included, would link three codec libraries for images a server never decodes. A module of their own: a new row in RunicDocs' Engine modules table, an owner decision. No decompression, the device's formats only: Godot's texture storage decompresses what a device lacks (ETC2 and ASTC on most desktop GPUs, BC on most mobile ones).
+* **Cost of changing it.** Moving three files and their links.
+
+#### D93 · Godot's codec hooks become a table the caller passes
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* **Decided.** Godot's Image keeps its codecs in static function pointers (`_image_compress_bc_func` and the other compressors, `_image_decompress_bc` and the other decompressors) that its modules set when the engine starts. Here `Core::ImageCodecs` holds the same ten entries, and `Image::Compress`, `CompressFromChannels` and `Decompress` take it: the Importer passes `ImageCompressors()`, the Renderer `ImageDecompressors()`. An unset entry is a codec the build lacks: `Compress` fails with the reason, `Decompress` fails as Godot's `ERR_UNAVAILABLE`. The compressors keep IMP-1's `Result` where Godot's return nothing. RunicEngine 02e97d5.
+* **Alternatives.** Godot's static pointers, set once by each module: globals (RunicDocs' rule: none), and a test or a program would depend on which modules ran their setup. A registry object in Core that the entry point fills: the same table, one more object every caller reaches.
+* **Cost of changing it.** One parameter on three functions and their callers.
+
+#### D94 · Godot's own third-party files come as pinned files
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* **Decided.** Godot's etcpak decompressor calls block decoders that Godot wrote "based on the code from the original repository" (`thirdparty/etcpak/DecodeRGB.cpp` and `.hpp`, BSD-3-Clause, etcpak's), which etcpak's 2.1 release does not have. They come pinned as an archive would: `runic_fetch_files` (new in `cmake/RunicThirdParty.cmake`, documented in `cmake/README.md`) downloads each from Godot's repository at 6b1d992 with its SHA-256 into `external/godot-etcpak-decode-6b1d9928/`, and the `etcpak_decode` recipe builds them over etcpak 2.1's tables, which are byte for byte Godot's copy. Third-party code stays unedited and out of git. RunicEngine 02e97d5.
+* **Alternatives.** etcpak 2.1's own whole-image decoders (`Decode.cpp`), one block at a time through a block-sized buffer: not Godot's code, and `Decode.cpp` pulls in etcpak's older bcdec beside Godot's. Godot's two files copied into the Renderer: third-party code in the repository, against the rule for `external/`. Godot's whole repository as a pinned archive: some 40 MB for two files.
+* **Cost of changing it.** One recipe.
+
+#### D95 · Third-party code compiles with warnings off, as Godot builds its thirdparty folder
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* **Decided.** Part 2's first check found 7 warnings under Clang, all in etcpak 2.1's own `ProcessRGB.cpp` (a shift past 32 bits, a `!` without parentheses): moving etcpak's target to the Renderer's build compiled it again, and the warnings had been there since IMP-3, hidden in later logs by builds that did not recompile it. Godot builds its `thirdparty` folder with warnings off (`env_thirdparty.disable_warnings()` in each module's build script), and Runic never edits third-party code. So every third-party library the build compiles (not an interface or imported target) now compiles with `-w` (`/w` with MSVC), set where a recipe's targets are marked `SYSTEM` (`cmake/RunicThirdParty.cmake`, `cmake/README.md`); Runic's own targets keep every warning, as errors on the CI presets. The three presets ran again on the commit. RunicEngine 02e97d5.
+* **Alternatives.** The flag on etcpak alone: the next library with a warning would surprise the same way. Leaving the warnings and counting only Runic's: the checks' count would include code nobody here may change. Patching etcpak: third-party code is never edited.
+* **Cost of changing it.** One `if` in one function.

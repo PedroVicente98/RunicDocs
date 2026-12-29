@@ -175,6 +175,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 4.* Godot's nine preprocessor tests, ported in the step, found `InvalidConcatenations` failing. Godot's `String::size()` counts the null that ends a text, and the preprocessor's tokenizer and comment remover read up to it, so the null ends a directive on a file's last line as a line feed does. Phase A used `std::string`'s size, the length: `#define X 1` on a last line without a line feed defined X as nothing, an `#if` there lost its condition, and `#define X ##` there was accepted. **Done:** `SizeWithTerminator` stands for Godot's `size()` where the preprocessor reads it (the tokenizer, the comment remover, the scan for `defined`, the concatenation's check), with a test (`ShaderPreprocessor.ADirectiveOnTheLastLineKeepsItsBody`); Godot's tests pass (RunicEngine e7b4661).
 
+#### P41 · The pinned codec libraries differ from Godot's copies
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2.*
+
+* etcpak: Godot's copy is the 2.1 release plus two files of Godot's own (`DecodeRGB.cpp`, `.hpp`, its decompressor's block decoders) and a patch that removes the BC7 encoder from `ProcessDxtc`; the pinned 2.1 archive has neither. **Done:** Godot's two files come pinned from Godot's repository ([[Active development decisions#D94 · Godot's own third-party files come as pinned files|D94]]); the patch concerns compression, which the Importer already does with the archive as it is.
+* astc-encoder: Godot 4.8 ships 5.3.0, the Importer's pin is 5.7.1 (IMP-3), whose `astcenc_context_alloc` takes a fourth argument, a context to share tables with. **Done:** the decompressor passes none, as the Importer's compressor does: 5.3's behavior.
+* bcdec: the archive at Godot's commit holds a `bcdec.h` identical to Godot's.
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -200,3 +208,7 @@ Code the run replaced, and code it wrote twice.
 *29 December 2026, REN-6 checkpoint 1, step 4.*
 
 * Phase A's `ShaderTemplate` read Godot's `.glsl` format with rules of its own and compiled a material's stages in one call (`CompileMaterialShader`). Godot's ShaderRD and build script replace both (D82, D83); the ten baked shader headers came out byte for byte the same, and every Renderer test passes on the new path. RunicEngine f653f78.
+
+#### P42 · Godot's Image leaves the Importer for Core
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 2 (RunicEngine 02e97d5).* IMP-1's and IMP-3's `Image.hpp`, `Image.cpp`, `ImageResize.cpp`, `ImageDetail.hpp` and `ImageTests.cpp` move from Runic::Importer to Runic::Core with git's history ([[Active development decisions#D91 · Godot's Image moves to Core|D91]]); `Compress` and `CompressFromChannels` take the codec table ([[Active development decisions#D93 · Godot's codec hooks become a table the caller passes|D93]]), and the Importer's compressors become the table `ImageCompressors()` returns. The compressors' destination levels now come from Godot's own `get_image_mipmap_offset_and_dimensions` (levels down to 1x1) instead of IMP-1's helper (levels down to a block): the same bytes, since every level is stored in whole blocks and ConvectionKernels clamps where the helper smeared. The Importer's 31 tests pass, 6 of them as `ImageCompress.*`.
