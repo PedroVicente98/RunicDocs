@@ -88,6 +88,16 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * `FramebufferCacheRD::_hash_pass` and `_compare_pass` skip a pass's input attachments, so two multipass framebuffers whose passes differ only there are one cache entry: the second request gets the first's framebuffer.
 * `PipelineCacheRD::update_shader` calls `setup` without the base specialization constants, whose default is an empty list, so a shader update drops the constants that `setup` or `update_specialization_constants` gave.
 
+#### P43 · Godot's texture storage: native images, debug usage, 3D layers
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3. Ported as they are and noted in the Renderer's `ARCHITECTURE.md` (RunicEngine 03e0a72).*
+
+* `texture_create_from_native_handle` maps `FORMAT_RGBAF` to `DATA_FORMAT_R32G32B32_SFLOAT`, a three-channel format, where `FORMAT_RGBF` maps to the same.
+* It wraps the native image in a device texture that nothing frees: the texture keeps only the views made over it, and `texture_free` frees those. The device reports the texture when it ends.
+* Over an image whose format has an sRGB view, the sRGB view hands Vulkan an image view usage of 0, which the validation layer reports ([[Active development decisions#D100 · A Godot bug the validation layer reports on wrapped native images is kept|D100]]).
+* `texture_debug_usage` never sets each `TextureInfo`'s `texture`.
+* `texture_3d_initialize` never sets the texture's `layers` (a 3D texture reports 0 layers where Godot's other initializers set 1).
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -183,6 +193,13 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * astc-encoder: Godot 4.8 ships 5.3.0, the Importer's pin is 5.7.1 (IMP-3), whose `astcenc_context_alloc` takes a fourth argument, a context to share tables with. **Done:** the decompressor passes none, as the Importer's compressor does: 5.3's behavior.
 * bcdec: the archive at Godot's commit holds a `bcdec.h` identical to Godot's.
 
+#### P44 · Part 3's first build and tests
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* The first build failed in five files: `RenderingDevice.hpp`'s default argument `ShaderLanguage::Glsl` named the public enum, which the class `Detail::ShaderLanguage` hides once the texture storage's header brings the device's header after the shader language's. **Done:** the argument names `Renderer::ShaderLanguage`.
+* Three of the new tests assumed what Godot does not do. The default textures cannot be read back: Godot makes them to be sampled and updated only, so the test checks their formats, types and sizes, and the reference scenes check their colours. Godot's table reads a device's R8 texture as `FORMAT_L8` (red seen in every colour channel), not `FORMAT_R8`. A wrapped RGBA8 native image met Godot's bug of [[Active development decisions#D100 · A Godot bug the validation layer reports on wrapped native images is kept|D100]]; the test wraps an R8 image. **Done:** the twelve tests pass with the validation layer (RunicEngine 03e0a72).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -212,3 +229,7 @@ Code the run replaced, and code it wrote twice.
 #### P42 · Godot's Image leaves the Importer for Core
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 2 (RunicEngine 02e97d5).* IMP-1's and IMP-3's `Image.hpp`, `Image.cpp`, `ImageResize.cpp`, `ImageDetail.hpp` and `ImageTests.cpp` move from Runic::Importer to Runic::Core with git's history ([[Active development decisions#D91 · Godot's Image moves to Core|D91]]); `Compress` and `CompressFromChannels` take the codec table ([[Active development decisions#D93 · Godot's codec hooks become a table the caller passes|D93]]), and the Importer's compressors become the table `ImageCompressors()` returns. The compressors' destination levels now come from Godot's own `get_image_mipmap_offset_and_dimensions` (levels down to 1x1) instead of IMP-1's helper (levels down to a block): the same bytes, since every level is stored in whole blocks and ConvectionKernels clamps where the helper smeared. The Importer's 31 tests pass, 6 of them as `ImageCompress.*`.
+
+#### P45 · Phase A's texture storage and Core's half floats give way to Godot's
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3 (RunicEngine 03e0a72).* Phase A's `TextureStorage` (REN-3: the default textures, RGBA8 2D textures with their sRGB view on its handle pool) is replaced by Godot's, its textures and defaults whole on Godot's RID owners; Phase A's render targets stay until part 4. The scene renderer, the material storage, the forward renderer and the debug layer moved to Godot's names (`texture_rd_get_default`, `DEFAULT_RD_TEXTURE_*`, `texture_get_rd_texture`). Core's own half-float conversions (Phase A's IMP-1, which rounded) give way to Godot's ([[Active development decisions#D98 · Godot's half floats and rotate_90 come into Core|D98]]).

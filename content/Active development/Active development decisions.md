@@ -704,3 +704,43 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Part 2's first check found 7 warnings under Clang, all in etcpak 2.1's own `ProcessRGB.cpp` (a shift past 32 bits, a `!` without parentheses): moving etcpak's target to the Renderer's build compiled it again, and the warnings had been there since IMP-3, hidden in later logs by builds that did not recompile it. Godot builds its `thirdparty` folder with warnings off (`env_thirdparty.disable_warnings()` in each module's build script), and Runic never edits third-party code. So every third-party library the build compiles (not an interface or imported target) now compiles with `-w` (`/w` with MSVC), set where a recipe's targets are marked `SYSTEM` (`cmake/RunicThirdParty.cmake`, `cmake/README.md`); Runic's own targets keep every warning, as errors on the CI presets. The three presets ran again on the commit. RunicEngine 02e97d5.
 * **Alternatives.** The flag on etcpak alone: the next library with a warning would surprise the same way. Leaving the warnings and counting only Runic's: the checks' count would include code nobody here may change. Patching etcpak: third-party code is never edited.
 * **Cost of changing it.** One `if` in one function.
+
+#### D96 · Godot's Ref<Image> becomes a Core::Image value
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* **Decided.** Godot's texture storage passes images as `Ref<Image>`, a reference-counted pointer, and `_validate_texture_format` returns either the image it was given or a converted copy. Here an image is a `Core::Image` value (part 2 made Godot's Image a value type in Core), a null `Ref` an empty image (Godot's `p_image.is_null()` checks become `IsEmpty()`), and `ValidateTextureFormat` returns a reference to the image or to the converted copy, which the caller holds in a variable of its own; Godot's `Vector<Ref<Image>>` is a span of images, and where Godot builds a vector of the validated images, the converted copies live in a vector beside it. Every call reads and converts exactly what Godot's does. RunicEngine 03e0a72.
+* **Alternatives.** `std::shared_ptr<Core::Image>` as Godot's `Ref`: every image the editor, the importer and the renderer hand over would be a heap object shared by pointer, for a sharing nothing here needs. Returning a new image always: a copy of every texture's pixels when Godot copies none.
+* **Cost of changing it.** Every signature of the storage that takes an image, and their callers (the scene renderer's facade, the debug layer).
+
+#### D97 · Godot's shared storage files are split by part, each deferred function named in place
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* **Decided.** `texture_storage` (6,464 lines with its base's 218) holds textures, render targets, decals and their atlas, the area light atlas, the drawable textures' blit and mipmaps and the canvas textures, which call modules later parts and checkpoints bring. Part 3 ports everything that calls nothing later, in Godot's order; each function that waits has a comment where Godot has it, naming what brings it: the render targets and their SDF shader (part 4, with Phase A's render targets kept until then), the canvas texture info, the texture blit shader and the drawable textures' blit and default material (the material storage, part 5), the drawable textures' mipmaps (the copy effects, checkpoint 5), the area light atlas's update (the lights, checkpoint 3), the decals, their atlas's update and their data (checkpoint 6). D90's rule, applied to a file. RunicEngine 03e0a72.
+* **Alternatives.** Stubs that log "not yet" for each deferred function: code that is not Godot's, to delete later. The whole file in one part, with the modules it calls ported first: the port's order turned around, checkpoints 3, 5 and 6 inside checkpoint 1.
+* **Cost of changing it.** None to undo; each later part adds its functions where the comments stand.
+
+#### D98 · Godot's half floats and rotate_90 come into Core
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* **Decided.** The texture storage writes half floats with Godot's `Math::make_half_float` (the default depth texture's 1.0, the RGB10A2 expansion in `texture_2d_get`), and its 3D placeholder turns an image with `Image::rotate_90`. MATH-2 left `math_funcs.h`'s half floats to the module that needs one, with its origin; Image (Core) and the texture storage (Renderer) both do, so they go in Core (`Public/HalfFloat.hpp`: `halfbits_to_floatbits`, `halfptr_to_float`, `half_to_float`, `make_half_float`, exactly Godot's), and replace Core's own conversions, which rounded to the nearest half where Godot's truncate and flush to +0 what a half cannot hold normalized: an image converted to a half format now holds Godot's values, and Core's image tests pass unchanged. `rotate_90` joins Core's Image, with `ClockDirection` from `math_defs.h`. A change across two modules, recorded here as the run note asks. RunicEngine 03e0a72.
+* **Alternatives.** A private copy in the Renderer: two half-float conversions in one process, Core's rounding and Godot's truncating, whose images would differ. In Math beside `Approx.hpp`, which Core and the Renderer both reach: Math's ARCHITECTURE.md leaves `math_funcs.h`'s other functions to the module that needs one, and Image, in Core, is the first that does; Math would be a third module changed for them. Keeping Core's rounding conversions: images that differ from Godot's in the last bit.
+* **Cost of changing it.** Moving one header (and `rotate_90`, if it went too) and their includes.
+
+#### D99 · The texture storage is an object over the device; textures are made as Godot's RenderingServer makes them
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* **Decided.** Godot's `TextureStorage` is a singleton reached through `RSG::texture_storage` and reads the device's singleton; here it is built over the device (`TextureStorage(RenderingDevice &)`) and the scene renderer holds it, as D89 made of the caches (RunicDocs: the RSG globals become the renderer context). Godot's `Engine::is_editor_hint()` is the storage's `SetEditorHint`, which the editor sets; `texture_rd_get_default` is const, since the scene shaders read the defaults through a const storage. The facade's `CreateTexture2D` gains a `Core::Image` form (the `ImageData` form makes an RGBA8 image and calls it), and it and the debug layer's font allocate a texture, then initialize it, as Godot's RenderingServer's `texture_2d_create` does; Phase A's GPU debug names for the defaults go, since Godot names none. RunicEngine 03e0a72.
+* **Alternatives.** A process-wide editor flag in Core, as Godot's `Engine`: a global, against RunicDocs' rule. Keeping only the `ImageData` form: the editor and the importer would convert every image to RGBA8 first, losing Godot's formats.
+* **Cost of changing it.** One setter and one constructor parameter.
+
+#### D100 · A Godot bug the validation layer reports on wrapped native images is kept
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 3.*
+
+* **Decided.** `texture_create_from_native_handle` wraps a native image in a device texture (`texture_create_from_extension`) and `texture_rd_initialize` makes its views. When the image's format has an sRGB view (RGBA8, and the BC, ETC2 and ASTC families), that view hands Vulkan a `VkImageViewUsageCreateInfo` whose usage is 0, which the validation layer reports: Godot's Vulkan driver fills that usage from the image's creation info, which it never fills for an image it did not make. The run note keeps a Godot bug and notes it unless it breaks a test; the texture storage's test wraps an R8 image, which has no sRGB view, and the bug is recorded ([[Active development problems#P43 · Godot's texture storage: native images, debug usage, 3D layers|P43]]) and named in the Renderer's `ARCHITECTURE.md`. Runic has no caller of native handles yet (Godot's are XR and external plugins). RunicEngine 03e0a72.
+* **Alternatives.** Fixing the driver: `texture_create_from_extension` records the usage the device was given, a change to Godot's driver code that no reference scene checks. Testing the RGBA8 path and fixing it: the same fix, with the test that shows it.
+* **Cost of changing it.** One function in the Vulkan driver and a test.

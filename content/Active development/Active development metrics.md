@@ -21,12 +21,13 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1, step 4 · The shader side: `shader_rd` whole on Godot's CryptoCore, and the shading language's editor side (`shader_preprocessor` whole) | 2 | 3,263 | 3,263 | +4,535 −670 | 61ced99, f653f78, e7b4661 |
 | REN-6 checkpoint 1, step 5 (1 of 7) · The storage's foundations: the RenderingServer enums, the dependency tracker, the framebuffer and pipeline caches, the forward ids | 5 | 1,892 | 1,892 | +2343 −11 | 193e632 |
 | REN-6 checkpoint 1, step 5 (2 of 7) · Godot's Image in Core with its codec hooks; Godot's bcdec and etcpak decompressors (rows the port map gained) and astcenc's | 2 | 636 | 636 | +2063 −208 | 02e97d5 |
-| The rest of REN-6 checkpoint 1 | 39 | 57,945 | 0 | | |
+| REN-6 checkpoint 1, step 5 (3 of 7) · Godot's texture storage: the textures, with its base (both files are shared with part 4 and later checkpoints, so they count when the last of them comes) | 2 | 6,682 | (6,682 read) | +5130 −310 | 03e0a72 |
+| The rest of REN-6 checkpoint 1 | 37 | 51,263 | 0 | | |
 | REN-6 checkpoints 2 to 7 | 121 | 64,419 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
 | **Slice 14b** | **255** | **228,500** | **40,123 (17.6%)** | | |
 
-Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here. Godot's core files that step 3 brought into Core and Math (`rid.h`, `rid_owner.h`, `paged_allocator.h`, `spin_lock.h`, three functions of `hashfuncs.h`, `rect2i.h`) and step 4 into Core and the Renderer (`crypto_core`, `editor_language.h`) are not in slice 14b's list and are not counted either; nor are `core/io/image`, which step 5 moved from the Importer into Core (a slice 14a file), and the decompressor of `modules/astcenc/image_compress_astcenc` (a slice 14a file, whose compressor IMP-3 took). `shader_language` counts when its last functions, which read the material storage, come in step 5.
+Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here. Godot's core files that step 3 brought into Core and Math (`rid.h`, `rid_owner.h`, `paged_allocator.h`, `spin_lock.h`, three functions of `hashfuncs.h`, `rect2i.h`) and step 4 into Core and the Renderer (`crypto_core`, `editor_language.h`) are not in slice 14b's list and are not counted either; nor are `core/io/image`, which step 5 moved from the Importer into Core (a slice 14a file), and the decompressor of `modules/astcenc/image_compress_astcenc` (a slice 14a file, whose compressor IMP-3 took), nor the half floats of `core/math/math_funcs.h` and the `ClockDirection` of `core/math/math_defs.h`, which step 5 brought into Core. `shader_language` counts when its last functions, which read the material storage, come in step 5.
 
 ### Checks at each commit
 
@@ -45,6 +46,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 29 December, 00:53 | e7b4661 | REN-6 checkpoint 1, step 4, 3 of 3 (the shading language's editor side) | 860 of 860 on each of the three presets; the shipping build's renderer tests, 136 of 136 | 0 |
 | 29 December, 01:14 | 193e632 | REN-6 checkpoint 1, step 5, 1 of 7 (the storage's foundations) | 866 of 866 on each of the three presets | 0 |
 | 29 December, 01:49 | 02e97d5 | REN-6 checkpoint 1, step 5, 2 of 7 (Godot's Image in Core, the decompressors) | 881 of 881 on each of the three presets; shipping and headless configure | 0 |
+| 29 December, 04:58 | 03e0a72 | REN-6 checkpoint 1, step 5, 3 of 7 (the texture storage's textures) | 897 of 897 on `debug`, 896 of 896 on `ci-gcc` and `ci-clang`; the shipping build of Core and the Renderer; shipping and headless configure | 0 |
 
 ### Measurements against Godot
 
@@ -62,7 +64,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 2 | 28 December, 09:57 to 15:03 (stopped 10:43 to 13:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 3 | 28 December, 15:03 to 20:34 (stopped 16:23 to 18:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
-| REN-6 checkpoint 1, step 5 | 29 December, from 00:53 | In progress: 2 of 7 done |
+| REN-6 checkpoint 1, step 5 | 29 December, from 00:53 (stopped 02:18 to 04:52 by the usage limit) | In progress: 3 of 7 done |
 
 ### The 500-player battle
 
