@@ -59,8 +59,8 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `servers/rendering/renderer_rd/shaders/scene_forward_gi_inc.glsl` | +2 −2 | `Renderer/Source/Shaders/Scene/scene_forward_gi_inc.glsl` | REN-14 |
 | `servers/rendering/renderer_rd/shaders/scene_forward_lights_inc.glsl` | +11 −13 | `Renderer/Source/Shaders/Scene/scene_forward_lights_inc.glsl` | REN-14 |
 | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | +42 −8 | `Renderer/Source/Scene/RenderForwardClustered.cpp`, `Renderer/Source/Scene/SceneCull.cpp` | REN-14 |
-| `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` | +45 −5 | `Renderer/Source/Shaders/MaterialShader.cpp`, `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` | REN-14 |
-| `servers/rendering/renderer_rd/storage_rd/material_storage.h` | +5 −0 | `Renderer/Source/Scene/SceneMath.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` | +45 −5 | `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from REN-6) | REN-14, REN-6 |
+| `servers/rendering/renderer_rd/storage_rd/material_storage.h` | +5 −0 | `Renderer/Source/Scene/SceneMath.hpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from REN-6) | REN-14, REN-6 |
 | `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp` | +74 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` | REN-14 |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp` | +11 −0 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/storage_rd/texture_storage.cpp` | +287 −72 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` | REN-14 |
@@ -119,7 +119,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `modules/bcdec/image_decompress_bcdec` | 349 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressBcdec.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
 | `modules/etcpak/image_decompress_etcpak` | 287 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressEtcpak.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
 | `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
-| `servers/rendering/instance_uniforms` | 256 | — | — |
+| `servers/rendering/instance_uniforms` | 256 | — | `Renderer/Source/Storage/InstanceUniforms.cpp`, `Renderer/Source/Storage/InstanceUniforms.hpp` |
 | `servers/rendering/multi_uma_buffer` | 417 | — | `Renderer/Source/Device/MultiUmaBuffer.hpp` |
 | `servers/rendering/renderer_compositor` | 165 | — | — |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered` | 6,338 | +255 −85 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
@@ -136,17 +136,17 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/shaders/forward_clustered/scene_forward_clustered_inc.glsl` | 533 | +28 −8 | `Renderer/Source/Shaders/Scene/forward_clustered/scene_forward_clustered_inc.glsl` |
 | `servers/rendering/renderer_rd/shaders/half_inc.glsl` | 43 | — | `Renderer/Source/Shaders/Scene/half_inc.glsl` |
 | `servers/rendering/renderer_rd/shaders/oct_inc.glsl` | 51 | — | `Renderer/Source/Shaders/Scene/oct_inc.glsl` |
-| `servers/rendering/renderer_rd/shaders/samplers_inc.glsl` | 12 | — | — |
+| `servers/rendering/renderer_rd/shaders/samplers_inc.glsl` | 12 | — | `Renderer/Source/Shaders/Scene/samplers_inc.glsl` |
 | `servers/rendering/renderer_rd/shaders/scene_data_inc.glsl` | 88 | +10 −6 | `Renderer/Source/Shaders/Scene/scene_data_inc.glsl` |
-| `servers/rendering/renderer_rd/shaders/tex_blit.glsl` | 131 | +5 −2 | — |
+| `servers/rendering/renderer_rd/shaders/tex_blit.glsl` | 131 | +5 −2 | `Renderer/Source/Shaders/Scene/tex_blit.glsl` (the texture blit, with the material storage in step 5, part 5) |
 | `servers/rendering/renderer_rd/storage_rd/forward_id_storage` | 66 | — | `Renderer/Source/Storage/ForwardIdStorage.hpp` |
-| `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Scene/SceneMath.hpp`, `Renderer/Source/Shaders/MaterialShader.cpp`, `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from step 5, part 5), `Renderer/Source/Scene/SceneMath.hpp` (the `store_*` helpers) |
 | `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | — |
 | `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | `Renderer/Source/Storage/RenderSceneBuffersRd.cpp`, `Renderer/Source/Storage/RenderSceneBuffersRd.hpp` (the MSAA helpers from step 5, part 4; the rest in part 7) |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
-| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets from part 4) |
+| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets from part 4; the texture blit and the canvas texture info from part 5) |
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
@@ -167,14 +167,14 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp`, `Renderer/Source/Shaders/ShaderPreprocessor.hpp` |
 | `servers/rendering/shader_types` | 626 | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp`, `Renderer/Source/Shaders/ShaderTypes.hpp` |
 | `servers/rendering/shader_warnings` | 242 | — | `Renderer/Source/Shaders/ShaderWarnings.cpp`, `Renderer/Source/Shaders/ShaderWarnings.hpp` |
-| `servers/rendering/storage/material_storage` | 104 | — | — |
+| `servers/rendering/storage/material_storage` | 104 | — | `Renderer/Source/Storage/RendererMaterialStorage.hpp` |
 | `servers/rendering/storage/mesh_storage` | 789 | +7 −2 | — |
 | `servers/rendering/storage/render_data` | 89 | — | — |
 | `servers/rendering/storage/render_scene_buffers` | 197 | — | — |
 | `servers/rendering/storage/render_scene_data` | 94 | — | — |
 | `servers/rendering/storage/texture_storage` | 218 | +4 −0 | `Renderer/Source/Storage/RendererTextureStorage.hpp` |
 | `servers/rendering/storage/utilities` | 261 | — | `Renderer/Source/Storage/RendererUtilities.cpp`, `Renderer/Source/Storage/RendererUtilities.hpp` |
-| `servers/rendering/storage/variant_converters` | 320 | — | — |
+| `servers/rendering/storage/variant_converters` | 320 | — | `Renderer/Source/Storage/VariantConverters.hpp` |
 
 #### REN-6 · checkpoint 2 · Scene culling
 
