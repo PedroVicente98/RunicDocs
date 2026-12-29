@@ -150,6 +150,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* `mesh_add_surface` makes its `Surface` with `memnew` and its buffers, then refuses a surface with neither vertices nor indices with an error that returns: the surface leaks. **Done:** the surface is a `std::unique_ptr` and is freed; what Godot does otherwise is unchanged.
 
+#### P64 · Godot's create_texture_view sizes the viewed texture instead of the view
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7 (RunicEngine f7ea4fc).* `RenderSceneBuffersRD::create_texture_view` makes a view of a named texture and records it under its own name, then calls `update_sizes` on the texture it views, not on the view: the view's list of mipmap sizes stays empty, and `get_texture_slice_size` on the view indexes an empty `Vector`, which Godot's bounds check refuses with an error. **Done:** the view's sizes are made (marked in place); a test asks a view's size.
+
+#### P65 · Godot frees a render buffers' texture view twice
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7 (RunicEngine f7ea4fc).* `cleanup` and `clear_context` free the named textures in their order: a viewed texture comes before its view, and freeing it frees its views on the device (they depend on it), then the loop frees the view's RID again, which the device reports as "Attempted to free invalid ID". Only extensions make views (`create_texture_view` has no caller in Godot's renderers), so the message is all that happens. **Kept as Godot has it**, with a test that expects the message.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -276,6 +284,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * `ci-clang` refused one line of the packing: in the double tangents' branch, `Vec3 src(float(p[i * 4]), …)` reads as a function declaration with variable-length array parameters (the most vexing parse), where GCC had taken the expression. **Done:** `static_cast`, and no other declaration in the module has that form.
 * Multimeshes without a mesh printed Godot's "mesh is null" error when their bounds were recomputed. **Done:** the tests give them a mesh, so their logs show only the refusals they test; the 216 renderer tests pass with the validation layer (RunicEngine 434a668).
 
+#### P66 · Part 7's first build
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7.*
+
+* Godot's `hash_murmur3_one_32` and `hash_fmix32`, used by the named textures' keys, are Core's functions in `Runic::Core`; the storage's namespace does not reach them unqualified. **Done:** qualified.
+* Godot tests a RID with `!rid` (`is_null`); Core's untyped `Rid` has no conversion to bool (the typed IDs have one). **Done:** `IsNull()`.
+* The 11 new tests passed at their first run, and the 227 renderer tests with the GPU and the validation layer, with no validation message; the only errors in their log are the refusals they test (RunicEngine f7ea4fc).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -321,3 +337,7 @@ Code the run replaced, and code it wrote twice.
 #### P63 · Phase A's mesh storage gives way to Godot's
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 6 (RunicEngine 434a668).* Phase A's mesh storage (REN-3: Godot's packing of positions, normals, tangents, uvs and indices on handle-pool records, a vertex layout per surface) and its `VertexStreams` give way to Godot's mesh storage whole; meshes are its RIDs. The scene shader's pipeline key loses its primitive and constant-stream fields for the surface's vertex format and primitive, the forward renderer draws through the storage's vertex and index arrays, culling reads the storage's bounds, the facade's `CreateMesh` packs through the RenderingServer's packing ([[Active development decisions#D113 · Godot's surface arrays become typed vectors|D113]]), and the debug layer's per-frame vertex buffers become mesh surfaces packed as ImmediateMesh packs one. `Render` calls the utilities' `update_dirty_resources` whole.
+
+#### P67 · Phase A's render buffers give way to Godot's render scene buffers
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7 (RunicEngine f7ea4fc).* Phase A's per-target buffers in the forward renderer (REN-3: a scene color and a D32 scene depth made and named by the renderer, freed with the target) give way to Godot's `RenderSceneBuffersRD` ([[Active development decisions#D119 · The forward renderer's buffers are Godot's render scene buffers|D119]]); the file part 4 started with the MSAA helpers ([[Active development decisions#D102 · RenderSceneBuffersRD's MSAA helpers come forward|D102]]) is rewritten whole. The scene's framebuffers and the tonemapper's source set are made on the buffers' textures and freed before the buffers are configured again.

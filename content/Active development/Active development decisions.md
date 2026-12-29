@@ -872,3 +872,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** A visibility notifier in Godot holds two Callables, and `visibility_notifier_call` calls one now or with `call_deferred` (the main thread's message queue). Here the callbacks are `std::function`s, and a deferred call goes through a sink the program sets on the utilities (`SetCallDeferredSink`, the program's main thread queue); without a sink it runs at once. RunicEngine 434a668.
 * **Alternatives.** Running every call at once: the deferral Godot asks for is lost, and a callback would run inside the renderer's culling. A queue of the utilities' own that the program drains: a queue Godot does not have and a drain step the program must remember. Core's `MainThreadQueue` used directly: the Renderer would depend on the program's threading.
 * **Cost of changing it.** One setter and one call site.
+
+#### D117 · RenderSceneDataRD's update_ubo comes with the scene renderer
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7.*
+
+* **Decided.** `RenderSceneDataRD::update_ubo` fills the scene data uniform buffer from the scene renderer (`RendererSceneRenderRD`'s shadow kernels and roughness limiter), the environment and the sky (checkpoint 4), the light storage (`reflection_probe_is_interior`, checkpoint 3) and the camera attributes (checkpoint 5). By [[Active development decisions#D97 · Godot's shared storage files are split by part, each deferred function named in place|D97]], it comes with the scene renderer in step 6, the first of those to arrive, and reaches the others named in place as they come. Part 7 brings the rest of the file: the camera, views and frame state, the projection with Godot's depth correction and TAA jitter, Godot's `UBO` layout (2,864 bytes, this frame's and the previous one's) and the buffer's creation. Until step 6 the forward renderer fills the buffer as `update_ubo` does for the passes it draws, as it has since Phase A. RunicEngine f7ea4fc.
+* **Alternatives.** An interface for what `update_ubo` reads, which the forward renderer implements now: a layer Godot does not have, removed again in step 6. A template instantiated by the scene renderer later: code that compiles only then, so part 7 would commit unchecked code. Sources the program sets, as [[Active development decisions#D115 · The engine's state reaches the mesh storage through sources|D115]]: about 25 functions for one step.
+* **Cost of changing it.** Moving one function between files.
+
+#### D118 · render_data_rd and its base go to step 6
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7.*
+
+* **Decided.** Godot's `RenderDataRD` (`storage_rd/render_data_rd.h`) and its base `RenderData` (`storage/render_data`), which the plan put in part 7, go to step 6 with the scene renderer. Their fields are the scene renderer's nested types (`RendererSceneRender::RenderShadowData`, `RenderSDFGIData`, `RenderSDFGIUpdateData`), the cull's (`PagedArray<RenderGeometryInstance *>`, checkpoint 2) and `RenderingServerTypes::RenderInfo`; they have no function a test could check before their users exist. Phase A's `RenderData` (the cull's result in `Scene/SceneCull.hpp`) gives way to Godot's then. RunicEngine f7ea4fc.
+* **Alternatives.** Porting them now with forward declarations: a nested type cannot be forward-declared, so the scene renderer's header would have to come too. Porting them now under another name than Phase A's `RenderData`: a name Godot does not have, renamed again in step 6.
+* **Cost of changing it.** None in code: two small files move between steps.
+
+#### D119 · The forward renderer's buffers are Godot's render scene buffers
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 7.*
+
+* **Decided.** The forward renderer's buffers per render target, which Phase A made itself (a color and a D32 depth texture per target), are a `RenderSceneBuffersRD` from part 7 on: made as `RendererSceneRenderRD::render_buffers_create` makes them (storage use, Godot's 512 cluster elements, RGBA16F) and configured as `RendererViewport::_configure_3d_render_buffers` configures a viewport's (one view, no 3D scaling, MSAA or antialiasing, Godot's FSR sharpness of 0.2, no mipmap bias, 4x anisotropy), again when the target is resized. The scene's color and depth are their internal color and depth, so the depth is Godot's D32 with stencil, or D24 with stencil where the device does not take it, and the color gains Godot's storage and input attachment use. `set_vrs` and `setup_render_buffer_data`'s custom data come with VRS (checkpoint 5), this renderer (step 6) and GI (checkpoint 4), named in place. The first lit scene still matches Godot 4.8's image. RunicEngine f7ea4fc.
+* **Alternatives.** Keeping Phase A's textures until step 6 ports the viewports: two buffer systems for a step, and the ported buffers without a caller. Porting the viewport now: it is step 6's.
+* **Cost of changing it.** One function (`BuffersFor`) and the buffers' record.

@@ -25,10 +25,11 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1, step 5 (4 of 7) · Godot's render targets, in part 3's files, with RenderSceneBuffersRD's MSAA helpers (part 7's file, counted there) | — | — | (part 3's, read again) | +1905 −167 | 1e21e81 |
 | REN-6 checkpoint 1, step 5 (5 of 7) · Godot's material storage with its base, `instance_uniforms`, `variant_converters`, `tex_blit.glsl` and `samplers_inc.glsl`; `shader_language` and `shader_compiler`, whose last functions read the material storage (`material_storage.cpp` is shared with checkpoint 6's texture streaming, so it counts then) | 7 (and 1 read) | 16,312 (and 3,337 read) | 16,312 | +8798 −972 | c40efbe |
 | REN-6 checkpoint 1, step 5 (6 of 7) · Godot's mesh storage with its base and the RD utilities (all three shared with later checkpoints: the skeletons and mesh instances, and the storages the utilities name, so they count when the last of them comes); `rendering_server.cpp`'s surface packing and `transform_interpolator`, uncounted like the other core and server files | 3 | 4,651 | (4,651 read) | +8,081 −504 | 434a668 |
-| The rest of REN-6 checkpoint 1 | 27 | 30,300 | 0 | | |
+| REN-6 checkpoint 1, step 5 (7 of 7) · Godot's render scene buffers and scene data with their bases, and the custom data's base (`render_scene_buffers_rd` is shared with checkpoint 5's VRS and `render_scene_data_rd` with step 6's `update_ubo`, so they count then); `render_data_rd` and `storage/render_data`, read for [[Active development decisions#D118 · render_data_rd and its base go to step 6|D118]], stay in the rest | 5 (and 2 read) | 2,217 (and 190 read) | 336 (and 1,881 read) | +2,564 −50 | f7ea4fc |
+| The rest of REN-6 checkpoint 1 | 22 | 28,083 | 0 | | |
 | REN-6 checkpoints 2 to 7 | 121 | 64,419 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
-| **Slice 14b** | **255** | **228,500** | **56,435 (24.7%)** | | |
+| **Slice 14b** | **255** | **228,500** | **56,771 (24.8%)** | | |
 
 Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here. Godot's core files that step 3 brought into Core and Math (`rid.h`, `rid_owner.h`, `paged_allocator.h`, `spin_lock.h`, three functions of `hashfuncs.h`, `rect2i.h`) and step 4 into Core and the Renderer (`crypto_core`, `editor_language.h`) are not in slice 14b's list and are not counted either; nor are `core/io/image`, which step 5 moved from the Importer into Core (a slice 14a file), and the decompressor of `modules/astcenc/image_compress_astcenc` (a slice 14a file, whose compressor IMP-3 took), nor the half floats of `core/math/math_funcs.h` and the `ClockDirection` of `core/math/math_defs.h`, which step 5 brought into Core, nor `Color::srgb_to_linear` of `core/math/color.h`, which Phase A brought into the Renderer and part 4 put in Godot's arithmetic. `shader_language` and `shader_compiler` count from step 5's part 5, which brought their last functions (they read the material storage). Part 5 also brought into the Renderer, uncounted like them, Godot's Variant as the typed shader value (`core/variant`), `Color` (`core/math/color`), `PropertyInfo` (`core/object/property_info.h`) and `SelfList` (`core/templates/self_list.h`), and into Math `Vector4i` as `IVec4`.
 
@@ -53,6 +54,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 29 December, 05:33 | 1e21e81 | REN-6 checkpoint 1, step 5, 4 of 7 (the render targets) | 904 of 904 on `debug`, 903 of 903 on `ci-gcc` and `ci-clang`; the shipping build of the Renderer; shipping and headless configure | 0 |
 | 29 December, 09:59 | c40efbe | REN-6 checkpoint 1, step 5, 5 of 7 (the material storage) | 913 of 913 on `debug`, 913 of 913 on `ci-gcc` and `ci-clang`; the shipping build of the Renderer; shipping and headless configure | 0 |
 | 29 December, 11:24 | 434a668 | REN-6 checkpoint 1, step 5, 6 of 7 (the mesh storage and the utilities) | 934 of 934 on `debug`, 934 of 934 on `ci-gcc` and `ci-clang`; the shipping build of the Renderer; shipping and headless configure | 0 |
+| 29 December, 11:52 | f7ea4fc | REN-6 checkpoint 1, step 5, 7 of 7 (the render scene buffers and data) | 945 of 945 on `debug`, 945 of 945 on `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 
 ### Measurements against Godot
 
@@ -70,7 +72,8 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 2 | 28 December, 09:57 to 15:03 (stopped 10:43 to 13:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 3 | 28 December, 15:03 to 20:34 (stopped 16:23 to 18:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
-| REN-6 checkpoint 1, step 5 | 29 December, from 00:53 (stopped 02:18 to 04:52 and 07:26 to 09:51 by the usage limit) | In progress: 6 of 7 done |
+| REN-6 checkpoint 1, step 5 | 29 December, 00:53 to 11:52 (stopped 02:18 to 04:52 and 07:26 to 09:51 by the usage limit) | Seven parts |
+| REN-6 checkpoint 1, step 6 | 29 December, from 11:52 | In progress |
 
 ### The 500-player battle
 
