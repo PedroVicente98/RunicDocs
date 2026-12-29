@@ -16,7 +16,7 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 #### P14 · Origin notes on two lines in files outside the step
 
-*28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched; 31 remain, 27 in the Renderer (most of them the shaders step 4 touches) and 4 in the Importer. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
+*28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched. A recount by origin lines that do not end on their own line found 9 left in the Renderer after step 3, not 27: step 4 joined one in f653f78 and the last 8 in e7b4661. 4 remain, in the Importer, joined when its package next touches it. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
 
 ### Bugs found in Godot
 
@@ -73,6 +73,13 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 *29 December 2026, REN-6 checkpoint 1, step 4.*
 
 * `glsl_builders.py`'s include loop reads the next line inside the loop: that line is neither cut at a `//` comment nor checked for a section header, so a `#[fragment]` right after an `#include` stays text of the stage being read. Ported as is, with a test (`ShaderTemplate.TheLineAfterAnIncludeIsReadAsGodotsBuildReadsIt`); none of Godot's or Runic's shaders has such a line.
+
+#### P38 · Godot's editor preprocessing: a function nothing calls, and options added without a check
+
+*29 December 2026, REN-6 checkpoint 1, step 4. Ported as they are and noted in the Renderer's `ARCHITECTURE.md`.*
+
+* `create_define` is declared and defined, but nothing in Godot calls it (`CreateDefine` here).
+* `preprocess_for_editor` adds the defines to the completion options when the cursor stands where a define fits, without checking that the caller asked for options; only code with the editor's cursor sets that flag, and Godot's editor asks for options with such code.
 
 ### Conflicts between the plan and what was found
 
@@ -156,6 +163,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 * `ShaderRd.AGroupCompilesWhenEnabledIntoItsPlaceholders` asked for a disabled group's placeholder first and got none: Godot's `version_get_shader` returns no shader until a group's compile has ended and the version is valid. The test asks for the enabled group's shader first, Godot's order.
 * `MaterialShader.CompilesToSpirv` looked for the material's line as the shader writes it (`vec3(1.0, 0.0, 0.0)`); Godot's compiler writes its GLSL without spaces (`albedo=vec3(1.0,0.0,0.0);`).
+
+#### P39 · Phase A's preprocessor read Godot's String size as its length
+
+*29 December 2026, REN-6 checkpoint 1, step 4.* Godot's nine preprocessor tests, ported in the step, found `InvalidConcatenations` failing. Godot's `String::size()` counts the null that ends a text, and the preprocessor's tokenizer and comment remover read up to it, so the null ends a directive on a file's last line as a line feed does. Phase A used `std::string`'s size, the length: `#define X 1` on a last line without a line feed defined X as nothing, an `#if` there lost its condition, and `#define X ##` there was accepted. **Done:** `SizeWithTerminator` stands for Godot's `size()` where the preprocessor reads it (the tokenizer, the comment remover, the scan for `defined`, the concatenation's check), with a test (`ShaderPreprocessor.ADirectiveOnTheLastLineKeepsItsBody`); Godot's tests pass (RunicEngine e7b4661).
 
 ### Rewritten
 

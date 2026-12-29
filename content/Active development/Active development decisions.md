@@ -608,3 +608,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Phase A's `ShaderTemplate::Parse` and `Build`, `BuildMaterialVariant`, `CompileMaterialShader` and `MaterialShaderResult` are removed. `TranslateMaterialShader` stays (the front half of Godot's `ShaderData::set_code`). The scene shader makes its ShaderRD from the scene template and a version per material (`version_create`, `version_set_code`, `version_get_shader`), as Godot's `SceneShaderForwardClustered` does, and a material's shader data frees its version. The template reader now reads as Godot's build script: text before the first section is dropped (Phase A reported it), an unknown `#[name]` is code, a file may hold compute beside other sections (ray tracing wins over compute, compute over vertex and fragment), and an include stops at a file the stage already holds (no depth limit). Runic keeps one difference, for REN-2's Done when: `#line` directives where a stage's lines jump, so glslang's errors name their file and line; Godot's build writes none and relies on the numbered code `compile_stages` prints, which Runic prints too. The tests moved with it: `MaterialShader.*` translate and draw through a ShaderRD version, `ShaderTemplate.*` test Godot's reading, `ShaderRd.*` are new. RunicEngine f653f78.
 * **Alternatives.** Keeping `CompileMaterialShader` as a shortcut over ShaderRD: a second path to the same result, which Godot does not have. Keeping Phase A's error for text before the first section: Godot's build drops it, and the port follows Godot.
 * **Cost of changing it.** The scene shader's two functions and the material tests.
+
+#### D84 · Godot's editor-only code compiles in Runic's development builds
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot compiles the editor's side of its shading language (`EditorLanguage`, `ShaderLanguage::complete`, `ShaderPreprocessor::preprocess_for_editor`) only in editor builds (`TOOLS_ENABLED`). Runic compiles it with `RUNIC_DEVELOPMENT_BUILD`, Core's flag (1 in development builds: the RunicEditor and the development programs; 0 in shipping builds), so a shipping build carries none of it, as RunicDocs' client package check asks of editor-only code; its tests run in development builds only. RunicEngine e7b4661.
+* **Alternatives.** Compiling it always: shipping programs would carry code only the editor calls, which Godot leaves out. A switch of the Renderer's own: a second line where Core's flag already draws one. Leaving it to the editor's package (EDT): the port takes Godot's files whole, and these functions are in `shader_language.cpp` and `shader_preprocessor.cpp`.
+* **Cost of changing it.** One condition in three headers and two source files, and the tests' guards.
+
+#### D85 · A material's preprocessor error goes on to the parser, as in Godot's Shader::set_code
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot 4.8 splits the preprocessor's entry point in two: the runtime's `preprocess(code, filename, result, includes)` gives no error text, and when it fails `Shader::set_code` hands the code as written to the RenderingServer, whose parser reports the first directive ("Tokenizer: Unknown character #35: '#'") at its line; the editor's `preprocess_for_editor` gives the preprocessor's own message. `TranslateMaterialShader` now does what `Shader::set_code` does (test `MaterialShader.APreprocessorErrorIsReportedAtTheDirective`); Phase A's diagnostic gave the preprocessor's message. RunicEngine e7b4661.
+* **Alternatives.** Keeping Phase A's message: the runtime entry point would keep Godot 4.7.2's merged signature, which 4.8 split. Asking `PreprocessForEditor` for the message in development builds: a material's diagnostic would depend on the kind of build.
+* **Cost of changing it.** A few lines in `TranslateMaterialShader`.
+
+#### D86 · Godot's completion types in Runic types
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot's `EditorLanguage` completion types (`core/object/editor_language.h`, new in 4.8: `CompletionKind`, `CompletionLocation`, `TextEdit`, `CompletionOption`) come into `Renderer/Source/Shaders/EditorLanguage.hpp`, without an option's `default_value` (a Variant that only GDScript fills; Runic has no Variant) and without the class's script functions (`complete_code`, `lookup_code` and the rest belong to Godot's script editor). The cursor is the byte 0xFF (Godot's U+FFFF; UTF-8 text never holds that byte), as Phase A's parser had it, and the call hint marks its argument with the same byte. The parser's maps are unordered here, so an identifier's options come sorted by name (Godot's HashMap keeps the order they were found in; its editor sorts them). The include-path callback is a `std::function` (Godot's is a function pointer). RunicEngine e7b4661.
+* **Alternatives.** U+FFFF's UTF-8 bytes as the marks: valid text a shader could hold. An insertion-ordered map for the options: the order Godot finds them in comes from its own HashMaps, which the parser's unordered maps do not keep anyway. A stand-in for `default_value`: nothing would read it.
+* **Cost of changing it.** The header and one constant; the options' order is one container.

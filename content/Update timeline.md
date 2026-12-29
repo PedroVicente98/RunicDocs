@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: REN-6 checkpoint 1, step 4, 2 of 3 done (Godot's ShaderRD whole); decisions D81 to D83, problems P34 to P37**
+- **Active development: REN-6 checkpoint 1, step 4 done (the shading language's editor side); decisions D84 to D86, problems P38 and P39**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 checkpoint 1, step 4, 2 of 3 done (Godot's ShaderRD whole); decisions D81 to D83, problems P34 to P37** · [5282b92](https://github.com/PedroVicente98/RunicDocs/commit/5282b9202f5719a5d7f05995342c80d90bd284df)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 
 ### 28 December 2026

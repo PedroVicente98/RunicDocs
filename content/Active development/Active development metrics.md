@@ -18,13 +18,13 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1, step 1 · The device's common types | 2 | 2,223 | 2,223 | +2,433 −284 | c77dc3e |
 | REN-6 checkpoint 1, step 2 · The driver interface and the Vulkan driver | 8 | 12,886 | 12,886 | +14,170 −2,534 | 0d57f3b |
 | REN-6 checkpoint 1, step 3 · The device and the graph whole, with the uniform set cache, the shader include database, `multi_uma_buffer` and the shader library interface | 6 | 17,498 | 17,498 | +23,204 −5,083 | 3e7d3e9 |
-| REN-6 checkpoint 1, step 4 (2 of 3) · `shader_rd` whole, on Godot's CryptoCore (1 of 3, 61ced99) | 1 | 1,545 | 1,545 | +2,957 −587 | 61ced99, f653f78 |
-| The rest of REN-6 checkpoint 1 | 45 | 61,555 | 0 | | |
+| REN-6 checkpoint 1, step 4 · The shader side: `shader_rd` whole on Godot's CryptoCore, and the shading language's editor side (`shader_preprocessor` whole) | 2 | 3,263 | 3,263 | +4,535 −670 | 61ced99, f653f78, e7b4661 |
+| The rest of REN-6 checkpoint 1 | 44 | 59,837 | 0 | | |
 | REN-6 checkpoints 2 to 7 | 121 | 64,419 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
-| **Slice 14b** | **253** | **227,864** | **35,877 (15.7%)** | | |
+| **Slice 14b** | **253** | **227,864** | **37,595 (16.5%)** | | |
 
-Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here. Godot's core files that step 3 brought into Core and Math (`rid.h`, `rid_owner.h`, `paged_allocator.h`, `spin_lock.h`, three functions of `hashfuncs.h`, `rect2i.h`) are not in slice 14b's list and are not counted either.
+Slice 14a (MATH-2, REN-14, IMP-3) moved Phase A's ported files from Godot 4.7.2 to 4.8: its files are counted in the port map's slice 14a table, not here. Godot's core files that step 3 brought into Core and Math (`rid.h`, `rid_owner.h`, `paged_allocator.h`, `spin_lock.h`, three functions of `hashfuncs.h`, `rect2i.h`) and step 4 into Core and the Renderer (`crypto_core`, `editor_language.h`) are not in slice 14b's list and are not counted either. `shader_language` counts when its last functions, which read the material storage, come in step 5.
 
 ### Checks at each commit
 
@@ -40,6 +40,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 28 December, 20:41 | 7e6b826 | The license header scan (D77) | 805 of 805 on `debug`; `ci-gcc` and `ci-clang` build and pass their 18 checks | 0 |
 | 28 December, 21:10 | 61ced99 | REN-6 checkpoint 1, step 4, 1 of 3 (CryptoCore) | Core's 193 on `debug`, CryptoCore's 12 on `ci-clang`, the 16 repository checks | 0 |
 | 29 December, 00:24 | f653f78 | REN-6 checkpoint 1, step 4, 2 of 3 (ShaderRD) | 834 of 834 on each of the three presets | 0 |
+| 29 December, 00:53 | e7b4661 | REN-6 checkpoint 1, step 4, 3 of 3 (the shading language's editor side) | 860 of 860 on each of the three presets; the shipping build's renderer tests, 136 of 136 | 0 |
 
 ### Measurements against Godot
 
@@ -56,7 +57,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 1 | 28 December, 09:36 to 09:57 | |
 | REN-6 checkpoint 1, step 2 | 28 December, 09:57 to 15:03 (stopped 10:43 to 13:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 3 | 28 December, 15:03 to 20:34 (stopped 16:23 to 18:52 by the usage limit) | |
-| REN-6 checkpoint 1, step 4 | 28 December, from 20:41 (stopped 21:12 to 23:52 by the usage limit) | In progress: 2 of 3 done |
+| REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
 
 ### The 500-player battle
 
