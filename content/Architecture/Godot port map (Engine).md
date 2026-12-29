@@ -23,13 +23,13 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Godot file | 4.8 diff | Runic file | Package |
 | :---- | ----: | :---- | :---- |
-| `core/io/image.cpp` | +406 −171 | `Core/Source/Image/Image.cpp`, `Core/Source/Image/ImageResize.cpp` (from IMP-3: `resize`; in the Importer until REN-6 moved it to Core, which added `decompress`, `fill`, `convert_ra_rgba8_to_rg`, the 3D validation and the static mipmap offsets) | IMP-3, REN-6 |
+| `core/io/image.cpp` | +406 −171 | `Core/Source/Image/Image.cpp`, `Core/Source/Image/ImageResize.cpp` (from IMP-3: `resize`; in the Importer until REN-6 moved it to Core, which added `decompress`, `fill`, `convert_ra_rgba8_to_rg`, `rotate_90`, the 3D validation and the static mipmap offsets) | IMP-3, REN-6 |
 | `core/io/image.h` | +45 −16 | `Core/Public/Image.hpp` (in the Importer until REN-6) | IMP-3, REN-6 |
 | `core/math/aabb.cpp` | +1 −1 | `Math/Source/Geometry/AABB.cpp` | MATH-2 |
 | `core/math/aabb.h` | +6 −2 | `Math/Public/AABB.hpp` | MATH-2 |
 | `core/math/basis.cpp` | +4 −4 | `Math/Source/Geometry/Basis.cpp` | MATH-2 |
 | `core/math/basis.h` | +1 −1 | `Math/Public/Basis.hpp` | MATH-2 |
-| `core/math/math_funcs.h` | +96 −74 | `Math/Public/Approx.hpp` (from MATH-2; was `Math/Source/Geometry/MathFunctions.cpp`) | MATH-2 |
+| `core/math/math_funcs.h` | +96 −74 | `Math/Public/Approx.hpp` (from MATH-2; was `Math/Source/Geometry/MathFunctions.cpp`), `Core/Public/HalfFloat.hpp` (the half floats, from REN-6) | MATH-2, REN-6 |
 | `core/math/projection.cpp` | +113 −1 | `Math/Public/Frustum.hpp`, `Math/Source/Geometry/Frustum.cpp`, `Renderer/Source/Scene/SceneMath.hpp` | REN-14 |
 | `core/math/rect2.h` | +28 −0 | `Math/Public/Rect.hpp`, `Math/Source/Geometry/Rect.cpp` | MATH-2 |
 | `core/math/rect2.cpp` | +152 −0 | `Math/Source/Geometry/Rect.cpp` (from MATH-2: `intersects_ray`) | MATH-2 |
@@ -87,7 +87,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Part | Files or pairs | Lines in 4.8 |
 | :---- | ----: | ----: |
-| REN-6 · checkpoint 1 · Device, shaders and storage | 64 | 96,343 |
+| REN-6 · checkpoint 1 · Device, shaders and storage | 65 | 96,503 |
 | REN-6 · checkpoint 2 · Scene culling | 6 | 10,041 |
 | REN-6 · checkpoint 3 · Clusters, lights and shadows | 13 | 7,931 |
 | REN-6 · checkpoint 4 · Sky, fog and GI | 26 | 18,470 |
@@ -101,7 +101,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | AUD-3 · Drivers | 4 | 3,553 |
 | ANIM-1 · Animation | 9 | 19,929 |
 | IMP-4 · Mesh LODs at import | 1 | 1,725 |
-| **Total** | **255** | **228,500** |
+| **Total** | **256** | **228,660** |
 
 The lines are what has to be read, not what has to be written: Godot's API, bindings and comments shrink on the way, and slices 2 to 5 already ported part of checkpoint 1.
 
@@ -111,6 +111,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
+| `core/math/math_defs` | 160 | +6 −6 | `Core/Public/Image.hpp` (`ClockDirection`, for `Image::rotate_90`) |
 | `drivers/vulkan/godot_vulkan` | 44 | — | `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_context_driver_vulkan` | 1,323 | +3 −0 | `Renderer/Source/Drivers/Vulkan/VulkanContext.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_device_driver_vulkan` | 8,441 | +122 −22 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` |
@@ -146,7 +147,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | — |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
-| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets in part 4) |
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
@@ -172,7 +173,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/storage/render_data` | 89 | — | — |
 | `servers/rendering/storage/render_scene_buffers` | 197 | — | — |
 | `servers/rendering/storage/render_scene_data` | 94 | — | — |
-| `servers/rendering/storage/texture_storage` | 218 | +4 −0 | — |
+| `servers/rendering/storage/texture_storage` | 218 | +4 −0 | `Renderer/Source/Storage/RendererTextureStorage.hpp` |
 | `servers/rendering/storage/utilities` | 261 | — | `Renderer/Source/Storage/RendererUtilities.cpp`, `Renderer/Source/Storage/RendererUtilities.hpp` |
 | `servers/rendering/storage/variant_converters` | 320 | — | — |
 
