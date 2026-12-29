@@ -46,6 +46,13 @@ On 28 December 2026 the owner widened the run (the message was in Portuguese; th
 * **Active development, a folder on RunicDocs' `main`,** shows the run live and keeps what is needed to review it afterwards: the state, what is done and what comes next with its commits and files, the timeline, the decisions, the problems, conflicts and rewrites, and the metrics. The run updates it at every step.
 * **A 500-player battle benchmark:** many entities and Jolt bodies, players moving and using abilities, the Flecs systems in many granular phases with fast queries; no network yet. It opens the new branch.
 
+### The owner's word of 29 December 2026
+
+Two messages of 29 December 2026 (this is their content; the second was in Portuguese) set where the run stops. Where they differ from the directive above, they win:
+
+* **09:12, "continue up to material editor":** the run goes on through the port and the slices after it up to [[Slice 18 · Material editor]] (EDT-25), and stops there with its report.
+* **15:19, up to World UI, on `phase/b`:** the run goes on from where it stands up to [[Slice 20 · World UI]] instead, and stops there with its report. The work stays on `phase/b`: no branch is cut after the port, and the 500-player battle benchmark comes on `phase/b` right after it. The owner then reviews everything (the port and slices 17 to 20 above all), adjusts case by case, and merges `phase/b` into `main`. Two checks wait for that end, with the owner at the computer: the editor's viewport test, which needs the desktop session unlocked, and the deletion of a stray image file at RunicEngine's root.
+
 ### What the run covers
 
 One phase at a time, in the order of the [[Vertical-slice roadmap]]. The current one is **Phase B, slices 14a to 23**. The phase's gate is the owner's review: the run stops there, the owner reviews and merges, and the same prompt, with the next phase's letter, starts the next one. Game-track slices run only when the owner names them.
