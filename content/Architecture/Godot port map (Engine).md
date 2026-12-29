@@ -143,13 +143,13 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from step 5, part 5), `Renderer/Source/Scene/SceneMath.hpp` (the `store_*` helpers) |
 | `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` (whole from step 5, part 6, but for the skeletons and mesh instances: checkpoint 6) |
 | `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | `Renderer/Source/Storage/RenderBufferCustomDataRd.hpp` |
-| `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — (with the scene renderer, step 6: its fields are the scene renderer's and the cull's types) |
+| `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | `Renderer/Source/Storage/RenderDataRd.hpp` (since step 6, part 2) |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | `Renderer/Source/Storage/RenderSceneBuffersRd.cpp`, `Renderer/Source/Storage/RenderSceneBuffersRd.hpp` (the MSAA helpers from step 5, part 4; whole from part 7, but for the VRS texture: checkpoint 5) |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Storage/RenderSceneDataRd.cpp`, `Renderer/Source/Storage/RenderSceneDataRd.hpp` (from step 5, part 7; `update_ubo` with step 6, filled by `Renderer/Source/Scene/RenderForwardClustered.cpp` until then) |
 | `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets from part 4; the texture blit and the canvas texture info from part 5) |
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | `Renderer/Source/Storage/Utilities.cpp`, `Renderer/Source/Storage/Utilities.hpp` |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
-| `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
+| `servers/rendering/renderer_scene_render` | 973 | +8 −129 | `Renderer/Source/Scene/RendererSceneRender.cpp`, `Renderer/Source/Scene/RendererSceneRender.hpp` (since step 6, part 2; `set_multiview_camera` is XR's, excluded) |
 | `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | `Renderer/Source/Scene/RenderForwardClustered.cpp` (`_configure_3d_render_buffers` with a viewport's defaults, from step 5, part 7) |
 | `servers/rendering/rendering_context_driver` | 382 | — | `Renderer/Source/Device/ContextDriver.cpp`, `Renderer/Source/Device/ContextDriver.hpp` |
 | `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Public/RenderDevice.hpp`, `Renderer/Source/Device/RenderDevice.cpp`, `Renderer/Source/Device/RenderingDevice.cpp`, `Renderer/Source/Device/RenderingDevice.hpp` |
@@ -169,7 +169,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/shader_warnings` | 242 | — | `Renderer/Source/Shaders/ShaderWarnings.cpp`, `Renderer/Source/Shaders/ShaderWarnings.hpp` |
 | `servers/rendering/storage/material_storage` | 104 | — | `Renderer/Source/Storage/RendererMaterialStorage.hpp` |
 | `servers/rendering/storage/mesh_storage` | 789 | +7 −2 | `Renderer/Source/Storage/RendererMeshStorage.cpp`, `Renderer/Source/Storage/RendererMeshStorage.hpp` |
-| `servers/rendering/storage/render_data` | 89 | — | — (with the scene renderer, step 6) |
+| `servers/rendering/storage/render_data` | 89 | — | `Renderer/Source/Storage/RenderData.hpp` (since step 6, part 2; the `.cpp` holds only bindings, deleted) |
 | `servers/rendering/storage/render_scene_buffers` | 197 | — | `Renderer/Source/Storage/RenderSceneBuffers.hpp` |
 | `servers/rendering/storage/render_scene_data` | 94 | — | `Renderer/Source/Storage/RenderSceneData.hpp` |
 | `servers/rendering/storage/texture_storage` | 218 | +4 −0 | `Renderer/Source/Storage/RendererTextureStorage.hpp` |
@@ -178,13 +178,13 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 
 #### REN-6 · checkpoint 2 · Scene culling
 
-Goes to `Renderer/Source/Scene`. Mesh LOD selection and the instancing of repeated elements are in `render_forward_clustered` (listed in checkpoint 1); they are ported and checked here.
+Goes to `Renderer/Source/Scene`. `renderer_geometry_instance` came forward to checkpoint 1 (step 6, part 2) with the scene render interface, which makes the instances. Mesh LOD selection and the instancing of repeated elements are in `render_forward_clustered` (listed in checkpoint 1); they are ported and checked here.
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
 | `core/math/dynamic_bvh` | 922 | +128 −120 | — |
 | `modules/raycast/raycast_occlusion_cull` | 868 | — | — |
-| `servers/rendering/renderer_geometry_instance` | 302 | +1 −1 | — |
+| `servers/rendering/renderer_geometry_instance` | 302 | +1 −1 | `Renderer/Source/Scene/RenderGeometryInstance.cpp`, `Renderer/Source/Scene/RenderGeometryInstance.hpp` |
 | `servers/rendering/renderer_scene_cull` | 6,005 | +127 −98 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp` |
 | `servers/rendering/renderer_scene_occlusion_cull` | 437 | — | — |
 | `servers/rendering/rendering_light_culler` | 1,507 | +35 −124 | — |
@@ -211,7 +211,7 @@ Goes to `Renderer/Source/Scene`, `Renderer/Source/Storage`.
 
 #### REN-6 · checkpoint 4 · Sky, fog and GI
 
-Goes to `Renderer/Source/Environment`.
+Goes to `Renderer/Source/Environment`. `storage/environment_storage` came forward to checkpoint 1 (step 6, part 2) with the scene render interface, which holds it, and is in `Renderer/Source/Storage`.
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
@@ -240,11 +240,11 @@ Goes to `Renderer/Source/Environment`.
 | `servers/rendering/renderer_rd/shaders/environment/voxel_gi_sdf.glsl` | 180 | — | — |
 | `servers/rendering/renderer_rd/shaders/giprobe_write.glsl` | 275 | — | — |
 | `servers/rendering/renderer_rd/shaders/scene_forward_gi_inc.glsl` | 242 | +2 −2 | `Renderer/Source/Shaders/Scene/scene_forward_gi_inc.glsl` |
-| `servers/rendering/storage/environment_storage` | 1,282 | — | — |
+| `servers/rendering/storage/environment_storage` | 1,282 | — | `Renderer/Source/Storage/RendererEnvironmentStorage.cpp`, `Renderer/Source/Storage/RendererEnvironmentStorage.hpp` |
 
 #### REN-6 · checkpoint 5 · Effects, antialiasing and upscaling
 
-Goes to `Renderer/Source/Effects`.
+Goes to `Renderer/Source/Effects`. `storage/camera_attributes_storage` and `storage/compositor_storage` came forward to checkpoint 1 (step 6, part 2) with the scene renderer, which reads the one and holds the other, and are in `Renderer/Source/Storage`.
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
@@ -307,8 +307,8 @@ Goes to `Renderer/Source/Effects`.
 | `servers/rendering/renderer_rd/shaders/effects/tonemap.glsl` | 955 | — | `Renderer/Source/Shaders/BuiltIn/tonemap.glsl` |
 | `servers/rendering/renderer_rd/shaders/effects/vrs.glsl` | 93 | — | — |
 | `servers/rendering/renderer_rd/shaders/scene_forward_aa_inc.glsl` | 58 | — | `Renderer/Source/Shaders/Scene/scene_forward_aa_inc.glsl` |
-| `servers/rendering/storage/camera_attributes_storage` | 316 | — | — |
-| `servers/rendering/storage/compositor_storage` | 291 | — | — |
+| `servers/rendering/storage/camera_attributes_storage` | 316 | — | `Renderer/Source/Storage/RendererCameraAttributes.cpp`, `Renderer/Source/Storage/RendererCameraAttributes.hpp` |
+| `servers/rendering/storage/compositor_storage` | 291 | — | `Renderer/Source/Storage/RendererCompositorStorage.cpp`, `Renderer/Source/Storage/RendererCompositorStorage.hpp` |
 
 #### REN-6 · checkpoint 6 · Decals, particles, skeletons, trails, streaming
 
