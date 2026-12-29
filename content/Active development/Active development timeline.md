@@ -3,13 +3,21 @@ title: "Active development timeline"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 What the run did and when, newest first. Times are Brasília time (UTC−3); for commits they are the commit's time. Every commit, with its files, is in [[Active development commits]]; the decisions named here (D1, D2…) are in [[Active development decisions]], the problems (P1, P2…) in [[Active development problems]].
 
+### 29 December 2026
+
+* **00:24 · REN-6 checkpoint 1, step 4, 2 of 3 done:** RunicEngine f653f78 (Godot's ShaderRD whole, with Godot's build script run when a shader is made, the device-free half shared with the bake tool, the groups on the device's worker pool, the cache on disk in Godot's format; the engine's version and commit in Core; Phase A's material compile gone, the scene shader on ShaderRD versions; D81 to D83, P34 to P37) and c45a16e (the state table); RunicDocs `phase/b` 14fa64a (the parity table and the port map). 834 tests on `debug`, `ci-gcc` and `ci-clang` with the GPU and the validation layer, no warning. Step 4's 3 of 3 (the shader language's code completion and the preprocessor's editor entry) is next.
+* **00:07 to 00:23 · Step 4's 2 of 3 built and checked.** The bake tool, the scene shader and the material code moved onto ShaderRD; the ten baked shader headers came out byte for byte the same through the new template; the Renderer's 125 tests passed on the GPU after two test fixes ([[Active development problems#P37 · Two of the new tests assumed what Godot does not do|P37]]); then the three presets, and Core under `headless` and ThreadSanitizer.
+* **23:52 (28 December) to 00:07 · `ShaderRd.cpp` written:** Godot's `shader_rd.cpp` (1,257 lines) in Godot's order, on the header and the template written before the stop.
+
 ### 28 December 2026
 
+* **23:52 · The session resumed** on the owner's word, where it had stopped.
+* **21:12 · The session stopped** at the usage limit, in the middle of step 4's 2 of 3 (`shader_rd.h` and the template written, `glsl_builders.py` being read).
 * **21:10 · REN-6 checkpoint 1, step 4, 1 of 3 done:** RunicEngine 61ced99 (Godot's CryptoCore whole in Core, on Mbed TLS 4.1.2, the version Godot 4.8 carries, built as Godot's light core build; Godot's get_entropy; the entry point initializes it, D79, D80, P33) and 0aa9b83 (the state table); Core's 193 tests on GCC (CryptoCore's 12 on Clang too), the 16 repository checks. Step 4's 2 of 3, `shader_rd` whole, is next.
 * **20:41 to 21:10 · Step 4 planned.** The shader side goes in three commits: the hashes Godot's shader cache names its files with (CryptoCore), then `shader_rd` whole with Phase A's `ShaderTemplate` kept as its build-time half, then the shader language's code completion and the preprocessor's editor entry; the language's Variant helpers and the compiler's global uniform type read the material storage and come with step 5.
 * **20:41 · Godot's license headers checked:** RunicEngine 7e6b826, a scan that fails on a derived file whose license header or line of origin is missing or changed, with the headers it found broken fixed (D77, [[Active development problems#P30 · Godot license headers that lost a line|P30]]). Step 4 (the shader side) is next.

@@ -3,7 +3,7 @@ title: "Active development problems"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 What went wrong or got in the way, numbered (P1, P2…): problems in the work, conflicts between the plan and what was found, bugs found in Godot, and the code the run rewrote. Each says what happened, what was done and where it stands. Decisions (D1, D2…) are in [[Active development decisions]].
@@ -57,6 +57,22 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P33 · Godot's /dev/urandom fallback rereads into the buffer's start and never closes its file
 
 *28 December 2026, REN-6 checkpoint 1, step 4.* Godot's `OS_Unix::get_entropy`, where `getentropy` is missing (glibc older than 2.26 and some systems), opens `/dev/urandom` and loops `read(fd, r_buffer, left)`: every read writes at the start of the buffer, not after what it read, and the descriptor is never closed. Runic's `Entropy.cpp` keeps the loop as Godot has it; it is not compiled on the systems Runic builds on (glibc 2.26 or newer, the BSDs, Windows and macOS have their own sources). Separately, Godot's String hash texts hex-encode an uninitialized array when the hash fails; Runic's start zeroed, which changes nothing for a hash that succeeds (and none fails: TF-PSA-Crypto hashes even before initialization, as a test checks).
+
+#### P34 · Godot's ShaderRD: a call without its lock, a cache it never reads, a failed group that frees the others
+
+*29 December 2026, REN-6 checkpoint 1, step 4. Ported as they are (the rule for Godot's bugs) and noted in the Renderer's `ARCHITECTURE.md`.*
+
+* `version_set_raytracing_code` neither takes the version's lock nor waits for its running compiles, as `version_set_code` and `version_set_compute_code` do.
+* `_initialize_cache` returns at once without a user folder, so a cache in the resource folder alone is never read; the second `initialize` (the one with groups) sets the cache up only with a user folder; a folder that cannot be made ends the loop over the groups (`ERR_FAIL_MSG`), and the later groups get no SHA-256.
+* `_compile_version_end`: a group whose variants did not all compile frees every group's variants and clears their arrays while other groups' tasks may still be writing into them.
+* `compile_stages` names only the compute, vertex and fragment stages in its error ("Compute " with a trailing space; every other stage reads as "Fragment").
+* Two are avoided without changing what Godot does: `version_free` unlocks and deletes the version's mutex through the freed version (Godot's pool keeps the memory; Runic reads the pointer first), and `group_loaded_from_cache` is written by several tasks at once (an atomic here).
+
+#### P35 · Godot's build reads the line after an #include without looking at it
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* `glsl_builders.py`'s include loop reads the next line inside the loop: that line is neither cut at a `//` comment nor checked for a section header, so a `#[fragment]` right after an `#include` stays text of the stage being read. Ported as is, with a test (`ShaderTemplate.TheLineAfterAnIncludeIsReadAsGodotsBuildReadsIt`); none of Godot's or Runic's shaders has such a line.
 
 ### Conflicts between the plan and what was found
 
@@ -134,6 +150,13 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *28 December 2026, REN-6 checkpoint 1, step 3.* Before the step's commit, a scan of every derived file's license header found 8 of the step's new files without the header's first line and with a stray file name in it (a template slip), and MATH-2's `Approx.hpp` with a second file name; the scan written next found step 2's 14 driver files without the header's closing line and two files with a blank line before their line of origin. **Done:** all fixed (RunicEngine 3e7d3e9 and 7e6b826), and the scan is now a test ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
 
+#### P37 · Two of the new tests assumed what Godot does not do
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* `ShaderRd.AGroupCompilesWhenEnabledIntoItsPlaceholders` asked for a disabled group's placeholder first and got none: Godot's `version_get_shader` returns no shader until a group's compile has ended and the version is valid. The test asks for the enabled group's shader first, Godot's order.
+* `MaterialShader.CompilesToSpirv` looked for the material's line as the shader writes it (`vec3(1.0, 0.0, 0.0)`); Godot's compiler writes its GLSL without spaces (`albedo=vec3(1.0,0.0,0.0);`).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -154,3 +177,8 @@ Code the run replaced, and code it wrote twice.
 
 *REN-6 checkpoint 1, step 3, done on 28 December 2026 (RunicEngine 3e7d3e9).* Phase A's `RenderDevice.cpp` (1,903 lines), `DeviceResources.hpp`, its public device header and `RenderGraph` (1,547 lines), ported in slices 2 to 4 from parts of Godot 4.7.2 and moved to 4.8 in REN-14, are replaced by Godot 4.8's whole `rendering_device` and `rendering_device_graph`, with Godot's public API (D55); Phase A's creation specs and `ShaderReflection` go (D75), and its handle pool moves to the storage until steps 5 and 6 (D73). Every caller and test moved with it (D65).
 
+#### P36 · Phase A's template and material compile give way to Godot's ShaderRD
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* Phase A's `ShaderTemplate` read Godot's `.glsl` format with rules of its own and compiled a material's stages in one call (`CompileMaterialShader`). Godot's ShaderRD and build script replace both (D82, D83); the ten baked shader headers came out byte for byte the same, and every Renderer test passes on the new path. RunicEngine f653f78.

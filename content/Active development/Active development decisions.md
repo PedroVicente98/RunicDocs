@@ -3,7 +3,7 @@ title: "Active development decisions"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 Every decision the run took without the owner, numbered so that commits and other notes can cite them (D12). Each says what was decided, the alternatives considered and why they were not taken, and what changing it later would cost. All are provisional: the owner can reverse any of them. When RunicDocs is silent the run decides in this order: what RunicDocs recommends, then what Godot does, then what is easiest to undo ([Continuous development › Decisions during the run](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Architecture/Continuous%20development%20%28Engine%29.md#decisions-during-the-run)).
@@ -584,3 +584,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot initializes CryptoCore in `register_core_types` and finalizes it in `unregister_core_types`. In Runic the entry point's `RunMain` (Runic::Application) does both, around the program's whole life; tests and tools that use CryptoCore call it themselves. A cross-module change for one Core package (Application's `EntryPoint.cpp` and its `ARCHITECTURE.md`). RunicEngine 61ced99.
 * **Alternatives.** Initializing on first use inside each CryptoCore function: hides an order Godot makes explicit and needs a lock on every call. Initializing it when the render device is created: the first user today, but not the only one Godot has (random bytes, AES).
 * **Cost of changing it.** One class in `EntryPoint.cpp`.
+
+#### D81 · The engine's version and commit come from Core, written at every build
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot's ShaderRD hashes the engine's version and commit (`GODOT_VERSION_NUMBER`, `GODOT_VERSION_HASH`) into the names of its cache files, so a new build never reads an older build's shaders. Runic::Core gains `EngineVersion.hpp` (`EngineVersionNumber`, `EngineVersionHash`): the number is RunicEngine's project version, the hash the commit git reports, written into the build folder at every build by a target that rewrites the file only when its text changes, as Godot's build writes `version_hash.gen.cpp`. ShaderRD hashes them under Godot's labels (`[GodotVersionNumber]`, `[GodotVersionHash]`). Runic's own code, not derived from Godot's. RunicEngine f653f78.
+* **Alternatives.** Godot's own version and commit (4.8-stable, 6b1d992) as constants: a change to Runic's port would not change the cache's names, and an old shader could be read. Reading the commit when CMake configures: a new commit without a new configure would keep the old hash. A version inside the Renderer: Godot's `core/version.h` is core's, and its other readers (the editor, project files, crash reports) come later.
+* **Cost of changing it.** One header, one generated file and one target in Core's `CMakeLists.txt`.
+
+#### D82 · ShaderRD whole, with Godot's build script run when a shader is made
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot's `shader_rd.h` and `.cpp` are ported whole into `Renderer/Source/Shaders/ShaderRd` (every function in Godot's order, with its checks and messages). Godot's build runs `glsl_builders.py` on each `.glsl` file and generates a ShaderRD class whose constructor passes the stages' text to `setup`. Runic embeds the `.glsl` files as text, so the script's part (`include_file_in_rd_header`, `build_rd_header`) is `BuildRdShaderCode`, run when a shader is made, and `GeneratedShaderRd` stands for the generated classes. The part of ShaderRD that needs no device (`_add_stage`, `_build_variant_code`, `_build_variant_stage_sources`) is `ShaderTemplate`, which `ShaderRd` owns and the bake tool runs ahead of time: the ten baked shader headers came out byte for byte the same. A version's groups compile as group tasks on the device's worker pool (Core's `WorkerPool` stands for Godot's WorkerThreadPool, D58), each task drawing variants from a shared counter as Godot's do; without a pool, on the calling thread. What Godot reads from its singletons comes from the device's spec (`renderingDriver` is new, for `OS::get_current_rendering_driver_name`) through two getters on the device (`GetSpec`, `GetWorkerPool`). The cache folders and the set of embedded versions are statics, as Godot's are. Godot's `_decompress_code` (the compressed text of its generated headers) is not taken. RunicEngine f653f78.
+* **Alternatives.** Generating a C++ class per `.glsl` file at build time, as Godot's build does: a generator and a header per file for text the program already holds, and the class's only content is its call to `setup`. Keeping Phase A's template reader beside ShaderRD: two readers of one format that would drift (D83). Compiling the groups with `std::async` or threads of ShaderRD's own: Godot uses its pool, and Runic's pool is Core's. Settings per ShaderRD instead of statics: Godot sets them once for the process.
+* **Cost of changing it.** `BuildRdShaderCode` and `GeneratedShaderRd` would give way to generated classes; the rest is Godot's.
+
+#### D83 · Phase A's material compile gives way to ShaderRD
+
+*29 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Phase A's `ShaderTemplate::Parse` and `Build`, `BuildMaterialVariant`, `CompileMaterialShader` and `MaterialShaderResult` are removed. `TranslateMaterialShader` stays (the front half of Godot's `ShaderData::set_code`). The scene shader makes its ShaderRD from the scene template and a version per material (`version_create`, `version_set_code`, `version_get_shader`), as Godot's `SceneShaderForwardClustered` does, and a material's shader data frees its version. The template reader now reads as Godot's build script: text before the first section is dropped (Phase A reported it), an unknown `#[name]` is code, a file may hold compute beside other sections (ray tracing wins over compute, compute over vertex and fragment), and an include stops at a file the stage already holds (no depth limit). Runic keeps one difference, for REN-2's Done when: `#line` directives where a stage's lines jump, so glslang's errors name their file and line; Godot's build writes none and relies on the numbered code `compile_stages` prints, which Runic prints too. The tests moved with it: `MaterialShader.*` translate and draw through a ShaderRD version, `ShaderTemplate.*` test Godot's reading, `ShaderRd.*` are new. RunicEngine f653f78.
+* **Alternatives.** Keeping `CompileMaterialShader` as a shortcut over ShaderRD: a second path to the same result, which Godot does not have. Keeping Phase A's error for text before the first section: Godot's build drops it, and the port follows Godot.
+* **Cost of changing it.** The scene shader's two functions and the material tests.
