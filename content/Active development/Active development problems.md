@@ -81,6 +81,13 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * `create_define` is declared and defined, but nothing in Godot calls it (`CreateDefine` here).
 * `preprocess_for_editor` adds the defines to the completion options when the cursor stands where a define fits, without checking that the caller asked for options; only code with the editor's cursor sets that flag, and Godot's editor asks for options with such code.
 
+#### P40 · Godot's caches: input attachments not hashed, specialization constants dropped
+
+*29 December 2026, REN-6 checkpoint 1, step 5. Ported as they are and noted in the Renderer's `ARCHITECTURE.md`.*
+
+* `FramebufferCacheRD::_hash_pass` and `_compare_pass` skip a pass's input attachments, so two multipass framebuffers whose passes differ only there are one cache entry: the second request gets the first's framebuffer.
+* `PipelineCacheRD::update_shader` calls `setup` without the base specialization constants, whose default is an empty list, so a shader update drops the constants that `setup` or `update_specialization_constants` gave.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December

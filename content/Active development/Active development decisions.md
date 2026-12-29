@@ -632,3 +632,35 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's `EditorLanguage` completion types (`core/object/editor_language.h`, new in 4.8: `CompletionKind`, `CompletionLocation`, `TextEdit`, `CompletionOption`) come into `Renderer/Source/Shaders/EditorLanguage.hpp`, without an option's `default_value` (a Variant that only GDScript fills; Runic has no Variant) and without the class's script functions (`complete_code`, `lookup_code` and the rest belong to Godot's script editor). The cursor is the byte 0xFF (Godot's U+FFFF; UTF-8 text never holds that byte), as Phase A's parser had it, and the call hint marks its argument with the same byte. The parser's maps are unordered here, so an identifier's options come sorted by name (Godot's HashMap keeps the order they were found in; its editor sorts them). The include-path callback is a `std::function` (Godot's is a function pointer). RunicEngine e7b4661.
 * **Alternatives.** U+FFFF's UTF-8 bytes as the marks: valid text a shader could hold. An insertion-ordered map for the options: the order Godot finds them in comes from its own HashMaps, which the parser's unordered maps do not keep anyway. A stand-in for `default_value`: nothing would read it.
 * **Cost of changing it.** The header and one constant; the options' order is one container.
+
+#### D87 · Godot's RenderingServer enums are public, with a namespace alias
+
+*29 December 2026, REN-6 checkpoint 1, step 5.*
+
+* **Decided.** `servers/rendering/rendering_server_enums.h` comes whole into `Renderer/Public/RenderingServerEnums.hpp` (namespace `Runic::Renderer::RenderingServerEnums`), public as the device's enums are (`RenderDeviceTypes.hpp`, step 1), since the public API takes Godot's settings (texture and instance types, light, environment and viewport settings) as the port reaches them. Godot's `#define RSE RenderingServerEnums` is a namespace alias (`RSE::`), and its deprecated `Features` enum, which Godot says was never used, stays out. RunicEngine 193e632.
+* **Alternatives.** Private in `Source/Storage/`: each later package that puts a setting in the public API would move it. Runic's own enums for each public type, as Phase A wrote them in `SceneTypes.hpp`: a second name for each Godot value and a translation at the boundary.
+* **Cost of changing it.** One include path in each file that uses it.
+
+#### D88 · Godot's storage bases stay interfaces, filled checkpoint by checkpoint
+
+*29 December 2026, REN-6 checkpoint 1, step 5.*
+
+* **Decided.** Godot's storage bases (`servers/rendering/storage/`: `RendererUtilities`, `RendererTextureStorage`, `RendererMaterialStorage`, `RendererMeshStorage`, `RenderData`, `RenderSceneData`, `RenderSceneBuffers`) stay abstract classes the RD storage implements, as in Godot, without Godot's `Object` and bindings. Their data and code come whole (`Dependency`, `DependencyTracker`, the default clear color, the multimesh interpolation, the scene buffers' configuration). A base's methods for a later checkpoint's part (decals, the area light atlas, canvas textures, texture streaming) come with that part, so a base grows with its RD class, as RunicDocs › Godot port map says of the shared files. `RendererUtilities` comes whole in part 1: nothing implements it before part 6. RunicEngine 193e632.
+* **Alternatives.** No bases, the RD classes alone (Runic has one renderer, so the virtual layer serves no second implementation): the structure would differ from Godot's, and Godot's diffs land in the bases. Every base whole at once: each pure virtual method needs its implementation in the same commit, which would pull the later checkpoints' parts into step 5.
+* **Cost of changing it.** Removing the bases is mechanical: their methods move into the RD classes.
+
+#### D89 · The storage's singletons become the renderer context
+
+*29 December 2026, REN-6 checkpoint 1, step 5.*
+
+* **Decided.** Godot's storage and caches reach each other through singletons (`TextureStorage::get_singleton()`, `FramebufferCacheRD::get_singleton()`, `RD::get_singleton()`, the RSG globals). RunicDocs › Godot-derived code makes the RSG globals the renderer context, and Runic has no globals: the framebuffer cache is an object the context holds, each of its entries names its cache, as the uniform set cache's do ([[Active development decisions#D62 · Godot's uniform set cache comes forward, without a singleton|D62]]), and `PipelineCacheRd::Setup` takes the device, since Godot's `PipelineCacheRD` lives in arrays, default-constructed, and reads the device's singleton. The storage parts that follow take the context the same way. RunicEngine 193e632.
+* **Alternatives.** Singletons as in Godot: RunicDocs rules them out, and one process holds several devices (the editor's windows, the tests).
+* **Cost of changing it.** None to plan for: it is RunicDocs' rule.
+
+#### D90 · Step 5 in seven parts
+
+*29 December 2026, REN-6 checkpoint 1, step 5.*
+
+* **Decided.** The storage (about 18,700 lines of Godot) goes in seven parts, each read whole, built, checked on the three presets and committed on its own, as step 4 went in three: 1. the foundations (the RenderingServer enums, the dependency tracker, the framebuffer and pipeline caches, the forward ids); 2. Godot's `Image` where the runtime reaches it; 3. the texture storage's textures; 4. its render targets; 5. the material storage with the global and instance shader uniforms; 6. the mesh storage with the multimesh interpolation and the surface packing, and the storage's utilities; 7. the render scene buffers and data. The order follows what each part reads. A function of these files that calls a later checkpoint's module (copy effects, lights, fog and GI, decals, particles, skeletons, texture streaming, the canvas) comes with that checkpoint, and the Renderer's `ARCHITECTURE.md` names each.
+* **Alternatives.** One commit for the whole storage: a single unchecked stretch of about 18,700 lines. The parts in Godot's file order: the texture and material storages read each other, so one would wait for the other's commit anyway.
+* **Cost of changing it.** None: the parts are a schedule, not code.
