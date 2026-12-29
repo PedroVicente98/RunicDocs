@@ -54,6 +54,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *28 December 2026, REN-6 checkpoint 1, step 3.* Godot's `TextureStorage` writes `Math::make_half_float(1.0f)` (`0x3C00`) into each texel of its default depth texture, whose format is `D16_UNORM`, so the texture reads about 0.234, not 1.0. No test reads it; it is kept, as Godot has it ([[Active development decisions#D78 · The default depth texture's value is a constant|D78]]).
 
+#### P33 · Godot's /dev/urandom fallback rereads into the buffer's start and never closes its file
+
+*28 December 2026, REN-6 checkpoint 1, step 4.* Godot's `OS_Unix::get_entropy`, where `getentropy` is missing (glibc older than 2.26 and some systems), opens `/dev/urandom` and loops `read(fd, r_buffer, left)`: every read writes at the start of the buffer, not after what it read, and the descriptor is never closed. Runic's `Entropy.cpp` keeps the loop as Godot has it; it is not compiled on the systems Runic builds on (glibc 2.26 or newer, the BSDs, Windows and macOS have their own sources). Separately, Godot's String hash texts hex-encode an uninitialized array when the hash fails; Runic's start zeroed, which changes nothing for a hash that succeeds (and none fails: TF-PSA-Crypto hashes even before initialization, as a test checks).
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December

@@ -568,3 +568,19 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's `TextureStorage` fills its default depth texture with `Math::make_half_float(1.0f)`; the port writes the value as a named constant (`kHalfFloatOne`, `0x3C00`) until a port needs Godot's conversion itself, which then replaces it. Godot writes this half float into a 16-bit unorm texture, which is kept ([[Active development problems#P31 · Godot's default depth texture holds a half float in a unorm format|P31]]).
 * **Alternatives.** Porting `make_half_float` into Math now: a Math change for one constant.
 * **Cost of changing it.** One line.
+
+#### D79 · Godot's CryptoCore comes whole, on Godot's own Mbed TLS
+
+*28 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot's shader cache names its folders and files with SHA-256 and SHA-1 (`CryptoCore` and `String::sha256_text`, `sha1_text`). Godot's `core/crypto/crypto_core` comes whole into Runic::Core (`Public/CryptoCore.hpp`, `Source/Crypto/`), with the hash texts of Godot's String and the get_entropy of its Linux and BSD, Windows and macOS platforms, on Mbed TLS 4.1.2, the version Godot 4.8 carries. The recipe fetches Mbed TLS's official release file (it carries TF-PSA-Crypto and the generated files), pinned with the SHA-256 Mbed TLS publishes in its release notes, and builds the "light" source list of Godot's `core/crypto/SCsub` under Godot's configuration headers (`RunicPsaConfig.h`, `RunicMbedtlsConfig.h`, `threading_alt.h`) and Godot's platform functions (zeroize, the entropy source, the threading layer). It is an object library whose objects join Core's archive, so the library and Core's platform functions resolve each other in one archive, as in Godot's core. Godot's MSVC patch to Mbed TLS (`pk.h`) is not applied: third-party code is never edited, and no Windows build runs yet. RunicEngine 61ced99.
+* **Alternatives.** Runic's own SHA-1 and SHA-256 code in Core: not Godot's library, and the cache's file names would rest on code no Godot test checks. Hashing with xxHash from the zstd recipe: changes the names Godot's cache files have. Porting only the hash functions of `crypto_core`: the port takes Godot's file whole. Mbed TLS from its git tag: the tag lacks the TF-PSA-Crypto submodule and the generated files.
+* **Cost of changing it.** One recipe and seven files of Core; the shader cache's keys follow whatever hashes Core offers.
+
+#### D80 · CryptoCore is initialized once per process, by the entry point
+
+*28 December 2026, REN-6 checkpoint 1, step 4.*
+
+* **Decided.** Godot initializes CryptoCore in `register_core_types` and finalizes it in `unregister_core_types`. In Runic the entry point's `RunMain` (Runic::Application) does both, around the program's whole life; tests and tools that use CryptoCore call it themselves. A cross-module change for one Core package (Application's `EntryPoint.cpp` and its `ARCHITECTURE.md`). RunicEngine 61ced99.
+* **Alternatives.** Initializing on first use inside each CryptoCore function: hides an order Godot makes explicit and needs a lock on every call. Initializing it when the render device is created: the first user today, but not the only one Godot has (random bytes, AES).
+* **Cost of changing it.** One class in `EntryPoint.cpp`.

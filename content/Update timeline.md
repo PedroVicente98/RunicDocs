@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 28 December 2026
 
-- **Active development: REN-6 checkpoint 1, step 3 done (Godot's whole device and graph); decisions D65 to D78, problems P23 to P32**
+- **Active development: REN-6 checkpoint 1, step 4, 1 of 3 done (Godot's CryptoCore on Mbed TLS 4.1.2); decisions D79, D80, problem P33**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 checkpoint 1, step 3 done (Godot's whole device and graph); decisions D65 to D78, problems P23 to P32** · [30ffa4b](https://github.com/PedroVicente98/RunicDocs/commit/30ffa4b200f2d7050e5048967b2b1cad30fb2411)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 checkpoint 1, step 3 so far (Godot's whole device written, not yet built); decisions D50 to D64, problems P15 to P22** · [9514b65](https://github.com/PedroVicente98/RunicDocs/commit/9514b650d1585d2d6234b9c23cb8bcc499bd8fed)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
