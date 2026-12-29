@@ -144,9 +144,9 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | — |
 | `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — |
-| `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | — |
+| `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | `Renderer/Source/Storage/RenderSceneBuffersRd.cpp`, `Renderer/Source/Storage/RenderSceneBuffersRd.hpp` (the MSAA helpers from step 5, part 4; the rest in part 7) |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
-| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets in part 4) |
+| `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets from part 4) |
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
