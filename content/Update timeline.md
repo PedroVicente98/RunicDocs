@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: REN-6 step 6, part 1 done (the scene shader on Godot's pipeline hash map), decisions D123 and D124, problems P69 to P72**
+- **Active development: REN-6 step 6 in six parts (D125); the scene renderer's data storages come forward (D126)**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 step 6, part 1 done (the scene shader on Godot's pipeline hash map), decisions D123 and D124, problems P69 to P72** · [9c1fbcd](https://github.com/PedroVicente98/RunicDocs/commit/9c1fbcd483b7fd6212b879496e1413a4391e469a)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: the owner's word of 29 December 2026, 15:19 (up to slice 20 · World UI, all on phase/b, the owner's review before the merge), decision D122** · [29a281c](https://github.com/PedroVicente98/RunicDocs/commit/29a281c10470b27ede158d2f47fb2134a3d08cf1)
     - Changed: [[Active development branches]], [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development state]], [[Active development timeline]], [[Active development]]
