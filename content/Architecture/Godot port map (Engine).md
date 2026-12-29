@@ -122,8 +122,8 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_compositor` | 165 | — | — |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered` | 6,338 | +255 −85 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered` | 1,481 | +45 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` |
-| `servers/rendering/renderer_rd/framebuffer_cache_rd` | 386 | — | — |
-| `servers/rendering/renderer_rd/pipeline_cache_rd` | 220 | — | — |
+| `servers/rendering/renderer_rd/framebuffer_cache_rd` | 386 | — | `Renderer/Source/Storage/FramebufferCacheRd.cpp`, `Renderer/Source/Storage/FramebufferCacheRd.hpp` |
+| `servers/rendering/renderer_rd/pipeline_cache_rd` | 220 | — | `Renderer/Source/Storage/PipelineCacheRd.cpp`, `Renderer/Source/Storage/PipelineCacheRd.hpp` |
 | `servers/rendering/renderer_rd/renderer_compositor_rd` | 573 | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` |
 | `servers/rendering/renderer_rd/renderer_scene_render_rd` | 2,294 | +28 −42 | — |
 | `servers/rendering/renderer_rd/shader_rd` | 1,545 | +41 −21 | `Renderer/Source/Shaders/ShaderRd.cpp`, `Renderer/Source/Shaders/ShaderRd.hpp`, `Renderer/Source/Shaders/ShaderTemplate.cpp`, `Renderer/Source/Shaders/ShaderTemplate.hpp` |
@@ -137,7 +137,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/shaders/samplers_inc.glsl` | 12 | — | — |
 | `servers/rendering/renderer_rd/shaders/scene_data_inc.glsl` | 88 | +10 −6 | `Renderer/Source/Shaders/Scene/scene_data_inc.glsl` |
 | `servers/rendering/renderer_rd/shaders/tex_blit.glsl` | 131 | +5 −2 | — |
-| `servers/rendering/renderer_rd/storage_rd/forward_id_storage` | 66 | — | — |
+| `servers/rendering/renderer_rd/storage_rd/forward_id_storage` | 66 | — | `Renderer/Source/Storage/ForwardIdStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Scene/SceneMath.hpp`, `Renderer/Source/Shaders/MaterialShader.cpp`, `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | — |
@@ -155,7 +155,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/rendering_device_driver` | 1,048 | +26 −3 | `Renderer/Source/Device/DeviceDriver.cpp`, `Renderer/Source/Device/DeviceDriver.hpp` |
 | `servers/rendering/rendering_device_enums` | 46 | — | `Renderer/Public/RenderDevice.hpp` (DeviceKind) |
 | `servers/rendering/rendering_device_graph` | 3,853 | +68 −9 | `Renderer/Source/Device/RenderGraph.cpp`, `Renderer/Source/Device/RenderGraph.hpp` |
-| `servers/rendering/rendering_server_enums` | 959 | +15 −1 | — |
+| `servers/rendering/rendering_server_enums` | 959 | +15 −1 | `Renderer/Public/RenderingServerEnums.hpp` |
 | `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Device/ShaderContainer.cpp`, `Renderer/Source/Device/ShaderContainer.hpp` |
 | `servers/rendering/rendering_shader_library` | 54 | — | `Renderer/Source/Device/RenderingShaderLibrary.hpp` |
 | `servers/rendering/shader_compiler` | 1,858 | +55 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp`, `Renderer/Source/Shaders/ShaderCompiler.hpp` |
@@ -171,7 +171,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/storage/render_scene_buffers` | 197 | — | — |
 | `servers/rendering/storage/render_scene_data` | 94 | — | — |
 | `servers/rendering/storage/texture_storage` | 218 | +4 −0 | — |
-| `servers/rendering/storage/utilities` | 261 | — | — |
+| `servers/rendering/storage/utilities` | 261 | — | `Renderer/Source/Storage/RendererUtilities.cpp`, `Renderer/Source/Storage/RendererUtilities.hpp` |
 | `servers/rendering/storage/variant_converters` | 320 | — | — |
 
 #### REN-6 · checkpoint 2 · Scene culling
