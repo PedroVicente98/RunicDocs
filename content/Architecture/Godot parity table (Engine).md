@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 What the Engine has of each Godot technique, one row each. The rule is in [[Godot-derived code (Engine)#One to one|One to one]]: a module is ported whole, and a row may stay missing only if the owner excluded it, with a reason. The table started on 26 December 2026 from RunicEngine's branch stage-a-part-2 (commit 225572a) and Godot 4.8-stable (6b1d992). The package that ports a technique updates its row in the same change; a technique found in a ported Godot file that has no row gets one.
@@ -27,7 +27,7 @@ What the Engine has of each Godot technique, one row each. The rule is in [[Godo
 | Shader include database | `servers/rendering/shader_include_db.cpp` | `Shaders/ShaderIncludeDb.cpp` | Ported (REN-6 checkpoint 1, step 3): one registry per process, as Godot's static map | 14b |
 | Shader container: a shader's reflection and SPIR-V in Godot's container, to and from bytes, compressed with smol-v and zstd, specialized by re-spirv | `servers/rendering/rendering_shader_container.cpp`, `drivers/vulkan/rendering_shader_container_vulkan.cpp` | `Device/ShaderContainer.cpp`, `Drivers/Vulkan/VulkanShaderContainer.cpp` | Ported (REN-6 checkpoint 1, step 2); the device still keeps slice 2's reflection (`Shaders/ShaderReflection.cpp`) for its own layout until step 3 | 2, 14b |
 | Shader language, preprocessor, compiler | `servers/rendering/shader_language.cpp`, `servers/rendering/shader_preprocessor.cpp`, `servers/rendering/shader_compiler.cpp` | `Shaders/ShaderLanguage.cpp`, `Shaders/ShaderPreprocessor.cpp`, `Shaders/ShaderCompiler.cpp` | Partial (on 4.8 since REN-14): no global shader uniforms, no code completion | 3, 14b |
-| Shader variants and their cache on disk | `servers/rendering/renderer_rd/shader_rd.cpp` | `Shaders/ShaderTemplate.cpp` | Partial: no disk cache or groups | 3, 14b |
+| Shader variants and their cache on disk | `servers/rendering/renderer_rd/shader_rd.cpp`, `glsl_builders.py` | `Shaders/ShaderRd.cpp`, `Shaders/ShaderTemplate.cpp` | Ported (REN-6 checkpoint 1, step 4): whole (variants and groups, each version's groups compiled as group tasks on Core's worker pool, placeholders for a group not enabled, the cache on disk in Godot's format and its SHA-256 and SHA-1 names, the native source code), with the part of Godot's build that reads a `.glsl` file run when a shader is made; the compressed code of Godot's generated headers is not taken, since Runic embeds its `.glsl` files as text | 3, 14b |
 | Ubershaders and background pipeline compiles | `servers/rendering/renderer_rd/pipeline_hash_map_rd.h`, `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | — | Missing | 14b |
 | Global and per-instance shader uniforms | `servers/rendering/renderer_rd/storage_rd/material_storage.cpp`, `servers/rendering/instance_uniforms.cpp` | — | Missing | 14b |
 | Material storage, next pass, alpha scissor | `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` | `Storage/MaterialStorage.cpp` | Partial: no next pass or alpha-scissor path | 4, 14b |

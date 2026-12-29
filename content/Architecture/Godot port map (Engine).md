@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-28"
+modified: "2026-12-29"
 ---
 
 Every Godot file of the ported modules, where it goes and which package brings it, so nothing is skipped in silence. The [[Godot parity table (Engine)]] says which techniques the Engine has; this map says which files they come from. The rules are in [[Godot-derived code (Engine)#One to one|One to one]] and the run that follows this map is in [[Continuous development (Engine)]].
@@ -126,7 +126,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/pipeline_cache_rd` | 220 | — | — |
 | `servers/rendering/renderer_rd/renderer_compositor_rd` | 573 | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` |
 | `servers/rendering/renderer_rd/renderer_scene_render_rd` | 2,294 | +28 −42 | — |
-| `servers/rendering/renderer_rd/shader_rd` | 1,545 | +41 −21 | `Renderer/Source/Shaders/ShaderTemplate.cpp` |
+| `servers/rendering/renderer_rd/shader_rd` | 1,545 | +41 −21 | `Renderer/Source/Shaders/ShaderRd.cpp`, `Renderer/Source/Shaders/ShaderRd.hpp`, `Renderer/Source/Shaders/ShaderTemplate.cpp`, `Renderer/Source/Shaders/ShaderTemplate.hpp` |
 | `servers/rendering/renderer_rd/shaders/blit.glsl` | 191 | — | `Renderer/Source/Shaders/BuiltIn/blit.glsl` |
 | `servers/rendering/renderer_rd/shaders/forward_clustered/best_fit_normal.glsl` | 43 | — | — |
 | `servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl` | 116 | +6 −46 | `Renderer/Source/Shaders/BuiltIn/integrate_dfg.glsl` |
