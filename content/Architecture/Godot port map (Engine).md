@@ -87,7 +87,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Part | Files or pairs | Lines in 4.8 |
 | :---- | ----: | ----: |
-| REN-6 · checkpoint 1 · Device, shaders and storage | 65 | 96,503 |
+| REN-6 · checkpoint 1 · Device, shaders and storage | 64 | 96,343 |
 | REN-6 · checkpoint 2 · Scene culling | 6 | 10,041 |
 | REN-6 · checkpoint 3 · Clusters, lights and shadows | 13 | 7,931 |
 | REN-6 · checkpoint 4 · Sky, fog and GI | 26 | 18,470 |
@@ -101,7 +101,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | AUD-3 · Drivers | 4 | 3,553 |
 | ANIM-1 · Animation | 9 | 19,929 |
 | IMP-4 · Mesh LODs at import | 1 | 1,725 |
-| **Total** | **256** | **228,660** |
+| **Total** | **255** | **228,500** |
 
 The lines are what has to be read, not what has to be written: Godot's API, bindings and comments shrink on the way, and slices 2 to 5 already ported part of checkpoint 1.
 
@@ -111,7 +111,6 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
-| `core/math/math_defs` | 160 | +6 −6 | `Core/Public/Image.hpp` (`ClockDirection`, for `Image::rotate_90`) |
 | `drivers/vulkan/godot_vulkan` | 44 | — | `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_context_driver_vulkan` | 1,323 | +3 −0 | `Renderer/Source/Drivers/Vulkan/VulkanContext.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanContext.hpp` |
 | `drivers/vulkan/rendering_device_driver_vulkan` | 8,441 | +122 −22 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` |
