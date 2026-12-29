@@ -776,3 +776,67 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Godot's RenderingServer leaves freeing to its users and reports at exit the RIDs nobody freed. Phase A's scene renderer freed its users' textures and render targets with itself; part 3 moved the textures to Godot's RIDs and lost that, so the scene renderer's tests that keep a texture to the end reported it leaked ([[Active development problems#P47 · Part 4's first build and tests|P47]]). The scene renderer now keeps the RIDs of the textures and render targets it made for its users and frees what is left when it goes: after the materials and passes that use them, before the storage (a member between the two). Its `Free` of a handle it does not know does nothing, as Phase A's did. RunicEngine 1e21e81.
 * **Alternatives.** Godot's way: every user frees all it made, and a leak is reported at exit; every test and program would gain frees for a report that says nothing about the port. Freeing in the scene renderer's destructor: before the materials whose uniform sets use the textures.
 * **Cost of changing it.** One member and its use in five functions.
+
+#### D105 · Godot's Variant becomes a typed shader value
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's material storage, instance uniforms and shading language pass a uniform's value as a `Variant`. RunicDocs ([[Godot-derived code (Engine)]]) says Godot's Variant becomes "a typed shader value for uniforms": `ShaderValue` (`Public/ShaderValue.hpp`, `Shaders/ShaderValue.cpp`) keeps Godot's whole `Variant::Type` list in Godot's order (the instance parameters' tables and the property lists index it) and holds the types a uniform takes (bool, int, float, the vectors, rects, matrices, `Color`, RID and the packed arrays), with the constructors, conversions and comparison the storage and the shading language call (Godot's `_to_int` and `_to_float`, the vector, matrix, color and RID conversions, the arrays element by element). A string, object, dictionary, AABB, callable, signal or node path is never held; a texture uniform's type is OBJECT and its value the texture's RID, as Godot's RenderingServer takes it. It replaces Phase A's `std::variant` alias, and the facade's `SetMaterialParameter` takes it. RunicEngine c40efbe.
+* **Alternatives.** Phase A's `std::variant` of six types: it cannot tell a `Color` from a `Vec4`, nor convert an int to a float, the way Godot's conversions do, so the storage could not be ported whole. Godot's whole Variant: strings, objects, dictionaries and callables the renderer never stores.
+* **Cost of changing it.** The type of the parameter API and of the storage's signatures.
+
+#### D106 · Godot's Color is the Renderer's color type
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's storage tells a color from a vector: only a `Color` is converted from sRGB for a `source_color` uniform, and a global uniform of COLOR type stores the color and its linear value. Math's `ARCHITECTURE.md` says color types are the Renderer's until several modules share them, so Godot's Color comes into `Public/Color.hpp` (four floats, opaque black by default, Godot's `hex` and `srgb_to_linear` in Godot's arithmetic) and the shader values use it. The device's clear colors (`ClearColor`, a `Math::Vec4`) and the texture storage keep the `Math::Vec4` earlier parts gave them. RunicEngine c40efbe.
+* **Alternatives.** Converting the device and the texture storage to `Color` now: a signature change part 5 does not need. A color type in Math: against Math's rule while one module uses it.
+* **Cost of changing it.** A mechanical signature change wherever a `Vec4` stands for a color.
+
+#### D107 · Godot's Vector4i is Math's IVec4
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's Variant has `Vector4i`, which a shader's `ivec4` uniform takes. Math gains `IVec4` (GLM's `ivec4`, beside `IVec2` and `IVec3`): a change outside the Renderer's package, recorded as such, of one line in Math's public header and its `ARCHITECTURE.md`. RunicEngine c40efbe.
+* **Alternatives.** An integer vector of the Renderer's own: a second type beside Math's family.
+* **Cost of changing it.** One alias.
+
+#### D108 · PropertyInfo lives with the shaders
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's `PropertyInfo` (`core/object/property_info.h`) describes a shader's parameters, the global uniforms and an instance's uniforms. It comes into `Shaders/PropertyInfo.hpp` with Godot's property hints and usage flags (the shading language's partial copy of the hint enum moved there); its Dictionary conversions and GDExtension parts, which nothing in the renderer calls, are not taken. RunicEngine c40efbe.
+* **Alternatives.** In Core, where Godot keeps it: no other module describes properties yet. In `Public/`: the facade hands none out yet.
+* **Cost of changing it.** Moving one header.
+
+#### D109 · No singletons in the material storage
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's material storage is a singleton that the scene shader, the texture storage and the instance uniforms reach through `get_singleton()` and `RSG`, and it holds function pointers per shader type that make a shader's and a material's data. Here, by RunicDocs' rule (no globals, as [[Active development decisions#D89 · The storage's singletons become the renderer context|D89]] and [[Active development decisions#D99 · The texture storage is an object over the device; textures are made as Godot's RenderingServer makes them|D99]]), the storage is an object the scene renderer holds, built over the device and the texture storage with Godot's project settings as values ([[Active development decisions#D58 · Godot's settings come from the device's spec|D58]]: the global buffer's size, the nearest-mipmap setting, the project's global uniforms); the request functions are `std::function`s the scene shader and the texture storage register; a material's data knows its storage as it knows its `self`; the texture blit's shader data holds the texture storage; the instance uniforms take the storage per call; Godot's `Engine::is_editor_hint()` is `SetEditorHint`; Godot's `Mutex` is a `std::recursive_mutex`. RunicEngine c40efbe.
+* **Alternatives.** A process-wide storage pointer, as Godot's singleton: a global. Plain function pointers with a user-data pointer: Godot's shape, with a cast in every request.
+* **Cost of changing it.** A constructor and the registration calls.
+
+#### D110 · The compiler reads the global uniforms' types from the storage it is given
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Godot's shader compiler checks a `global uniform` against `RSG::material_storage->global_shader_parameter_get_type` through `RenderingServer::global_shader_uniform_type_get_shader_datatype`, and only in the editor (`Engine::is_editor_hint()`). Here the compiler is given the material storage (`ShaderCompiler::SetMaterialStorage`), the shading language's type function is a `std::function`, and it is passed only when the storage's editor hint is set, so the parser's condition stays Godot's (`func != nullptr`). `global_shader_uniform_type_get_shader_datatype` (from `rendering_server.cpp`) is the storage's. The compiler also prints Godot's compile error (each file's code, the error's line marked) and keeps the diagnostic the facade returns. RunicEngine c40efbe.
+* **Alternatives.** An editor flag in the compile info: a field Godot does not have. The compiler reaching the storage through the scene renderer: a dependency on the facade.
+* **Cost of changing it.** One setter and the function's type.
+
+#### D111 · The texture blit comes forward from step 6
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** The material storage makes a texture blit shader's data (`TexBlitShaderData`) from the texture storage's blit shader, and a drawable texture's blit and default material, which part 3 named for part 5 ([[Active development decisions#D97 · Godot's shared storage files are split by part, each deferred function named in place|D97]]), need it. `tex_blit.glsl` is in checkpoint 1's list and its code is the texture storage's, so it comes now rather than with the scene renderer (step 6): `tex_blit.glsl` and the `samplers_inc.glsl` it includes (`Shaders/Scene/`, unchanged), the texture storage's blit shader with its compiler and Godot's actions, its default shader and material, `texture_drawable_blit_rect`, the drawable textures' default material and `canvas_texture_get_info`, which the material storage's texture uniforms read. The blit's time comes from a total-time source the compositor gives (step 6; 0 until then); its uniform set cache is the one registered with the device, which the scene renderer makes, as Godot's compositor does. The decal atlas's mark after a blit is named for checkpoint 6 and the drawable mipmaps for checkpoint 5. A Runic loader (`SceneShaderSources`) gives both shaders their embedded sources. RunicEngine c40efbe.
+* **Alternatives.** Leaving the blit for step 6: the texture blit shader data would have no shader to compile with, and the drawable textures no blit, until then.
+* **Cost of changing it.** None to undo; step 6 connects the time source.
+
+#### D112 · The scene path runs on Godot's material storage
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* **Decided.** Phase A's material path (`MaterialShader`: preprocess, parse, translate; the scene shader's own shader and material records on handle pools; the parameter check and the uniform buffer filling of Phase A's storage) gives way to Godot's. The scene shader's shader and material data derive from the storage's: Godot's `set_code` (the scene shader's compiler under its mutex, the entry points, the render modes, the version's code, the pipelines cleared), `is_animated`, `casts_shadows`, the native code, and `update_parameters` through the storage's `update_parameters_uniform_set`; the scene shader registers them for spatial shaders, and its default and overdraw shaders and materials are the storage's. The facade's `CreateMaterialShader` is Godot's `Shader` resource: it preprocesses ([[Active development decisions#D85 · A material's preprocessor error goes on to the parser, as in Godot's Shader::set_code|D85]]), refuses a `shader_type` other than spatial at line 1, and gives the code to a storage shader, failing with the compiler's diagnostic. `SetMaterialParameter` takes a value of the uniform's property type: a `source_color` uniform takes a `Color`, a sampler a texture (the tests and RunicClient moved their colors). `Render` updates the global uniforms and the queued materials before culling, the two steps of Godot's `update_dirty_resources` this part has (part 6 brings it whole). A user's materials are freed before their shaders, and both before the scene shader; the texture blit's shader is freed first, as Godot's `finalize` does. RunicEngine c40efbe.
+* **Alternatives.** Keeping Phase A's path beside the storage until step 6: two material systems, the scene drawing with one while the storage's tests check the other. Accepting a `Vec4` for a color uniform: the facade would decide the sRGB conversion that Godot's storage decides from the value's type.
+* **Cost of changing it.** The facade's material functions and the scene shader's two data classes.

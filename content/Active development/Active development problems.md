@@ -106,6 +106,30 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * `_clear_render_target` clears the color, depth and velocity overrides and the cached slices, not the velocity depth override.
 * `render_target_free` uses its render target without checking that it exists (only `free()` calls it, after `owns_render_target`).
 
+#### P49 · Godot reads a bvec default's flags from bytes the parser leaves unset
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* `constant_value_to_variant` builds a `bvec2`, `bvec3` or `bvec4` default's flags from its scalars' `sint`, but the parser writes only a boolean scalar's `boolean` member: the union's other three bytes are whatever was there, and the read is undefined in C++. **Done:** the port reads the booleans, Godot's intent; Godot's result is the same whenever those bytes are zero.
+
+#### P50 · Godot transposes mat2 and mat3 defaults that pass through a Variant
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* `constant_value_to_variant` makes a `mat2` default a `Transform2D(v0, v2, v1, v3, 0, 0)`, whose columns are the matrix's rows, and fills a `mat3` default's `Basis` rows with the matrix's columns: a default that passes through a Variant (the editor's defaults, an instance uniform's default) comes out transposed. **Kept as Godot has it**, with a comment at each place.
+
+#### P51 · Godot's roughness detection takes every hint
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* In `update_uniform_set`'s editor path, the roughness detection's condition `hint >= HINT_ROUGHNESS_R || hint <= HINT_ROUGHNESS_GRAY` holds for every hint, so any texture with the detection callback is taken as the roughness texture. **Kept as Godot has it** (development builds only).
+
+#### P52 · Godot's global uniform buffer: the last region of a size that is not a multiple of 1024
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* The global shader uniforms' buffer is updated by regions of 1,024 slots, and the project setting allows any size from 1,024 to 1,048,576. When the size is not a multiple of 1,024 and fewer than a quarter of the regions are dirty, the last region's update runs past the buffer; the device refuses it, and that region's values wait for an update of the whole buffer. **Kept as Godot has it**; the default size (65,536) is a multiple.
+
+#### P53 · Godot's material_casts_shadows is true for a shader that casts none
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* `material_casts_shadows` returns true when the shader casts shadows, recurses into the next pass when it does not, and otherwise falls through to "by default everything casts shadows": a material whose shader casts none and that has no next pass still casts. The scene's culling then keeps such instances as shadow casters; the forward renderer's shadow pass still leaves their surfaces out. **Kept as Godot has it**; a test of the storage says so.
+
+#### P54 · Godot's graph names a texture's stale access after its slice took the previous frame's stages
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* A drawable texture blitted (drawn through its mipmap's slice), read back, blitted and read back again: the second blit's slice takes its parent's previous-frame stages (the first readback's copy), but the parent keeps the access it recorded then (a transfer read), and the second readback's barrier of the whole texture names that access with only the draw's stages. The validation layer reports it (VUID-vkCmdPipelineBarrier-pImageMemoryBarriers-02819). It breaks the new storage tests, so **Done:** when a slice takes its parent's previous-frame stages, the parent's access is cleared, and a later barrier of the whole texture takes Godot's own failsafe for an unknown access across slices (the generic memory write); `DeviceResources.ASliceDrawnAfterAReadbackKeepsItsBarriersValid` fails without the change. A candidate for a report to Godot.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -215,6 +239,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * The first build failed on four lines: the texture storage's own `TextureType` (Godot's `TYPE_2D`, `TYPE_LAYERED`, `TYPE_3D`) hides the device's inside the storage. **Done:** `Renderer::TextureType`, as part 3 writes it.
 * The scene renderer's tests that keep a texture to the end reported it leaked at exit, with its two device textures. Part 3's textures are Godot's RIDs, which Phase A's scene renderer used to free with itself; a leak report fails no test, and part 3's check missed it. **Done:** [[Active development decisions#D104 · The scene renderer frees what its users leave|D104]]; no test reports a leak now but the texture storage's, whose tests fail initializations on purpose (RunicEngine 1e21e81).
 
+#### P55 · Part 5's first build and tests
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5.*
+
+* The first build failed on the storage's constructor: a nested struct's default member initializers cannot make a default argument inside the enclosing class. **Done:** two constructors, the one without settings delegating with Godot's defaults. A test's `ShaderNode::Uniform` was ambiguous under two using-directives; it names `Detail::ShaderLanguage`.
+* Seven scene renderer and debug layer tests failed: their `source_color` uniforms were given a `Vec4` or a `Vec3`, which the storage's property type (COLOR) refuses. **Done:** the callers give a `Color` ([[Active development decisions#D112 · The scene path runs on Godot's material storage|D112]]), RunicClient's colors included.
+* Two of the new storage tests assumed what Godot does not do: a texture blit material without a next pass casts shadows ([[Active development problems#P53 · Godot's material_casts_shadows is true for a shader that casts none|P53]]), and an instance's uniforms are listed by their bare names (Godot's GeometryInstance3D adds its prefix). The blit tests met [[Active development problems#P54 · Godot's graph names a texture's stale access after its slice took the previous frame's stages|P54]]. **Done:** the 194 renderer tests pass with the validation layer (RunicEngine c40efbe).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -252,3 +284,7 @@ Code the run replaced, and code it wrote twice.
 #### P48 · Phase A's render targets give way to Godot's
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 4 (RunicEngine 1e21e81).* Phase A's render targets (REN-3: an RGBA8 color texture and its framebuffer on the storage's handle pool) are replaced by Godot's. The scene renderer makes Godot's render target and sizes it for one view, as Godot's viewports do; the forward renderer keys its render buffers by the render target and makes them again when its size changes, as Godot configures its render buffers again, and its tonemapper writes the render target's framebuffer from the framebuffer cache. The color keeps its RGBA8 format, now with Godot's usage (storage and copy, no update) and its sRGB view possible. Phase A's `Color::srgb_to_linear` (`SceneMath.hpp`, which the lights, the environment and the materials use) computed in float; it now computes as Godot writes it (the offset's sum and scale in double, the power in float), which the HDR clear request needs, and the reference scenes still match.
+
+#### P56 · Phase A's material path gives way to Godot's material storage
+
+*29 December 2026, REN-6 checkpoint 1, step 5, part 5 (RunicEngine c40efbe).* Phase A's `MaterialShader` (REN-2: a material preprocessed, parsed and translated at run time) and Phase A's material storage (REN-3: the default samplers, the global buffer, the parameter check and the uniform buffer filling) give way to Godot's material storage whole; the scene shader's shader and material records leave its handle pools for the storage's RIDs, and the debug layer makes its materials through the storage. `MaterialShader`'s tests translate through Godot's compiler directly. The material parameters' `std::variant` gives way to the typed shader value ([[Active development decisions#D105 · Godot's Variant becomes a typed shader value|D105]]).
