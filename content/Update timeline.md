@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 29 December 2026
 
-- **Active development: the state's open item on Godot parts no plan names says what D8 decided (RunicEngine 8a60203)**
+- **Active development: the timeline's entry for RunicEngine 8a60203 at its commit time**
+    - Changed: [[Active development timeline]]
+- **Active development: the state's open item on Godot parts no plan names says what D8 decided (RunicEngine 8a60203)** · [14ca027](https://github.com/PedroVicente98/RunicDocs/commit/14ca0277871d98985fb43f898e2b92dc30dff583)
     - Changed: [[Active development commits]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 checkpoint 1, step 6 begun (four parts, part 1 being written; its file so far in RunicEngine bce2ce1); decisions D120 and D121, problems P68 and P69; the usage-limit stop and the owner's report request** · [2ec86aa](https://github.com/PedroVicente98/RunicDocs/commit/2ec86aa66fb9b311b4212577814541dda99ab36b)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
