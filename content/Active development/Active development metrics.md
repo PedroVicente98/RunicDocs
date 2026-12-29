@@ -26,8 +26,9 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1, step 5 (5 of 7) · Godot's material storage with its base, `instance_uniforms`, `variant_converters`, `tex_blit.glsl` and `samplers_inc.glsl`; `shader_language` and `shader_compiler`, whose last functions read the material storage (`material_storage.cpp` is shared with checkpoint 6's texture streaming, so it counts then) | 7 (and 1 read) | 16,312 (and 3,337 read) | 16,312 | +8798 −972 | c40efbe |
 | REN-6 checkpoint 1, step 5 (6 of 7) · Godot's mesh storage with its base and the RD utilities (all three shared with later checkpoints: the skeletons and mesh instances, and the storages the utilities name, so they count when the last of them comes); `rendering_server.cpp`'s surface packing and `transform_interpolator`, uncounted like the other core and server files | 3 | 4,651 | (4,651 read) | +8,081 −504 | 434a668 |
 | REN-6 checkpoint 1, step 5 (7 of 7) · Godot's render scene buffers and scene data with their bases, and the custom data's base (`render_scene_buffers_rd` is shared with checkpoint 5's VRS and `render_scene_data_rd` with step 6's `update_ubo`, so they count then); `render_data_rd` and `storage/render_data`, read for [[Active development decisions#D118 · render_data_rd and its base go to step 6|D118]], stay in the rest | 5 (and 2 read) | 2,217 (and 190 read) | 336 (and 1,881 read) | +2,564 −50 | f7ea4fc |
-| The rest of REN-6 checkpoint 1 | 22 | 28,083 | 0 | | |
-| REN-6 checkpoints 2 to 7 | 121 | 64,419 | 0 | | |
+| REN-6 checkpoint 1, step 6 (in progress) · The scene renderer in four parts ([[Active development decisions#D120 · Step 6 in four parts|D120]]); part 1, `scene_shader_forward_clustered` whole on Godot's pipeline hash map (checkpoint 7's file, brought forward, [[Active development decisions#D121 · Godot's pipeline hash map comes forward from checkpoint 7|D121]]), is being written | 2 | 1,723 | (1,723 read) | | |
+| The rest of REN-6 checkpoint 1 | 21 | 26,602 | 0 | | |
+| REN-6 checkpoints 2 to 7 | 120 | 64,177 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
 | **Slice 14b** | **255** | **228,500** | **56,771 (24.8%)** | | |
 
@@ -73,7 +74,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 3 | 28 December, 15:03 to 20:34 (stopped 16:23 to 18:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 5 | 29 December, 00:53 to 11:52 (stopped 02:18 to 04:52 and 07:26 to 09:51 by the usage limit) | Seven parts |
-| REN-6 checkpoint 1, step 6 | 29 December, from 11:52 | In progress |
+| REN-6 checkpoint 1, step 6 | 29 December, from 11:52 (stopped 12:03 to 14:58 by the usage limit) | In progress: four parts ([[Active development decisions#D120 · Step 6 in four parts|D120]]), part 1 being written |
 
 ### The 500-player battle
 

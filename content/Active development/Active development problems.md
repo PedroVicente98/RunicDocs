@@ -18,6 +18,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched. A recount by origin lines that do not end on their own line found 9 left in the Renderer after step 3, not 27: step 4 joined one in f653f78 and the last 8 in e7b4661. 4 remain, in the Importer, joined when its package next touches it. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
 
+#### P69 · The scene shader's compiler actions lack Godot's PI, TAU and E
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* Godot's `SceneShaderForwardClustered::init` renames the shading language's constants `PI`, `TAU` and `E` to their values (`String::num(Math::PI)` and the others); Runic's table of renames, from Phase A (REN-3), has Godot's other 92 but not these three. Without a rename the compiler writes such a name as a user identifier (`m_PI`), which the GLSL does not define, so a spatial material that uses one fails to build its GLSL. **Where it stands:** found while comparing the tables for part 1, which adds the three renames as Godot writes them (Runic's `Rtos` is Godot's `String::num`), with a test that builds a material using them.
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -157,6 +161,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P65 · Godot frees a render buffers' texture view twice
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 7 (RunicEngine f7ea4fc).* `cleanup` and `clear_context` free the named textures in their order: a viewed texture comes before its view, and freeing it frees its views on the device (they depend on it), then the loop frees the view's RID again, which the device reports as "Attempted to free invalid ID". Only extensions make views (`create_texture_view` has no caller in Godot's renderers), so the message is all that happens. **Kept as Godot has it**, with a test that expects the message.
+
+#### P68 · Godot's pipeline hash map drops a compilation task without waiting for it
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* `PipelineHashMapRD::_add_new_pipelines_to_map` moves the pipelines its tasks made into the map and removes those tasks' ids from `compilation_tasks` without waiting for them. Godot's `WorkerThreadPool` frees a task that is not part of a group only in `wait_for_task_completion`, or at exit in `finish`, and its documentation says every task must be waited for so that what it allocated can be cleaned up: each pipeline compiled in the background and picked up without a wait leaves its task's record in the pool until the engine exits. In the port a task owns its job group on Core's pool, and freeing it while its job returns would free memory the job still uses. **Where it stands:** the port waits for such a task before freeing it (its pipeline is made, so its job is returning). It is in part 1's file, kept unbuilt in RunicEngine's `phase-b/wip-ren6-step6/` (bce2ce1); part 1's commit brings it with a test.
 
 ### Conflicts between the plan and what was found
 
