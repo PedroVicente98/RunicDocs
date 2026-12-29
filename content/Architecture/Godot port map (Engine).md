@@ -23,8 +23,8 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Godot file | 4.8 diff | Runic file | Package |
 | :---- | ----: | :---- | :---- |
-| `core/io/image.cpp` | +406 −171 | `Importer/Source/Images/Image.cpp`, `Importer/Source/Images/ImageResize.cpp` (from IMP-3: `resize`) | IMP-3 |
-| `core/io/image.h` | +45 −16 | `Importer/Public/Image.hpp` | IMP-3 |
+| `core/io/image.cpp` | +406 −171 | `Core/Source/Image/Image.cpp`, `Core/Source/Image/ImageResize.cpp` (from IMP-3: `resize`; in the Importer until REN-6 moved it to Core, which added `decompress`, `fill`, `convert_ra_rgba8_to_rg`, the 3D validation and the static mipmap offsets) | IMP-3, REN-6 |
+| `core/io/image.h` | +45 −16 | `Core/Public/Image.hpp` (in the Importer until REN-6) | IMP-3, REN-6 |
 | `core/math/aabb.cpp` | +1 −1 | `Math/Source/Geometry/AABB.cpp` | MATH-2 |
 | `core/math/aabb.h` | +6 −2 | `Math/Public/AABB.hpp` | MATH-2 |
 | `core/math/basis.cpp` | +4 −4 | `Math/Source/Geometry/Basis.cpp` | MATH-2 |
@@ -41,7 +41,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `drivers/vulkan/rendering_device_driver_vulkan.h` | +4 −1 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` | REN-14 |
 | `editor/import/3d/resource_importer_scene.cpp` | +146 −80 | `Importer/Source/Gltf/GltfImport.cpp` | IMP-3 |
 | `editor/import/resource_importer_texture.cpp` | +63 −34 | `Importer/Source/Cache/Importer.cpp` (its steps, no code copied) | IMP-3 |
-| `modules/astcenc/image_compress_astcenc.cpp` | +53 −29 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
+| `modules/astcenc/image_compress_astcenc.cpp` | +53 −29 | `Importer/Source/Images/ImageCompress.cpp` (the compressor), `Renderer/Source/ImageCodecs/ImageDecompressAstcenc.cpp` (`_decompress_astc`, from REN-6) | IMP-3, REN-6 |
 | `modules/cvtt/image_compress_cvtt.cpp` | +6 −7 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
 | `modules/etcpak/image_compress_etcpak.cpp` | +10 −14 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
 | `modules/jpg/image_loader_libjpeg_turbo.cpp` | +6 −0 | `Importer/Source/Images/ImageLoaders.cpp` | IMP-3 |
@@ -87,7 +87,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Part | Files or pairs | Lines in 4.8 |
 | :---- | ----: | ----: |
-| REN-6 · checkpoint 1 · Device, shaders and storage | 62 | 95,707 |
+| REN-6 · checkpoint 1 · Device, shaders and storage | 64 | 96,343 |
 | REN-6 · checkpoint 2 · Scene culling | 6 | 10,041 |
 | REN-6 · checkpoint 3 · Clusters, lights and shadows | 13 | 7,931 |
 | REN-6 · checkpoint 4 · Sky, fog and GI | 26 | 18,470 |
@@ -101,13 +101,13 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | AUD-3 · Drivers | 4 | 3,553 |
 | ANIM-1 · Animation | 9 | 19,929 |
 | IMP-4 · Mesh LODs at import | 1 | 1,725 |
-| **Total** | **253** | **227,864** |
+| **Total** | **255** | **228,500** |
 
 The lines are what has to be read, not what has to be written: Godot's API, bindings and comments shrink on the way, and slices 2 to 5 already ported part of checkpoint 1.
 
 #### REN-6 · checkpoint 1 · Device, shaders and storage
 
-Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/Source/Storage`, `Renderer/Source/Scene`, `Renderer/Source/Shaders`. Large files are shared: `render_forward_clustered`, `mesh_storage`, `texture_storage`, `material_storage` and `renderer_scene_render_rd` start here, and each later checkpoint adds the parts it needs. `area_lights` and probes live in `light_storage` (checkpoint 3); decals in `texture_storage` (checkpoint 6).
+Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/Source/Storage`, `Renderer/Source/Scene`, `Renderer/Source/Shaders`, `Renderer/Source/ImageCodecs`. Large files are shared: `render_forward_clustered`, `mesh_storage`, `texture_storage`, `material_storage` and `renderer_scene_render_rd` start here, and each later checkpoint adds the parts it needs. `area_lights` and probes live in `light_storage` (checkpoint 3); decals in `texture_storage` (checkpoint 6).
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
@@ -116,6 +116,8 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `drivers/vulkan/rendering_device_driver_vulkan` | 8,441 | +122 −22 | `Renderer/Source/Drivers/Vulkan/VulkanDriver.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanDriver.hpp` |
 | `drivers/vulkan/rendering_shader_container_vulkan` | 189 | +7 −3 | `Renderer/Source/Drivers/Vulkan/VulkanShaderContainer.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanShaderContainer.hpp` |
 | `drivers/vulkan/vulkan_hooks` | 98 | — | `Renderer/Source/Drivers/Vulkan/VulkanHooks.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanHooks.hpp` |
+| `modules/bcdec/image_decompress_bcdec` | 349 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressBcdec.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
+| `modules/etcpak/image_decompress_etcpak` | 287 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressEtcpak.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
 | `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
 | `servers/rendering/instance_uniforms` | 256 | — | — |
 | `servers/rendering/multi_uma_buffer` | 417 | — | `Renderer/Source/Device/MultiUmaBuffer.hpp` |
