@@ -61,7 +61,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `servers/rendering/renderer_rd/storage_rd/light_storage.cpp` | +42 −8 | `Renderer/Source/Scene/RenderForwardClustered.cpp`, `Renderer/Source/Scene/SceneCull.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/storage_rd/material_storage.cpp` | +45 −5 | `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from REN-6) | REN-14, REN-6 |
 | `servers/rendering/renderer_rd/storage_rd/material_storage.h` | +5 −0 | `Renderer/Source/Scene/SceneMath.hpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from REN-6) | REN-14, REN-6 |
-| `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp` | +74 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/storage_rd/mesh_storage.cpp` | +74 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` (whole from REN-6) | REN-14, REN-6 |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd.cpp` | +11 −0 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/storage_rd/texture_storage.cpp` | +287 −72 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` | REN-14 |
 | `servers/rendering/renderer_scene_cull.cpp` | +115 −89 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp` | REN-14 |
@@ -70,7 +70,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `servers/rendering/rendering_device_driver.h` | +15 −2 | `Renderer/Source/Device/DeviceDriver.hpp` | REN-14 |
 | `servers/rendering/rendering_device_graph.cpp` | +59 −8 | `Renderer/Source/Device/RenderGraph.cpp` | REN-14 |
 | `servers/rendering/rendering_device_graph.h` | +9 −1 | `Renderer/Source/Device/RenderGraph.hpp` | REN-14 |
-| `servers/rendering/rendering_server.cpp` | +26 −3 | `Renderer/Source/Storage/MeshStorage.cpp` | REN-14 |
+| `servers/rendering/rendering_server.cpp` | +26 −3 | `Renderer/Source/Storage/SurfaceArrays.cpp` (the surface packing, whole from REN-6; it was in `MeshStorage.cpp`), `Renderer/Source/Storage/MaterialStorage.cpp` (`global_shader_uniform_type_get_shader_datatype`, from REN-6) | REN-14, REN-6 |
 | `servers/rendering/rendering_shader_container.cpp` | +51 −18 | `Renderer/Source/Shaders/ShaderReflection.cpp` | REN-14 |
 | `servers/rendering/shader_compiler.cpp` | +52 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp` | REN-14 |
 | `servers/rendering/shader_compiler.h` | +3 −0 | `Renderer/Source/Shaders/ShaderCompiler.hpp` | REN-14 |
@@ -141,13 +141,13 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/shaders/tex_blit.glsl` | 131 | +5 −2 | `Renderer/Source/Shaders/Scene/tex_blit.glsl` (the texture blit, with the material storage in step 5, part 5) |
 | `servers/rendering/renderer_rd/storage_rd/forward_id_storage` | 66 | — | `Renderer/Source/Storage/ForwardIdStorage.hpp` |
 | `servers/rendering/renderer_rd/storage_rd/material_storage` | 3,337 | +50 −5 | `Renderer/Source/Storage/MaterialStorage.cpp`, `Renderer/Source/Storage/MaterialStorage.hpp` (whole from step 5, part 5), `Renderer/Source/Scene/SceneMath.hpp` (the `store_*` helpers) |
-| `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` |
+| `servers/rendering/renderer_rd/storage_rd/mesh_storage` | 3,391 | +80 −26 | `Renderer/Source/Storage/MeshStorage.cpp`, `Renderer/Source/Storage/MeshStorage.hpp` (whole from step 5, part 6, but for the skeletons and mesh instances: checkpoint 6) |
 | `servers/rendering/renderer_rd/storage_rd/render_buffer_custom_data_rd` | 45 | — | — |
 | `servers/rendering/renderer_rd/storage_rd/render_data_rd` | 101 | +1 −0 | — |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_buffers_rd` | 1,374 | +54 −12 | `Renderer/Source/Storage/RenderSceneBuffersRd.cpp`, `Renderer/Source/Storage/RenderSceneBuffersRd.hpp` (the MSAA helpers from step 5, part 4; the rest in part 7) |
 | `servers/rendering/renderer_rd/storage_rd/render_scene_data_rd` | 507 | +21 −6 | `Renderer/Source/Scene/RenderForwardClustered.cpp` |
 | `servers/rendering/renderer_rd/storage_rd/texture_storage` | 6,464 | +299 −73 | `Renderer/Source/Storage/TextureStorage.cpp`, `Renderer/Source/Storage/TextureStorage.hpp` (the textures from step 5, part 3; the render targets from part 4; the texture blit and the canvas texture info from part 5) |
-| `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | — |
+| `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | `Renderer/Source/Storage/Utilities.cpp`, `Renderer/Source/Storage/Utilities.hpp` |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | — |
 | `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | — |
@@ -168,7 +168,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/shader_types` | 626 | +19 −16 | `Renderer/Source/Shaders/ShaderTypes.cpp`, `Renderer/Source/Shaders/ShaderTypes.hpp` |
 | `servers/rendering/shader_warnings` | 242 | — | `Renderer/Source/Shaders/ShaderWarnings.cpp`, `Renderer/Source/Shaders/ShaderWarnings.hpp` |
 | `servers/rendering/storage/material_storage` | 104 | — | `Renderer/Source/Storage/RendererMaterialStorage.hpp` |
-| `servers/rendering/storage/mesh_storage` | 789 | +7 −2 | — |
+| `servers/rendering/storage/mesh_storage` | 789 | +7 −2 | `Renderer/Source/Storage/RendererMeshStorage.cpp`, `Renderer/Source/Storage/RendererMeshStorage.hpp` |
 | `servers/rendering/storage/render_data` | 89 | — | — |
 | `servers/rendering/storage/render_scene_buffers` | 197 | — | — |
 | `servers/rendering/storage/render_scene_data` | 94 | — | — |
@@ -471,6 +471,6 @@ Two small parts come from elsewhere, so that a glTF reaches ImporterMesh as Godo
 | `…/dummy/environment/fog`, `…/dummy/environment/gi`, `…/dummy/rasterizer_canvas_dummy`, `…/dummy/rasterizer_dummy`, `…/dummy/rasterizer_scene_dummy`, `…/dummy/storage/light_storage`, `…/dummy/storage/material_storage`, `…/dummy/storage/mesh_storage`, `…/dummy/storage/particles_storage`, `…/dummy/storage/texture_storage`, `…/dummy/storage/utilities` | Not taken: the headless build links no renderer |
 | `…/renderer_rd/effects/metal_fx` | Later: Metal (77+) |
 | `…/renderer_rd/forward_mobile/render_forward_mobile`, `…/renderer_rd/forward_mobile/scene_shader_forward_mobile`, `…/renderer_rd/shaders/effects/blur_raster.glsl`, `…/renderer_rd/shaders/effects/blur_raster_inc.glsl`, `…/renderer_rd/shaders/effects/bokeh_dof_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster_inc.glsl`, `…/renderer_rd/shaders/effects/octmap_downsampler_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_filter_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_roughness_raster.glsl`, `…/renderer_rd/shaders/effects/resolve_raster.glsl`, `…/renderer_rd/shaders/effects/tonemap_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile_inc.glsl` | Excluded: the Mobile renderer |
-| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique |
+| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique (the surface packing, with `rendering_server_types`' `SurfaceData` and `MeshInfo`: `Renderer/Source/Storage/SurfaceArrays.cpp`, REN-6 checkpoint 1, step 5, part 6) |
 
 `…/` is `servers/rendering/`.
