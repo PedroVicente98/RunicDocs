@@ -18,10 +18,6 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched. A recount by origin lines that do not end on their own line found 9 left in the Renderer after step 3, not 27: step 4 joined one in f653f78 and the last 8 in e7b4661. 4 remain, in the Importer, joined when its package next touches it. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
 
-#### P69 · The scene shader's compiler actions lack Godot's PI, TAU and E
-
-*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* Godot's `SceneShaderForwardClustered::init` renames the shading language's constants `PI`, `TAU` and `E` to their values (`String::num(Math::PI)` and the others); Runic's table of renames, from Phase A (REN-3), has Godot's other 92 but not these three. Without a rename the compiler writes such a name as a user identifier (`m_PI`), which the GLSL does not define, so a spatial material that uses one fails to build its GLSL. **Where it stands:** found while comparing the tables for part 1, which adds the three renames as Godot writes them (Runic's `Rtos` is Godot's `String::num`), with a test that builds a material using them.
-
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -164,7 +160,7 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 #### P68 · Godot's pipeline hash map drops a compilation task without waiting for it
 
-*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* `PipelineHashMapRD::_add_new_pipelines_to_map` moves the pipelines its tasks made into the map and removes those tasks' ids from `compilation_tasks` without waiting for them. Godot's `WorkerThreadPool` frees a task that is not part of a group only in `wait_for_task_completion`, or at exit in `finish`, and its documentation says every task must be waited for so that what it allocated can be cleaned up: each pipeline compiled in the background and picked up without a wait leaves its task's record in the pool until the engine exits. In the port a task owns its job group on Core's pool, and freeing it while its job returns would free memory the job still uses. **Where it stands:** the port waits for such a task before freeing it (its pipeline is made, so its job is returning). It is in part 1's file, kept unbuilt in RunicEngine's `phase-b/wip-ren6-step6/` (bce2ce1); part 1's commit brings it with a test.
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* `PipelineHashMapRD::_add_new_pipelines_to_map` moves the pipelines its tasks made into the map and removes those tasks' ids from `compilation_tasks` without waiting for them. Godot's `WorkerThreadPool` frees a task that is not part of a group only in `wait_for_task_completion`, or at exit in `finish`, and its documentation says every task must be waited for so that what it allocated can be cleaned up: each pipeline compiled in the background and picked up without a wait leaves its task's record in the pool until the engine exits. In the port a task owns its job group on Core's pool, and freeing it while its job returns would free memory the job still uses. **Where it stands:** the port waits for such a task before freeing it (its pipeline is made, so its job is returning). Part 1 brings it (RunicEngine ecbf548): `SceneShader.APipelineCompiledInTheBackgroundArrivesInTheMap` takes a pipeline compiled in the background into the map, and clears the map while another compiles, on a four-thread pool.
 
 ### Conflicts between the plan and what was found
 
@@ -300,6 +296,24 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * Godot tests a RID with `!rid` (`is_null`); Core's untyped `Rid` has no conversion to bool (the typed IDs have one). **Done:** `IsNull()`.
 * The 11 new tests passed at their first run, and the 227 renderer tests with the GPU and the validation layer, with no validation message; the only errors in their log are the refusals they test (RunicEngine f7ea4fc).
 
+
+#### P69 · The scene shader's compiler actions lack Godot's PI, TAU and E
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* Godot's `SceneShaderForwardClustered::init` renames the shading language's constants `PI`, `TAU` and `E` to their values (`String::num(Math::PI)` and the others); Runic's table of renames, from Phase A (REN-3), has Godot's other 92 but not these three. Without a rename the compiler writes such a name as a user identifier (`m_PI`), which the GLSL does not define, so a spatial material that uses one fails to build its GLSL. **Done:** part 1 adds the three renames as Godot writes them (Runic's `Rtos` is Godot's `String::num`); `SceneShader.AMaterialMayUseThePiTauAndEConstants` builds a material that uses them (RunicEngine ecbf548).
+
+#### P70 · A parity row left Missing after its port
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.* The Godot parity table's row "Global and per-instance shader uniforms" still said Missing, with no Runic file, though step 5, part 5 (RunicEngine c40efbe) ported the global and instance uniforms whole and the next row, the material storage's, says so. **Done:** the row says Ported (step 5, part 5) with its files (RunicDocs `phase/b` 430c28b).
+
+#### P72 · Part 1's first build
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1.*
+
+* The project settings `Init` reads were a struct inside the scene shader's class with default member initializers, and `Init` defaulted its argument to one: Clang refuses a default argument that needs an initializer the class has not finished parsing. **Done:** the struct is at namespace scope, `SceneShaderForwardClustered::Settings` its alias.
+* The rewritten `.cpp` lost the error area the device's error macros print, and declared an `kXrEnabled` of its own next to the shading language's. **Done:** the area restored, the shared constant used.
+* A test expected the overdraw material to draw no depth; its render modes (`blend_add, unshaded, fog_disabled`) leave Godot's default. **Done:** the test expects the default.
+* The Renderer's tests passed at the first full run with the GPU and the validation layer, with no validation message; the background compile test, written after it, passed on three runs, then with the rest on the three presets, 952 tests each (RunicEngine ecbf548).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -349,3 +363,7 @@ Code the run replaced, and code it wrote twice.
 #### P67 · Phase A's render buffers give way to Godot's render scene buffers
 
 *29 December 2026, REN-6 checkpoint 1, step 5, part 7 (RunicEngine f7ea4fc).* Phase A's per-target buffers in the forward renderer (REN-3: a scene color and a D32 scene depth made and named by the renderer, freed with the target) give way to Godot's `RenderSceneBuffersRD` ([[Active development decisions#D119 · The forward renderer's buffers are Godot's render scene buffers|D119]]); the file part 4 started with the MSAA helpers ([[Active development decisions#D102 · RenderSceneBuffersRD's MSAA helpers come forward|D102]]) is rewritten whole. The scene's framebuffers and the tonemapper's source set are made on the buffers' textures and freed before the buffers are configured again.
+
+#### P71 · Phase A's scene shader gives way to Godot's
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 1 (RunicEngine ecbf548).* Phase A's scene shader (REN-3, moved onto the material storage in step 5, part 5) compiled two variants per material (depth and color), kept its pipelines in a map of its own by a key of its own, named the uniform sets itself, and left the shadow sampler and the packed specialization to the forward renderer. Godot's file whole replaces it: the 50 variants in four groups, Godot's pipeline key, hash and hash map ([[Active development decisions#D121 · Godot's pipeline hash map comes forward from checkpoint 7|D121]]), `_create_pipeline` whole, the debug shadow splits material and the material feedback buffer. The forward renderer takes Godot's uniform set numbers, the defines and default specialization Godot's constructor and `_update_shader_quality_settings` give, and `_render_list_template`'s pipeline choice; a pass's instances move to Godot's dynamic buffer ([[Active development decisions#D123 · A pass's instances in Godot's dynamic buffer before part 2|D123]]). The cull asks `UsesAlphaPass`, the scene renderer reads the default material from the storage, and the tests make the scene shader with the renderer's defines.
