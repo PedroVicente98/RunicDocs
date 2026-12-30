@@ -22,6 +22,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4.* In part 4's second full check, `BakedShader.EveryBuiltInVariantCreatesAShader` failed on `ci-gcc`: NVIDIA's driver refused `vkCreateDevice` ("Failed to create device chain") while six GPU tests started at once, part 4's new ones among them. It passed alone, and `ci-gcc`'s 984 tests passed at the next run, the GPU's memory peaking at 986 MiB of 6,144; no earlier check of the run had a device refused. **Where it stands:** watched; if it comes back, the GPU tests get a ctest resource so that fewer of them start at once.
 
+#### P99 · Math rounds otherwise than Godot in four places
+
+*30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).* Comparing the culling's math with Godot 4.8's bits showed four places where Math, which MATH-2 brought to 4.8, computes otherwise than Godot: `AABB::Grown` adds the amount to the size twice (two roundings) where Godot's `grow_by` adds twice the amount; `Basis::Orthonormalized` and the normalizations use GLM's inverse square root where Godot divides by the length; `Basis::Inverse` lacks Godot's check of a zero determinant (`MATH_CHECKS`); and Math builds with fused multiply-adds, where Godot builds without ([[Active development decisions#D157 · The Renderer computes as Godot does, bit for bit|D157]]). **Where it stands:** reported to Math (its package changes it, not the Renderer's); the Renderer's SceneMath has Godot's own of each the culling calls meanwhile.
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -189,6 +193,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P97 · Godot's to_int lets a 19-digit number wrap
 
 *30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).* `String::to_int` (`_to_int` in `core/string/ustring.cpp`) checks for overflow only once more than 18 digits are read: the 20th digit is checked, and 20 digits give INT64_MAX with an error, but a 19-digit number past int64's range (`9999999999999999999`) is accumulated unchecked and wraps to a negative number. A condition reaches it through the tokenizer's decimal numbers. **Kept** as Godot's (`ShaderExpression.ReadsNumbersAsGodotsStringDoes`).
+
+#### P98 · Godot's DynamicBVH clear keeps its leaf count
+
+*30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).* `DynamicBVH::clear()` frees every node and resets the root, the lookahead, the optimization path and the index, but not `total_leaves`, so `get_leaf_count()` still counts the leaves that are gone. Godot's scene cull never reads the count after a clear. **Kept** as Godot's (`DynamicBvh.ClearEmptiesTheTreeButKeepsGodotsLeafCountAndTheIndexIsSetOnlyEmpty`).
 
 ### Conflicts between the plan and what was found
 

@@ -1187,3 +1187,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** Where a condition reaches arithmetic that C++ leaves undefined, Runic gives what Godot's x86-64 builds give: a 64-bit overflow wraps (`9223372036854775807 + 1 < 0` holds), a shift count is taken modulo 64 (`(1 << 64) == 1` holds, as Godot's binary shows), and a power past int64's range converts to the smallest value. `hex_to_int`'s and `to_int`'s corners wrap the same way.
 * **Alternatives.** Refusing such a condition (a difference from Godot, on conditions Godot takes); ARM64's saturating conversion for the power, where Godot's own builds differ (no condition reaches the power: ShaderExpression has no token for it).
 * **Cost of changing it.** Three helpers.
+
+#### D156 · Checkpoint 2 in six steps
+
+*30 December 2026, REN-6 checkpoint 2, before step 1 (RunicEngine's `phase-b/README.md`).*
+
+* **Decided.** Checkpoint 2's Godot files (`renderer_scene_cull`, `rendering_light_culler`, `renderer_scene_occlusion_cull`, `dynamic_bvh` and the raycast module's `raycast_occlusion_cull`: 10,041 lines; `renderer_geometry_instance` came in checkpoint 1) go in six steps, each read whole, built, checked on the three presets and committed on its own, as checkpoint 1's were: 1, the foundations (DynamicBVH, BinSortedArray, the math the culling calls); 2, the light culler; 3, the occlusion culling on Embree 4.4.0, built as Godot builds it; 4, the scene cull's state (cameras, scenarios, instances, pairing, visibility ranges and parents, the dirty-instance update, a pair of trees per cell); 5, its frame (`render_camera`, `_render_scene`, `_scene_cull` on Core's pool, the directional shadows, the occlusion buffers, the cells' offsets into the forward renderer's lists, Phase A's cull removed); 6, the reference scenes and the measurements. The scene cull calls the light culler and the occlusion culler, so they come first, and its 6,005 lines split where Godot's file does, between what changes the scene and what draws a frame. Godot's `PagedArray` stays a `std::vector`, as checkpoint 1 has it, so `bin_sorted_array` goes to the Renderer, not Core.
+* **Alternatives.** One commit for the checkpoint (a 10,000-line change no check could narrow down); the scene cull before the culler and the occlusion culler, each named in place until it came.
+* **Cost of changing it.** Nothing: an order of work.
+
+#### D157 · The Renderer computes as Godot does, bit for bit
+
+*30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).*
+
+* **Decided.** Godot builds all its code with `-ffp-contract=off` (`platform/linuxbsd/detect.py`, `platform/windows/detect.py`): no fused multiply-adds, so every operation rounds on its own. The Engine's x86-64-v3 baseline has FMA, which GCC and Clang use where they may. The Renderer and its tests now build with `-ffp-contract=off`, and SceneMath keeps Godot's arithmetic: its steps in double (`get_fovy`, `set_perspective`), its float `deg_to_rad` and `rad_to_deg` (the factor computed in float), its normalization by a division (a zero vector stays zero), the order of its operations in the point and plane transforms, and its unary minus (GLM's `-v` is `0 - v`, which gives +0 where Godot gives -0). A Godot project has Godot 4.8's binary compute 133 cases of the math the culling calls (3,930 numbers: projections and their values, planes and endpoints under three cameras, convex mesh points, transforms, inverses, `looking_at`, normalization, boxes); SceneMath gives the same bits for every one. Before the two last fixes, 89 numbers differed: `get_fov` by one unit in the last place, and zeros by their sign.
+* **Alternatives.** Keeping the compilers' fused multiply-adds and comparing within a few units in the last place (visible sets could then differ from Godot's at the frustum's edges, which checkpoint 2's scenes compare); building the whole Engine without them (a choice for the owner and RunicDocs, since the simulation's code is not Godot's).
+* **Cost of changing it.** One compile option, and the reference test's tolerance.
+
+#### D158 · The light culler after the scene cull's state
+
+*30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).*
+
+* **Decided.** Godot's `rendering_light_culler` includes `renderer_scene_cull.h` and works on its `Instance` and `InstanceBounds`: a light's base and transform, an instance's transformed box, the bounds the cull keeps for each instance. It cannot be ported before them, while the occlusion culling needs nothing of the scene cull. So [[Active development decisions#D156 · Checkpoint 2 in six steps|D156]]'s steps are reordered: 2, the occlusion culling; 3, the scene cull's state; 4, the light culler; 5, the frame.
+* **Alternatives.** The light culler in step 2 on stand-in types for the scene cull's (not Godot's file as it is, and rewritten in step 3); the light culler folded into the frame's step.
+* **Cost of changing it.** Nothing: an order of work.
