@@ -5,7 +5,7 @@ tags:
   - "repo/engine"
 source: "RunicEngine — Technical Architecture"
 created: "2026-12-26"
-modified: "2026-12-29"
+modified: "2026-12-30"
 ---
 
 Every Godot file of the ported modules, where it goes and which package brings it, so nothing is skipped in silence. The [[Godot parity table (Engine)]] says which techniques the Engine has; this map says which files they come from. The rules are in [[Godot-derived code (Engine)#One to one|One to one]] and the run that follows this map is in [[Continuous development (Engine)]].
@@ -48,7 +48,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `scene/resources/material.cpp` | +81 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | +230 −80 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | +39 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` | REN-14 |
-| `servers/rendering/renderer_rd/renderer_compositor_rd.cpp` | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` | REN-14 |
+| `servers/rendering/renderer_rd/renderer_compositor_rd.cpp` | +13 −7 | `Renderer/Source/Scene/RendererCompositorRd.cpp`, `Renderer/Source/Scene/RendererCompositorRd.hpp` (`ScreenBlit`'s until REN-6 checkpoint 1, step 6, part 5) | REN-14 |
 | `servers/rendering/renderer_rd/shader_rd.cpp` | +37 −21 | `Renderer/Source/Shaders/ShaderTemplate.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/shaders/area_lights_inc.glsl` | +3 −3 | `Renderer/Source/Shaders/Scene/area_lights_inc.glsl` | REN-14 |
 | `servers/rendering/renderer_rd/shaders/forward_clustered/integrate_dfg.glsl` | +6 −46 | `Renderer/Source/Shaders/BuiltIn/integrate_dfg.glsl` | REN-14 |
@@ -121,12 +121,12 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
 | `servers/rendering/instance_uniforms` | 256 | — | `Renderer/Source/Storage/InstanceUniforms.cpp`, `Renderer/Source/Storage/InstanceUniforms.hpp` |
 | `servers/rendering/multi_uma_buffer` | 417 | — | `Renderer/Source/Device/MultiUmaBuffer.hpp` |
-| `servers/rendering/renderer_compositor` | 165 | — | — |
+| `servers/rendering/renderer_compositor` | 165 | — | `Renderer/Source/Scene/RendererCompositor.cpp`, `Renderer/Source/Scene/RendererCompositor.hpp` (since step 6, part 5) |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered` | 6,338 | +255 −85 | `Renderer/Source/Scene/RenderForwardClustered.cpp`, `Renderer/Source/Scene/RenderForwardClustered.hpp` (the geometry instances, the pipelines compiled ahead, the render lists and the shadow passes from step 6, part 3; the frame, the render buffers' data, the lookup textures, the base set and the material, UV2, SDFGI and heightfield passes from part 4; what a later checkpoint's module does is named in place) |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered` | 1,481 | +45 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` |
 | `servers/rendering/renderer_rd/framebuffer_cache_rd` | 386 | — | `Renderer/Source/Storage/FramebufferCacheRd.cpp`, `Renderer/Source/Storage/FramebufferCacheRd.hpp` |
 | `servers/rendering/renderer_rd/pipeline_cache_rd` | 220 | — | `Renderer/Source/Storage/PipelineCacheRd.cpp`, `Renderer/Source/Storage/PipelineCacheRd.hpp` |
-| `servers/rendering/renderer_rd/renderer_compositor_rd` | 573 | +13 −7 | `Renderer/Source/Scene/ScreenBlit.cpp`, `Renderer/Source/Scene/ScreenBlit.hpp` |
+| `servers/rendering/renderer_rd/renderer_compositor_rd` | 573 | +13 −7 | `Renderer/Source/Scene/RendererCompositorRd.cpp`, `Renderer/Source/Scene/RendererCompositorRd.hpp` (since step 6, part 5: whole but for the canvas, light storage, particles and fog it makes, which come with their modules; GL's `create`, `make_current` and `is_viable` excluded) |
 | `servers/rendering/renderer_rd/renderer_scene_render_rd` | 2,294 | +28 −42 | `Renderer/Source/Scene/RendererSceneRenderRd.cpp`, `Renderer/Source/Scene/RendererSceneRenderRd.hpp` (since step 6, part 4: whole but for what a later checkpoint's module does, named in place) |
 | `servers/rendering/renderer_rd/shader_rd` | 1,545 | +41 −21 | `Renderer/Source/Shaders/ShaderRd.cpp`, `Renderer/Source/Shaders/ShaderRd.hpp`, `Renderer/Source/Shaders/ShaderTemplate.cpp`, `Renderer/Source/Shaders/ShaderTemplate.hpp` |
 | `servers/rendering/renderer_rd/shaders/blit.glsl` | 191 | — | `Renderer/Source/Shaders/BuiltIn/blit.glsl` |
@@ -150,7 +150,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/renderer_rd/storage_rd/utilities` | 471 | +3 −0 | `Renderer/Source/Storage/Utilities.cpp`, `Renderer/Source/Storage/Utilities.hpp` |
 | `servers/rendering/renderer_rd/uniform_set_cache_rd` | 357 | +59 −0 | `Renderer/Source/Storage/UniformSetCacheRd.cpp`, `Renderer/Source/Storage/UniformSetCacheRd.hpp` |
 | `servers/rendering/renderer_scene_render` | 973 | +8 −129 | `Renderer/Source/Scene/RendererSceneRender.cpp`, `Renderer/Source/Scene/RendererSceneRender.hpp` (since step 6, part 2; `set_multiview_camera` is XR's, excluded) |
-| `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | `Renderer/Source/Scene/SceneRenderer.cpp` (`_configure_3d_render_buffers` with a viewport's defaults and `_draw_3d`'s mesh LOD threshold, since step 6, part 4, until `RendererViewport` comes with part 5) |
+| `servers/rendering/renderer_viewport` | 2,100 | +39 −11 | `Renderer/Source/Scene/RendererViewport.cpp`, `Renderer/Source/Scene/RendererViewport.hpp` (since step 6, part 5: whole but for the canvases (REN-7), the occlusion culling's buffers (checkpoint 2) and the shadow atlas (checkpoint 3), named in place; XR excluded) |
 | `servers/rendering/rendering_context_driver` | 382 | — | `Renderer/Source/Device/ContextDriver.cpp`, `Renderer/Source/Device/ContextDriver.hpp` |
 | `servers/rendering/rendering_device` | 12,650 | +443 −137 | `Renderer/Public/RenderDevice.hpp`, `Renderer/Source/Device/RenderDevice.cpp`, `Renderer/Source/Device/RenderingDevice.cpp`, `Renderer/Source/Device/RenderingDevice.hpp` |
 | `servers/rendering/rendering_device_commons` | 2,177 | +43 −16 | `Renderer/Public/RenderDeviceTypes.hpp`, `Renderer/Source/Device/DeviceCommons.cpp` |
@@ -186,7 +186,7 @@ Goes to `Renderer/Source/Scene`. `renderer_geometry_instance` came forward to ch
 | `core/math/dynamic_bvh` | 922 | +128 −120 | — |
 | `modules/raycast/raycast_occlusion_cull` | 868 | — | — |
 | `servers/rendering/renderer_geometry_instance` | 302 | +1 −1 | `Renderer/Source/Scene/RenderGeometryInstance.cpp`, `Renderer/Source/Scene/RenderGeometryInstance.hpp` |
-| `servers/rendering/renderer_scene_cull` | 6,005 | +127 −98 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp`, `Renderer/Source/Scene/SceneRenderer.cpp` (`render_camera`'s camera data, since checkpoint 1, step 6, part 4) |
+| `servers/rendering/renderer_scene_cull` | 6,005 | +127 −98 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp`, `Renderer/Source/Scene/SceneRenderer.cpp` (`render_camera`'s camera data since checkpoint 1, step 6, part 4; since part 5, `render_camera`, `_render_scene` and `_render_get_environment` for the viewports' calls, one camera per viewport and one scenario, D136) |
 | `servers/rendering/renderer_scene_occlusion_cull` | 437 | — | — |
 | `servers/rendering/rendering_light_culler` | 1,507 | +35 −124 | — |
 
@@ -507,6 +507,6 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `…/dummy/environment/fog`, `…/dummy/environment/gi`, `…/dummy/rasterizer_canvas_dummy`, `…/dummy/rasterizer_dummy`, `…/dummy/rasterizer_scene_dummy`, `…/dummy/storage/light_storage`, `…/dummy/storage/material_storage`, `…/dummy/storage/mesh_storage`, `…/dummy/storage/particles_storage`, `…/dummy/storage/texture_storage`, `…/dummy/storage/utilities` | Not taken: the headless build links no renderer |
 | `…/renderer_rd/effects/metal_fx` | Later: Metal (77+) |
 | `…/renderer_rd/forward_mobile/render_forward_mobile`, `…/renderer_rd/forward_mobile/scene_shader_forward_mobile`, `…/renderer_rd/shaders/effects/blur_raster.glsl`, `…/renderer_rd/shaders/effects/blur_raster_inc.glsl`, `…/renderer_rd/shaders/effects/bokeh_dof_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster_inc.glsl`, `…/renderer_rd/shaders/effects/octmap_downsampler_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_filter_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_roughness_raster.glsl`, `…/renderer_rd/shaders/effects/resolve_raster.glsl`, `…/renderer_rd/shaders/effects/tonemap_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile_inc.glsl` | Excluded: the Mobile renderer |
-| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique (the surface packing, with `rendering_server_types`' `SurfaceData` and `MeshInfo`: `Renderer/Source/Storage/SurfaceArrays.cpp`, REN-6 checkpoint 1, step 5, part 6; its `ShaderNativeSourceCode` with ShaderRD, `Renderer/Source/Shaders/ShaderRd.hpp`, step 4; its `TextureInfo` with the texture storage's base, `Renderer/Source/Storage/RendererTextureStorage.hpp`, step 5, part 3; its `RenderInfo` with the scene render interface, `Renderer/Source/Scene/RendererSceneRender.hpp`, step 6, part 2) |
+| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique (the surface packing, with `rendering_server_types`' `SurfaceData` and `MeshInfo`: `Renderer/Source/Storage/SurfaceArrays.cpp`, REN-6 checkpoint 1, step 5, part 6; its `ShaderNativeSourceCode` with ShaderRD, `Renderer/Source/Shaders/ShaderRd.hpp`, step 4; its `TextureInfo` with the texture storage's base, `Renderer/Source/Storage/RendererTextureStorage.hpp`, step 5, part 3; its `RenderInfo` with the scene render interface, `Renderer/Source/Scene/RendererSceneRender.hpp`, step 6, part 2; its `BlitToScreen` and `get_splash_stretched_screen_rect` with the compositor, `Renderer/Source/Scene/RendererCompositor.hpp`, step 6, part 5; `rendering_server_default`'s `_init` order and `_draw` frame in the scene renderer, `Renderer/Source/Scene/SceneRenderer.cpp`, step 6, part 5) |
 
 `…/` is `servers/rendering/`.
