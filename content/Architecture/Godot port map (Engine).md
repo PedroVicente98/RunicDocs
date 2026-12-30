@@ -185,7 +185,7 @@ Goes to `Renderer/Source/Scene`. `renderer_geometry_instance` came forward to ch
 
 | Godot file | Lines | 4.8 diff | Runic today |
 | :---- | ----: | ----: | :---- |
-| `core/math/dynamic_bvh` | 922 | +128 −120 | — |
+| `core/math/dynamic_bvh` | 922 | +128 −120 | `Renderer/Source/Scene/DynamicBvh.cpp`, `Renderer/Source/Scene/DynamicBvh.hpp` (whole since step 1) |
 | `modules/raycast/raycast_occlusion_cull` | 868 | — | — |
 | `servers/rendering/renderer_geometry_instance` | 302 | +1 −1 | `Renderer/Source/Scene/RenderGeometryInstance.cpp`, `Renderer/Source/Scene/RenderGeometryInstance.hpp` |
 | `servers/rendering/renderer_scene_cull` | 6,005 | +127 −98 | `Renderer/Source/Scene/SceneCull.cpp`, `Renderer/Source/Scene/SceneCull.hpp`, `Renderer/Source/Scene/SceneRenderer.cpp` (`render_camera`'s camera data since checkpoint 1, step 6, part 4; since part 5, `render_camera`, `_render_scene` and `_render_get_environment` for the viewports' calls, one camera per viewport and one scenario, D136) |
@@ -472,14 +472,21 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/crypto/crypto_core` | 443 | +208 −137 | `Core/Public/CryptoCore.hpp`, `Core/Source/Crypto/CryptoCore.cpp` | REN-6 checkpoint 1, step 4 |
 | `core/error/error_list` | 187 | — | `Renderer/Source/Device/ErrorChecks.hpp` (the error names) | REN-6 checkpoint 1, step 3 |
 | `core/error/error_macros` | 1,134 | +22 −4 | `Renderer/Source/Device/ErrorChecks.hpp` (the macros the ported files call), `Renderer/Source/Storage/RendererMeshStorage.cpp` (a warning) | REN-6 checkpoint 1, step 3 |
+| `core/math/aabb` | 964 | +7 −3 | `Renderer/Source/Scene/SceneMath.hpp` (`has_surface`, `get_longest_axis_size`, `grow_by`, `project_range_in_plane`, `quantize`; Math's own are in slice 14a's table) | REN-6 checkpoint 2, step 1 |
+| `core/math/basis` | 1,408 | +5 −5 | `Renderer/Source/Scene/SceneMath.hpp` (the axis and angle since REN-3; `inverse` with its check of a zero determinant, `orthonormalized` and `looking_at` since REN-6 checkpoint 2, step 1) | REN-3 (Phase A), REN-6 checkpoint 2, step 1 |
 | `core/math/color` | 939 | +28 −26 | `Renderer/Public/Color.hpp`, `Renderer/Source/Scene/SceneMath.hpp` (the sRGB conversions) | REN-6 checkpoint 1, step 5, part 4 |
 | `core/math/expression` | 1,780 | +4 −12 | `Renderer/Source/Shaders/Expression.hpp`, `Renderer/Source/Shaders/Expression.cpp` (the parser and the execution of what `ShaderExpression`'s tokens make; the scripts' tokenizer and the nodes only it makes are left out, D153) | REN-6 checkpoint 1, step 7, part 3 |
+| `core/math/geometry_3d` | 1,848 | +101 −101 | `Renderer/Source/Scene/SceneMath.hpp` (`compute_convex_mesh_points`) | REN-6 checkpoint 2, step 1 |
 | `core/math/math_defs` | 160 | +6 −6 | `Core/Public/Image.hpp` (its constants) | REN-6 checkpoint 1, step 3 |
+| `core/math/math_funcs` | 1,017 | +96 −74 | `Renderer/Source/Scene/SceneMath.hpp` (`lerp` and `smoothstep` since REN-3; `fposmodp`, and `deg_to_rad` and `rad_to_deg` in float and double, since REN-6 checkpoint 2, step 1) | REN-3 (Phase A), REN-6 checkpoint 2, step 1 |
 | `core/math/math_funcs_binary` | 188 | +6 −6 | `Renderer/Source/Scene/Material.hpp` (`floor_log2`, `get_num_bits`) | REN-6 checkpoint 1, step 6, part 6 |
+| `core/math/plane` | 341 | — | `Renderer/Source/Scene/SceneMath.hpp` (`normalized`, `intersect_3`) | REN-6 checkpoint 2, step 1 |
+| `core/math/projection` | 1,288 | +114 −1 | `Renderer/Source/Scene/SceneMath.hpp` (the functions the renderer calls since REN-3; `set_orthogonal` with an aspect, `set_frustum` both ways, `get_projection_planes`, `get_endpoints` and `get_viewport_half_extents` since REN-6 checkpoint 2, step 1; Math's own are in slice 14a's table) | REN-3 (Phase A), REN-14, REN-6 checkpoint 2, step 1 |
 | `core/math/rect2i` | 292 | — | `Math/Public/Rect2i.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/math/transform_2d` | 572 | — | `Renderer/Public/ShaderValue.hpp` (the layout a shader value stores) | REN-6 checkpoint 1, step 5, part 5 |
-| `core/math/transform_3d` | 516 | +3 −3 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Scene/SceneMath.hpp` | REN-6 checkpoint 1, step 5, part 5 |
+| `core/math/transform_3d` | 516 | +3 −3 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Scene/SceneMath.hpp` (the point, plane and box transforms, `inverse`, `affine_inverse`, `orthonormalized`, `looking_at` and `set_look_at` since REN-6 checkpoint 2, step 1) | REN-6 checkpoint 1, step 5, part 5; checkpoint 2, step 1 |
 | `core/math/transform_interpolator` | 476 | — | `Renderer/Source/Scene/TransformInterpolator.cpp`, `Renderer/Source/Scene/TransformInterpolator.hpp` (whole) | REN-6 checkpoint 1, step 5, part 6 |
+| `core/math/vector3` | 767 | +15 −18 | `Renderer/Source/Scene/SceneMath.hpp` (the octahedral encoding and decoding since REN-3; normalization, `get_any_perpendicular` and the unary minus since REN-6 checkpoint 2, step 1) | REN-3 (Phase A), REN-6 checkpoint 2, step 1 |
 | `core/object/class_db` | 2,731 | +330 −602 | `Renderer/Source/Scene/Material.cpp` (`get_property_list`'s order: a class's properties after its parent's) | REN-6 checkpoint 1, step 6, part 6 |
 | `core/object/editor_language` | 238 | +238 −0 | `Renderer/Source/Shaders/EditorLanguage.hpp` (the code completion's types) | REN-6 checkpoint 1, step 4, part 3 |
 | `core/object/object` | 3,827 | +237 −154 | `Renderer/Source/Scene/Material.cpp` (`set`, `get`, `get_property_list`, `property_can_revert`, `property_get_revert`) | REN-6 checkpoint 1, step 6, part 6 |
@@ -488,6 +495,7 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/os/spin_lock` | 132 | — | `Core/Public/SpinLock.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/profiling/profiling` | 515 | +22 −26 | `Renderer/Source/Device/ProfileZones.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/string/ustring` | 6,669 | +162 −132 | `Renderer/Source/Shaders/ShaderStrings.hpp`, `Renderer/Source/Shaders/ShaderStrings.cpp` (the helpers the shader code calls, over `std::string`; `to_int`, `hex_to_int` and `bin_to_int` whole since REN-6 checkpoint 1, step 7, part 3) | REN-2 (Phase A), REN-14 |
+| `core/templates/bin_sorted_array` | 178 | +1 −1 | `Renderer/Source/Scene/BinSortedArray.hpp` (whole but `set_page_pool`: its `PagedArray` is a `std::vector`, as in checkpoint 1) | REN-6 checkpoint 2, step 1 |
 | `core/templates/hashfuncs` | 577 | +44 −41 | `Core/Public/HashFunctions.hpp`, `Renderer/Source/Scene/Material.hpp` (`hash_djb2_buffer`, step 6, part 6) | REN-6 checkpoint 1, step 2 |
 | `core/templates/paged_allocator` | 179 | — | `Core/Public/PagedAllocator.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/templates/rid` | 77 | — | `Core/Public/Rid.hpp` | REN-6 checkpoint 1, step 3 |
@@ -502,6 +510,7 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `platform/linuxbsd/x11/display_server_x11` | 8,263 | +132 −60 | `Renderer/Source/Device/RenderDevice.cpp` (the device's creation for its windows) | REN-6 checkpoint 1, step 3 |
 | `scene/resources/immediate_mesh` | 544 | — | `Renderer/Source/Scene/DebugLayerRenderer.cpp` (`surface_end`'s packing) | REN-6 checkpoint 1, step 5, part 6 |
 | `tests/core/crypto/test_aes_context`, `tests/core/crypto/test_hashing_context`, `tests/core/string/test_string` | 2,775 | +31 −1 | `Core/Tests/CryptoCoreTests.cpp` (the AES, hashing and hash text tests) | REN-6 checkpoint 1, step 4 |
+| `tests/core/math/test_aabb`, `tests/core/math/test_geometry_3d`, `tests/core/math/test_projection` | 1,382 | — | `Renderer/Tests/SceneMathTests.cpp` (the tests of the functions SceneMath takes) | REN-6 checkpoint 2, step 1 |
 | `tests/core/templates/test_rid` | 246 | — | `Core/Tests/RidTests.cpp` | REN-6 checkpoint 1, step 3 |
 | `thirdparty/mbedtls/godot/godot_mbedtls_config`, `…/godot_mbedtls_platform`, `…/godot_psa_config`, `…/threading_alt` | 368 | +368 −0 | `Core/Source/Crypto/RunicMbedtlsConfig.h`, `Core/Source/Crypto/MbedtlsPlatform.cpp`, `Core/Source/Crypto/RunicPsaConfig.h`, `Core/Source/Crypto/threading_alt.h` | REN-6 checkpoint 1, step 4 |
 
