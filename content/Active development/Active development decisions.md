@@ -1027,3 +1027,43 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** In Godot a viewport keeps its render target's 3D buffers and configures them (`_configure_3d_render_buffers`), gives the frame its mesh LOD threshold (`_draw_3d`) and shows its render target's texture (`render_target_get_texture`, whose view reads the alpha as one when the target is not transparent); the cull builds the camera data (`render_camera`). Until `RendererViewport` comes (part 5) and the cull's `render_camera` (checkpoint 2), `SceneRenderer` does those, on lines that carry Godot's header for them: it keeps each target's buffers from `render_buffers_create`, holds one environment made from its `EnvironmentSpec` (a color background, the ambient light, the background's reflections, the linear tonemapper with the exposure and the white), builds the camera data with one view, a Camera3D's 20 cull layers and no TAA jitter, and returns the viewport texture. The previous frame's camera is this frame's until the viewport keeps it, and no viewport counts motion vectors until part 5; the mesh storage reads the compositor storage's count. As in Godot, the opaque pass clears the alpha to 0 behind the scene and the tonemapper keeps it, so the first lit scene's test reads the image as Godot's capture does (`texture_2d_get` converts a target that is not transparent to RGB8).
 * **Alternatives.** The buffers kept in the forward renderer, where Phase A kept them (not Godot's place); the color texture returned with its alpha forced to one in the tonemapper (an edit of Godot's shader).
 * **Cost of changing it.** Part 5 moves the buffers and the camera into the viewport anyway; until then, the scene renderer's lines.
+
+#### D136 · The viewports reach the scene cull through calls the server gives
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).*
+
+* **Decided.** Godot's `RendererViewport` calls `RSG::scene`, the RenderingMethod (`RendererSceneCull`): whether a RID is a camera or a scenario, the scenario's environment and visibility mask, `render_empty_scene` and `render_camera`. Runic has no singletons ([[Active development decisions#D89 · The storage's singletons become the renderer context|D89]]): the viewports hold `RenderingMethodCalls`, which the server sets, and a call not given is the cull's "nothing there" (not a camera, not a scenario, nothing drawn). Until the scene cull comes (checkpoint 2), the facade gives them: a camera per viewport, one scenario holding the facade's environment, and `render_camera` with Phase A's cull and Godot's camera data (no TAA jitter: the facade's viewports have no TAA); the scenario's visibility mask and `render_empty_scene` (for a canvas background, which the facade's environment never has) are the cull's own and are not given.
+* **Alternatives.** An interface class for the RenderingMethod with a stand-in cull behind it (Godot's shape, but a second cull for checkpoint 2 to replace); the viewports calling the facade directly (a dependency Godot does not have).
+* **Cost of changing it.** The viewports' six calls and the facade's lambdas; checkpoint 2 gives the calls from Godot's cull.
+
+#### D137 · Godot's compositor makes and owns the storages and the scene renderer
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).*
+
+* **Decided.** As `RendererCompositorRD`'s constructor does, the compositor makes and owns the uniform set and framebuffer caches, the texture, material and mesh storages, the utilities, the texture blit shader, the scene shader and the forward renderer; the camera attributes stay the server's (the facade's), as Godot's `RSG::camera_attributes`. `Create` and `Initialize` report what the device refused (Godot prints it and goes on). The shader cache's folder is the device spec's `shaderCachePath` (Godot's `user://` cache): empty means no cache, and there is no `res://` cache, as Runic bakes its built-in shaders. GL's `create`, `make_current` and `is_viable` are the Compatibility renderer's (excluded).
+* **Alternatives.** The facade making the storages and the renderer itself, as before (not Godot's ownership); a default shader cache folder (a path Runic would have to choose for every program).
+* **Cost of changing it.** The facade's `Create` and the compositor's constructor.
+
+#### D138 · Godot's blit replaces Phase A's ScreenBlit
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).*
+
+* **Decided.** `blit_render_targets_to_screen` comes whole (the lens distortion, the screen's rotation, sRGB and debanding, the HDR reference multiplier and output range), sampling `render_target_get_rd_texture` as Godot's does, and Phase A's `ScreenBlit` (REN-4) goes with its `Forget`: Godot drops a target's uniform set through the dependency cascade. `BlitRenderTargetsToScreenList` is Runic's: the same blits into a list the caller opened and ends, so the debug overlay and the editor draw after them, which the facade's `BlitRenderTargetToScreen` offers.
+* **Alternatives.** The overlay drawn in a second list after Godot's (a second render pass per frame on the screen); ScreenBlit kept beside Godot's blit (two blits to keep).
+* **Cost of changing it.** The list variant and the facade's call to it.
+
+#### D139 · The facade is the rendering server's front
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).*
+
+* **Decided.** `SceneRenderer::Create` makes the server's parts in `RenderingServerDefault::_init`'s order (the camera attributes, the compositor made and initialized, the viewports) and sets Main's default clear color (`rendering/environment/defaults/default_clear_color`, 0.3 grey). A render target is a viewport (its RID the target's id) with its camera; `Render` draws it once (`VIEWPORT_UPDATE_ONCE`, then `draw_viewports` without a swap), so a target of a pixel is not drawn, as in Godot. `BeginFrame` and `EndFrame` are `_draw`'s `begin_frame` (with the timestamps' frame begin) and `end_frame`: RunicClient calls both, the RunicEditor calls `BeginFrame` (EditorUI swaps). The facade frees its viewports, then the viewports, then the compositor: Godot finalizes the compositor first, but Runic's viewports free their render targets in the texture storage the compositor owns.
+* **Alternatives.** The programs keeping the device's `SwapBuffers` (no frame clock for the scene renderer, no timestamps' frame); `Render` drawing the target outside `draw_viewports` (Godot's visibility and clear rules skipped).
+* **Cost of changing it.** The two programs' calls and the facade's `Render`.
+
+#### D140 · What the viewports wait for
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).*
+
+* **Decided.** The viewports are Godot's whole but for what a later module does, named in place ([[Active development decisions#D97 · Godot's shared storage files are split by part, each deferred function named in place|D97]]): the occlusion culling's buffers (checkpoint 2; Godot's base occlusion cull keeps none, so the settings are kept and the buffer's sizing is named in `_draw_3d`), the shadow atlas (checkpoint 3; its size is kept), the canvases with their 2D lights, SDF and layers (REN-7; until then Godot's path without a canvas, which marks the SDF off). `viewport_set_use_xr` and the canvas calls are left out, as are `viewport_set_positional_shadow_atlas_quadrant_subdivision` and `viewport_set_occlusion_culling_build_quality`, whose whole bodies are the light storage's and the occlusion culling's ([[Active development decisions#D131 · The interface's later-module calls go until their modules come|D131]]); `viewport_set_vflip` and `_resize_occlusion_culling_buffer` are declared by Godot and never defined ([[Active development problems#P85 · Godot declares two viewport functions it never defines|P85]]); `call_set_vsync_mode` is the display server's. Godot's `WARN_PRINT_ONCE` statics are flags per viewport object.
+* **Alternatives.** Stand-ins for the occlusion buffer or the shadow atlas (code that checkpoints 2 and 3 would replace).
+* **Cost of changing it.** Nothing now: those checkpoints fill the named places.

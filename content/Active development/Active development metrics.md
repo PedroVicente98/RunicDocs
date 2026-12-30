@@ -30,7 +30,8 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1, step 6 (2 of 6) · The scene renderer's interface and data: `renderer_scene_render` whole but `set_multiview_camera` (XR's, excluded), `renderer_geometry_instance` (checkpoint 2's), `storage/render_data` and `render_data_rd`, and the environment, camera attributes and compositor storages, brought forward from checkpoints 4 and 5 ([[Active development decisions#D126 · The scene renderer's data storages come forward|D126]]) | 7 | 3,354 | 3,354 | +4,386 −21 | f089b82 |
 | REN-6 checkpoint 1, step 6 (3 of 6) · The forward renderer's geometry instances, pipelines compiled ahead, render lists and shadow passes (`render_forward_clustered` is shared with part 4, so it counts then); the light storage's format functions, brought forward ([[Active development decisions#D128 · The light storage's and the render buffer data's format functions come forward|D128]]; `light_storage` counts with checkpoint 3); `sort_array`, uncounted like the other core files | — | — | (`render_forward_clustered`, read in part 2) | +5,450 −822 | 11b3941 |
 | REN-6 checkpoint 1, step 6 (4 of 6) · The frame: `renderer_scene_render_rd` and the rest of `render_forward_clustered` (both shared with the later checkpoints, which fill in what is named in place, so they count when the last of them comes), `update_ubo`, with which `render_scene_data_rd` counts (507 lines, among step 5's part 7's files), `best_fit_normal.glsl`, Godot's LTC tables with `make_ltc_lut.py` (a row the port map gained), and the tone mapper with `tonemap.glsl`, brought forward from checkpoint 5 ([[Active development decisions#D132 · Godot's tonemapper comes forward from checkpoint 5|D132]]) | 6 | 10,274 | 2,149 (and 8,632 read) | +5,887 −1,197 | 54f5c5b |
-| The rest of REN-6 checkpoint 1 | 15 | 16,764 | 0 | | |
+| REN-6 checkpoint 1, step 6 (5 of 6) · The compositor and the viewports: `renderer_compositor` whole; `renderer_compositor_rd` and `renderer_viewport`, shared with the later checkpoints and REN-7 (the canvas, the light storage, the particles, the fog, the occlusion culling's buffers and the shadow atlas, named in place), so they count when the last of them comes | 3 | 2,838 | 165 (and 2,673 read) | +4,084 −534 | 6109241 |
+| The rest of REN-6 checkpoint 1 | 12 | 13,926 | 0 | | |
 | REN-6 checkpoints 2 to 7 | 114 | 60,412 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
 | **Slice 14b** | **256** | **228,525** | **63,997 (28.0%)** | | |
@@ -63,6 +64,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 29 December, 16:52 | f089b82 | REN-6 checkpoint 1, step 6, 2 of 6 (the scene renderer's interface and data) | 971 of 971 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 | 29 December, 21:06 | 11b3941 | REN-6 checkpoint 1, step 6, 3 of 6 (the forward renderer's instances, pipelines, lists and shadow passes) | 976 of 976 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 | 30 December, 01:57 | 54f5c5b | REN-6 checkpoint 1, step 6, 4 of 6 (the frame) | 984 of 984 on `debug`, `ci-gcc` and `ci-clang` (`ci-gcc`'s at the second run, [[Active development problems#P82 · A GPU test's device refused once by the driver|P82]]); the shipping build of the Renderer | 0 |
+| 30 December, 03:19 | 6109241 | REN-6 checkpoint 1, step 6, 5 of 6 (the compositor and the viewports) | 1002 of 1002 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 
 ### Measurements against Godot
 
@@ -81,7 +83,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 3 | 28 December, 15:03 to 20:34 (stopped 16:23 to 18:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 5 | 29 December, 00:53 to 11:52 (stopped 02:18 to 04:52 and 07:26 to 09:51 by the usage limit) | Seven parts |
-| REN-6 checkpoint 1, step 6 | 29 December, from 11:52 (stopped 12:03 to 14:58 and 21:51 to 00:51 by the usage limit) | In progress: six parts ([[Active development decisions#D120 · Step 6 in four parts|D120]], [[Active development decisions#D125 · Step 6's scene renderer in three parts|D125]]); part 1 done (ecbf548), part 2 done (f089b82), part 3 done (11b3941), part 4 done (54f5c5b), part 5 next |
+| REN-6 checkpoint 1, step 6 | 29 December, from 11:52 (stopped 12:03 to 14:58 and 21:51 to 00:51 by the usage limit) | In progress: six parts ([[Active development decisions#D120 · Step 6 in four parts|D120]], [[Active development decisions#D125 · Step 6's scene renderer in three parts|D125]]); part 1 done (ecbf548), part 2 done (f089b82), part 3 done (11b3941), part 4 done (54f5c5b), part 5 done (6109241), part 6 next |
 
 ### The 500-player battle
 

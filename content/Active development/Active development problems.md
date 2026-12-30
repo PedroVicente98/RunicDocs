@@ -170,6 +170,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).* `RenderSceneDataRD::update_ubo` fills the previous frame's per-view projections from `view_projection[v]`, this frame's (`render_scene_data_rd.cpp`, line 298), where `prev_view_projection[v]` is meant. It shows only with more than one view (XR, which Runic excludes), where the motion vectors of each eye would come from this frame's projection. **Kept as Godot has it**, in part 3's stand-in and in part 4's `update_ubo` whole.
 
+#### P85 · Godot declares two viewport functions it never defines
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5.* `renderer_viewport.h` declares `viewport_set_vflip` and `_resize_occlusion_culling_buffer`, and no file of Godot 4.8 defines them; nothing calls them. The port leaves both out and names them in place ([[Active development decisions#D140 · What the viewports wait for|D140]]). **Where it stands:** as Godot.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -356,6 +360,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, found while recording part 4.* The metrics' total for slice 14b stayed at 58,494 lines when part 2 (f089b82) counted its 3,354, so it read 25.6% where 27.1% was ported. **Done:** the total counts them, with part 4's ([[Active development metrics#Port progress]]).
 
+#### P83 · The forward renderer's port had left out Godot's render timestamps
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).* Reading `renderer_viewport.cpp`'s `RENDER_TIMESTAMP`s showed that parts 3 and 4 had left out all 55 of the forward renderer's and the RD scene renderer's (50 in `render_forward_clustered.cpp`, 5 in `renderer_scene_render_rd.cpp`), though the utilities' timestamps came in step 5. Part 5 adds them where the port has their code: 44 of the forward renderer's, with the FSR 2, TAA and sub-surface scattering labels their blocks begin, and the scene renderer's `Tonemap`, which now takes the utilities. The other ten sit in code that comes with checkpoints 3 and 5 (the omni lights' cube shadows, the depth for SSAO and SSIL, `_process_ssao`, `_ssil`, `_ssr` and `_sscs`; depth of field, auto exposure, glow and SMAA). **Fixed** when found, as the owner's pillar asks.
+
+#### P84 · The texture storage's default clear color started unset
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).* `RendererTextureStorage`'s default clear color had no initializer, where Godot's `Color default_clear_color` starts as `Color()`, opaque black. The viewports read it to clear each viewport, so a clear before anything set it read an unset value. It now starts as Godot's. **Fixed** (a memory-safety fix).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -417,3 +429,7 @@ Code the run replaced, and code it wrote twice.
 #### P79 · Phase A's frame gives way to Godot's
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).* Phase A's frame (REN-3, drawing Godot's render lists since part 3, [[Active development decisions#D129 · Phase A's frame draws through Godot's lists until part 4|D129]]) kept its own order, environment, lights, render buffers, tonemapper and scene data. Godot's RD scene renderer (`render_scene`, the post process and tonemap, `render_buffers_create`, `init`) and the forward renderer's `_render_scene` replace it, with Godot's tonemapper ([[Active development decisions#D132 · Godot's tonemapper comes forward from checkpoint 5|D132]]) and `update_ubo` ([[Active development decisions#D117 · RenderSceneDataRD's update_ubo comes with the scene renderer|D117]]); the scene renderer stands for the viewport until part 5 ([[Active development decisions#D135 · The scene renderer stands for the viewport until part 5|D135]]), and Phase A's directional lights and their shadows stand for the light storage until checkpoint 3.
+
+#### P86 · Phase A's screen blit and the facade's viewport give way to Godot's compositor and viewports
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).* Phase A's `ScreenBlit` (REN-4, a target blitted into a screen's open list) and the scene renderer's stand-in for the viewport ([[Active development decisions#D135 · The scene renderer stands for the viewport until part 5|D135]]: the targets' 3D buffers, the camera data, the previous camera) give way to Godot's `RendererCompositorRD`, its blit whole ([[Active development decisions#D138 · Godot's blit replaces Phase A's ScreenBlit|D138]]), and `RendererViewport` ([[Active development decisions#D136 · The viewports reach the scene cull through calls the server gives|D136]], [[Active development decisions#D140 · What the viewports wait for|D140]]); the facade becomes the rendering server's front ([[Active development decisions#D139 · The facade is the rendering server's front|D139]]), and RunicClient and the RunicEditor begin and end their frames on it.
