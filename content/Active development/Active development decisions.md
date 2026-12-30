@@ -1163,3 +1163,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** The metrics' rest of checkpoint 1 is eleven files: `material_storage`, read in step 5's part 5 and counted with checkpoint 6's texture streaming, and ten that Phase A ported and slice 14a moved to 4.8, which no step had checked whole: seven GLSL files (`scene_forward_clustered.glsl` and its include, `blit.glsl`, `integrate_dfg.glsl`, `half_inc.glsl`, `oct_inc.glsl`, `scene_data_inc.glsl`), `shader_types`, `shader_warnings` and `shader_expression`. Part 3 checks the ten before it closes the checkpoint. The GLSL files are Godot's byte for byte but the license header, `shader_types` is Godot's statement for statement, `shader_warnings` function for function; `shader_expression` is not ([[Active development problems#P95 · Phase A's shader conditions are not Godot's Expression|P95]]), and part 3 ports it again.
 * **Alternatives.** Closing the checkpoint with the ten counted as Phase A left them; a fourth part for them.
 * **Cost of changing it.** None: an order of work.
+
+#### D153 · What of Godot's Expression the shader conditions take
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).*
+
+* **Decided.** `Expression` (RunicEngine's `Source/Shaders/Expression.cpp`) takes Godot's Expression where ShaderExpression's tokens reach it: the parser for the tokens that tokenizer makes (constants, identifiers, parentheses, the operators), the execution of the nodes they make (inputs, constants, `self`, the operators, a member or a call on `self`), and `Variant::evaluate`'s rows for nil, booleans and integers, with the error texts Godot's evaluators write (`ExpressionValue`). Left out: Expression's own tokenizer (strings, floating-point numbers, the built-in functions and types, `self`, `in`, `**`, `$` inputs), the dictionaries, arrays, constructors, built-in function calls, indexing and member access only its tokens make, and the operators' rows for texts and Godot's other Variant types. They serve the scripts' Expression class and need Godot's whole Variant and Object, which the Engine does not have. No condition a shader can write is affected: each is evaluated as Godot evaluates it ([[Active development problems#P95 · Phase A's shader conditions are not Godot's Expression|P95]]).
+* **Alternatives.** Godot's Expression whole, on a Variant ported for it (the whole Variant and its utility functions, for a class nothing in the Engine calls); Phase A's evaluator kept (50 of Godot's 202 verdicts differ).
+* **Cost of changing it.** The left-out parts, ported if a caller ever needs them, Godot's Variant first.
+
+#### D154 · The shader conditions' identifiers are ASCII
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).*
+
+* **Decided.** ShaderExpression's identifiers take ASCII letters, digits and `_`: the module's rule for shader text (UTF-8 bytes, identifiers and numbers ASCII), so a byte past ASCII is an unexpected character. Godot reads a Unicode identifier (its XID tables in `core/string/char_range.cpp`), which then fails to execute, being a member of an instance never passed: both refuse such a condition, with other messages ("Unexpected character." here, "Condition evaluation error." in Godot).
+* **Alternatives.** Godot's XID tables (some 1,500 ranges) and UTF-8 decoding in the tokenizer, for the message.
+* **Cost of changing it.** The two character tests, with the tables.
+
+#### D155 · Godot's undefined integer arithmetic, as x86-64 gives it
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).*
+
+* **Decided.** Where a condition reaches arithmetic that C++ leaves undefined, Runic gives what Godot's x86-64 builds give: a 64-bit overflow wraps (`9223372036854775807 + 1 < 0` holds), a shift count is taken modulo 64 (`(1 << 64) == 1` holds, as Godot's binary shows), and a power past int64's range converts to the smallest value. `hex_to_int`'s and `to_int`'s corners wrap the same way.
+* **Alternatives.** Refusing such a condition (a difference from Godot, on conditions Godot takes); ARM64's saturating conversion for the power, where Godot's own builds differ (no condition reaches the power: ShaderExpression has no token for it).
+* **Cost of changing it.** Three helpers.

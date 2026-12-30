@@ -22,10 +22,6 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4.* In part 4's second full check, `BakedShader.EveryBuiltInVariantCreatesAShader` failed on `ci-gcc`: NVIDIA's driver refused `vkCreateDevice` ("Failed to create device chain") while six GPU tests started at once, part 4's new ones among them. It passed alone, and `ci-gcc`'s 984 tests passed at the next run, the GPU's memory peaking at 986 MiB of 6,144; no earlier check of the run had a device refused. **Where it stands:** watched; if it comes back, the GPU tests get a ctest resource so that fewer of them start at once.
 
-#### P95 · Phase A's shader conditions are not Godot's Expression
-
-*30 December 2026, REN-6 checkpoint 1, step 7, between parts 2 and 3 ([[Active development decisions#D152 · The checkpoint's last ten files are checked in part 3|D152]]).* Godot's shader preprocessor evaluates a `#if` or `#elif` condition with ShaderExpression: Godot's Expression with a tokenizer of its own, which parses the condition into Godot's tree of nodes and executes it on Godot's Variant operators; the preprocessor fails only when that gives nil. Phase A's port (REN-2) kept the tokenizer but evaluated the tokens on 64-bit integers of its own, and Godot 4.8 itself, given 101 conditions, disagrees with it on what many mean: Godot's tokenizer loses `^` and `~` (it reads on past them), so `0 ^ 1` is false and `~0` false; `defined(X)` is a boolean, and comparing it with an integer fails; tokens after a whole condition are ignored (`0 1` is false); an integer division or modulo by zero, or a shift of a negative number, at the top of a condition gives the error's text, which is true, and fails anywhere else; a unary `+` is not an expression, and `1 + !0` fails. **Where it stands:** part 3 ports ShaderExpression again on Godot's Expression, against those 101 conditions.
-
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -185,6 +181,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P91 · Godot cannot decompress three ETC2 formats
 
 *30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* Godot 4.8's etcpak decoders (`modules/etcpak/image_decompress_etcpak.cpp`) take neither ETC2_R11S, ETC2_RG11S nor ETC2_RGB8A1. On a device that cannot sample ETC2 (lavapipe, which renders the references, and the desktop GPUs), the texture storage decompresses what the device cannot sample: for those three the decoder refuses, the conversion fails and `texture_2d_initialize` refuses the image, the RenderingServer leaves the RID uninitialized (reported leaked at exit) and the material draws the default white texture. Godot's own run of the scene logs the same errors. **Kept** as Godot's: the texture scene expects exactly those three refused on such a device, and none on one that samples them.
+
+#### P96 · Godot's condition tokenizer loses the bitwise XOR and NOT
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).* `ShaderExpression::_get_token` sets the token's type for `^` and `~` and then breaks out of its switch instead of returning, so its loop reads the next token over it: the operator is lost. `6 ^ 3` reads as `6 3`, and since what follows a whole expression is ignored, it is 6; `0 ^ 1` is 0 and `~0` is 0. Phase A had fixed it. **Kept** as Godot's since part 3, with a test that shows it (`ShaderExpression.LosesCaretAndTildeAsGodotDoes`).
+
+#### P97 · Godot's to_int lets a 19-digit number wrap
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 3 (RunicEngine f92fc1b).* `String::to_int` (`_to_int` in `core/string/ustring.cpp`) checks for overflow only once more than 18 digits are read: the 20th digit is checked, and 20 digits give INT64_MAX with an error, but a 19-digit number past int64's range (`9999999999999999999`) is accumulated unchecked and wraps to a negative number. A condition reaches it through the tokenizer's decimal numbers. **Kept** as Godot's (`ShaderExpression.ReadsNumbersAsGodotsStringDoes`).
 
 ### Conflicts between the plan and what was found
 
@@ -474,3 +478,7 @@ Code the run replaced, and code it wrote twice.
 #### P89 · The debug layer's hand-copied gizmo shaders give way to StandardMaterial3D
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 6 (RunicEngine 9f81f3e).* The debug layer's two shaders (REN-4: the code BaseMaterial3D writes for a gizmo and a label, copied by hand and trimmed) are gone: its world, overlay and text materials are StandardMaterial3Ds made as Godot's gizmo plugin makes them ([[Active development decisions#D144 · The debug layer's materials are StandardMaterial3Ds|D144]]). Its 11 tests pass on them unchanged.
+
+#### P95 · Phase A's shader conditions are not Godot's Expression
+
+*30 December 2026, REN-6 checkpoint 1, step 7, found between parts 2 and 3 and rewritten in part 3 ([[Active development decisions#D152 · The checkpoint's last ten files are checked in part 3|D152]]).* Godot's shader preprocessor evaluates a `#if` or `#elif` condition with ShaderExpression: Godot's Expression with a tokenizer of its own, which parses the condition into Godot's tree of nodes and executes it on Godot's Variant operators; the preprocessor fails only when that gives nil. Phase A's port (REN-2) kept the tokenizer but evaluated the tokens on 64-bit integers of its own, and Godot 4.8 itself, given 101 conditions, disagrees with it on what many mean: Godot's tokenizer loses `^` and `~` (it reads on past them), so `0 ^ 1` is false and `~0` false; `defined(X)` is a boolean, and comparing it with an integer fails; tokens after a whole condition are ignored (`0 1` is false); an integer division or modulo by zero, or a shift of a negative number, at the top of a condition gives the error's text, which is true, and fails anywhere else; a unary `+` is not an expression, and `1 + !0` fails. **Done** in part 3 (RunicEngine f92fc1b): ShaderExpression is Godot's tokenizer again, on Godot's Expression ([[Active development decisions#D153 · What of Godot's Expression the shader conditions take|D153]], [[Active development decisions#D154 · The shader conditions' identifiers are ASCII|D154]], [[Active development decisions#D155 · Godot's undefined integer arithmetic, as x86-64 gives it|D155]]). Given Godot's 202 verdicts (the 101 conditions, each in a `#if` and in a `#elif`), Runic's preprocessor decides all 202 as Godot does, where Phase A's decided 152; Godot's lost `^` and `~` are kept ([[Active development problems#P96 · Godot's condition tokenizer loses the bitwise XOR and NOT|P96]]).
