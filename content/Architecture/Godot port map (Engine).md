@@ -163,7 +163,7 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `servers/rendering/rendering_shader_container` | 1,361 | +59 −26 | `Renderer/Source/Device/ShaderContainer.cpp`, `Renderer/Source/Device/ShaderContainer.hpp` |
 | `servers/rendering/rendering_shader_library` | 54 | — | `Renderer/Source/Device/RenderingShaderLibrary.hpp` |
 | `servers/rendering/shader_compiler` | 1,858 | +55 −25 | `Renderer/Source/Shaders/ShaderCompiler.cpp`, `Renderer/Source/Shaders/ShaderCompiler.hpp` |
-| `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` |
+| `servers/rendering/shader_expression` | 373 | — | `Renderer/Source/Shaders/ShaderExpression.cpp`, `Renderer/Source/Shaders/ShaderExpression.hpp` (on Godot's Expression since REN-6 checkpoint 1, step 7, part 3; Phase A's had its own evaluator) |
 | `servers/rendering/shader_include_db` | 167 | — | `Renderer/Source/Shaders/ShaderIncludeDb.cpp`, `Renderer/Source/Shaders/ShaderIncludeDb.hpp` |
 | `servers/rendering/shader_language` | 13,631 | +312 −201 | `Renderer/Source/Shaders/ShaderLanguage.cpp`, `Renderer/Source/Shaders/ShaderLanguage.hpp` |
 | `servers/rendering/shader_preprocessor` | 1,718 | +61 −42 | `Renderer/Source/Shaders/ShaderPreprocessor.cpp`, `Renderer/Source/Shaders/ShaderPreprocessor.hpp` |
@@ -473,6 +473,7 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/error/error_list` | 187 | — | `Renderer/Source/Device/ErrorChecks.hpp` (the error names) | REN-6 checkpoint 1, step 3 |
 | `core/error/error_macros` | 1,134 | +22 −4 | `Renderer/Source/Device/ErrorChecks.hpp` (the macros the ported files call), `Renderer/Source/Storage/RendererMeshStorage.cpp` (a warning) | REN-6 checkpoint 1, step 3 |
 | `core/math/color` | 939 | +28 −26 | `Renderer/Public/Color.hpp`, `Renderer/Source/Scene/SceneMath.hpp` (the sRGB conversions) | REN-6 checkpoint 1, step 5, part 4 |
+| `core/math/expression` | 1,780 | +4 −12 | `Renderer/Source/Shaders/Expression.hpp`, `Renderer/Source/Shaders/Expression.cpp` (the parser and the execution of what `ShaderExpression`'s tokens make; the scripts' tokenizer and the nodes only it makes are left out, D153) | REN-6 checkpoint 1, step 7, part 3 |
 | `core/math/math_defs` | 160 | +6 −6 | `Core/Public/Image.hpp` (its constants) | REN-6 checkpoint 1, step 3 |
 | `core/math/math_funcs_binary` | 188 | +6 −6 | `Renderer/Source/Scene/Material.hpp` (`floor_log2`, `get_num_bits`) | REN-6 checkpoint 1, step 6, part 6 |
 | `core/math/rect2i` | 292 | — | `Math/Public/Rect2i.hpp` | REN-6 checkpoint 1, step 3 |
@@ -486,6 +487,7 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/os/os` | 1,545 | +292 −9 | `Core/Public/CryptoCore.hpp` (`get_entropy`) | REN-6 checkpoint 1, step 4 |
 | `core/os/spin_lock` | 132 | — | `Core/Public/SpinLock.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/profiling/profiling` | 515 | +22 −26 | `Renderer/Source/Device/ProfileZones.hpp` | REN-6 checkpoint 1, step 3 |
+| `core/string/ustring` | 6,669 | +162 −132 | `Renderer/Source/Shaders/ShaderStrings.hpp`, `Renderer/Source/Shaders/ShaderStrings.cpp` (the helpers the shader code calls, over `std::string`; `to_int`, `hex_to_int` and `bin_to_int` whole since REN-6 checkpoint 1, step 7, part 3) | REN-2 (Phase A), REN-14 |
 | `core/templates/hashfuncs` | 577 | +44 −41 | `Core/Public/HashFunctions.hpp`, `Renderer/Source/Scene/Material.hpp` (`hash_djb2_buffer`, step 6, part 6) | REN-6 checkpoint 1, step 2 |
 | `core/templates/paged_allocator` | 179 | — | `Core/Public/PagedAllocator.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/templates/rid` | 77 | — | `Core/Public/Rid.hpp` | REN-6 checkpoint 1, step 3 |
@@ -493,8 +495,8 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/templates/self_list` | 244 | +76 −2 | `Renderer/Source/Storage/SelfList.hpp` | REN-6 checkpoint 1, step 5, part 5 |
 | `core/templates/sort_array` | 315 | +14 −14 | `Renderer/Source/Storage/SortArray.hpp` (whole, with `core/typedefs.h`' `Comparator`) | REN-6 checkpoint 1, step 6, part 3 |
 | `core/variant/binder_common` | 777 | +68 −69 | `Renderer/Source/Scene/Material.cpp` (`VariantCasterAndValidate`: a bound setter's argument checked and converted) | REN-6 checkpoint 1, step 6, part 6 |
-| `core/variant/variant` | 4,611 | +139 −93 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Shaders/ShaderValue.cpp` (the values a shader uniform takes), `Renderer/Source/Scene/Material.cpp` (`can_convert` and `can_convert_strict`, the cases the materials reach, step 6, part 6) | REN-6 checkpoint 1, step 5, part 5 |
-| `core/variant/variant_op` | 2,475 | +373 −324 | `Renderer/Public/ShaderValue.hpp` (the operators the shader values use) | REN-6 checkpoint 1, step 5, part 5 |
+| `core/variant/variant` | 4,611 | +139 −93 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Shaders/ShaderValue.cpp` (the values a shader uniform takes), `Renderer/Source/Scene/Material.cpp` (`can_convert` and `can_convert_strict`, the cases the materials reach, step 6, part 6), `Renderer/Source/Shaders/Expression.cpp` (`booleanize`, step 7, part 3) | REN-6 checkpoint 1, step 5, part 5 |
+| `core/variant/variant_op` | 2,475 | +373 −324 | `Renderer/Public/ShaderValue.hpp` (the operators the shader values use), `Renderer/Source/Shaders/Expression.hpp`, `Renderer/Source/Shaders/Expression.cpp` (`evaluate`'s rows for nil, booleans and integers and the evaluators' error texts, step 7, part 3) | REN-6 checkpoint 1, step 5, part 5 |
 | `editor/scene/3d/node_3d_editor_gizmos` | 1,483 | +15 −6 | `Renderer/Source/Scene/DebugLayerRenderer.cpp` (`EditorNode3DGizmoPlugin::create_material`: a gizmo's StandardMaterial3D) | REN-6 checkpoint 1, step 6, part 6 |
 | `platform/linuxbsd/os_linuxbsd`, `platform/macos/os_macos`, `platform/windows/os_windows` | 6,380 | +229 −133 | `Core/Source/Crypto/Entropy.cpp` (`get_entropy`) | REN-6 checkpoint 1, step 4 |
 | `platform/linuxbsd/x11/display_server_x11` | 8,263 | +132 −60 | `Renderer/Source/Device/RenderDevice.cpp` (the device's creation for its windows) | REN-6 checkpoint 1, step 3 |
