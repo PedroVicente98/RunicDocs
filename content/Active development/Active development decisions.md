@@ -955,3 +955,36 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** `renderer_scene_render` holds Godot's environment storage and compositor storage as members and forwards 128 calls to them (116 and 12), and `update_ubo`, `render_scene` and `_render_scene` read the camera attributes storage. The three are data with no GPU code (`storage/environment_storage`, 1,282 lines, checkpoint 4; `storage/camera_attributes_storage`, 316, and `storage/compositor_storage`, 291, checkpoint 5), so they come forward to step 6, part 2, and the interface, `update_ubo` and the frame are ported whole. What reads them on the GPU (the sky, fog, GI, the screen-space effects, the compositor effects' callbacks, depth of field, auto exposure) stays in its checkpoint. Phase A's environment (a background color, an ambient light, the tonemapper's exposure and white) becomes an environment of Godot's storage.
 * **Alternatives.** Stand-ins that read Phase A's environment where Godot reads the storages: the interface, `update_ubo` and the frame would not be Godot's whole until checkpoints 4 and 5, and the stand-ins would be written to be thrown away.
 * **Cost of changing it.** Moving three files back to their checkpoints, with stand-ins in their place.
+
+#### D127 · The forward renderer without Godot's singletons
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).*
+
+* **Decided.** Godot's geometry instances reach their renderer through `RenderForwardClustered::get_singleton()` (`_mark_dirty`, the dependency callbacks, `set_transform`), and the renderer reads the rasterizer's frame number (`RSG::rasterizer->get_frame_number()`) and calls the rendering server's `redraw_request()`. Here each geometry instance holds the renderer that made it, and the frame number and the redraw request are a source and a sink the renderer is given (`SetFrameNumberSource`, `SetRedrawRequestSink`). Until the compositor gives them (part 5), the frame number is `kInitialFrameNumber` (1) and no one hears a redraw request.
+* **Alternatives.** Global pointers set as Godot's singletons are (Runic keeps none: [[Active development decisions#D89 · The storage's singletons become the renderer context|D89]]); the renderer passed to every call that needs it, which changes Godot's signatures.
+* **Cost of changing it.** The instance's field and the two setters.
+
+#### D128 · The light storage's and the render buffer data's format functions come forward
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).*
+
+* **Decided.** The pipelines part 3 compiles ahead (`_mesh_compile_pipelines_for_surface`) name the framebuffer format of each pass they draw into, which Godot reads from the light storage's static functions (the reflection probes' color and depth, the shadow atlas, the shadow cubemaps) and from `RenderBufferDataForwardClustered`'s (specular, normal and roughness, VoxelGI). Those statics come forward with part 3: the light storage's in `Storage/LightStorage` (its first part; the rest of the file is checkpoint 3's), the render buffer data's in the forward renderer (the rest of the class is part 4's). Godot reads the device and the scene renderer's preferred color format through singletons; here they are arguments.
+* **Alternatives.** Phase A's format constants in their place, which would make the compilation choose formats Godot does not; the whole light storage brought forward, which is checkpoint 3's work and reads the cluster builder.
+* **Cost of changing it.** Moving the statics back, with constants in their place.
+
+#### D129 · Phase A's frame draws through Godot's lists until part 4
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).*
+
+* **Decided.** Until part 4 ports `_render_scene`, Phase A's frame draws Godot's render lists in Godot's order: the setup, `_fill_render_list` and the sorts, the pipeline requirements, the clear color, the depth prepass, the shadows (the atlas cleared once, each split appended, as `_pre_opaque_render` does), the lights, the opaque and the alpha passes, through Godot's `_setup_environment`, render pass uniform set and render list template. The scene renderer keeps a geometry instance of the forward renderer per instance, set up as Godot's `instance_set_base` sets one up and freed before its mesh; the cull hands those instances over; the debug layers draw through pooled geometry instances, the overlay batch's priority on its material. The counts are Godot's render info: a draw call per repeat run, and a shadow caster per instance where Phase A counted surfaces. The scene data's `update_ubo` stays Phase A's stand-in ([[Active development decisions#D117 · RenderSceneDataRD's update_ubo comes with the scene renderer|D117]]).
+* **Alternatives.** Phase A's passes kept beside Godot's lists for a part (two draw paths, and the lists untested by a frame); part 3 and part 4 in one commit (about 4,000 lines of the forward renderer at once).
+* **Cost of changing it.** Part 4's `_render_scene`, which replaces it anyway.
+
+#### D130 · The tests reach the forward renderer's private state through a friend
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).*
+
+* **Decided.** Godot keeps the forward renderer's geometry instances, surface caches, render lists and shadow passes private and gives them no reader. The tests reach them through `RenderForwardClusteredTestAccess`, a struct the renderer names a friend and the tests define, so the class keeps Godot's members and their access.
+* **Alternatives.** Public accessors made for the tests (an interface Godot does not have); testing only through a frame's image and counts (the sort keys, the repeat runs and the shadow slices would go unchecked).
+* **Cost of changing it.** The friend line and the tests' reads.
+

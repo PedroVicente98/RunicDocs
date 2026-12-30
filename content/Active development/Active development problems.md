@@ -162,6 +162,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 6, part 1.* `PipelineHashMapRD::_add_new_pipelines_to_map` moves the pipelines its tasks made into the map and removes those tasks' ids from `compilation_tasks` without waiting for them. Godot's `WorkerThreadPool` frees a task that is not part of a group only in `wait_for_task_completion`, or at exit in `finish`, and its documentation says every task must be waited for so that what it allocated can be cleaned up: each pipeline compiled in the background and picked up without a wait leaves its task's record in the pool until the engine exits. In the port a task owns its job group on Core's pool, and freeing it while its job returns would free memory the job still uses. **Where it stands:** the port waits for such a task before freeing it (its pipeline is made, so its job is returning). Part 1 brings it (RunicEngine ecbf548): `SceneShader.APipelineCompiledInTheBackgroundArrivesInTheMap` takes a pipeline compiled in the background into the map, and clears the map while another compiles, on a four-thread pool.
 
+#### P73 · Godot's update_ubo writes the previous frame's views from this frame's projections
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).* `RenderSceneDataRD::update_ubo` fills the previous frame's per-view projections from `view_projection[v]`, this frame's (`render_scene_data_rd.cpp`, line 298), where `prev_view_projection[v]` is meant. It shows only with more than one view (XR, which Runic excludes), where the motion vectors of each eye would come from this frame's projection. **Kept as Godot has it**, in part 3's stand-in and in part 4's `update_ubo` whole.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -314,6 +318,18 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * A test expected the overdraw material to draw no depth; its render modes (`blend_add, unshaded, fog_disabled`) leave Godot's default. **Done:** the test expects the default.
 * The Renderer's tests passed at the first full run with the GPU and the validation layer, with no validation message; the background compile test, written after it, passed on three runs, then with the rest on the three presets, 952 tests each (RunicEngine ecbf548).
 
+#### P74 · Part 3's first build
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3.*
+
+* The debug layer's own `kHalf` clashed with the one `SceneMath.hpp` declares, now that the layer includes the forward renderer's header. **Done:** the layer's is `kHalfSpan`.
+* The first build that passed had 13 warnings: three updates of a buffer whose result Godot ignores (Runic's device marks it as a result the caller must read), a variable `update_ubo` reads only with the camera attributes (part 4), a helper Godot's uniform set made unused, and the scene renderer's instances built with fields left out. **Done:** a failed update prints an error, as Godot's device does for it; the variable is marked for part 4; the helper is gone; the instances set each field.
+* The Renderer's 253 tests passed at the first run with the GPU and the validation layer, and the five new ones at theirs; the first lit scene stayed at 99.997% within 8/255 through Godot's lists.
+
+#### P75 · Godot files taken along without a port map row
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3.* The port map's rule says a Godot file found on the way gets a row; adding `sort_array` showed that 35 of the files the origin lines name had none: Godot's core templates, math, variants, errors and profiling, the platform files `get_entropy` and the device's windows come from, the tests that came with a port, and Godot's glue for Mbed TLS (steps 2 to 5, REN-14). **Done:** a section of the port map, "Taken along", lists each with the part taken and the package that brought it, and the RenderingServer types' row names the four types taken (RunicDocs `phase/b` 87af7ce).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -367,3 +383,8 @@ Code the run replaced, and code it wrote twice.
 #### P71 · Phase A's scene shader gives way to Godot's
 
 *29 December 2026, REN-6 checkpoint 1, step 6, part 1 (RunicEngine ecbf548).* Phase A's scene shader (REN-3, moved onto the material storage in step 5, part 5) compiled two variants per material (depth and color), kept its pipelines in a map of its own by a key of its own, named the uniform sets itself, and left the shadow sampler and the packed specialization to the forward renderer. Godot's file whole replaces it: the 50 variants in four groups, Godot's pipeline key, hash and hash map ([[Active development decisions#D121 · Godot's pipeline hash map comes forward from checkpoint 7|D121]]), `_create_pipeline` whole, the debug shadow splits material and the material feedback buffer. The forward renderer takes Godot's uniform set numbers, the defines and default specialization Godot's constructor and `_update_shader_quality_settings` give, and `_render_list_template`'s pipeline choice; a pass's instances move to Godot's dynamic buffer ([[Active development decisions#D123 · A pass's instances in Godot's dynamic buffer before part 2|D123]]). The cull asks `UsesAlphaPass`, the scene renderer reads the default material from the storage, and the tests make the scene shader with the renderer's defines.
+
+#### P76 · Phase A's passes give way to Godot's render lists
+
+*29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).* Phase A's frame (REN-3, moved onto Godot's storages in step 5) culled surfaces into opaque and alpha lists of its own, sorted them by its own keys, drew each surface with a pass of its own (`PreparePass`, `DrawList`) and counted a draw call per surface; the debug layers handed it surfaces. Godot's geometry instances, surface caches, render lists, `_fill_instance_data`, render list template, `_setup_environment`, render pass uniform set and shadow passes replace it ([[Active development decisions#D129 · Phase A's frame draws through Godot's lists until part 4|D129]]): the cull hands over geometry instances, the debug layers draw through pooled ones, and Phase A's frame keeps only its order and its lights until part 4.
+
