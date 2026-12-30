@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 30 December 2026
 
-- **Active development: REN-6 step 6 done (part 6: RunicEngine 9f81f3e); D141 to D144, P87 to P90; step 7 next**
+- **Active development: REN-6 step 7, part 1 done (RunicEngine 6044de8); D145 to D147, P91 to P93**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 step 6 done (part 6: RunicEngine 9f81f3e); D141 to D144, P87 to P90; step 7 next** · [f462542](https://github.com/PedroVicente98/RunicDocs/commit/f462542fceb82a98741e7d8d3c52c5f8c299bae9)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 step 6, part 5 done (RunicEngine 6109241); D136 to D140, P83 to P86** · [4bd8310](https://github.com/PedroVicente98/RunicDocs/commit/4bd8310cda17484aa817d202ab32d0fd853d0e71)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]

@@ -67,6 +67,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 30 December, 01:57 | 54f5c5b | REN-6 checkpoint 1, step 6, 4 of 6 (the frame) | 984 of 984 on `debug`, `ci-gcc` and `ci-clang` (`ci-gcc`'s at the second run, [[Active development problems#P82 · A GPU test's device refused once by the driver|P82]]); the shipping build of the Renderer | 0 |
 | 30 December, 03:19 | 6109241 | REN-6 checkpoint 1, step 6, 5 of 6 (the compositor and the viewports) | 1002 of 1002 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 | 30 December, 06:50 | 9f81f3e | REN-6 checkpoint 1, step 6, 6 of 6 (the material resources) | 1012 of 1012 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
+| 30 December, 07:33 | 6044de8 | REN-6 checkpoint 1, step 7, 1 of 3 (the texture scene) | 1014 of 1014 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 
 ### Measurements against Godot
 
@@ -86,7 +87,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 4 | 28 December, 20:41 to 29 December, 00:53 (stopped 21:12 to 23:52 by the usage limit) | |
 | REN-6 checkpoint 1, step 5 | 29 December, 00:53 to 11:52 (stopped 02:18 to 04:52 and 07:26 to 09:51 by the usage limit) | Seven parts |
 | REN-6 checkpoint 1, step 6 | 29 December, 11:52 to 30 December, 06:50 (stopped 12:03 to 14:58, 21:51 to 00:51 and 03:30 to 05:51 by the usage limit) | Six parts ([[Active development decisions#D120 · Step 6 in four parts|D120]], [[Active development decisions#D125 · Step 6's scene renderer in three parts|D125]]): ecbf548, f089b82, 11b3941, 54f5c5b, 6109241, 9f81f3e |
-| REN-6 checkpoint 1, step 7 | 30 December, from 06:50 | In progress: the checkpoint's reference scenes and the comparison |
+| REN-6 checkpoint 1, step 7 | 30 December, from 06:50 | In progress, in three parts ([[Active development decisions#D145 · Step 7 in three parts, the meshes with LODs in checkpoint 2|D145]]): part 1 6044de8 |
 
 ### The 500-player battle
 

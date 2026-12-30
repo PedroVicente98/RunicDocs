@@ -1099,3 +1099,27 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** The debug layer (REN-4) drew with the shader code BaseMaterial3D writes for a gizmo and a label, copied by hand and trimmed. With BaseMaterial3D ported, it makes its materials with it, as `EditorNode3DGizmoPlugin::create_material` makes a gizmo's with vertex colors (unshaded, alpha blending, both faces, no fog, the sRGB vertex color as albedo; white, as the colors are the vertices'), the text's with the font as its albedo texture (nearest, not repeated). It keeps REN-4's render priorities (0 and 1, not Godot's `RENDER_PRIORITY_MIN + 1`), and its overlay batch keeps its alpha blending without the depth test, where Godot's selected on-top gizmo is opaque at the highest priority (`set_on_top_of_alpha`). The world and physics layers share the shaders of the same key.
 * **Alternatives.** The hand-copied code kept (two copies of the generator's output to keep in step); Godot's priorities and on-top settings (an opaque overlay, and the debug elements sorted before the other alpha materials).
 * **Cost of changing it.** The layer's `MakeGizmoMaterial`.
+
+#### D145 · Step 7 in three parts, the meshes with LODs in checkpoint 2
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).*
+
+* **Decided.** Step 7, the checkpoint's reference scenes and the comparison, goes in three parts, each built, checked on the three presets and committed on its own: the texture scene; the material scene; then the parity rows, the module's docs and the issue's comment that close the checkpoint. Step 7's wording named meshes with LODs as well, and RunicDocs' port map checks the mesh LOD selection with checkpoint 2's scenes (its section on checkpoint 2, Scene culling: "they are ported and checked here"), where the facade's meshes take their LODs: what RunicDocs writes decides, so the LOD scene comes with checkpoint 2.
+* **Alternatives.** A LOD scene now (the facade's LODs a checkpoint before the culling that selects them, against what the port map says); one scene for the textures and the materials (a larger image, where a wrong cell hides more easily within the tolerance and a failure says less).
+* **Cost of changing it.** Nothing ported: a scene is a test, and the facade's LODs come either way.
+
+#### D146 · The facade's layered and 3D textures
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).*
+
+* **Decided.** The facade gains `CreateTextureLayered` (Godot's `texture_2d_layered_create`: a 2D array's layers, a cube map's six faces or the faces of an array of cube maps, by `TextureLayeredType`) and `CreateTexture3D` (`texture_3d_create`: the format, the size, the mipmaps and every slice of every level), with typed handles (`TextureLayeredId`, `Texture3DId`) that a `ShaderValue` takes as their RIDs, and their `Free`. A texture the storage refuses gives no handle, as with `CreateTexture2D` ([[Active development problems#P92 · A texture the storage refused left its RID allocated|P92]]).
+* **Alternatives.** Godot's texture resources (ImageTexture3D, Cubemap, Texture2DArray) in the facade (a resource layer over the same server calls, which the facade has for no texture); the storage's RIDs handed out raw (every other facade handle is typed).
+* **Cost of changing it.** The two functions and their handles.
+
+#### D147 · The texture scene's images are Godot's bytes
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).*
+
+* **Decided.** The texture scene's script writes every image's bytes as Godot holds them (`textures.bin`, mipmaps included) and the test uploads them unchanged, so the comparison checks what checkpoint 1 ported (the texture storage's format table with its swizzles, sRGB views and conversions, the decompressors, the sampling of each texture type) and not the compressors: Godot's compressors run on the CPU (`compress_with_gpu` off) for the formats they write, and a format no compressor writes takes the blocks of a format of the same block size (DXT3, built by hand from DXT1's color blocks with the alpha in 4 bits). A quad shows each of Godot's 49 image formats (its color and alpha through its sRGB and its linear view, an integer format through an unsigned sampler), and one each a texture with mipmaps, a 2D array, a cube map, a cube map array and a 3D texture, at 960 by 540 (`render_reference.sh` takes the size). The reference scenes' common parts (the files, the lines every scene writes, the comparison) are a test header the first lit scene's test uses too.
+* **Alternatives.** The test compressing the images through Runic's own compressors (it would compare Runic's compressors with Godot's images, a question the Importer's tests answer); PNG files (the test has no decoder, and compressed formats are no PNGs).
+* **Cost of changing it.** The scene's script and its loader in the test.

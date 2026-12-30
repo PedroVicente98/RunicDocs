@@ -22,6 +22,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4.* In part 4's second full check, `BakedShader.EveryBuiltInVariantCreatesAShader` failed on `ci-gcc`: NVIDIA's driver refused `vkCreateDevice` ("Failed to create device chain") while six GPU tests started at once, part 4's new ones among them. It passed alone, and `ci-gcc`'s 984 tests passed at the next run, the GPU's memory peaking at 986 MiB of 6,144; no earlier check of the run had a device refused. **Where it stands:** watched; if it comes back, the GPU tests get a ctest resource so that fewer of them start at once.
 
+#### P93 · The facade's material shaders cannot include files
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* `CreateMaterialShader` runs Godot's preprocessor with no include loader, so a shader's `#include` cannot resolve: Godot loads an included file through its resource loader, and the facade is given only the shader's path and code. The texture scene's two cube map shaders first shared a function through an include; it is written in both. **Where it stands:** the facade is to take a loader for the files a shader includes, from whoever gives it the shader; part 2 brings it.
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -177,6 +181,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P87 · StandardMaterial3D's _set reports an unknown name as set
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 6 (RunicEngine 9f81f3e).* `StandardMaterial3D::_set` remaps Godot 3.x's SpatialMaterial names; a name with no remap warns "Godot 3.x SpatialMaterial remapped parameter not found" and still returns true, so `Object::set` reports any unknown name as set on a StandardMaterial3D (ORMMaterial3D, without the remap, does not). **Kept** as Godot's, with a test that shows it.
+
+#### P91 · Godot cannot decompress three ETC2 formats
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* Godot 4.8's etcpak decoders (`modules/etcpak/image_decompress_etcpak.cpp`) take neither ETC2_R11S, ETC2_RG11S nor ETC2_RGB8A1. On a device that cannot sample ETC2 (lavapipe, which renders the references, and the desktop GPUs), the texture storage decompresses what the device cannot sample: for those three the decoder refuses, the conversion fails and `texture_2d_initialize` refuses the image, the RenderingServer leaves the RID uninitialized (reported leaked at exit) and the material draws the default white texture. Godot's own run of the scene logs the same errors. **Kept** as Godot's: the texture scene expects exactly those three refused on such a device, and none on one that samples them.
 
 ### Conflicts between the plan and what was found
 
@@ -384,6 +392,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 * Clang flagged an error area constant `Shader.cpp` did not use. **Done:** removed.
 * The reference script: scripts cannot call `get_shader_rid` (Godot does not bind it), and Godot refuses a default value on a uniform array. **Done:** the script reaches each material's shader through `inspect_native_shader_code`, which hands the RID to the group Godot's shader source visualizer joins; the array has no default.
 * The test read an `end` line too many after a next pass, and the physics layer (a second debug layer) missed the shared state in its constructor. **Done:** both, before the first full check.
+
+#### P92 · A texture the storage refused left its RID allocated
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* The facade allocates a texture's RID and has the storage initialize it; when the storage refused the image (`CreateTexture2D` since step 5, part 3), the RID stayed allocated and uninitialized, which the RID owner can neither free nor reuse, and the storage reported it leaked when the renderer went. Godot's RenderingServer leaves it so too ([[Active development problems#P91 · Godot cannot decompress three ETC2 formats|P91]]), but hands the RID to its caller; the facade returns no handle, so nothing could ever free it. **Fixed:** when the storage refuses an image, the facade gives the RID a placeholder of the same type (Godot's `texture_2d_placeholder_initialize`, or its layered or 3D kin) and frees it. A test refuses a cube map of five faces and a 3D texture short of a slice and finds nothing reported leaked; it fails without the fix.
 
 ### Rewritten
 
