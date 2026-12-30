@@ -3,7 +3,7 @@ title: "Active development decisions"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-29"
+modified: "2026-12-30"
 ---
 
 Every decision the run took without the owner, numbered so that commits and other notes can cite them (D12). Each says what was decided, the alternatives considered and why they were not taken, and what changing it later would cost. All are provisional: the owner can reverse any of them. When RunicDocs is silent the run decides in this order: what RunicDocs recommends, then what Godot does, then what is easiest to undo ([Continuous development › Decisions during the run](https://github.com/PedroVicente98/RunicDocs/blob/phase/b/content/Architecture/Continuous%20development%20%28Engine%29.md#decisions-during-the-run)).
@@ -988,3 +988,42 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Alternatives.** Public accessors made for the tests (an interface Godot does not have); testing only through a frame's image and counts (the sort keys, the repeat runs and the shadow slices would go unchecked).
 * **Cost of changing it.** The friend line and the tests' reads.
 
+#### D131 · The interface's later-module calls go until their modules come
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).*
+
+* **Decided.** Part 2 ported Godot's `RendererSceneRender` whole, its calls pure virtuals. 32 of them have a body, in `RendererSceneRenderRD` and the forward renderer, that is wholly a later module's: SDFGI's update, pending regions and debug probe (`sdfgi_update`, `sdfgi_get_pending_region_count`, `_bounds`, `_cascade`, `sdfgi_set_debug_probe_select`), the skies (`sky_allocate`, `sky_initialize`, `sky_set_radiance_size`, `sky_set_mode`, `sky_set_material`, `sky_bake_panorama`), the SSR half size, the SSAO and SSIL quality, the SDFGI ray count and frames (three calls), the fog volume instances (five) and VoxelGI's (five), the particles' collider heightfield, GI's half resolution, sub-surface scattering's quality and scale, and the area light atlas's bake. They leave the interface until their modules come (GI, the sky and the fog with checkpoint 4; the screen-space and copy effects with checkpoint 5; the particles storage with checkpoint 6), each named in place where it was, as the calls that reach a later module are ([[Active development decisions#D97 · Godot's shared storage files are split by part, each deferred function named in place|D97]]). The interface keeps `environment_set_ssr_roughness_quality`, `update`, `environment_bake_panorama` and `free`, whose bodies part 4 ports.
+* **Alternatives.** Empty overrides in the RD scene renderer (stand-ins that read as a port); the calls kept pure in the interface, which leaves the RD scene renderer abstract until checkpoint 6 and its frame untestable.
+* **Cost of changing it.** The 32 declarations, which each module adds back anyway.
+
+#### D132 · Godot's tonemapper comes forward from checkpoint 5
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).*
+
+* **Decided.** Part 4's plan kept Phase A's tonemapper until checkpoint 5. Godot's `_render_buffers_post_process_and_tonemap` calls the `ToneMapper`, which needs no other effect, so it comes now, whole (`effects/tone_mapper.h` and `.cpp`, in `Source/Effects/`): its push constant, its settings and `tonemapper()`, which takes its uniform sets from the uniform set cache and draws one triangle with its variant's pipeline. Its four variants that are not multiview are baked from `tonemap.glsl`; the multiview ones are disabled, as Godot disables them without XR. Phase A's tonemapper (the linear curve only) is gone with its frame. The glow and the auto exposure the tonemapper applies come with their effects (checkpoint 5).
+* **Alternatives.** Phase A's tonemapper for one more checkpoint (a stand-in where the port can be whole); the effects brought forward with it (checkpoint 5's work: the copy, luminance and screen-space effects read the blur textures, the sky and the GI).
+* **Cost of changing it.** Moving the two files back to checkpoint 5, with a stand-in in their place.
+
+#### D133 · Godot's index check joins the error checks
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).*
+
+* **Decided.** The soft shadow filters' setters check their quality with `ERR_FAIL_INDEX_MSG`, which the error checks lacked: `RUNIC_ERR_FAIL_INDEX_MSG` joins `Device/ErrorChecks.hpp`, beside the other checks the ported files call, with Godot's message.
+* **Alternatives.** The check written out at each use (two lines where Godot has one, and again in each later file that uses it).
+* **Cost of changing it.** The macro's uses.
+
+#### D134 · Godot's LTC tables are written into a header at build time
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).*
+
+* **Decided.** `_update_render_base_uniform_set` uploads Godot's two lookup tables of the area lights (linearly transformed cosines), which Godot's build writes into `ltc_lut.gen.h` with `make_ltc_lut.py` from two `.dds` files. The two files are copied unchanged into `Source/Storage/Ltc/` (Godot's `COPYRIGHT.txt` names no other license for them, so they come under Godot's), and `Bake/MakeLtcLut.cmake` writes the header (`RendererLtcLut.hpp`: the tables' size, 64, and the two tables as bytes) when the module builds, as the script does; the forward renderer's tests compare the uploaded textures with it byte for byte. The port map gains the row the three files lacked.
+* **Alternatives.** The generated header committed (about 650 KB of text, which can fall out of step with its source); Python at build time (a new build dependency); the files read at run time (a path every program must ship and find).
+* **Cost of changing it.** The CMake rule and the include.
+
+#### D135 · The scene renderer stands for the viewport until part 5
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).*
+
+* **Decided.** In Godot a viewport keeps its render target's 3D buffers and configures them (`_configure_3d_render_buffers`), gives the frame its mesh LOD threshold (`_draw_3d`) and shows its render target's texture (`render_target_get_texture`, whose view reads the alpha as one when the target is not transparent); the cull builds the camera data (`render_camera`). Until `RendererViewport` comes (part 5) and the cull's `render_camera` (checkpoint 2), `SceneRenderer` does those, on lines that carry Godot's header for them: it keeps each target's buffers from `render_buffers_create`, holds one environment made from its `EnvironmentSpec` (a color background, the ambient light, the background's reflections, the linear tonemapper with the exposure and the white), builds the camera data with one view, a Camera3D's 20 cull layers and no TAA jitter, and returns the viewport texture. The previous frame's camera is this frame's until the viewport keeps it, and no viewport counts motion vectors until part 5; the mesh storage reads the compositor storage's count. As in Godot, the opaque pass clears the alpha to 0 behind the scene and the tonemapper keeps it, so the first lit scene's test reads the image as Godot's capture does (`texture_2d_get` converts a target that is not transparent to RGB8).
+* **Alternatives.** The buffers kept in the forward renderer, where Phase A kept them (not Godot's place); the color texture returned with its alpha forced to one in the tonemapper (an edit of Godot's shader).
+* **Cost of changing it.** Part 5 moves the buffers and the camera into the viewport anyway; until then, the scene renderer's lines.

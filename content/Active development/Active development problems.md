@@ -3,7 +3,7 @@ title: "Active development problems"
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-29"
+modified: "2026-12-30"
 ---
 
 What went wrong or got in the way, numbered (P1, P2…): problems in the work, conflicts between the plan and what was found, bugs found in Godot, and the code the run rewrote. Each says what happened, what was done and where it stands. Decisions (D1, D2…) are in [[Active development decisions]].
@@ -17,6 +17,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 #### P14 · Origin notes on two lines in files outside the step
 
 *28 December 2026, step 2.* Every Godot-derived file says where it comes from in one comment line; 40 of the 88 derived files on `phase/b` had theirs wrapped onto two lines by the formatter in earlier commits. The 12 files of step 2 are joined; the other 28 are joined when their package next touches them (one package, one module). **Where it stands:** step 3 joined the 9 it touched. A recount by origin lines that do not end on their own line found 9 left in the Renderer after step 3, not 27: step 4 joined one in f653f78 and the last 8 in e7b4661. 4 remain, in the Importer, joined when its package next touches it. The header scan accepts them until then ([[Active development decisions#D77 · A scan keeps Godot's license headers whole|D77]]).
+
+#### P82 · A GPU test's device refused once by the driver
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4.* In part 4's second full check, `BakedShader.EveryBuiltInVariantCreatesAShader` failed on `ci-gcc`: NVIDIA's driver refused `vkCreateDevice` ("Failed to create device chain") while six GPU tests started at once, part 4's new ones among them. It passed alone, and `ci-gcc`'s 984 tests passed at the next run, the GPU's memory peaking at 986 MiB of 6,144; no earlier check of the run had a device refused. **Where it stands:** watched; if it comes back, the GPU tests get a ctest resource so that fewer of them start at once.
 
 ### Bugs found in Godot
 
@@ -184,6 +188,14 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *28 December 2026, REN-6 checkpoint 1, step 3.* Step 5 (storage) lists the uniform-set, framebuffer and pipeline caches, but Godot's `texture_replace_rid` in the device calls the uniform set cache. **Done:** the cache comes in step 3 ([[Active development decisions#D62 · Godot's uniform set cache comes forward, without a singleton|D62]]); the framebuffer and pipeline caches stay in step 5.
 
+#### P80 · Part 2's whole interface and the later modules
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4.* Part 2 ported `RendererSceneRender` whole, its calls pure virtuals. Implementing it, part 4 found 32 calls whose whole body is a later module's (GI, the sky, the fog, the screen-space and copy effects, the particles storage): the RD scene renderer could implement them only with empty stand-ins, or stay abstract until checkpoint 6. **Done:** they leave the interface until their modules come ([[Active development decisions#D131 · The interface's later-module calls go until their modules come|D131]]).
+
+#### P81 · The plan kept Phase A's tonemapper until checkpoint 5
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4.* Part 4's plan (the state file's step 6) kept Phase A's tonemapper, the linear curve only, for Godot's until checkpoint 5. Godot's `_render_buffers_post_process_and_tonemap` calls the `ToneMapper`, which needs no other effect. **Done:** Godot's comes forward whole ([[Active development decisions#D132 · Godot's tonemapper comes forward from checkpoint 5|D132]]).
+
 ### Solved
 
 #### P6 · Godot's anonymous struct and -Wpedantic
@@ -330,6 +342,20 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *29 December 2026, REN-6 checkpoint 1, step 6, part 3.* The port map's rule says a Godot file found on the way gets a row; adding `sort_array` showed that 35 of the files the origin lines name had none: Godot's core templates, math, variants, errors and profiling, the platform files `get_entropy` and the device's windows come from, the tests that came with a port, and Godot's glue for Mbed TLS (steps 2 to 5, REN-14). **Done:** a section of the port map, "Taken along", lists each with the part taken and the package that brought it, and the RenderingServer types' row names the four types taken (RunicDocs `phase/b` 87af7ce).
 
+#### P77 · Part 4's first build
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4.*
+
+* The first lit scene's test failed on Godot's frame, 58.458% of the pixels within 8/255 and the largest difference 255/255, with images that looked alike. The background's alpha is now 0, as Godot's opaque pass clears it, while the reference image, Godot's, has 255: its capture converts a target that is not transparent to RGB8. **Done:** the test reads the image as Godot's capture does ([[Active development decisions#D135 · The scene renderer stands for the viewport until part 5|D135]]): 99.997% within 8/255, the largest difference 100/255, as before.
+* GCC's `-Wextra` warned of an enum and an integer mixed in seven conditionals of `update_ubo`, in an object the iterative build had not rebuilt. **Done:** the flags are cast to `uint32_t`.
+* Two new tests failed at their first run: the best fit normal texture is not made to be copied from (Godot's flags), so reading it back gave nothing, and the scene's uniform buffer cannot be a copy's source (the validation layer's VUID-vkCmdCopyBuffer-srcBuffer-00118). **Done:** the test runs Godot's best fit normal pipeline into a texture it can read, and hands `update_ubo` a storage buffer it can read back; Godot's flags stay.
+* The first full check stopped on `ci-clang`: six constants the rewrite left unused (`-Wunused-const-variable`, which GCC does not report). **Done:** five named the glow's and the auto exposure's values in the post process, and the sixth `_process_sss`'s label; they come back with those effects (checkpoint 5).
+* The Renderer's 266 tests passed with the GPU and the validation layer, in 304 s.
+
+#### P78 · The slice's ported total missed part 2's lines
+
+*30 December 2026, found while recording part 4.* The metrics' total for slice 14b stayed at 58,494 lines when part 2 (f089b82) counted its 3,354, so it read 25.6% where 27.1% was ported. **Done:** the total counts them, with part 4's ([[Active development metrics#Port progress]]).
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -388,3 +414,6 @@ Code the run replaced, and code it wrote twice.
 
 *29 December 2026, REN-6 checkpoint 1, step 6, part 3 (RunicEngine 11b3941).* Phase A's frame (REN-3, moved onto Godot's storages in step 5) culled surfaces into opaque and alpha lists of its own, sorted them by its own keys, drew each surface with a pass of its own (`PreparePass`, `DrawList`) and counted a draw call per surface; the debug layers handed it surfaces. Godot's geometry instances, surface caches, render lists, `_fill_instance_data`, render list template, `_setup_environment`, render pass uniform set and shadow passes replace it ([[Active development decisions#D129 · Phase A's frame draws through Godot's lists until part 4|D129]]): the cull hands over geometry instances, the debug layers draw through pooled ones, and Phase A's frame keeps only its order and its lights until part 4.
 
+#### P79 · Phase A's frame gives way to Godot's
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 4 (RunicEngine 54f5c5b).* Phase A's frame (REN-3, drawing Godot's render lists since part 3, [[Active development decisions#D129 · Phase A's frame draws through Godot's lists until part 4|D129]]) kept its own order, environment, lights, render buffers, tonemapper and scene data. Godot's RD scene renderer (`render_scene`, the post process and tonemap, `render_buffers_create`, `init`) and the forward renderer's `_render_scene` replace it, with Godot's tonemapper ([[Active development decisions#D132 · Godot's tonemapper comes forward from checkpoint 5|D132]]) and `update_ubo` ([[Active development decisions#D117 · RenderSceneDataRD's update_ubo comes with the scene renderer|D117]]); the scene renderer stands for the viewport until part 5 ([[Active development decisions#D135 · The scene renderer stands for the viewport until part 5|D135]]), and Phase A's directional lights and their shadows stand for the light storage until checkpoint 3.

@@ -5,7 +5,7 @@ aliases:
 tags:
   - "active-development"
 created: "2026-12-28"
-modified: "2026-12-29"
+modified: "2026-12-30"
 ---
 
 What Claude Code builds in RunicEngine while the owner isn't watching, so that all of it can be followed live and reviewed afterwards: what is being done now, what is done and what comes next, every decision with the alternatives it left out, the problems and what was rewritten, the measurements, and every commit with its files. The owner asked for it on 28 December 2026. The run updates this folder at every step and pushes it to `main`: GitHub shows it at once, and the site a few minutes later, after it rebuilds.
@@ -63,5 +63,5 @@ At 15:19 the owner moved the stop to [Slice 20 · World UI](https://github.com/P
 
 ### What comes next
 
-1. **Slice 14b, the Godot port:** REN-6 in seven checkpoints (device, shaders and storage; scene culling; clusters, lights and shadows; sky, fog and GI; effects, antialiasing and upscaling; decals, particles, skeletons, trails and streaming; ubershaders), then TXT-1 (text), REN-7 (2D canvas), AUD-3 (audio server, effects, drivers) and ANIM-1 (animation): 253 Godot files, about 228,000 lines to read whole. Ray tracing comes with the device (checkpoint 1): Godot 4.8 has it in its RenderingDevice (acceleration structures, ray-tracing pipelines, trace commands) and in no renderer effect ([[Active development decisions#D7 · Ray tracing|D7]]). Then the Godot parts no plan named, which "100%" includes ([[Active development decisions#D8 · Godot parts no plan names|D8]]).
+1. **Slice 14b, the Godot port:** REN-6 in seven checkpoints (device, shaders and storage; scene culling; clusters, lights and shadows; sky, fog and GI; effects, antialiasing and upscaling; decals, particles, skeletons, trails and streaming; ubershaders), then TXT-1 (text), REN-7 (2D canvas), AUD-3 (audio server, effects, drivers) and ANIM-1 (animation): 256 Godot files, about 228,500 lines to read whole. Ray tracing comes with the device (checkpoint 1): Godot 4.8 has it in its RenderingDevice (acceleration structures, ray-tracing pipelines, trace commands) and in no renderer effect ([[Active development decisions#D7 · Ray tracing|D7]]). Then the Godot parts no plan named, which "100%" includes ([[Active development decisions#D8 · Godot parts no plan names|D8]]).
 2. **On `phase/b`, after the port** ([[Active development decisions#D122 · The work after the port stays on phase/b, up to World UI|D122]], which replaces [[Active development decisions#D9 · The branch after the port|D9]]): the 500-player battle benchmark ([[Active development decisions#D6 · The 500-player battle benchmark|D6]]), then slices 15 to 20 in the order of the [[Vertical-slice roadmap]], and the run's stop after slice 20 · World UI. Ray-traced effects ([[Active development decisions#D7 · Ray tracing|D7]]) come where the plan puts them: ray-traced GI is REN-18, in slice 77+.
