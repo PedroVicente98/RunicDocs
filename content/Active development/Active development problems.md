@@ -174,6 +174,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 5.* `renderer_viewport.h` declares `viewport_set_vflip` and `_resize_occlusion_culling_buffer`, and no file of Godot 4.8 defines them; nothing calls them. The port leaves both out and names them in place ([[Active development decisions#D140 · What the viewports wait for|D140]]). **Where it stands:** as Godot.
 
+#### P87 · StandardMaterial3D's _set reports an unknown name as set
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 6 (RunicEngine 9f81f3e).* `StandardMaterial3D::_set` remaps Godot 3.x's SpatialMaterial names; a name with no remap warns "Godot 3.x SpatialMaterial remapped parameter not found" and still returns true, so `Object::set` reports any unknown name as set on a StandardMaterial3D (ORMMaterial3D, without the remap, does not). **Kept** as Godot's, with a test that shows it.
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -368,6 +372,19 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).* `RendererTextureStorage`'s default clear color had no initializer, where Godot's `Color default_clear_color` starts as `Color()`, opaque black. The viewports read it to clear each viewport, so a clear before anything set it read an unset value. It now starts as Godot's. **Fixed** (a memory-safety fix).
 
+#### P88 · A material's texture RID can outlive its texture
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 6 (RunicEngine 9f81f3e).* Godot's material holds a `Ref<Texture>`, which keeps the texture alive and knows its class; Runic's holds the texture storage's RID ([[Active development decisions#D143 · Godot's object model on property tables|D143]]), which the storage can free first, and the storage's `texture_get_type` answers `TYPE_2D` for a RID it does not own. A freed texture would have passed the setters' check and ShaderMaterial's class check as a 2D texture. Both ask the storage whether it owns the RID first: a freed one is no texture and of no class. The storage's getters never read a freed slot (its owner checks each RID). **Fixed** when written.
+
+#### P90 · Part 6's first build and tests
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 6.*
+
+* The script that rewrote Godot's generator and setters into Runic's names turned the tabs inside Godot's string literals into four spaces, so the shaders differed from Godot's in their indentation. The comparison with Godot's shaders found it at its first run. **Done:** the 112 raw strings and 64 ordinary literals take Godot's text again, each checked to differ from Godot's only in those tabs; an audit of every Godot-derived file of RunicEngine found no other literal with Godot's tabs as spaces.
+* Clang flagged an error area constant `Shader.cpp` did not use. **Done:** removed.
+* The reference script: scripts cannot call `get_shader_rid` (Godot does not bind it), and Godot refuses a default value on a uniform array. **Done:** the script reaches each material's shader through `inspect_native_shader_code`, which hands the RID to the group Godot's shader source visualizer joins; the array has no default.
+* The test read an `end` line too many after a next pass, and the physics layer (a second debug layer) missed the shared state in its constructor. **Done:** both, before the first full check.
+
 ### Rewritten
 
 Code the run replaced, and code it wrote twice.
@@ -433,3 +450,7 @@ Code the run replaced, and code it wrote twice.
 #### P86 · Phase A's screen blit and the facade's viewport give way to Godot's compositor and viewports
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 5 (RunicEngine 6109241).* Phase A's `ScreenBlit` (REN-4, a target blitted into a screen's open list) and the scene renderer's stand-in for the viewport ([[Active development decisions#D135 · The scene renderer stands for the viewport until part 5|D135]]: the targets' 3D buffers, the camera data, the previous camera) give way to Godot's `RendererCompositorRD`, its blit whole ([[Active development decisions#D138 · Godot's blit replaces Phase A's ScreenBlit|D138]]), and `RendererViewport` ([[Active development decisions#D136 · The viewports reach the scene cull through calls the server gives|D136]], [[Active development decisions#D140 · What the viewports wait for|D140]]); the facade becomes the rendering server's front ([[Active development decisions#D139 · The facade is the rendering server's front|D139]]), and RunicClient and the RunicEditor begin and end their frames on it.
+
+#### P89 · The debug layer's hand-copied gizmo shaders give way to StandardMaterial3D
+
+*30 December 2026, REN-6 checkpoint 1, step 6, part 6 (RunicEngine 9f81f3e).* The debug layer's two shaders (REN-4: the code BaseMaterial3D writes for a gizmo and a label, copied by hand and trimmed) are gone: its world, overlay and text materials are StandardMaterial3Ds made as Godot's gizmo plugin makes them ([[Active development decisions#D144 · The debug layer's materials are StandardMaterial3Ds|D144]]). Its 11 tests pass on them unchanged.
