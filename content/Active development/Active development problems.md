@@ -22,9 +22,9 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4.* In part 4's second full check, `BakedShader.EveryBuiltInVariantCreatesAShader` failed on `ci-gcc`: NVIDIA's driver refused `vkCreateDevice` ("Failed to create device chain") while six GPU tests started at once, part 4's new ones among them. It passed alone, and `ci-gcc`'s 984 tests passed at the next run, the GPU's memory peaking at 986 MiB of 6,144; no earlier check of the run had a device refused. **Where it stands:** watched; if it comes back, the GPU tests get a ctest resource so that fewer of them start at once.
 
-#### P93 · The facade's material shaders cannot include files
+#### P95 · Phase A's shader conditions are not Godot's Expression
 
-*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* `CreateMaterialShader` runs Godot's preprocessor with no include loader, so a shader's `#include` cannot resolve: Godot loads an included file through its resource loader, and the facade is given only the shader's path and code. The texture scene's two cube map shaders first shared a function through an include; it is written in both. **Where it stands:** the facade is to take a loader for the files a shader includes, from whoever gives it the shader; part 2 brings it.
+*30 December 2026, REN-6 checkpoint 1, step 7, between parts 2 and 3 ([[Active development decisions#D152 · The checkpoint's last ten files are checked in part 3|D152]]).* Godot's shader preprocessor evaluates a `#if` or `#elif` condition with ShaderExpression: Godot's Expression with a tokenizer of its own, which parses the condition into Godot's tree of nodes and executes it on Godot's Variant operators; the preprocessor fails only when that gives nil. Phase A's port (REN-2) kept the tokenizer but evaluated the tokens on 64-bit integers of its own, and Godot 4.8 itself, given 101 conditions, disagrees with it on what many mean: Godot's tokenizer loses `^` and `~` (it reads on past them), so `0 ^ 1` is false and `~0` false; `defined(X)` is a boolean, and comparing it with an integer fails; tokens after a whole condition are ignored (`0 1` is false); an integer division or modulo by zero, or a shift of a negative number, at the top of a condition gives the error's text, which is true, and fails anywhere else; a unary `+` is not an expression, and `1 + !0` fails. **Where it stands:** part 3 ports ShaderExpression again on Godot's Expression, against those 101 conditions.
 
 ### Bugs found in Godot
 
@@ -212,6 +212,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, REN-6 checkpoint 1, step 6, part 4.* Part 4's plan (the state file's step 6) kept Phase A's tonemapper, the linear curve only, for Godot's until checkpoint 5. Godot's `_render_buffers_post_process_and_tonemap` calls the `ToneMapper`, which needs no other effect. **Done:** Godot's comes forward whole ([[Active development decisions#D132 · Godot's tonemapper comes forward from checkpoint 5|D132]]).
 
+#### P94 · Godot's alpha hash is each GPU's own
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).* The references are rendered on lavapipe and the test runs on whatever GPU the machine has. In the material scene, Runic's image on NVIDIA had four cells under the tolerance: the alpha hash's cell (70.6% of its pixels) and three its hashed shadow fell into. Godot's own image of the scene on the same NVIDIA GPU differs from its lavapipe image in the same cells by the same amounts, and Runic's NVIDIA image equals Godot's NVIDIA image within 3/255: Godot's alpha hash (`hash_3d`) multiplies the sine of large numbers by 10^4, so the pattern is each GPU's own sine. **Where it stands:** the alpha hash's cell is the scene's last, where its shadow falls into no other cell, and it counts within the whole image only (64.5% of it within 8/255 between Godot's two images there); every other cell is compared on its own.
+
 ### Solved
 
 #### P6 · Godot's anonymous struct and -Wpedantic
@@ -396,6 +400,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P92 · A texture the storage refused left its RID allocated
 
 *30 December 2026, REN-6 checkpoint 1, step 7, part 1 (RunicEngine 6044de8).* The facade allocates a texture's RID and has the storage initialize it; when the storage refused the image (`CreateTexture2D` since step 5, part 3), the RID stayed allocated and uninitialized, which the RID owner can neither free nor reuse, and the storage reported it leaked when the renderer went. Godot's RenderingServer leaves it so too ([[Active development problems#P91 · Godot cannot decompress three ETC2 formats|P91]]), but hands the RID to its caller; the facade returns no handle, so nothing could ever free it. **Fixed:** when the storage refuses an image, the facade gives the RID a placeholder of the same type (Godot's `texture_2d_placeholder_initialize`, or its layered or 3D kin) and frees it. A test refuses a cube map of five faces and a 3D texture short of a slice and finds nothing reported leaked; it fails without the fix.
+
+#### P93 · The facade's material shaders cannot include files
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 1 (found); part 2 (RunicEngine b30d84e, fixed).* `CreateMaterialShader` ran Godot's preprocessor with no include loader, so a shader's `#include` could not resolve: Godot loads an included file through its resource loader, and the facade was given only the shader's path and code. The texture scene's two cube map shaders first shared a function through an include; it is written in both. **Fixed:** the renderer takes a loader ([[Active development decisions#D150 · One include loader per renderer|D150]]); a test includes a file through it, and finds the include failing at its line without one.
 
 ### Rewritten
 

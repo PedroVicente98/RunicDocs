@@ -1123,3 +1123,43 @@ The decisions of 26 to 28 December 2026 that came before this folder were kept a
 * **Decided.** The texture scene's script writes every image's bytes as Godot holds them (`textures.bin`, mipmaps included) and the test uploads them unchanged, so the comparison checks what checkpoint 1 ported (the texture storage's format table with its swizzles, sRGB views and conversions, the decompressors, the sampling of each texture type) and not the compressors: Godot's compressors run on the CPU (`compress_with_gpu` off) for the formats they write, and a format no compressor writes takes the blocks of a format of the same block size (DXT3, built by hand from DXT1's color blocks with the alpha in 4 bits). A quad shows each of Godot's 49 image formats (its color and alpha through its sRGB and its linear view, an integer format through an unsigned sampler), and one each a texture with mipmaps, a 2D array, a cube map, a cube map array and a 3D texture, at 960 by 540 (`render_reference.sh` takes the size). The reference scenes' common parts (the files, the lines every scene writes, the comparison) are a test header the first lit scene's test uses too.
 * **Alternatives.** The test compressing the images through Runic's own compressors (it would compare Runic's compressors with Godot's images, a question the Importer's tests answer); PNG files (the test has no decoder, and compressed formats are no PNGs).
 * **Cost of changing it.** The scene's script and its loader in the test.
+
+#### D148 · The facade's StandardMaterial3D and ORMMaterial3D, by property name
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).*
+
+* **Decided.** The facade makes Godot's StandardMaterial3D and ORMMaterial3D (`CreateStandardMaterial3D`, `CreateOrmMaterial3D`) and sets their properties by the inspector's name (`SetMaterialProperty`: Godot's `Object::set`, with the setters' argument checks of [[Active development decisions#D143 · Godot's object model on property tables|D143]]; a texture by its handle). The renderer owns them, by their server material, and frees one with `Free`. A change waits for `BeginFrame`, which flushes the materials as Godot's scene tree does when idle ([[Active development decisions#D142 · The scene resources' server and BaseMaterial3D's shared state|D142]]), or until a mesh or an instance is given the material, where Godot asks for its `get_rid`, which writes a waiting shader first. An unknown name fails on an ORMMaterial3D and, Godot's way, only warns on a StandardMaterial3D ([[Active development problems#P87 · StandardMaterial3D's _set reports an unknown name as set|P87]]).
+* **Alternatives.** A typed setter for each property (some 160 functions, and the material editor of slice 18 goes by name anyway); Godot's `BaseMaterial3D` handed out (a private type of the module).
+* **Cost of changing it.** The three functions.
+
+#### D149 · The meshes' vertex colors and second UVs after the material
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).*
+
+* **Decided.** `MeshSurfaceData` gains `colors` and `uv2s` (Godot's `ARRAY_COLOR` and `ARRAY_TEX_UV2`), packed as Godot packs them, and they come after `material`, so the fields before keep their places. The initializers that list the fields in order give the two new ones: the module's own and RunicClient's debug scene, a program the package may edit; no other module builds a `MeshSurfaceData`.
+* **Alternatives.** Godot's array order (the colors before the UVs), which would move `material` in every initializer; a second structure for the extra arrays (two ways to give a surface).
+* **Cost of changing it.** The initializers.
+
+#### D150 · One include loader per renderer
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).*
+
+* **Decided.** `SetShaderIncludeLoader` gives the renderer one loader for the files a material shader `#include`s, which the preprocessor of `CreateMaterialShader` and the Shader resources (through the `ResourceServer`) read, as Godot's ResourceLoader serves every shader. The loader is asked for the path as written in the directive, with the path of the file that has it, and returns the file's path and code. Without one, an include does not resolve and the shader fails at its line ([[Active development problems#P93 · The facade's material shaders cannot include files|P93]]).
+* **Alternatives.** A loader in each `MaterialShaderSource` (every caller passing the same one); the facade reading files itself (the Renderer does not know where a program's content is).
+* **Cost of changing it.** The setter and a field.
+
+#### D151 · What the material scene leaves out
+
+*30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).*
+
+* **Decided.** The material scene has StandardMaterial3D's and ORMMaterial3D's features, a feature or two in each of 70 cells, and leaves out what it cannot compare now: refraction and proximity fade read the screen and depth textures, and subsurface scattering is a screen-space effect, which later checkpoints bring with their scenes; alpha antialiasing needs MSAA, and anisotropic filtering is the device's own, so neither matches an image from another device; point size and particle trails need points and particles, which the facade's meshes do not draw. The test compares each cell on its own as well as the whole image, at the owner's tolerance (99% of the pixels within 8/255), so that a wrong cell cannot hide within the whole image's 1%.
+* **Alternatives.** Every feature now, the left-out ones failing or drawing nothing to compare; the whole image only (a cell entirely wrong is about 1% of it).
+* **Cost of changing it.** A cell each, in the scene of the checkpoint that brings the feature.
+
+#### D152 · The checkpoint's last ten files are checked in part 3
+
+*30 December 2026, REN-6 checkpoint 1, step 7, after part 2.*
+
+* **Decided.** The metrics' rest of checkpoint 1 is eleven files: `material_storage`, read in step 5's part 5 and counted with checkpoint 6's texture streaming, and ten that Phase A ported and slice 14a moved to 4.8, which no step had checked whole: seven GLSL files (`scene_forward_clustered.glsl` and its include, `blit.glsl`, `integrate_dfg.glsl`, `half_inc.glsl`, `oct_inc.glsl`, `scene_data_inc.glsl`), `shader_types`, `shader_warnings` and `shader_expression`. Part 3 checks the ten before it closes the checkpoint. The GLSL files are Godot's byte for byte but the license header, `shader_types` is Godot's statement for statement, `shader_warnings` function for function; `shader_expression` is not ([[Active development problems#P95 · Phase A's shader conditions are not Godot's Expression|P95]]), and part 3 ports it again.
+* **Alternatives.** Closing the checkpoint with the ten counted as Phase A left them; a fourth part for them.
+* **Cost of changing it.** None: an order of work.
