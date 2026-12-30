@@ -12,7 +12,9 @@ Every change to the notes, newest first: what each update was and which notes it
 
 ### 30 December 2026
 
-- **Active development: REN-6 checkpoint 2, step 2 done (c01e694); D159, P100 to P105**
+- **Active development: REN-6 checkpoint 2, step 3 done (eb598da); D160 to D162, P106 to P108**
+    - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
+- **Active development: REN-6 checkpoint 2, step 2 done (c01e694); D159, P100 to P105** · [f958326](https://github.com/PedroVicente98/RunicDocs/commit/f95832620868dba14214f403eebbf95a2e77ff61)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]
 - **Active development: REN-6 checkpoint 2, step 1 done (fbfb742); D156 to D158, P98, P99** · [40ac9c0](https://github.com/PedroVicente98/RunicDocs/commit/40ac9c091936f2035c2a11a95d646fbbcf513bf4)
     - Changed: [[Active development commits]], [[Active development decisions]], [[Active development metrics]], [[Active development problems]], [[Active development state]], [[Active development timeline]]

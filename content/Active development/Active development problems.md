@@ -218,6 +218,18 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* `RaycastOcclusionCull::_get_jitter` puts the frame count (`uint64_t`) into an `int32_t` before taking it modulo 9, so past 2^31 frames (414 days at 60 frames a second) the count is negative, its remainder too, and eight frames in nine fall to the switch's default: no jitter, until 2^32 frames bring it back. **Kept** as Godot's (`RaycastOcclusionCull.TheJitterCyclesGodotsNinePhases`).
 
+#### P106 · Godot casts any instance as a lightmap
+
+*30 December 2026, REN-6 checkpoint 2, step 3 (RunicEngine eb598da).* `RendererSceneCull::instance_geometry_set_lightmap` releases the instance's old lightmap and then, given any instance's RID, `static_cast`s its `base_data` to `InstanceLightmapData` and adds the geometry to its users, without checking that the instance is a lightmap: an instance of a mesh, a light or a probe given there has the memory of its base data written as a lightmap's, and an instance with no base dereferences null. Runic looks the lightmap instance up first and refuses one that is not a lightmap before anything changes (`RendererSceneCull.FreeingABaseOrAScenarioTakesItFromItsInstances`). **Fixed** by the port, as memory-safety bugs are.
+
+#### P107 · A refused visibility parent leaves the depths its walk raised
+
+*30 December 2026, REN-6 checkpoint 2, step 3 (RunicEngine eb598da).* `instance_set_visibility_parent` links the instance to its new parent and walks the depths up from the parent (`_update_instance_visibility_depth`); when the walk finds a cycle, Godot undoes the link but does not walk again, so the depths the walk raised stay (a parent and child made each other's parent: the child at 2, the parent at 3, where 0 and 1 are right), and the visibility array keeps the entries in the bins those depths gave. A depth too high only sorts an entry earlier, so the parents still come before their children. **Kept** as Godot's (`RendererSceneCull.VisibilityRangesAndParentsKeepTheirCells`).
+
+#### P108 · A skeleton on a multimesh's instance asks about a mesh
+
+*30 December 2026, REN-6 checkpoint 2, step 3 (RunicEngine eb598da).* `instance_attach_skeleton` calls `_instance_update_mesh_instance` on every geometry instance, which asks `mesh_needs_instance` about the instance's base; for a multimesh's instance the base is a multimesh, not a mesh, so the mesh storage prints its "Parameter "mesh" is null." error and answers no. Godot's nodes never attach a skeleton to a multimesh, so only the server's API reaches it. **Kept** as Godot's (`RendererSceneCull.TheCullQueriesFindInstancesAcrossCells`).
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December

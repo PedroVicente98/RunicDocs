@@ -36,7 +36,8 @@ How much of slice 14b's Godot code is read whole and ported, by package. Files c
 | REN-6 checkpoint 1's `material_storage`, read in step 5's part 5: shared with checkpoint 6's texture streaming, it counts then | 1 | 3,337 | (3,337 read) | | |
 | REN-6 checkpoint 2, step 1 (1 of 6) · The foundations ([[Active development decisions#D156 · Checkpoint 2 in six steps|D156]]): `dynamic_bvh` whole; `bin_sorted_array` and the math the culling calls come with it as files taken along (the port map's last table), bit for bit with Godot 4.8 ([[Active development decisions#D157 · The Renderer computes as Godot does, bit for bit|D157]]) | 1 | 922 | 922 | +2,934 −49 | fbfb742 |
 | REN-6 checkpoint 2, step 2 (2 of 6) · The occlusion culling: `renderer_scene_occlusion_cull` and the raycast module's `raycast_occlusion_cull` whole, on Embree 4.4.0 built as Godot builds it ([[Active development decisions#D159 · Embree's scenes are built by Core's pool|D159]]) | 2 | 1,305 | 1,305 | +2,730 −52 | c01e694 |
-| REN-6 checkpoints 2 to 7 (but steps 1 and 2's files) | 111 | 58,185 | 0 | | |
+| REN-6 checkpoint 2, step 3 (3 of 6) · The scene cull's state: `renderer_scene_cull` but its frame, on a pair of trees per render cell ([[Active development decisions#D160 · A query visits the cells whose trees can hold what meets it|D160]], [[Active development decisions#D161 · The occluders reach the occlusion culling in one float space|D161]], [[Active development decisions#D162 · The trees' optimization goes to one cell a frame|D162]]); the file is shared with step 5, so it counts when step 5 comes | 1 | 6,005 | (6,005 read) | +4,962 −9 | eb598da |
+| REN-6 checkpoints 2 to 7 (but steps 1 to 3's files) | 110 | 52,180 | 0 | | |
 | TXT-1, REN-7, AUD-3, ANIM-1 | 69 | 66,013 | 0 | | |
 | **Slice 14b** | **258** | **229,078** | **71,713 (31.3%)** | | |
 
@@ -75,6 +76,7 @@ Each package's commit passes the `debug`, `ci-gcc` and `ci-clang` presets with t
 | 30 December, 08:47 | f92fc1b | REN-6 checkpoint 1, step 7, 3 of 3 (the last ten files; the conditions on Godot's Expression): checkpoint 1 done | 1022 of 1022 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer | 0 |
 | 30 December, 11:32 | fbfb742 | REN-6 checkpoint 2, step 1 of 6 (the foundations: DynamicBVH, BinSortedArray, the culling's math bit for bit) | 1038 of 1038 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer; the Renderer's GPU tests 320 of 320 in 395 s | 0 |
 | 30 December, 12:44 | c01e694 | REN-6 checkpoint 2, step 2 of 6 (the occlusion culling whole, on Embree 4.4.0) | 1051 of 1051 on `debug`, `ci-gcc` and `ci-clang`; the shipping build of the Renderer; the Renderer's GPU tests 333 of 333 in 402 s | 0 |
+| 30 December, 16:36 | eb598da | REN-6 checkpoint 2, step 3 of 6 (the scene cull's state, a pair of trees per render cell) | 1067 of 1067 on `debug`, `ci-gcc` and `ci-clang`, with no warning; the shipping build of the Renderer; the Renderer's GPU tests 349 of 349 in 419 s | 0 |
 
 ### Measurements against Godot
 
@@ -97,6 +99,7 @@ The run's state file keeps them; this is its table, as it is now.
 | REN-6 checkpoint 1, step 7 | 30 December, 06:50 to 08:47 | Three parts ([[Active development decisions#D145 · Step 7 in three parts, the meshes with LODs in checkpoint 2|D145]]): 6044de8, b30d84e, f92fc1b; checkpoint 1 done |
 | REN-6 checkpoint 2, step 1 | 30 December, 08:48 to 11:32 (stopped 09:02 to 10:52 by the usage limit) | Six steps ([[Active development decisions#D156 · Checkpoint 2 in six steps|D156]]): fbfb742 |
 | REN-6 checkpoint 2, step 2 | 30 December, 11:32 to 12:44 | Six steps ([[Active development decisions#D156 · Checkpoint 2 in six steps|D156]], [[Active development decisions#D158 · The light culler after the scene cull's state|D158]]): c01e694 |
+| REN-6 checkpoint 2, step 3 | 30 December, 12:44 to 16:36 (stopped 13:32 to 15:51 by the usage limit) | Six steps ([[Active development decisions#D156 · Checkpoint 2 in six steps|D156]], [[Active development decisions#D158 · The light culler after the scene cull's state|D158]]): eb598da |
 
 ### The 500-player battle
 
