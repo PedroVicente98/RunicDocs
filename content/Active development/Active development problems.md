@@ -26,6 +26,10 @@ What went wrong or got in the way, numbered (P1, P2…): problems in the work, c
 
 *30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).* Comparing the culling's math with Godot 4.8's bits showed four places where Math, which MATH-2 brought to 4.8, computes otherwise than Godot: `AABB::Grown` adds the amount to the size twice (two roundings) where Godot's `grow_by` adds twice the amount; `Basis::Orthonormalized` and the normalizations use GLM's inverse square root where Godot divides by the length; `Basis::Inverse` lacks Godot's check of a zero determinant (`MATH_CHECKS`); and Math builds with fused multiply-adds, where Godot builds without ([[Active development decisions#D157 · The Renderer computes as Godot does, bit for bit|D157]]). **Where it stands:** reported to Math (its package changes it, not the Renderer's); the Renderer's SceneMath has Godot's own of each the culling calls meanwhile.
 
+#### P103 · Flush-to-zero stays on the thread that first builds an occluder scene
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* Godot's `_init_embree` turns flush-to-zero and denormals-are-zero on (`_MM_SET_FLUSH_ZERO_MODE`, `_MM_SET_DENORMALS_ZERO_MODE`) for the thread that makes Embree's device, the one that first builds an occluder scene (the render thread), and never turns them off: from then on that thread's other work gets zero where a result would be denormal. In Runic that thread is the device's, which on the client may run other work. **Where it stands:** ported as Godot does (provisional); saving and restoring the control word around Embree's calls is the other way (a guard in two functions).
+
 ### Bugs found in Godot
 
 The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it is and noted here, unless it breaks a test.
@@ -198,6 +202,22 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 
 *30 December 2026, REN-6 checkpoint 2, step 1 (RunicEngine fbfb742).* `DynamicBVH::clear()` frees every node and resets the root, the lookahead, the optimization path and the index, but not `total_leaves`, so `get_leaf_count()` still counts the leaves that are gone. Godot's scene cull never reads the count after a clear. **Kept** as Godot's (`DynamicBvh.ClearEmptiesTheTreeButKeepsGodotsLeafCountAndTheIndexIsSetOnlyEmpty`).
 
+#### P100 · Godot's occlusion test starts its rectangle at FLT_MIN
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* `HZBuffer::_is_occluded` starts the screen rectangle's maximum at `FLT_MIN`, the smallest positive float, where the lowest float is meant (its minimum starts at `FLT_MAX`). For a box whose corners all project left of or below the view, the maximum stays at that tiny positive value and the box is tested against the view's edge pixels instead of being found off it. The scene cull tests only boxes inside the frustum, so no frame shows it. **Kept** as Godot's.
+
+#### P101 · A removed occlusion buffer keeps its debug texture
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* Godot frees a buffer's debug texture only in `HZBuffer::clear()` and `resize()`. Removing a buffer (a viewport's occlusion culling turned off, or the viewport freed) destroys it without either, so its debug texture, made when the occluders' debug draw asked for it, stays in the texture storage until the server ends. `clear()` also frees it without forgetting its id, which the next `resize()` frees a second time (an id the texture storage no longer owns: nothing happens). **Kept** as Godot's (`RendererViewport.AViewportCullingOcclusionHasAnOcclusionBuffer` frees the texture itself).
+
+#### P102 · Godot's commit_done is a data race
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* The raycast culling's commit thread sets `Scenario::commit_done`, a plain `bool`, when the scene is built, while the render thread reads it every frame: a data race, undefined behavior in C++, which x86 happens to forgive. The port reads the commit jobs' group instead ([[Active development decisions#D159 · Embree's scenes are built by Core's pool|D159]]), whose count is atomic, so the race is gone. **Fixed** by the port, as memory-safety bugs are.
+
+#### P104 · Godot's jitter cuts the frame count to 32 bits
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* `RaycastOcclusionCull::_get_jitter` puts the frame count (`uint64_t`) into an `int32_t` before taking it modulo 9, so past 2^31 frames (414 days at 60 frames a second) the count is negative, its remainder too, and eight frames in nine fall to the switch's default: no jitter, until 2^32 frames bring it back. **Kept** as Godot's (`RaycastOcclusionCull.TheJitterCyclesGodotsNinePhases`).
+
 ### Conflicts between the plan and what was found
 
 #### P2 · The owner's unpushed work and the plan of 26 December
@@ -227,6 +247,10 @@ The rule ([[Godot-derived code (Engine)]]): a bug found in Godot is ported as it
 #### P94 · Godot's alpha hash is each GPU's own
 
 *30 December 2026, REN-6 checkpoint 1, step 7, part 2 (RunicEngine b30d84e).* The references are rendered on lavapipe and the test runs on whatever GPU the machine has. In the material scene, Runic's image on NVIDIA had four cells under the tolerance: the alpha hash's cell (70.6% of its pixels) and three its hashed shadow fell into. Godot's own image of the scene on the same NVIDIA GPU differs from its lavapipe image in the same cells by the same amounts, and Runic's NVIDIA image equals Godot's NVIDIA image within 3/255: Godot's alpha hash (`hash_3d`) multiplies the sine of large numbers by 10^4, so the pattern is each GPU's own sine. **Where it stands:** the alpha hash's cell is the scene's last, where its shadow falls into no other cell, and it counts within the whole image only (64.5% of it within 8/255 between Godot's two images there); every other cell is compared on its own.
+
+#### P105 · The port map missed three raycast module files
+
+*30 December 2026, REN-6 checkpoint 2, step 2 (RunicEngine c01e694).* The port map listed only `raycast_occlusion_cull` of Godot's raycast module, which has three more files: its registration (`register_types`), the lightmapper's ray caster (`lightmap_raycaster_embree`) and `StaticRaycaster`'s (`static_raycaster_embree`), both built for the editor only, the second called by nothing in Godot 4.8. **Done:** RunicDocs' `phase/b` (536f407) lists the registration as not taken (the scene renderer makes the culling) and the two ray casters as later, with the lightmapper.
 
 ### Solved
 
