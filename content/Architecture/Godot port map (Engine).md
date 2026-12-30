@@ -45,7 +45,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | `modules/cvtt/image_compress_cvtt.cpp` | +6 −7 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
 | `modules/etcpak/image_compress_etcpak.cpp` | +10 −14 | `Importer/Source/Images/ImageCompress.cpp` | IMP-3 |
 | `modules/jpg/image_loader_libjpeg_turbo.cpp` | +6 −0 | `Importer/Source/Images/ImageLoaders.cpp` | IMP-3 |
-| `scene/resources/material.cpp` | +81 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` | REN-14 |
+| `scene/resources/material.cpp` | +81 −24 | `Renderer/Source/Scene/Material.cpp`, `Renderer/Source/Scene/Material.hpp` (`DebugLayerRenderer`'s until REN-6 checkpoint 1, step 6, part 6) | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/render_forward_clustered.cpp` | +230 −80 | `Renderer/Source/Scene/RenderForwardClustered.cpp` | REN-14 |
 | `servers/rendering/renderer_rd/forward_clustered/scene_shader_forward_clustered.cpp` | +39 −3 | `Renderer/Source/Scene/SceneShaderForwardClustered.cpp`, `Renderer/Source/Scene/SceneShaderForwardClustered.hpp` | REN-14 |
 | `servers/rendering/renderer_rd/renderer_compositor_rd.cpp` | +13 −7 | `Renderer/Source/Scene/RendererCompositorRd.cpp`, `Renderer/Source/Scene/RendererCompositorRd.hpp` (`ScreenBlit`'s until REN-6 checkpoint 1, step 6, part 5) | REN-14 |
@@ -87,7 +87,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 
 | Part | Files or pairs | Lines in 4.8 |
 | :---- | ----: | ----: |
-| REN-6 · checkpoint 1 · Device, shaders and storage | 65 | 96,368 |
+| REN-6 · checkpoint 1 · Device, shaders and storage | 67 | 96,921 |
 | REN-6 · checkpoint 2 · Scene culling | 6 | 10,041 |
 | REN-6 · checkpoint 3 · Clusters, lights and shadows | 13 | 7,931 |
 | REN-6 · checkpoint 4 · Sky, fog and GI | 26 | 18,470 |
@@ -101,7 +101,7 @@ Port the diff of each file, where Runic took the code it touches. Files with no 
 | AUD-3 · Drivers | 4 | 3,553 |
 | ANIM-1 · Animation | 9 | 19,929 |
 | IMP-4 · Mesh LODs at import | 1 | 1,725 |
-| **Total** | **256** | **228,525** |
+| **Total** | **258** | **229,078** |
 
 The lines are what has to be read, not what has to be written: Godot's API, bindings and comments shrink on the way, and slices 2 to 5 already ported part of checkpoint 1.
 
@@ -118,7 +118,9 @@ Goes to `Renderer/Source/Device`, `Renderer/Source/Drivers/Vulkan`, `Renderer/So
 | `drivers/vulkan/vulkan_hooks` | 98 | — | `Renderer/Source/Drivers/Vulkan/VulkanHooks.cpp`, `Renderer/Source/Drivers/Vulkan/VulkanHooks.hpp` |
 | `modules/bcdec/image_decompress_bcdec` | 349 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressBcdec.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
 | `modules/etcpak/image_decompress_etcpak` | 287 | +1 −1 | `Renderer/Source/ImageCodecs/ImageDecompressEtcpak.cpp`, `Renderer/Source/ImageCodecs/ImageDecompressors.hpp` |
-| `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/DebugLayerRenderer.cpp`, `Renderer/Source/Scene/DebugLayerRenderer.hpp` |
+| `scene/resources/material` | 5,100 | +82 −24 | `Renderer/Source/Scene/Material.cpp`, `Renderer/Source/Scene/Material.hpp` (since step 6, part 6: whole but for `_mark_initialized` (REN-7), texture streaming (checkpoint 6) and the editor's calls (slice 18), named in place) |
+| `scene/resources/shader` | 415 | +4 −6 | `Renderer/Source/Scene/Shader.cpp`, `Renderer/Source/Scene/Shader.hpp` (since step 6, part 6, found on the way: ShaderMaterial draws with it; whole but for the editor's calls, slice 18) |
+| `scene/resources/shader_include` | 138 | +1 −1 | Not a class (D141): the include loader the caller gives (`Renderer/Source/Shaders/ShaderCommon.hpp`) stands for it, and the Shader resource keeps the paths its code includes and compiles again when one changes (`Renderer/Source/Scene/Shader.cpp`, since step 6, part 6) |
 | `servers/rendering/instance_uniforms` | 256 | — | `Renderer/Source/Storage/InstanceUniforms.cpp`, `Renderer/Source/Storage/InstanceUniforms.hpp` |
 | `servers/rendering/multi_uma_buffer` | 417 | — | `Renderer/Source/Device/MultiUmaBuffer.hpp` |
 | `servers/rendering/renderer_compositor` | 165 | — | `Renderer/Source/Scene/RendererCompositor.cpp`, `Renderer/Source/Scene/RendererCompositor.hpp` (since step 6, part 5) |
@@ -472,23 +474,28 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `core/error/error_macros` | 1,134 | +22 −4 | `Renderer/Source/Device/ErrorChecks.hpp` (the macros the ported files call), `Renderer/Source/Storage/RendererMeshStorage.cpp` (a warning) | REN-6 checkpoint 1, step 3 |
 | `core/math/color` | 939 | +28 −26 | `Renderer/Public/Color.hpp`, `Renderer/Source/Scene/SceneMath.hpp` (the sRGB conversions) | REN-6 checkpoint 1, step 5, part 4 |
 | `core/math/math_defs` | 160 | +6 −6 | `Core/Public/Image.hpp` (its constants) | REN-6 checkpoint 1, step 3 |
+| `core/math/math_funcs_binary` | 188 | +6 −6 | `Renderer/Source/Scene/Material.hpp` (`floor_log2`, `get_num_bits`) | REN-6 checkpoint 1, step 6, part 6 |
 | `core/math/rect2i` | 292 | — | `Math/Public/Rect2i.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/math/transform_2d` | 572 | — | `Renderer/Public/ShaderValue.hpp` (the layout a shader value stores) | REN-6 checkpoint 1, step 5, part 5 |
 | `core/math/transform_3d` | 516 | +3 −3 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Scene/SceneMath.hpp` | REN-6 checkpoint 1, step 5, part 5 |
 | `core/math/transform_interpolator` | 476 | — | `Renderer/Source/Scene/TransformInterpolator.cpp`, `Renderer/Source/Scene/TransformInterpolator.hpp` (whole) | REN-6 checkpoint 1, step 5, part 6 |
+| `core/object/class_db` | 2,731 | +330 −602 | `Renderer/Source/Scene/Material.cpp` (`get_property_list`'s order: a class's properties after its parent's) | REN-6 checkpoint 1, step 6, part 6 |
 | `core/object/editor_language` | 238 | +238 −0 | `Renderer/Source/Shaders/EditorLanguage.hpp` (the code completion's types) | REN-6 checkpoint 1, step 4, part 3 |
+| `core/object/object` | 3,827 | +237 −154 | `Renderer/Source/Scene/Material.cpp` (`set`, `get`, `get_property_list`, `property_can_revert`, `property_get_revert`) | REN-6 checkpoint 1, step 6, part 6 |
 | `core/object/property_info` | 292 | +59 −46 | `Renderer/Source/Shaders/PropertyInfo.hpp` | REN-14 |
 | `core/os/os` | 1,545 | +292 −9 | `Core/Public/CryptoCore.hpp` (`get_entropy`) | REN-6 checkpoint 1, step 4 |
 | `core/os/spin_lock` | 132 | — | `Core/Public/SpinLock.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/profiling/profiling` | 515 | +22 −26 | `Renderer/Source/Device/ProfileZones.hpp` | REN-6 checkpoint 1, step 3 |
-| `core/templates/hashfuncs` | 577 | +44 −41 | `Core/Public/HashFunctions.hpp` | REN-6 checkpoint 1, step 2 |
+| `core/templates/hashfuncs` | 577 | +44 −41 | `Core/Public/HashFunctions.hpp`, `Renderer/Source/Scene/Material.hpp` (`hash_djb2_buffer`, step 6, part 6) | REN-6 checkpoint 1, step 2 |
 | `core/templates/paged_allocator` | 179 | — | `Core/Public/PagedAllocator.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/templates/rid` | 77 | — | `Core/Public/Rid.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/templates/rid_owner` | 568 | +1 −1 | `Core/Public/RidOwner.hpp` | REN-6 checkpoint 1, step 3 |
 | `core/templates/self_list` | 244 | +76 −2 | `Renderer/Source/Storage/SelfList.hpp` | REN-6 checkpoint 1, step 5, part 5 |
 | `core/templates/sort_array` | 315 | +14 −14 | `Renderer/Source/Storage/SortArray.hpp` (whole, with `core/typedefs.h`' `Comparator`) | REN-6 checkpoint 1, step 6, part 3 |
-| `core/variant/variant` | 4,611 | +139 −93 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Shaders/ShaderValue.cpp` (the values a shader uniform takes) | REN-6 checkpoint 1, step 5, part 5 |
+| `core/variant/binder_common` | 777 | +68 −69 | `Renderer/Source/Scene/Material.cpp` (`VariantCasterAndValidate`: a bound setter's argument checked and converted) | REN-6 checkpoint 1, step 6, part 6 |
+| `core/variant/variant` | 4,611 | +139 −93 | `Renderer/Public/ShaderValue.hpp`, `Renderer/Source/Shaders/ShaderValue.cpp` (the values a shader uniform takes), `Renderer/Source/Scene/Material.cpp` (`can_convert` and `can_convert_strict`, the cases the materials reach, step 6, part 6) | REN-6 checkpoint 1, step 5, part 5 |
 | `core/variant/variant_op` | 2,475 | +373 −324 | `Renderer/Public/ShaderValue.hpp` (the operators the shader values use) | REN-6 checkpoint 1, step 5, part 5 |
+| `editor/scene/3d/node_3d_editor_gizmos` | 1,483 | +15 −6 | `Renderer/Source/Scene/DebugLayerRenderer.cpp` (`EditorNode3DGizmoPlugin::create_material`: a gizmo's StandardMaterial3D) | REN-6 checkpoint 1, step 6, part 6 |
 | `platform/linuxbsd/os_linuxbsd`, `platform/macos/os_macos`, `platform/windows/os_windows` | 6,380 | +229 −133 | `Core/Source/Crypto/Entropy.cpp` (`get_entropy`) | REN-6 checkpoint 1, step 4 |
 | `platform/linuxbsd/x11/display_server_x11` | 8,263 | +132 −60 | `Renderer/Source/Device/RenderDevice.cpp` (the device's creation for its windows) | REN-6 checkpoint 1, step 3 |
 | `scene/resources/immediate_mesh` | 544 | — | `Renderer/Source/Scene/DebugLayerRenderer.cpp` (`surface_end`'s packing) | REN-6 checkpoint 1, step 5, part 6 |
@@ -507,6 +514,6 @@ What the ported modules call outside their own folders: Godot's templates, math,
 | `…/dummy/environment/fog`, `…/dummy/environment/gi`, `…/dummy/rasterizer_canvas_dummy`, `…/dummy/rasterizer_dummy`, `…/dummy/rasterizer_scene_dummy`, `…/dummy/storage/light_storage`, `…/dummy/storage/material_storage`, `…/dummy/storage/mesh_storage`, `…/dummy/storage/particles_storage`, `…/dummy/storage/texture_storage`, `…/dummy/storage/utilities` | Not taken: the headless build links no renderer |
 | `…/renderer_rd/effects/metal_fx` | Later: Metal (77+) |
 | `…/renderer_rd/forward_mobile/render_forward_mobile`, `…/renderer_rd/forward_mobile/scene_shader_forward_mobile`, `…/renderer_rd/shaders/effects/blur_raster.glsl`, `…/renderer_rd/shaders/effects/blur_raster_inc.glsl`, `…/renderer_rd/shaders/effects/bokeh_dof_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster.glsl`, `…/renderer_rd/shaders/effects/luminance_reduce_raster_inc.glsl`, `…/renderer_rd/shaders/effects/octmap_downsampler_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_filter_raster.glsl`, `…/renderer_rd/shaders/effects/octmap_roughness_raster.glsl`, `…/renderer_rd/shaders/effects/resolve_raster.glsl`, `…/renderer_rd/shaders/effects/tonemap_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile.glsl`, `…/renderer_rd/shaders/forward_mobile/scene_forward_mobile_inc.glsl` | Excluded: the Mobile renderer |
-| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique (the surface packing, with `rendering_server_types`' `SurfaceData` and `MeshInfo`: `Renderer/Source/Storage/SurfaceArrays.cpp`, REN-6 checkpoint 1, step 5, part 6; its `ShaderNativeSourceCode` with ShaderRD, `Renderer/Source/Shaders/ShaderRd.hpp`, step 4; its `TextureInfo` with the texture storage's base, `Renderer/Source/Storage/RendererTextureStorage.hpp`, step 5, part 3; its `RenderInfo` with the scene render interface, `Renderer/Source/Scene/RendererSceneRender.hpp`, step 6, part 2; its `BlitToScreen` and `get_splash_stretched_screen_rect` with the compositor, `Renderer/Source/Scene/RendererCompositor.hpp`, step 6, part 5; `rendering_server_default`'s `_init` order and `_draw` frame in the scene renderer, `Renderer/Source/Scene/SceneRenderer.cpp`, step 6, part 5) |
+| `…/rendering_device_binds`, `…/rendering_method`, `…/rendering_server`, `…/rendering_server.compat.inc`, `…/rendering_server_default`, `…/rendering_server_globals`, `…/rendering_server_types` | Not taken as a file: the RenderingServer API and bindings; the logic a technique needs from it comes with that technique (the surface packing, with `rendering_server_types`' `SurfaceData` and `MeshInfo`: `Renderer/Source/Storage/SurfaceArrays.cpp`, REN-6 checkpoint 1, step 5, part 6; its `ShaderNativeSourceCode` with ShaderRD, `Renderer/Source/Shaders/ShaderRd.hpp`, step 4; its `TextureInfo` with the texture storage's base, `Renderer/Source/Storage/RendererTextureStorage.hpp`, step 5, part 3; its `RenderInfo` with the scene render interface, `Renderer/Source/Scene/RendererSceneRender.hpp`, step 6, part 2; its `BlitToScreen` and `get_splash_stretched_screen_rect` with the compositor, `Renderer/Source/Scene/RendererCompositor.hpp`, step 6, part 5; `rendering_server_default`'s `_init` order and `_draw` frame in the scene renderer, `Renderer/Source/Scene/SceneRenderer.cpp`, step 6, part 5; its `shader_create_from_code`, `material_create_from_shader` and `_free` with the scene resources, `Renderer/Source/Scene/Shader.cpp`, step 6, part 6) |
 
 `…/` is `servers/rendering/`.
